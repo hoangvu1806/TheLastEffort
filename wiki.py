@@ -22,6 +22,6 @@ for phase,file in enumerate(['Phase-1-Wiki','Track-3-Wiki']):
             tag.attrs={}
         print(day,len(article.text),len(article.select('h3')))
         sections.append([n.get_text(strip=True) for n in article.select('h3')])
-        (root/'public'/f'{day}.html').write_text(str(article),encoding='utf8')
+        (root/'data/wiki'/f'{day}.html').write_text(str(article),encoding='utf8')
 (root/'data/titles.json').write_text(json.dumps(titles,ensure_ascii=False,indent=2),encoding='utf8')
 (root/'data/sections.json').write_text(json.dumps(sections,ensure_ascii=False,indent=2),encoding='utf8')

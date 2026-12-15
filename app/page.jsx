@@ -1,5 +1,4 @@
-import Client from "./client";
-import { catalog } from "../catalog.mjs";
+import Study from "./study";
 export default function Page() {
-  return <Client {...catalog(3)} />;
+  return <Study track={3} />;
 }

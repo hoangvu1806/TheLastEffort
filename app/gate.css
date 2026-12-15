@@ -1,0 +1,194 @@
+.entry,
+.keyadmin {
+  padding-top: 32px;
+  max-width: 990px;
+}
+.entry {
+  display: flex;
+  flex-direction: column;
+}
+.entrybox {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: auto 0;
+  align-items: center;
+  gap: 7%;
+  padding: 44px 0;
+}
+.panorama {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #efedff;
+  border-radius: 32px;
+  height: 100%;
+  min-height: 440px;
+}
+.panorama .scene {
+  width: 200%;
+  right: -13%;
+}
+.entry h1,
+.keyadmin h1 {
+  font-size: clamp(30px, 4vw, 40px);
+}
+.entry p,
+.keyadmin p {
+  color: #60617a;
+  margin: 12px 0;
+  line-height: 1.75;
+}
+.entry label,
+.entry .primary,
+.keyadmin label {
+  width: 100%;
+  height: 54px;
+}
+.entry label {
+  margin: 26px 0 14px;
+}
+.entry small,
+.entry a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.entry small {
+  color: #64637c;
+  font-size: 13px;
+}
+.entry a {
+  color: var(--purple);
+  font-weight: 500;
+  text-decoration: none;
+}
+.entry a:hover {
+  text-decoration: underline;
+}
+.keyadmin h1 {
+  margin-top: 55px;
+}
+.keyadmin form,
+.keyadmin .between {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.keyadmin form {
+  margin: 26px 0;
+}
+.keyadmin form label {
+  flex: 1 1 250px;
+}
+.keyadmin form button {
+  height: 54px;
+}
+.fresh {
+  background: var(--soft);
+  padding: 22px;
+  border-radius: 20px;
+  overflow-wrap: anywhere;
+}
+.fresh .between {
+  margin-top: 12px;
+}
+.fresh code {
+  user-select: all;
+  font-size: 17px;
+}
+.keyfilter {
+  margin: 42px 0 18px;
+}
+.keyfilter label {
+  max-width: 320px;
+}
+.keyrow {
+  padding: 18px 0;
+  overflow-wrap: anywhere;
+}
+.keyrow p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+.keyrow code {
+  color: #65657c;
+}
+.keyrow > div {
+  min-width: 0;
+}
+.gateerror,
+.entry .gateerror,
+.keyadmin .gateerror {
+  color: var(--red);
+}
+.ratio {
+  margin: 24px 0;
+}
+.ratio input {
+  accent-color: var(--purple);
+  cursor: pointer;
+  margin: 18px 0;
+  height: 20px;
+}
+.ratio input:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 4px;
+}
+.ratio .row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ratio .soft {
+  min-height: 36px;
+  font-size: 13px;
+  padding: 0 12px;
+}
+.ratio [aria-pressed="true"] {
+  background: var(--purple);
+  color: white;
+}
+@media (max-width: 740px) {
+  .entry,
+  .keyadmin {
+    padding-top: 20px;
+  }
+  .entrybox {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 26px;
+    padding: 28px 0 18px;
+  }
+  .panorama {
+    min-height: 0;
+    height: clamp(100px, 20vh, 165px);
+    border-radius: 22px;
+  }
+  .panorama .scene {
+    width: 110%;
+    right: 0;
+  }
+  .entry .brand,
+  .keyadmin .brand {
+    font-size: 20px;
+  }
+  .keyadmin h1 {
+    margin-top: 32px;
+  }
+  .keyadmin form button,
+  .keyfilter label {
+    width: 100%;
+    max-width: none;
+  }
+  .keyadmin .soft,
+  .keyadmin .white {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  .keyadmin .between {
+    gap: 10px;
+  }
+}

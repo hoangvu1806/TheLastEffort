@@ -18,7 +18,15 @@ import {
   LockKeyhole,
   LayoutGrid,
 } from "lucide-react";
-import { create, paper, remaining, score, shuffle } from "../engine.mjs";
+import {
+  phaseCount,
+  create,
+  paper,
+  remaining,
+  score,
+  shuffle,
+} from "../engine.mjs";
+import { SignOut } from "./gate";
 import Tips from "./tips";
 import "./tips.css";
 import Landscape from "./landscape";
@@ -195,6 +203,12 @@ export default function Client({ bank, titles, sections, track, tips }) {
     };
   }, []);
   const { known, active, log, serial } = saved;
+  const ratio =
+    Number.isInteger(saved.ratio) && saved.ratio >= 0 && saved.ratio <= 100
+      ? saved.ratio
+      : 50;
+  const firstCount = phaseCount(ratio, serial);
+  const changeRatio = (ratio) => save((prev) => ({ ...prev, ratio }));
   const run = review || active,
     id = run?.ids[run.index],
     q = bank[id];
@@ -413,6 +427,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                         )}
                       </button>
                     ))}
+                    <SignOut />
                   </div>
                 )}
               </div>
@@ -501,8 +516,8 @@ export default function Client({ bank, titles, sections, track, tips }) {
                       className="primary"
                       onClick={() =>
                         begin(
-                          paper(bank, serial, log),
-                          `Thi thử Track ${track}`,
+                          paper(bank, serial, log, ratio),
+                          `Thi thử Track ${track} · ${ratio}:${100 - ratio}`,
                           true,
                         )
                       }
@@ -652,19 +667,50 @@ export default function Client({ bank, titles, sections, track, tips }) {
               </>
             ) : tab === 1 ? (
               <section className="info">
-                <h2>Cấu trúc đề</h2>
+                <h2>Tỷ lệ đề thi</h2>
+                <div className="ratio">
+                  <div className="between">
+                    <b>Phase 1 · {ratio}%</b>
+                    <b>Phase 2 · {100 - ratio}%</b>
+                  </div>
+                  <input
+                    type="range"
+                    aria-label="Tỷ lệ Phase 1"
+                    aria-valuetext={
+                      ratio + "% Phase 1, " + (100 - ratio) + "% Phase 2"
+                    }
+                    min="0"
+                    max="100"
+                    step="5"
+                    value={ratio}
+                    onChange={(e) => changeRatio(Number(e.target.value))}
+                  />
+                  <div className="row">
+                    {[0, 25, 50, 75, 100].map((n) => (
+                      <button
+                        className="soft"
+                        key={n}
+                        aria-pressed={ratio === n}
+                        onClick={() => changeRatio(n)}
+                      >
+                        {n}:{100 - n}
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 <div className="between">
                   <b>Phase 1 · Kiến thức nền tảng</b>
-                  <span>{43 - (serial % 2)} câu</span>
+                  <span>{firstCount} câu</span>
                 </div>
                 <div className="between">
                   <b>Phase 2 · Track {track}</b>
-                  <span>{42 + (serial % 2)} câu</span>
+                  <span>{85 - firstCount} câu</span>
                 </div>
                 <p>
                   80 câu trắc nghiệm một đáp án và 5 câu tự luận ngắn ở cuối đề.
-                  Hai phase luân phiên nhận câu lẻ qua mỗi đề. Có 22 câu tình
-                  huống kết hợp kiến thức nhiều chủ đề.
+                  {ratio === 50
+                    ? "Hai phase luân phiên nhận câu lẻ. Đề có 22 tình huống liên bài."
+                    : "Tỷ lệ áp dụng cho cả 85 câu và được làm tròn đến câu gần nhất."}
                 </p>
                 <p>
                   Gợi ý phân bổ 45 phút cho trắc nghiệm và 15 phút cho tự luận.

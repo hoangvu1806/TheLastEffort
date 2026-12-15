@@ -43,7 +43,7 @@ for (const t of [1, 2, 4]) {
     JSON.parse(readFileSync(join(root, "data", "t" + t, f + ".json"), "utf8"));
   const wiki = read("wiki"),
     bank = read("bank");
-  const folder = join(root, "public", "t" + t);
+  const folder = join(root, "data/wiki", "t" + t);
   mkdirSync(folder, { recursive: true });
   const directory = t === 4 ? "Track 4" : "track" + t;
   const src = join(download, directory);
@@ -103,7 +103,7 @@ for (const t of [1, 2, 4]) {
  let closed=[];window.onbeforeprint=()=>{closed=Array.from(document.querySelectorAll('details:not([open])'));closed.forEach(el=>el.open=true)};window.onafterprint=()=>closed.forEach(el=>el.open=false)
  </script></html>`;
   set(
-    join(root, "public", "Track-" + t + "-Wiki.html"),
+    join(root, "data/wiki", "Track-" + t + "-Wiki.html"),
     html.replace(
       /<footer>.*?<\/footer>/g,
       '<footer><a href="#top">Về mục lục ↑</a></footer>',

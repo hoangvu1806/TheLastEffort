@@ -47,7 +47,7 @@ for (const t of [1, 2, 3, 4]) {
     }
     for (let d = 1; d <= 28; d++) {
       const prefix = t !== 3 && d > 15 ? "t" + t + "/" : "";
-      const html = fs.readFileSync("public/" + prefix + d + ".html", "utf8");
+      const html = fs.readFileSync("data/wiki/" + prefix + d + ".html", "utf8");
       assert.equal(html.match(/<h3>/g).length, sections[d - 1].length);
       assert.ok(html.length > 1800);
       if (prefix) {
@@ -98,3 +98,64 @@ for (const t of [1, 2, 3, 4]) {
     }
   });
 }
+
+for (const track of [1, 2, 3, 4])
+  test("All phase ratios on track " + track, () => {
+    const { bank } = catalog(track);
+    for (let ratio = 0; ratio <= 100; ratio += 5)
+      for (let n = 0; n < 10; n++) {
+        const ids = paper(bank, n, [], ratio),
+          qs = ids.map((i) => bank[i]);
+        assert.equal(ids.length, 85);
+        assert.equal(new Set(ids).size, 85);
+        assert.equal(
+          qs.filter((q) => q.day <= 15).length,
+          ratio === 50 ? 43 - (n % 2) : Math.round((85 * ratio) / 100),
+        );
+        assert.ok(qs.slice(0, 80).every((q) => q.o));
+        assert.ok(qs.slice(80).every((q) => q.hint));
+        assert.deepEqual(
+          [1, 2, 3].map((d) => qs.filter((q) => q.d === d).length),
+          [21, 38, 26],
+        );
+      }
+  });
+
+test("access expiry, role isolation, reset, revocation and rate limit", async (t) => {
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { randomBytes } = await import("node:crypto");
+  const dir = fs.mkdtempSync(join(tmpdir(), "le-test-"));
+  process.env.ACCESS_DIR = dir;
+  process.env.ADMIN_PASSWORD = randomBytes(20).toString("hex");
+  const a = await import("./access.mjs");
+  const start = Date.now();
+  let now = start;
+  t.mock.method(Date, "now", () => now);
+  const admin = a.login(process.env.ADMIN_PASSWORD, true);
+  assert.ok(a.session(admin.token, true));
+  assert.equal(a.session(admin.token), null);
+  assert.equal(a.login("invalid", true), null);
+  const key = a.issue("test"),
+    id = a.list()[0].id;
+  const first = a.login(key, false),
+    second = a.login(key, false);
+  assert.equal(first.expires, start + 43200000);
+  assert.equal(a.session(first.token), null);
+  assert.ok(a.session(second.token));
+  assert.equal(a.session(second.token, true), null);
+  for (let i = 0; i < 5; i++) assert.ok(a.allowLogin("test", true));
+  assert.equal(a.allowLogin("test", true), false);
+  now += 43200000;
+  assert.equal(a.session(admin.token, true), null);
+  assert.equal(a.session(second.token), null);
+  assert.equal(a.login(key, false), null);
+  assert.ok(a.allowLogin("test", true));
+  assert.ok(a.change(id, true));
+  assert.equal(a.session(second.token), null);
+  const next = a.login(key, false);
+  assert.equal(next.expires, now + 43200000);
+  assert.ok(a.change(id, false));
+  assert.equal(a.session(next.token), null);
+  assert.equal(a.login(key, false), null);
+});

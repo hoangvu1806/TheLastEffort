@@ -6,7 +6,12 @@ export function shuffle(list) {
   }
   return a;
 }
-export function paper(bank, serial, log = []) {
+export function phaseCount(percent, serial) {
+  if (!Number.isInteger(percent) || percent < 0 || percent > 100)
+    throw new RangeError("Tỷ lệ không hợp lệ");
+  return percent === 50 ? 43 - (serial % 2) : Math.round((85 * percent) / 100);
+}
+export function paper(bank, serial, log = [], percent = 50) {
   const ids = [];
   const written = [];
   const seen = new Map();
@@ -24,6 +29,67 @@ export function paper(bank, serial, log = []) {
       .sort((a, b) => age(b) - age(a))
       .slice(0, n)
       .map((q) => q.id);
+  }
+  if (percent !== 50) {
+    const target = phaseCount(percent, serial);
+    // Round cumulative quotas, so rounding each stratum cannot change the total.
+    let allocated = 0;
+    function split(size) {
+      const first =
+        Math.round(((allocated + size) * target) / 85) -
+        Math.round((allocated * target) / 85);
+      allocated += size;
+      return [first, size - first];
+    }
+    const mediumEssay = split(2),
+      hardEssay = split(3),
+      easy = split(21),
+      medium = split(36),
+      hard = split(23);
+    for (const phase of [0, 1]) {
+      const pool = bank.filter((q) => Number(q.day > 15) === phase);
+      const mathEssay = !phase && serial % 2 === 1 && hardEssay[phase] > 0;
+      const mathMC = !phase && !mathEssay && medium[phase] > 0;
+      if (mathEssay || mathMC)
+        (mathEssay ? written : ids).push(
+          ...draw(
+            pool.filter((q) => q.topic && !!q.hint === mathEssay),
+            1,
+          ),
+        );
+      for (const [level, n] of [
+        [2, mediumEssay[phase]],
+        [3, hardEssay[phase] - Number(mathEssay)],
+      ]) {
+        written.push(
+          ...draw(
+            pool.filter((q) => q.hint && !q.topic && q.d === level),
+            n,
+          ),
+        );
+      }
+      for (const [level, count, desired] of [
+        [1, easy[phase], 0],
+        [2, medium[phase] - Number(mathMC), 12],
+        [3, hard[phase], 10],
+      ]) {
+        const group = pool.filter((q) => !q.hint && !q.topic && q.d === level);
+        const cases = group.filter((q) => q.days);
+        const n = Math.min(
+          cases.length,
+          count,
+          Math.round((desired * (phase ? 85 - target : target)) / 85),
+        );
+        ids.push(
+          ...draw(cases, n),
+          ...draw(
+            group.filter((q) => !q.days),
+            count - n,
+          ),
+        );
+      }
+    }
+    return [...shuffle(ids), ...shuffle(written)];
   }
   for (let phase = 0; phase < 2; phase++) {
     const pool = bank.filter((q) => +(q.day > 15) === phase);

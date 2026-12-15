@@ -1,8 +1,7 @@
-import Client from "../client";
-import { catalog } from "../../catalog.mjs";
+import Study from "../study";
 export const metadata = {
   title: "Track 4 · AI cho robot và hệ tự hành | Last Effort",
 };
 export default function Page() {
-  return <Client {...catalog(4)} />;
+  return <Study track={4} />;
 }
