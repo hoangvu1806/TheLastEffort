@@ -80,8 +80,10 @@ for (const t of [1, 2, 3, 4]) {
         );
       }
       const run = create(ids, true, "test", 100);
-      assert.equal(remaining(run, 100), 3600);
-      assert.equal(remaining(run, 3600101), 0);
+      assert.equal(remaining(run, 100), 5400);
+      assert.equal(remaining(run, 3600100), 1800);
+      assert.equal(remaining(run, 5400099), 1);
+      assert.equal(remaining(run, 5400100), 0);
       for (const q of qs) run.answers[q.id] = q.a;
       assert.ok(qs.slice(0, 80).every((q) => q.o));
       assert.ok(qs.slice(80).every((q) => q.hint));

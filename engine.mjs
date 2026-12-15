@@ -152,13 +152,15 @@ export function paper(bank, serial, log = [], percent = 50) {
   }
   return [...shuffle(ids), ...shuffle(written)];
 }
+export const EXAM_MINUTES = 90;
+
 export function create(ids, exam, label, now = Date.now()) {
   return {
     ids,
     exam,
     label,
     start: now,
-    end: exam ? now + 3600000 : 0,
+    end: exam ? now + EXAM_MINUTES * 60_000 : 0,
     index: 0,
     orders: ids.map(() => shuffle([0, 1, 2, 3])),
     answers: {},

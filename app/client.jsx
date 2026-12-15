@@ -19,6 +19,7 @@ import {
   LayoutGrid,
 } from "lucide-react";
 import {
+  EXAM_MINUTES,
   phaseCount,
   create,
   paper,
@@ -472,7 +473,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   {tab === 0
                     ? `28 bài học  ·  ${bank.length} câu hỏi  ·  2 giai đoạn`
                     : tab === 1
-                      ? "80 trắc nghiệm  ·  5 tự luận  ·  60 phút"
+                      ? `80 trắc nghiệm  ·  5 tự luận  ·  ${EXAM_MINUTES} phút`
                       : log.length + " lượt gần nhất trên thiết bị này"}
                 </p>
                 <div className="row">
@@ -713,10 +714,10 @@ export default function Client({ bank, titles, sections, track, tips }) {
                     : "Tỷ lệ áp dụng cho cả 85 câu và được làm tròn đến câu gần nhất."}
                 </p>
                 <p>
-                  Gợi ý phân bổ 45 phút cho trắc nghiệm và 15 phút cho tự luận.
-                  Đồng hồ chạy cả khi đóng trang. Hết giờ, bài tự nộp. Trắc
-                  nghiệm chấm tự động. Bạn tự đối chiếu phần viết với đáp án và
-                  tiêu chí sau khi nộp.
+                  Gợi ý phân bổ 60 phút cho trắc nghiệm, 25 phút cho tự luận và
+                  5 phút rà soát. Đồng hồ chạy cả khi đóng trang. Hết giờ, bài
+                  tự nộp. Trắc nghiệm chấm tự động. Bạn tự đối chiếu phần viết
+                  với đáp án và tiêu chí sau khi nộp.
                 </p>
               </section>
             ) : (

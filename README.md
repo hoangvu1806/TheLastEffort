@@ -75,7 +75,7 @@ Nội dung nền và Track 3 dựa trên Phase-1-Wiki.html và Track-3-Wiki.html
 ## Sinh đề và chấm bài
 
 - Tùy chỉnh tỷ lệ Phase 1 từ 0% tới 100% theo bước 5%, Phase 2 nhận phần còn lại. Số câu làm tròn trên 85, tỷ lệ lưu theo track. Khi đổi tỷ lệ, số tình huống phụ thuộc nguồn câu từng track.
-- Mặc định 50:50 trong 60 phút, 80 trắc nghiệm chia đều hai phase và 5 tự luận cuối đề chia 3/2 hoặc 2/3 luân phiên. Tổng 21 dễ, 38 vừa, 26 khó. Có 22 tình huống liên bài và đúng một câu Toán & Python mỗi đề, luân phiên trắc nghiệm và tự luận. Mỗi đề có hai tự luận mức vừa và ba tự luận vận dụng.
+- Mặc định 50:50 trong 90 phút, 80 trắc nghiệm chia đều hai phase và 5 tự luận cuối đề chia 3/2 hoặc 2/3 luân phiên. Tổng 21 dễ, 38 vừa, 26 khó. Có 22 tình huống liên bài và đúng một câu Toán & Python mỗi đề, luân phiên trắc nghiệm và tự luận. Mỗi đề có hai tự luận mức vừa và ba tự luận vận dụng.
 - Ưu tiên câu chưa gặp hoặc lâu chưa gặp trong lịch sử thi khi rút theo từng nhóm. Đề không trùng câu trong cùng lượt. Các đề khác nhau vẫn có thể trùng một số câu, đặc biệt là nhóm tình huống chuyên ngành.
 - Ôn tập cho phép xem gợi ý và đáp án khi viết. Thi thử chỉ hiện sau nộp. Bài viết lưu tối đa 3.000 ký tự mỗi câu. Sửa bài khi luyện sẽ bỏ đánh giá cũ của câu đó. Tự chấm riêng bằng Đạt đủ ý hoặc Cần ôn lại. Chỉ trắc nghiệm được tính điểm tự động.
 - Hết giờ tự nộp, hoặc nộp khi mở lại nếu quá hạn. Đồng hồ theo giờ máy. Lưu tối đa 50 lượt gần nhất trên trình duyệt. Đề đã bắt đầu trước nâng cấp giữ nguyên cấu trúc.
