@@ -1,0 +1,74 @@
+<p><strong>Ý chính.</strong> Agent là hệ thống có mục tiêu, nhận quan sát từ môi trường và có thể chọn hành động tiếp theo. Năng lực của hệ phụ thuộc cả mô hình, công cụ, trạng thái, tiêu chí hoàn thành và chương trình kiểm soát quá trình chạy.</p><h3>4.1 · Từ một lượt sinh đến một chuỗi quyết định</h3><p>Có thể mô tả một tác vụ qua năm thành phần. Mục tiêu G mô tả đích. Trạng thái Sₜ giữ thông tin đang có tại bước t. Tập Aₜ là những hành động đang được phép. Sau khi thực thi hành động aₜ, môi trường trả quan sát oₜ₊₁. Hàm cập nhật dùng quan sát đó để tạo Sₜ₊₁. Mô hình đóng vai trò đề xuất hành động dựa trên phần trạng thái nó nhìn thấy. <sup>PDF 20 · tr. 15</sup> <sup>PDF 20 · tr. 70</sup></p><p>Một trợ lý lập kế hoạch học có thể bắt đầu bằng yêu cầu xác định mục tiêu, xem lịch rảnh và tìm bài tiên quyết. Nếu chưa biết trình độ, bước hợp lý là hỏi thêm hoặc đề xuất bài kiểm tra ngắn. Nếu đã có kết quả đánh giá, có thể bỏ bước ấy. Tính linh hoạt đến từ việc chọn bước dựa trên quan sát.</p><div><table>
+<thead>
+<tr>
+<th>Kiến trúc</th>
+<th>Ai chọn bước kế tiếp?</th>
+<th>Cách xác minh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Một lượt model</td>
+<td>Ứng dụng quyết định đầu vào và thời điểm kết thúc</td>
+<td>Chấm đầu ra</td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td>Chương trình chọn nhánh theo điều kiện định trước</td>
+<td>Kiểm từng nhánh và trạng thái</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>Model đề nghị bước tiếp, chương trình giới hạn và thực thi</td>
+<td>Kiểm cả quỹ đạo, hậu quả và lý do dừng</td>
+</tr>
+<tr>
+<td>Kiến trúc kết hợp</td>
+<td>Workflow giữ các mốc quan trọng, agent giải một phần mở</td>
+<td>Kiểm hợp đồng ở ranh giới từng phần</td>
+</tr>
+</tbody>
+</table></div><h3>4.2 · ReAct hoạt động ra sao?</h3><p>ReAct kết hợp việc cập nhật nhận định về nhiệm vụ với hành động quan sát được. Thay vì lập kế hoạch hoàn chỉnh từ dữ liệu ban đầu, hệ thống có thể sửa hướng sau mỗi kết quả. Function calling cung cấp cách biểu diễn hành động có cấu trúc. Một lần gọi hàm chưa tạo thành một vòng ReAct. <sup>PDF 16 · tr. 40</sup></p><div><table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Mục tiêu cục bộ</th>
+<th>Quan sát</th>
+<th>Trạng thái tiếp theo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lấy thời gian có thể học</td>
+<td>Có ba buổi, mỗi buổi 45 phút</td>
+<td>Ngân sách 135 phút</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tra điều kiện tiên quyết</td>
+<td>Chương đích cần kiến thức vector</td>
+<td>Còn thiếu mức thành thạo</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Đọc kết quả tự đánh giá</td>
+<td>Người học đã nắm phép nhân vector</td>
+<td>Bỏ bài nhập môn tương ứng</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ghép nội dung</td>
+<td>Hai bài đọc và một bài tập vừa ngân sách</td>
+<td>Trình kế hoạch để xác nhận</td>
+</tr>
+</tbody>
+</table></div><p>Trace phục vụ kiểm tra cần lưu tên bước, tham số đã lọc, kết quả tóm tắt, bản cập nhật trạng thái và mã lý do. Từ các bản ghi này có thể trả lời bước nào đã tiêu thời gian, hành động nào xảy ra và dựa vào bằng chứng nào. <sup>PDF 20 · tr. 59</sup></p><h3>4.3 · Thiết kế trạng thái để tiếp tục được</h3><p>Tách mục tiêu ban đầu, dữ kiện đã xác nhận, giả định, việc còn thiếu và tác động đã xảy ra. Dùng ID ổn định cho tài nguyên. Nếu người học đổi mục tiêu, đánh dấu các kết quả phụ thuộc mục tiêu cũ cần tính lại. Những dữ kiện độc lập như thời gian rảnh vẫn có thể tái sử dụng nếu còn hiệu lực.</p><p>State machine làm rõ các chuyển tiếp hợp lệ. Ví dụ, từ đang lập kế hoạch có thể sang chờ dữ liệu, chờ xác nhận, hoàn tất hoặc dừng có lý do. Một tiến trình chờ người dùng nên lưu checkpoint và trả quyền điều khiển cho ứng dụng. Việc liên tục gọi model trong lúc không có thông tin mới chỉ làm tăng chi phí.</p><h3>4.4 · Điều kiện dừng là một phần của thuật toán</h3><pre><code>Lặp khi còn thời gian và ngân sách
+    Kiểm mục tiêu bằng trạng thái đã xác nhận
+    Nếu thiếu dữ liệu bên ngoài, lưu tiến độ và yêu cầu bổ sung
+    Tạo danh sách hành động hợp lệ ở trạng thái hiện tại
+    Nhận đề xuất rồi kiểm tên công cụ, tham số và giới hạn
+    Đối chiếu với các bước trước để phát hiện vòng lặp
+    Thực thi, nhận quan sát và cập nhật trạng thái
+Kết thúc với kết quả, bằng chứng và lý do dừng
+</code></pre><p>Một điều kiện dừng tốt trả lời được hai câu riêng. Tác vụ đã thành công chưa? Có nên tiếp tục tiêu tài nguyên không? Hết thời gian là lý do hợp lệ để dừng, còn thành công phải có bằng chứng. Dự trù chi phí lượt kế tiếp trước khi gọi và chừa phần đủ để báo cáo trạng thái. <sup>PDF 21 · tr. 33</sup></p><h3>4.5 · Nhận biết ba lỗi điển hình từ trace</h3><p><strong>Lặp không tiến triển.</strong> Cùng tên công cụ, tham số chuẩn hóa và quan sát xuất hiện nhiều lần. So cả trạng thái nghiệp vụ, vì có tình huống hợp lệ phải chờ tài nguyên hoàn tất. Khi ấy dùng lịch kiểm tra có khoảng cách và thời hạn.</p><p><strong>Kết thúc sớm.</strong> Hệ thống tuyên bố đã tạo lịch nhưng thiếu mã sự kiện hoặc trạng thái xác nhận. Tách hành động dự kiến khỏi hành động đã ghi và kiểm điều kiện sau thực thi.</p><p><strong>Công cụ hoặc tham số thiếu căn cứ.</strong> Đề xuất một hàm không có trong danh sách hoặc tự tạo ID. Đầu tiên kiểm danh mục và nguồn ID. Nếu ID đến từ tài nguyên người dùng chưa chọn, cần yêu cầu xác nhận. <sup>PDF 21 · tr. 62</sup></p><h3>4.6 · Tính chi phí của tính tự chủ</h3><p>Giả sử mỗi lượt gửi lại tiền tố b token và mỗi bước nối thêm r token lịch sử. Với n lượt, tổng token đầu vào xấp xỉ nb + r × n(n−1)/2. Với b = 1.000, r = 300 và n = 6, kết quả là 10.500 token. Đây là mô hình giản lược khi chưa nén lịch sử và chưa tính giảm giá cache. Nó giải thích vì sao chi phí có thể tăng nhanh hơn số bước.</p><p>Trong mô phỏng của bài giảng, hai cấu hình cùng giải quyết 24/30 tác vụ. Cấu hình đầu tiêu 2,02 USD và cấu hình giới hạn sáu bước tiêu 1,34 USD. Chia tổng chi cho 24 ca thành công cho khoảng 0,084 và 0,056 USD. Điểm cần kiểm tiếp là những ca bị dừng có thuộc nhóm khó nhưng quan trọng hay không. <sup>PDF 21 · tr. 75</sup></p><p><strong>Chốt bài.</strong> Hãy bắt đầu bằng đường thực thi dễ kiểm nhất. Mở rộng quyền chọn bước ở phần mà quan sát thực sự thay đổi kế hoạch, rồi đo xem hệ thống linh hoạt hơn có giải quyết thêm ca nào với chi phí chấp nhận được.</p>

@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Retrospective hướng tới đầu ra nào?",
+  "o": [
+   "Danh sách công nghệ đã dùng",
+   "Bản chép lại buổi họp",
+   "Thay đổi có thể kiểm chứng",
+   "Bảng xếp hạng thành viên"
+  ],
+  "a": 2,
+  "d": 1,
+  "ex": "Nhìn lại có ích khi tạo ra hành động và cách kiểm hiệu quả ở vòng sau."
+ },
+ {
+  "q": "Cùng một prompt nhưng câu trả lời thay đổi sau mỗi lần lấy mẫu. Nhóm nên kiểm tra cấu hình nào trước để giảm biến thiên?",
+  "o": [
+   "Giới hạn số yêu cầu mỗi phút",
+   "Chu kỳ cập nhật chỉ mục",
+   "Kích thước hàng đợi",
+   "Nhiệt độ giải mã"
+  ],
+  "a": 3,
+  "d": 1,
+  "ex": "Nhiệt độ thấp hơn tập trung xác suất vào các token có điểm cao. Điều này thường giảm biến thiên nhưng không đảm bảo các lần chạy giống hệt nhau."
+ },
+ {
+  "q": "Minh chứng nào thể hiện tư duy sản phẩm?",
+  "o": [
+   "Luồng trước sau và tiêu chí đạt",
+   "Số thư viện đã cài",
+   "Thông số GPU của nhóm",
+   "Danh sách API được gọi"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Cần cho thấy người dùng thay đổi cách làm và kết quả ra sao."
+ },
+ {
+  "q": "Tại sao trình bày cả ca thất bại khi demo?",
+  "o": [
+   "Để thay thế tập đánh giá",
+   "Làm rõ giới hạn áp dụng",
+   "Để ước lượng ngay tỷ lệ lỗi",
+   "Để bỏ qua ca thành công"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Một phản ví dụ có thể chỉ ra điều kiện cần kiểm soát khi vận hành."
+ },
+ {
+  "q": "Cách tự đánh giá nào cho bằng chứng mạnh nhất?",
+  "o": [
+   "Nhớ tên nhiều framework",
+   "Đọc lại mục lục nhiều lần",
+   "Giải bài mới và kiểm kết quả",
+   "Đếm số buổi tham gia"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Chuyển kiến thức sang tình huống lạ cho thấy khả năng vận dụng."
+ },
+ {
+  "q": "Nhóm đổi prompt, model và index rồi điểm tăng. Muốn biết riêng tác dụng prompt, làm gì?",
+  "o": [
+   "Gán toàn bộ mức tăng cho prompt",
+   "Chạy thêm bản mới trên tập dễ hơn",
+   "So số token của hai index",
+   "Chỉ thay prompt giữa hai lượt đo"
+  ],
+  "a": 3,
+  "d": 3,
+  "ex": "Cùng tập kiểm và chỉ đổi prompt giúp giảm nhiễu do thay đổi đồng thời."
+ },
+ {
+  "q": "Một báo cáo nói “đã nhanh hơn” dựa trên hai demo khác nhau. Bổ sung nào thuyết phục nhất?",
+  "o": [
+   "Đo thời gian và lỗi trên cùng ca",
+   "Quay video demo mới tốc độ cao",
+   "Trình bày chi tiết logo công cụ",
+   "Chọn ca nhanh nhất của bản mới"
+  ],
+  "a": 0,
+  "d": 3,
+  "ex": "So trên cùng đầu việc và giữ tiêu chí chất lượng tránh đánh đổi tốc độ lấy lỗi."
+ }
+]

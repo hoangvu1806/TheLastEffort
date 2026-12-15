@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Precision của lớp dương dùng mẫu số nào?",
+  "o": [
+   "Tổng ca dự đoán dương",
+   "Tổng ca thực sự dương",
+   "Tổng ca dự đoán âm",
+   "Tổng ca thực sự âm"
+  ],
+  "a": 0,
+  "d": 1,
+  "ex": "Precision = TP / (TP + FP), đo độ tin cậy của cảnh báo."
+ },
+ {
+  "q": "Một ca cần xử lý nhưng bị hệ thống bỏ qua thuộc loại gì?",
+  "o": [
+   "Dương tính giả",
+   "Âm tính giả",
+   "Âm tính thật",
+   "Dương tính thật"
+  ],
+  "a": 1,
+  "d": 1,
+  "ex": "Nhãn thực là dương nhưng dự đoán là âm, tức FN."
+ },
+ {
+  "q": "Khi hạ ngưỡng cảnh báo trên cùng tập điểm, điều gì chắc chắn không giảm?",
+  "o": [
+   "Độ chính xác tổng thể",
+   "Precision của cảnh báo",
+   "Số ca được gắn cờ",
+   "Số âm tính giả"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Mọi ca từng vượt ngưỡng vẫn vượt. Các ca mới có thể đúng hoặc sai."
+ },
+ {
+  "q": "Tính năng nào giúp người dùng phục hồi sau một chỉnh sửa sai?",
+  "o": [
+   "Ẩn nội dung trước sửa",
+   "Tăng tốc hiển thị kết quả",
+   "Hiện điểm tự tin trung bình",
+   "Xem khác biệt và hoàn tác"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Phục hồi cần lưu phiên bản cũ và đường quay lại rõ ràng."
+ },
+ {
+  "q": "MVP nào kiểm chứng giá trị gợi ý trả lời sát nhất?",
+  "o": [
+   "Đo thời gian tới bản được duyệt",
+   "Đếm số bản nháp đã tạo",
+   "Đo số lượt bấm mở công cụ",
+   "Đếm số từ model viết mỗi phút"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Chỉ số cuối quy trình gồm cả công sửa và kiểm tra."
+ },
+ {
+  "q": "40 ca đúng được tìm thấy, 10 cảnh báo sai và 40 ca bị bỏ sót. F1 gần nhất là bao nhiêu?",
+  "o": [
+   "0,650",
+   "0,615",
+   "0,800",
+   "0,500"
+  ],
+  "a": 1,
+  "d": 3,
+  "ex": "F1 = 2TP / (2TP + FP + FN) = 80/130."
+ },
+ {
+  "q": "Mỗi FN tốn 8 điểm, FP tốn 1. A có 3 FN và 20 FP, B có 6 FN và 4 FP. Chọn theo tổng thiệt hại.",
+  "o": [
+   "B với 10 điểm",
+   "A với 23 điểm",
+   "A với 44 điểm",
+   "B với 44 điểm"
+  ],
+  "a": 2,
+  "d": 3,
+  "ex": "A mất 24 + 20 = 44, B mất 48 + 4 = 52. Đếm số lỗi thuần sẽ chọn nhầm."
+ }
+]

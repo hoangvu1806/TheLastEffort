@@ -1,0 +1,353 @@
+[
+  {
+    "day": 16,
+    "title": "Nền tảng mạng nơ-ron và cơ chế học",
+    "pages": "3–23, 33–43, 53–63, 73–83, 93–103",
+    "parts": [
+      [
+        "Một tham số học được bằng cách nào?",
+        "Với đầu vào x, nơ-ron tính z = wᵀx + b rồi áp dụng hàm kích hoạt. Nếu xếp nhiều phép biến đổi affine mà không có phi tuyến ở giữa, ta vẫn chỉ có một phép affine tương đương. ReLU giữ phần dương và đưa phần âm về 0, giúp mô hình biểu diễn các miền quyết định khác nhau. Khi học, lượt forward tạo dự đoán, loss đo sai lệch, backward tính đạo hàm rồi optimizer cập nhật tham số. Đánh giá trên dữ liệu mới phải tách khỏi bước cập nhật."
+      ],
+      [
+        "Đọc dấu và độ lớn của gradient",
+        "Với J = (wx − y)²/2, quy tắc dây chuyền cho ∂J/∂w = (wx − y)x. Nếu x = 2, y = 5 và w = 1 thì gradient bằng −6. Với tốc độ học η = 0,1, w mới là 1 − 0,1 × (−6) = 1,6. Dấu âm của gradient làm trọng số tăng. Bước quá lớn có thể vượt qua vùng tốt. Autograd giữ các giá trị trung gian cần thiết cho lượt ngược. Khi một tham số ảnh hưởng kết quả qua nhiều nhánh, các đóng góp gradient phải được cộng."
+      ],
+      [
+        "Nhãn quyết định cách đọc đầu ra",
+        "Trong phân loại một nhãn loại trừ lẫn nhau, softmax chuyển logits thành phân phối có tổng bằng 1. Cross-entropy với nhãn cứng là −ln xác suất lớp đúng. Nếu mỗi lớp có xác suất 1/C, loss bằng ln C. Trong bài toán một ảnh có thể đồng thời mang nhiều thuộc tính, mỗi thuộc tính có thể cần sigmoid và binary cross-entropy riêng. Khi thư viện nhận logits và đã tính log-softmax bên trong, truyền xác suất đã qua softmax làm thay đổi bài toán số học."
+      ],
+      [
+        "Ngân sách huấn luyện",
+        "Batch là nhóm mẫu dùng trong một lượt tính. Epoch là một lượt qua tập train. Với 1.030 mẫu, batch 64 và giữ phần dư, một epoch có 17 batch. Nếu tích lũy gradient nhiều batch mới cập nhật thì số bước optimizer khác số batch. Momentum dùng lịch sử hướng đi, Adam lưu hai thống kê theo từng tham số. Với FP32 và hai trạng thái Adam cùng độ chính xác, trọng số, gradient và hai trạng thái chiếm xấp xỉ 16 byte mỗi tham số trước khi tính activation và vùng làm việc."
+      ],
+      [
+        "Thực hành chẩn đoán loss đứng ở 2,30",
+        "Một bộ phân loại 10 lớp giữ loss gần ln 10. Đây là dấu hiệu dự đoán gần mức đều khi nhìn tổng thể, chưa đủ chứng minh nhãn bị lệch. Hiển thị ảnh sau biến đổi cùng nhãn, kiểm mapping lớp, sau đó tắt augmentation và thử học thuộc một batch nhỏ. Nếu vẫn không học, kiểm gradient, tham số được optimizer quản lý và thay đổi trọng số qua một bước. Có thể so đạo hàm tự động với sai phân trung tâm tại điểm trơn. Chỉ sau khi đường học hoạt động mới đánh giá khái quát hóa và điều chỉnh regularization."
+      ]
+    ]
+  },
+  {
+    "day": 17,
+    "title": "Chọn kiến trúc mạng cho ảnh và chuỗi thời gian",
+    "pages": "2–15, 21–33, 39–52, 57–59",
+    "parts": [
+      [
+        "Cấu trúc đầu vào là một giả định",
+        "Với ảnh, các điểm gần nhau thường liên quan và cùng mẫu cạnh có thể xuất hiện ở nhiều vị trí. CNN dùng một kernel trượt và chia sẻ trọng số. Nếu bỏ qua biên, stride bằng 1 và không đổi lưới, dịch đầu vào làm bản đồ đặc trưng dịch tương ứng. Đó là tính đồng biến theo phép dịch. Gộp toàn cục có thể giảm phụ thuộc vị trí, hữu ích khi hỏi có vật gì nhưng dễ mất thông tin cần cho định vị."
+      ],
+      [
+        "Tính kích thước trước khi chạy",
+        "Với kernel k, padding p mỗi phía, stride s và dilation 1, chiều ra bằng floor((n + 2p − k)/s) + 1. Một lớp chuẩn nhận 3 kênh, tạo 16 kênh, kernel 3 × 3 và có bias sẽ học (3 × 3 × 3 + 1) × 16 = 448 tham số. Kích thước ảnh ảnh hưởng số lần áp dụng kernel và bộ nhớ activation. Tăng cạnh ảnh gấp đôi không tự làm số trọng số của lớp đó tăng."
+      ],
+      [
+        "Khi thứ tự thay đổi ý nghĩa",
+        "Một vật ở cùng vị trí khung cuối có thể đang tiến lại gần hoặc rời xa. RNN cập nhật trạng thái từ quan sát mới và trạng thái trước. LSTM và GRU dùng cổng để kiểm soát lưu giữ và cập nhật. Mô hình không gian trạng thái cũng truyền trạng thái theo chuỗi. Trong phiên bản chọn lọc, một số hệ số phụ thuộc đầu vào để giữ tín hiệu hữu ích giữa nhiễu. Khi ghép phiên độc lập phải xác định lúc đặt lại trạng thái."
+      ],
+      [
+        "Attention và mô hình sinh",
+        "Trong self-attention, query so với key để tạo trọng số phối hợp value. Với N token, một head đầy đủ có N² cặp điểm. Chia ảnh thành patch nhỏ hơn giữ chi tiết nhưng tăng số token. Thông tin vị trí giúp nhận biết cách các patch sắp xếp. Diffusion giải một bài toán khác, học quá trình khử nhiễu qua nhiều mức để tạo mẫu. Một mạng tích chập hoặc transformer có thể làm bộ khử nhiễu, nên cần tách kiến trúc tính toán khỏi mục tiêu học."
+      ],
+      [
+        "Thực hành chọn backbone",
+        "Ảnh 224 × 224 với patch 16 × 16 cho 196 token ảnh trước token đặc biệt. Giảm cạnh patch còn 8 tạo 784 token, khiến số cặp attention tăng 16 lần. Không suy thẳng ra độ trễ tăng 16 lần vì còn phép chiếu, truyền bộ nhớ và tối ưu phần cứng. Khi so hai backbone, khóa độ phân giải, thiết bị, độ chính xác số và batch. Khởi động nóng, đồng bộ phép tính bất đồng bộ, đo p50 và p95 cả tiền xử lý. Thử xáo thứ tự khung để hỏi mô hình có thật sự tận dụng thời gian."
+      ]
+    ]
+  },
+  {
+    "day": 18,
+    "title": "Thị giác 2D, phát hiện vật thể, mặt nạ và điểm mốc",
+    "pages": "2–15, 21–33, 39–51, 57–62",
+    "parts": [
+      [
+        "Chọn đúng kiểu đầu ra",
+        "Classification trả nhãn toàn ảnh. Detection trả danh sách hộp, lớp và điểm. Semantic segmentation gán lớp từng pixel nhưng hai người đứng cạnh nhau có thể cùng nhãn. Instance segmentation tách mặt nạ từng cá thể. Panoptic kết hợp phân vùng ngữ nghĩa với định danh cá thể trong ảnh. Keypoint mô tả các điểm có tên trên vật. Định danh trong ảnh chưa cho biết đó là cùng một người ở khung kế tiếp, còn kết luận về một biến cố cần thông tin diễn biến."
+      ],
+      [
+        "Hợp đồng tọa độ và IoU",
+        "Hộp hai góc (x₁,y₁,x₂,y₂), hộp góc trái kèm kích thước và hộp tâm kèm kích thước có thể dùng cùng bốn số nhưng chỉ vùng khác nhau. Ghi rõ pixel hay tọa độ chuẩn hóa, ảnh gốc hay ảnh đã đệm. Với biên liên tục, chiều giao bằng max(0, min(x₂) − max(x₁)). Nhân hai chiều để có diện tích giao. IoU bằng giao chia hợp, trong đó hợp là tổng diện tích hai hộp trừ giao. Đảo padding rồi đảo scale khi trả hộp về ảnh gốc."
+      ],
+      [
+        "Từ ứng viên dày đặc tới một tập dự đoán",
+        "Detector dày đặc tạo nhiều ứng viên. Label assignment quyết định ứng viên nào học từ vật nào trong train. Lúc suy luận, NMS tham lam giữ hộp điểm cao rồi loại các hộp cùng lớp chồng quá mức theo quy ước đang dùng. Ngưỡng quá thấp có thể xóa hai vật gần nhau. Với set prediction kiểu DETR, ghép một-một giữa dự đoán và nhãn lúc học giúp hạn chế dự đoán trùng. Đừng nhầm ghép để huấn luyện với ghép để chấm."
+      ],
+      [
+        "Độ chi tiết của mặt nạ và điểm mốc",
+        "Một số mô hình phối hợp bộ mặt nạ nguyên mẫu dùng chung bằng hệ số riêng cho từng vật. Vùng mảnh và vật nhỏ dễ mất khi bản đồ đặc trưng thưa. Keypoint có thể kèm trạng thái nhìn thấy hoặc được gán nhãn. Nếu một ô heatmap ứng với 4 × 4 pixel và chỉ lấy tâm ô đúng, riêng lượng tử hóa có thể lệch tới 2 pixel mỗi trục. Hồi quy tọa độ trực tiếp tránh lưới cố định nhưng vẫn chịu lỗi mô hình."
+      ],
+      [
+        "Thực hành đọc AP",
+        "Sắp dự đoán theo điểm giảm dần cho từng lớp, ghép với nhãn chưa được ghép ở ngưỡng IoU quy định. Với hai vật thật và chuỗi đúng, trùng vật đầu, đúng vật thứ hai, precision lần lượt là 1, 1/2 và 2/3, recall là 1/2, 1/2 và 1. AP tổng hợp đường precision–recall theo giao thức nội suy. AP50 không phân biệt thêm độ khít của hai hộp đều qua 0,5 khi mọi ghép khác giữ nguyên. Đọc thêm kết quả vật nhỏ, độ tin cậy điểm và độ trễ."
+      ]
+    ]
+  },
+  {
+    "day": 19,
+    "title": "Data-centric AI và đường ống dữ liệu thị giác",
+    "pages": "3–11, 12–21, 23–25",
+    "parts": [
+      [
+        "Chẩn đoán trước khi xin thêm nhãn",
+        "Một detector đạt điểm thấp trên vật nhỏ có thể do ít ví dụ, nhãn thiếu hoặc tập kiểm khác điều kiện huấn luyện. Giữ model và quy trình đánh giá cố định, phân nhóm theo kích thước, cảnh, nguồn và thời gian. Với mỗi nhóm ghi số vật, số lần quay độc lập, số khung nền và loại lỗi. Một nghìn khung liền nhau từ một đoạn quay có thể chỉ cho một kiểu ánh sáng. Ngược lại, một ảnh trống được xác minh giúp đánh giá báo nhầm."
+      ],
+      [
+        "Đặc tả nhãn như hợp đồng",
+        "Nhãn gồm vị trí, loại và quy tắc xử lý tình huống khó. Hai người có thể đều vẽ cẩn thận nhưng một người bao cả phần che khuất trong khi người kia chỉ lấy phần nhìn thấy. Cần ví dụ chuẩn ở ranh giới, quy ước vùng bỏ qua và hướng phân xử. Máy kiểm kích thước ảnh, tọa độ, miền mã lớp, file hỏng và bản trùng. Người kiểm đối chiếu với ảnh để tìm vật chưa hề có hộp hoặc được gán nhầm ngữ nghĩa."
+      ],
+      [
+        "Chặn rò rỉ theo nguồn",
+        "Nếu mục tiêu triển khai ở địa điểm mới, nên dành riêng địa điểm hoặc camera cho đánh giá. Nếu mục tiêu là phiên quay mới, chia theo phiên. Khử ảnh trùng tuyệt đối chưa loại được các khung gần trùng. Chia trước rồi mới tăng cường trong tập học. Validation hỗ trợ quyết định về mô hình và ngưỡng. Test dành cho đánh giá sau khi đã chốt lựa chọn. Ghi manifest gồm nguồn, phiên bản nhãn, lý do loại và cách chia."
+      ],
+      [
+        "Biến đổi ảnh phải giữ quan hệ với nhãn",
+        "Với ảnh rộng W và tọa độ biên liên tục, lật ngang [x₁,x₂] thành [W − x₂,W − x₁]. Nếu dùng chỉ số tâm pixel nguyên từ 0 tới W − 1 thì công thức từng điểm có W − 1. Cắt ảnh cần lấy giao với phần còn lại và xử lý vật bị cắt theo quy ước. Thay độ sáng thường giữ hình học. Ảnh tổng hợp tạo thêm cảnh mới, nhưng phải kiểm sự khác biệt so với ảnh thật trên một tập giữ riêng."
+      ],
+      [
+        "Thực hành chia ngân sách gán nhãn",
+        "Nếu có 60 suất, chọn toàn bộ từ điểm thấp sẽ bỏ qua những vật model không hề phát hiện vì chúng không có score. Một kế hoạch minh họa dành 20 suất cho cảnh hiếm từ nhiều phiên, 15 cho khung nền và nghi bỏ sót, 15 cho dự đoán không chắc chắn và 10 cho mẫu ngẫu nhiên đối chiếu. Kiểm cả độ đa dạng và độ đúng sau gán. Chạy lại baseline trên cùng split, so nhóm lỗi mục tiêu và kiểm tác dụng phụ ở nhóm khác."
+      ]
+    ]
+  },
+  {
+    "day": 20,
+    "title": "Huấn luyện, tối ưu và kiểm chứng mô hình",
+    "pages": "3–19, 27–43, 51–67, 75–85",
+    "parts": [
+      [
+        "Đọc đồng thời train và validation",
+        "Nếu cả hai loss còn cao và đang giảm, thử xem lịch học có kết thúc quá sớm. Train giảm trong khi validation chạm đáy rồi đi lên gợi ý quá khớp. Dao động mạnh hoặc NaN cần kiểm đầu vào bất thường, độ chính xác số, gradient và learning rate. Điểm validation gần hoàn hảo trên khung liền kề dữ liệu train lại khiến ta nghi rò rỉ. Đường cong giúp xếp thứ tự giả thuyết chứ không tự xác định nguyên nhân."
+      ],
+      [
+        "Khởi đầu từ model đã học",
+        "Với ít nhãn, giữ backbone và học đầu ra giúp giảm số tham số cần điều chỉnh. Nếu miền mới khác đáng kể, cân nhắc mở dần các tầng cuối với learning rate nhỏ hơn. Đo trên các lát cắt gần triển khai. Ví dụ, học từ ảnh ban ngày rồi thử ở thiếu sáng có thể cần augmentation phù hợp. Kiểm ảnh sau biến đổi và nhãn đi kèm trước khi tăng cường độ biến đổi."
+      ],
+      [
+        "Điều khiển bước cập nhật",
+        "Warmup tăng dần learning rate đầu quá trình để tránh cập nhật mạnh khi trạng thái chưa ổn định. Giai đoạn giữa giữ hoặc điều chỉnh theo lịch, cuối giảm để tinh chỉnh. Trong ngân sách cố định, quét thô learning rate bằng lượt chạy ngắn, chọn ứng viên rồi cấp thêm thời gian. So công bằng bằng cùng số lần cập nhật hoặc cùng chi phí theo mục tiêu. Thay batch làm số lần cập nhật mỗi epoch thay đổi."
+      ],
+      [
+        "Tận dụng ảnh chưa gán nhãn",
+        "Với pseudo-label, model giáo viên tạo nhãn tạm rồi lọc trước khi đưa vào train. Ngưỡng cao thường làm mất ví dụ khó, ngưỡng thấp có thể củng cố dự đoán sai. Đánh giá chất lượng nhãn giả trên một mẫu đã được gán độc lập, tách theo lớp. Đối chiếu với cách học biểu diễn từ dữ liệu không nhãn trước khi tinh chỉnh. Nguồn dữ liệu chưa nhãn cũng phải tuân thủ ranh giới train và test."
+      ],
+      [
+        "Thực hành kiểm cải thiện",
+        "Hai cấu hình được chạy trên cùng ba seed. A đạt 70, 72, 74 điểm, B đạt 71, 71, 75. Chênh lệch cặp là +1, −1, +1 nên tăng trung bình chỉ 1/3 điểm. Chọn riêng lượt tốt nhất che độ dao động. Khóa lựa chọn trước test cuối. Khi chuyển sang INT8, kiểm lại phân phối score, AP, precision và recall ở ngưỡng dự kiến, chọn lại ngưỡng trên validation rồi đo tốc độ trên thiết bị đích."
+      ]
+    ]
+  },
+  {
+    "day": 21,
+    "title": "Cảm biến, hệ tọa độ và đồng bộ thời gian",
+    "pages": "2–15, 21–27, 33–39, 45–58",
+    "parts": [
+      [
+        "Một số đo có nhiều thuộc tính",
+        "Camera giàu chi tiết và màu nhưng một pixel đơn lẻ không cho độ sâu tuyệt đối. LiDAR cung cấp mẫu khoảng cách theo tia, radar có thể đo vận tốc theo phương xuyên tâm. IMU đo vận tốc góc và lực riêng với nhịp cao nhưng sai lệch tích lũy khi tích phân. GNSS cung cấp tham chiếu vị trí bên ngoài với điều kiện thu phù hợp. Mỗi thông điệp nên đi cùng frame_id, đơn vị, thời điểm đo, trạng thái hợp lệ và đặc trưng bất định."
+      ],
+      [
+        "Nội tại camera",
+        "Trong mô hình lỗ kim đã hiệu chỉnh méo, với điểm (X,Y,Z) trong hệ camera và Z dương, u = fₓX/Z + cₓ, v = fᵧY/Z + cᵧ. Tiêu cự và tâm ảnh ở đây dùng đơn vị pixel. Nhân cả X,Y,Z với cùng hệ số dương giữ nguyên phép chiếu. Vì thế một pixel xác định một tia. Với vật đứng gần song song mặt phẳng ảnh, h ≈ fᵧH/Z cho phép ước lượng Z nếu biết chiều cao thực H và quan sát đủ vật."
+      ],
+      [
+        "Ngoại tại và thứ tự biến đổi",
+        "Quy ước T_A←B biến tọa độ từ B sang A. Dùng vector cột, p_A = R p_B + t và T_C←L = T_C←B T_B←L. Trong tọa độ đồng nhất, điểm có thành phần cuối 1 còn hướng thuần có thành phần cuối 0. Biến đổi ngược dùng Rᵀ và −Rᵀt. Chỉ đổi dấu t là chưa đủ nếu có quay. Sau khi đưa điểm sang hệ camera mới dùng nội tại để chiếu."
+      ],
+      [
+        "Đồng bộ cảm biến khác tần số",
+        "Timestamp lúc nhận ở ứng dụng gồm cả thời gian truyền và xếp hàng. Cần ưu tiên thời điểm đo đã quy về đồng hồ chung. Đồng bộ thời gian không có nghĩa mọi cảm biến lấy mẫu cùng lúc. Có thể kích hoạt đồng thời khi thiết bị hỗ trợ, ghép theo khoảng lệch cho phép hoặc nội suy pose về mốc ảnh. Với quét kéo dài trong lúc di chuyển, từng điểm có thể cần bù chuyển động theo thời gian riêng."
+      ],
+      [
+        "Thực hành tách lỗi hình học và thời gian",
+        "Một vật mốc đứng yên lệch đều ngay cả khi thiết bị dừng khiến ta kiểm nội tại, ngoại tại và quy ước trục trước. Nếu dừng thì khớp nhưng độ lệch tăng theo vận tốc, kiểm timestamp và bù chuyển động. Chuyển động thẳng đều 1,5 m/s trong 100 ms tạo chênh khoảng 0,15 m theo hướng đi. So ở nhiều vận tốc, đổi chiều và thay khoảng cách. Không dùng phép dịch cố định để bù một độ trễ thay đổi."
+      ]
+    ]
+  },
+  {
+    "day": 22,
+    "title": "Nhận thức 3D và biểu diễn không gian",
+    "pages": "3–19, 23–35, 43–52, 59–67",
+    "parts": [
+      [
+        "Khôi phục độ sâu",
+        "Độ sâu theo trục Z khác khoảng cách Euclid từ tâm camera. Với stereo đã chỉnh hàng và hai trục quang song song, disparity d là độ chênh theo chiều ngang của hai điểm tương ứng. Z = fB/d, trong đó f theo pixel, baseline B theo mét và d theo pixel. Khi vật xa, disparity nhỏ khiến một pixel sai khớp tạo chênh lệch mét lớn. Không nên biến d bằng 0 thành một điểm ngay sát camera."
+      ],
+      [
+        "Từ bản đồ sâu tới đám mây điểm",
+        "Nếu bản đồ lưu Z theo trục quang, tính X = (u − cₓ)Z/fₓ, Y = (v − cᵧ)Z/fᵧ. Giữ mask hợp lệ để không tạo điểm giả từ vùng thiếu. Chuyển mọi đám mây về cùng hệ, cùng thời điểm trước khi ghép. Với ICP, lặp giữa chọn cặp gần và tìm phép biến đổi giảm sai số. Nghiệm có thể phụ thuộc khởi tạo, vùng giao và cấu trúc cảnh lặp lại."
+      ],
+      [
+        "Điểm, voxel và BEV",
+        "Point cloud giữ vị trí mẫu bất quy tắc, mật độ có thể giảm theo khoảng cách. Voxel chia thể tích thành ô đều, thuận tiện tổng hợp nhưng tốn bộ nhớ khi lưới mịn. Bird’s-eye view đưa đặc trưng về mặt phẳng nhìn từ trên xuống, thuận tiện so vị trí theo mét. Nếu ép mọi độ cao thành một nhãn, cầu vượt và đường dưới có thể bị trộn. Cần giữ thông tin chiều cao khi tác vụ phụ thuộc khoảng không."
+      ],
+      [
+        "Ba trạng thái của không gian",
+        "Một tia đo có thể hỗ trợ đánh dấu vùng đã đi qua là trống và vị trí phản hồi là bị chiếm theo mô hình cảm biến. Sau bề mặt đầu tiên thường thiếu quan sát. Phân biệt free, occupied và unknown giúp tầng sau biết chỗ nào đủ bằng chứng. Bản đồ tại một thời điểm cũng có thể cũ khi vật di chuyển. Giao diện đầu ra cần thời gian, hệ trục, độ phân giải, độ tin cậy và phạm vi hiệu lực."
+      ],
+      [
+        "Thực hành chọn độ phân giải",
+        "Vùng 20 × 10 m với ô 0,2 m tạo 100 × 50 = 5.000 ô BEV. Giảm cạnh ô còn 0,1 m tăng lên 20.000. Với lưới thể tích đặc, giảm nửa cả ba chiều làm số voxel gấp tám. Trước khi trả thêm chi phí hãy kiểm kích thước vật nhỏ nhất cần phân biệt và mật độ điểm thật. Lưới mịn hơn không thể tạo bằng chứng mới cho phần cảnh bị che."
+      ]
+    ]
+  },
+  {
+    "day": 23,
+    "title": "Ước lượng trạng thái và theo dõi đa vật thể",
+    "pages": "2–21, 30–48, 57–75, 84–93",
+    "parts": [
+      [
+        "Vì sao cần trạng thái ẩn?",
+        "Detector trả một tập hộp tại từng khung. Muốn biết hộp nào thuộc cùng vật và vật có đang tăng tốc, cần trạng thái chứa thông tin như vị trí và vận tốc. Bộ lọc Bayes dự đoán phân bố trạng thái từ bước trước rồi cập nhật theo quan sát. Mô hình chuyển động mang sai số quá trình Q, phép đo có sai số R. Ma trận P mô tả bất định ước lượng trạng thái, có cả tương quan giữa các thành phần."
+      ],
+      [
+        "Một bước Kalman vô hướng",
+        "Với quan sát trực tiếp vị trí, dự báo x⁻ có phương sai P⁻. Phần dư quan sát y = z − x⁻ và phương sai phần dư S = P⁻ + R khi các lỗi độc lập. Hệ số K = P⁻/S. Sau cập nhật, x⁺ = x⁻ + Ky và P⁺ = (1 − K)P⁻. Dự báo càng bất định so với phép đo thì càng dịch về phía phép đo. K phụ thuộc phương sai, đừng dùng độ lệch chuẩn chưa bình phương."
+      ],
+      [
+        "Phần dư có lớn bất thường không?",
+        "Với quan sát nhiều chiều, y = z − Hx⁻ và S = HP⁻Hᵀ + R. NIS = yᵀS⁻¹y đo độ lệch theo bất định dự kiến. Khi giả định tuyến tính Gaussian và ghép đúng phù hợp, kỳ vọng NIS bằng số chiều quan sát. Giá trị cao kéo dài có thể do mô hình sai, lệch cảm biến, đánh giá thấp nhiễu hoặc ghép nhầm. Chỉ tăng R để làm số đẹp có thể che sai lệch hệ thống."
+      ],
+      [
+        "Liên kết và vòng đời",
+        "Gating loại cặp quá bất hợp lý trước phép gán. Ma trận chi phí có thể dùng khoảng cách, IoU hoặc đặc trưng ngoại hình. Hungarian tối ưu tổng chi phí gán theo ràng buộc, khác với lần lượt lấy ô nhỏ nhất. Cần cơ chế cho phép bỏ ghép. Track mới có thể chờ đủ lần trúng mới xác nhận, còn track mất tạm được giữ theo tuổi tối đa. Đổi FPS làm cùng số khung trở thành khoảng thời gian khác."
+      ],
+      [
+        "Thực hành đọc lỗi danh tính",
+        "Một vật hiện diện 20 khung và luôn được phát hiện đúng, nhưng 10 khung đầu mang ID A, 10 khung sau ID B. Khi ghép danh tính toàn chuỗi một-một, chỉ một ID dự đoán gắn được với vật. IDTP = 10, IDFP = 10, IDFN = 10 nên IDF1 = 2IDTP/(2IDTP + IDFP + IDFN) = 0,5. HOTA ở một ngưỡng là căn bậc hai của DetA × AssA, sau đó giao thức tổng hợp qua các ngưỡng. Chấm từng khung riêng sẽ bỏ qua lỗi nối."
+      ]
+    ]
+  },
+  {
+    "day": 24,
+    "title": "Hợp nhất cảm biến và dự báo chuyển động",
+    "pages": "3–19, 27–46, 51–73, 75–82",
+    "parts": [
+      [
+        "Đưa về cùng đại lượng trước khi trộn",
+        "Hai cảm biến có thể bổ sung nhau nếu chúng nhìn được cùng đối tượng ở các khía cạnh khác nhau. Trước khi dùng trung bình có trọng số, xác minh cả hai cùng đo một đại lượng, một hệ tọa độ và một mốc thời gian. Vận tốc hướng tâm từ radar là hình chiếu của vận tốc tương đối lên đường ngắm. Không đồng nhất nó với độ lớn vận tốc hai chiều. Hai ước lượng cùng dùng một nguồn có thể tương quan, ghép như độc lập khiến phương sai sau ghép quá nhỏ."
+      ],
+      [
+        "Tin nguồn nào nhiều hơn?",
+        "Với hai phép đo vô hướng không chệch, độc lập, có phương sai v₁ và v₂ dương, dùng trọng số tỷ lệ nghịch phương sai. Trung bình bằng (z₁/v₁ + z₂/v₂)/(1/v₁ + 1/v₂). Phương sai sau ghép bằng nghịch đảo tổng độ chính xác. Sai lệch cố định không tự biến mất khi thêm nhiều phép đo cùng bị lệch. Kiểm phần dư theo thời tiết, khoảng cách và tuổi dữ liệu trước khi đổi trọng số."
+      ],
+      [
+        "Chọn tầng và bộ lọc",
+        "Ghép sớm kết hợp tín hiệu gần dữ liệu thô, đòi hỏi căn chỉnh tốt. Ghép đặc trưng cho phép học tương tác giữa nguồn. Ghép muộn nối các kết quả riêng, thuận chẩn đoán từng nhánh nhưng mất một số chi tiết ban đầu. KF phù hợp mô hình tuyến tính Gaussian, EKF tuyến tính hóa cục bộ, UKF truyền các điểm sigma qua hàm phi tuyến. Particle filter biểu diễn bằng hạt có trọng số, hữu ích khi cần giữ nhiều giả thuyết tách biệt."
+      ],
+      [
+        "Dự báo là tập khả năng",
+        "CV ngoại suy vận tốc không đổi, thường làm baseline. CTRV bổ sung giả định tốc độ và tốc độ quay không đổi nên mô tả được cung tròn. Khi có hai lối rẽ hợp lý, trung bình từng tọa độ có thể chạy vào vùng cả hai giả thuyết đều tránh. Cần lưu từng quỹ đạo và xác suất tương ứng, cùng chân trời dự báo, bước lấy mẫu và hệ tọa độ. Nhiều ứng viên hơn cũng thay đổi độ khó của phép chấm."
+      ],
+      [
+        "Thực hành đọc ADE và FDE",
+        "Tính khoảng cách Euclid ở từng bước. ADE lấy trung bình theo bước, FDE chỉ xét điểm cuối. Với sai số A là 0, 1, 5 m và B là 2, 2, 1 m, ADE lần lượt là 2 và 5/3 m, FDE là 5 và 1 m. Nếu quy ước trượt khi FDE lớn hơn 2 m, A trượt và B đạt. minFDE@K chọn ứng viên gần đích nhất sau khi biết đáp án. Điểm đó phản ánh độ phủ, không chứng minh hệ đã chọn đúng lúc suy luận."
+      ]
+    ]
+  },
+  {
+    "day": 25,
+    "title": "Động học, lập kế hoạch chuyển động và điều khiển",
+    "pages": "3–22, 27–43, 51–64, 67–79",
+    "parts": [
+      [
+        "Cấu hình nào có thể đạt?",
+        "Động học thuận FK ánh xạ bộ giá trị khớp sang pose đầu công tác khi cấu trúc và hệ gốc cố định. Bài toán ngược IK tìm cấu hình khớp cho pose đích, có thể vô nghiệm hoặc nhiều nghiệm. Với tay máy phẳng hai thanh dài a và b quay tự do, khoảng cách tới gốc phải nằm từ tuyệt đối của a − b đến a + b. Giới hạn khớp và yêu cầu hướng có thể thu hẹp thêm miền khả thi."
+      ],
+      [
+        "Đường hình học và quỹ đạo theo thời gian",
+        "Đường mô tả nơi đi qua, quỹ đạo gắn thêm thời gian. Với mô hình xe đạp động học lý tưởng không trượt, bán kính quay theo độ lớn bằng L/abs(tan δ) tại góc lái khác 0. Đường có góc gấp có thể hợp lệ trên bản đồ ô nhưng không tương thích với hướng và độ cong xe. Cần kiểm cả footprint dọc theo đường. Đặt cùng một đường vào lịch thời gian ngắn hơn cũng làm thay đổi tốc độ, gia tốc và độ giật."
+      ],
+      [
+        "Chọn cách biểu diễn bài toán",
+        "A* ưu tiên f = g + h, g là chi phí đã đi còn h ước lượng phần còn lại. Heuristic thích hợp giúp giảm số nút cần xét. Hybrid A* giữ thông tin hướng và mở rộng theo chuyển động khả thi. RRT mở rộng cây bằng lấy mẫu, hữu ích trong không gian cấu hình nhiều chiều. Tọa độ Frenet tách tiến dọc đường tham chiếu và lệch ngang, thuận lợi khi có tuyến rõ. Chọn phương pháp theo cấu trúc không gian và điều kiện cần thỏa."
+      ],
+      [
+        "Phản hồi và bám quỹ đạo",
+        "PID cộng phản ứng theo sai số hiện tại, tích lũy quá khứ và tốc độ biến đổi sai số. I giúp xử lý lệch kéo dài nhưng có thể tích lũy quá mức khi đầu ra bão hòa. D nhạy với nhiễu. Pure pursuit hướng tới điểm nhìn trước, Stanley xét sai số hướng và lệch ngang. MPC dự báo trên một khoảng hữu hạn, tối ưu có ràng buộc rồi thực hiện phần đầu và tính lại theo quan sát mới. Đây là các mô hình phân tích trong bài học."
+      ],
+      [
+        "Thực hành so hai lịch thời gian",
+        "Cho cùng đường chuẩn hóa p(t/T) trong mô phỏng. Đạo hàm theo t một lần tạo hệ số 1/T, hai lần tạo 1/T², ba lần tạo 1/T³. Rút thời lượng còn một nửa làm tốc độ gấp 2, gia tốc gấp 4 và jerk gấp 8 tại cùng tiến độ. Vì vậy nhìn đường vẽ giống hệt không đủ để kết luận hai phương án êm như nhau. Đọc cả thời gian tính kế hoạch, tuổi quan sát và sai số bám trong vòng kín."
+      ]
+    ]
+  },
+  {
+    "day": 26,
+    "title": "Mô hình thị giác–ngôn ngữ và chính sách hành động VLA",
+    "pages": "2–15, 16–27, 30–33",
+    "parts": [
+      [
+        "Ba khối của VLM",
+        "Vision encoder biến vùng ảnh thành đặc trưng. Bộ nối hoặc phép chiếu chuyển chúng sang biểu diễn mà mô hình ngôn ngữ có thể sử dụng cùng token chữ. Mô hình ngôn ngữ tạo câu trả lời theo chỉ dẫn và thông tin thị giác. Một số kiến trúc gộp nhiều patch thành ít token hơn. Khi ước tính chi phí phải phân biệt số patch ban đầu với số token đi vào phần ngôn ngữ, đồng thời ghi rõ ảnh đã được thay đổi kích thước hay chưa."
+      ],
+      [
+        "Grounding và quy ước đầu ra",
+        "Nhận ra có thùng giấy trong ảnh, định vị mọi thùng và tìm đúng thùng được mô tả là ba nhiệm vụ khác nhau. Grounding đòi hỏi gắn mô tả với vùng cụ thể. Một JSON hợp lệ có thể chứa hộp sai hoặc thậm chí mô tả vật không tồn tại. Kiểm schema, trục, đơn vị, phạm vi và độ khớp với vùng tham chiếu. Với câu hỏi không có đối tượng phù hợp cần chấp nhận đầu ra rỗng thay vì buộc chọn hộp."
+      ],
+      [
+        "Từ ví dụ thị phạm tới chính sách",
+        "Mỗi bước thị phạm cần nối quan sát, yêu cầu, trạng thái và hành động đúng thời điểm. Học bắt chước khớp hành động của người làm mẫu trên các trạng thái họ từng gặp. Khi tự chạy, sai số nhỏ có thể đưa mô hình đến trạng thái lạ, làm sai số tăng tiếp. Vì vậy nên có ví dụ phục hồi trong mô phỏng, tách phiên độc lập khi đánh giá và kiểm toàn bộ quỹ đạo thay vì chỉ một bước."
+      ],
+      [
+        "Ba cách sinh hành động",
+        "Lượng tử hóa mỗi đại lượng thành token cho phép dùng bộ giải mã chuỗi nhưng có độ phân giải hữu hạn. Action chunk dự báo nhiều bước cùng lúc, thường chỉ dùng phần đầu rồi quan sát lại. Cách sinh liên tục như flow matching học trường vận tốc để biến mẫu nhiễu thành đoạn hành động có điều kiện. Khi có hai đường hợp lệ lệch trái và phải, lấy trung bình trực tiếp có thể sinh đường giữa không phù hợp với cả hai."
+      ],
+      [
+        "Thực hành kiểm tuổi dữ liệu",
+        "Hình ảnh đến 10 lần mỗi giây, một bộ phát lệnh chạy 100 lần mỗi giây và chính sách cần 150 ms để trả đề xuất. Một nhịp điều khiển 10 ms không làm ảnh ban đầu mới hơn. Gắn dấu thời gian quan sát với đoạn hành động, tính cả thời gian chờ và kiểm tình trạng hợp lệ tại thời điểm sử dụng. Trong phép thử mô phỏng, ghi số đề xuất quá hạn, độ bất đồng giữa ứng viên và tỷ lệ tác vụ đạt sau khi xử lý các trường hợp không chắc chắn."
+      ]
+    ]
+  },
+  {
+    "day": 27,
+    "title": "Mô phỏng, Sim2Real và tái tạo tình huống từ dữ liệu thật",
+    "pages": "2–24, 26–38, 45–55, 59–68",
+    "parts": [
+      [
+        "Trình mô phỏng tạo ra bằng chứng gì?",
+        "Cảnh mô tả môi trường và các vật thể. Phần vật lý tính trạng thái tiếp theo. Mô hình cảm biến tạo quan sát mà chính sách có thể đọc. Bộ điều khiển nhận quan sát và trả hành động tác động lên bước kế. Nếu chỉ phát lại video cố định thì dù ảnh trông thật đến đâu, hành động mới cũng không đổi khung sau. Muốn đánh giá phản hồi phải có đường quay lại từ hành động tới trạng thái."
+      ],
+      [
+        "Chọn công cụ theo câu hỏi",
+        "Các ví dụ trong bài gồm Isaac Sim cho cảnh robot và cảm biến, CARLA cho giao thông, MuJoCo cho động lực học và tiếp xúc, Gazebo cho tích hợp hệ robot. Một lựa chọn chỉ có ý nghĩa khi nêu rõ hiện tượng cần mô hình, giao diện điều khiển, tốc độ tạo mẫu và dữ liệu đối chứng. Hình ảnh rất đẹp không thay cho mô hình ma sát phù hợp, và mô hình vật lý chi tiết chưa chắc tạo ra ảnh gần phân bố sử dụng."
+      ],
+      [
+        "Huấn luyện song song và thiên lệch",
+        "Nhiều môi trường ảo song song giúp thu trải nghiệm với nhiều trạng thái đầu và seed. Cần xác định quan sát nào thực sự có khi triển khai. Một biến trạng thái hoàn hảo chỉ simulator biết có thể giúp huấn luyện hoặc chấm nhưng dễ làm chính sách phụ thuộc thông tin không có ngoài thực tế. Dành riêng các cảnh và tổ hợp tham số để đánh giá khả năng chuyển giao. Kiểm lại tiêu chí thành công độc lập với reward tối ưu."
+      ],
+      [
+        "Năm khoảng cách Sim2Real",
+        "Giữa ảo và thật có thể khác động lực học, hình ảnh, nhiễu và độ trễ phép đo, tương tác tiếp xúc hoặc tình huống xuất hiện. Domain randomization thay đổi các yếu tố trong miền hợp lý để giảm lệ thuộc một cấu hình. Miền quá hẹp bỏ sót điều kiện mới, quá rộng có thể ép mô hình xử lý tổ hợp vô nghĩa. Đo dữ liệu thực để đặt dải, chạy thí nghiệm thay từng nhóm rồi đánh giá tương tác."
+      ],
+      [
+        "Thực hành Real2Sim",
+        "Một thao tác đạt trong mô phỏng nhưng sai khi bề mặt phản sáng. Dùng ảnh và đo đạc thật để dựng lại bố cục, kiểm kết quả cảm biến tại cùng góc và khoảng cách. Giữ hình học cố định, thay phản xạ và nhiễu để xem lỗi có tái hiện. Một bản quét bề mặt chưa cho biết khối lượng, ma sát hay phân bố trễ. Dùng các chuỗi đo độc lập để kiểm lại mô phỏng đã chỉnh rồi đưa cảnh gây lỗi vào tập hồi quy."
+      ]
+    ]
+  },
+  {
+    "day": 28,
+    "title": "Đánh giá vòng hở, vòng kín và cải tiến hệ robot",
+    "pages": "3–19, 24–45, 47–58, 59–66",
+    "parts": [
+      [
+        "Hai trục phải tách riêng",
+        "Vòng hở đánh giá dự đoán trên chuỗi quan sát cố định. Vòng kín cho hành động tác động đến trạng thái rồi dùng phản hồi mới. Ảo hay thật là nguồn môi trường, tách biệt với cơ chế phản hồi. Đọc bản ghi ngoài đời vẫn có thể là vòng hở. Một robot ảo tương tác với cảnh có thể tạo vòng kín. Để phân loại, hỏi nếu thay hành động ở bước này thì dữ liệu đầu vào cho bước sau có thay đổi theo hay không."
+      ],
+      [
+        "Bốn cấp độ đo",
+        "Perception đo nhận biết so với nhãn, chẳng hạn độ khớp nhãn tủ. Policy đo hành động trong cùng điều kiện hoặc chất lượng chuỗi quyết định. Task kiểm một việc cụ thể có hoàn thành trong hạn và thỏa điều kiện hay không. System xét dòng công việc dài hơn với thông lượng, hàng chờ và khả năng phục hồi. Một lượt có thể nhận biết đúng, phản hồi phù hợp nhưng vẫn trễ do phải chờ. Một lượt trễ cũng có thể ảnh hưởng cả ca vận hành."
+      ],
+      [
+        "Đo đúng đối tượng",
+        "Action MAE là trung bình trị tuyệt đối sai khác giữa lệnh dự đoán và lệnh tham chiếu cùng mốc. Nếu lệnh là m/s, MAE vẫn là m/s. Không cộng tùy tiện sai số góc với sai số tốc độ. Với định vị, cần quy về cùng hệ và mốc trước khi so. SLAM đồng thời ước lượng vị trí và xây bản đồ, nên một bản đồ nhìn hợp lý chưa cho biết quỹ đạo chính xác. Kiểm sai số theo thời gian và các đoạn khó."
+      ],
+      [
+        "Từ benchmark tới quyết định",
+        "Ghi nhiệm vụ, trạng thái đầu, phân bố cảnh, tín hiệu đầu vào, giới hạn thời gian, số lần thử, tiêu chí đạt và cách tính ca can thiệp. Dùng bản ghi để lọc lỗi nhanh, sau đó cho chính sách tương tác trong mô phỏng. Khi đọc kết quả ngoài đời, phân biệt lượt có người hỗ trợ với lượt tự hoàn thành. Giữ dấu vết từ lỗi vận hành trở về ca thử tái lập và so bản sửa trên cả tình huống lỗi lẫn ca cũ."
+      ],
+      [
+        "Thực hành phân tích báo cáo",
+        "Trong 100 lượt thử, 90 lượt tới đích, 82 lượt trong số đó đúng hạn và 7 trong 82 cần hỗ trợ. Nếu tiêu chí yêu cầu đến đích đúng hạn và độc lập, chỉ 75/100 lượt đạt. Báo thêm thời gian phục hồi và lượng việc còn lại sau ca để đánh giá hệ thống. Không dùng 75/82 làm tỷ lệ thành công tổng vì mẫu số đó đã loại những lần thất bại. So hai hệ trên cùng giao thức trước khi quy khác biệt cho thuật toán."
+      ]
+    ]
+  }
+]

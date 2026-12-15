@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Reflexion chuyển thất bại thành gì để dùng lần sau?",
+  "o": [
+   "Gradient cập nhật tức thời",
+   "Bài học lưu cho lần thử tới",
+   "Một bộ trọng số mới",
+   "Một lời gọi tool giống cũ"
+  ],
+  "a": 1,
+  "d": 1,
+  "ex": "Phản hồi được diễn giải thành ghi chú có thể đưa vào ngữ cảnh lần thử mới."
+ },
+ {
+  "q": "PRM cung cấp phản hồi ở mức nào?",
+  "o": [
+   "Chỉ kết quả cuối",
+   "Chi phí toàn phiên",
+   "Bước trung gian",
+   "Độ dài cửa sổ"
+  ],
+  "a": 2,
+  "d": 1,
+  "ex": "Process Reward Model đánh giá quá trình, trong khi ORM tập trung vào kết quả."
+ },
+ {
+  "q": "Trong Plan–Act–Verify, Verify nên dựa vào gì sau khi lưu tệp?",
+  "o": [
+   "Câu khẳng định của planner",
+   "Độ dài của lệnh ghi",
+   "Số token agent đã sinh",
+   "Đọc lại tệp và kiểm nội dung"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Bằng chứng độc lập từ môi trường giúp phát hiện lệnh ghi sai đích."
+ },
+ {
+  "q": "Middleware giới hạn chi phí đặt ở đâu hiệu quả nhất?",
+  "o": [
+   "Ngay trước khi gọi tool",
+   "Trong đoạn mô tả mục tiêu",
+   "Ở cuối báo cáo đã xuất",
+   "Trong ví dụ few-shot"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Chặn ở ranh giới gọi cho phép từ chối trước khi tiêu tài nguyên."
+ },
+ {
+  "q": "Compaction khác việc loại hẳn lịch sử ở đâu?",
+  "o": [
+   "Giữ nguyên mọi token cũ",
+   "Tóm tắt phần còn cần",
+   "Tăng kích thước context vật lý",
+   "Cập nhật trọng số model"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Nén vẫn cần bảo toàn cam kết, trạng thái và tham chiếu quan trọng."
+ },
+ {
+  "q": "Agent tìm kiếm trên nhiều nhánh, mỗi nhánh có thể gửi thông báo thật. Nên thiết kế thế nào?",
+  "o": [
+   "Gửi mọi nhánh rồi chọn câu hay nhất",
+   "Cho mỗi nhánh tự quyết định gửi",
+   "Mô phỏng trước, chỉ gửi ở nhánh được chọn",
+   "Gửi lại khi điểm critic tăng"
+  ],
+  "a": 2,
+  "d": 3,
+  "ex": "Khám phá phương án phải tách khỏi tác động không thể thu hồi."
+ },
+ {
+  "q": "Critic và actor cùng tin dữ liệu cũ, điểm tự chấm tăng nhưng tác vụ vẫn sai. Thay đổi nào mạnh nhất?",
+  "o": [
+   "Cho critic viết lời nhận xét dài hơn",
+   "Tăng số lượt tự đánh giá",
+   "Sắp xếp lại các nhận xét cũ",
+   "Đối chiếu với trạng thái hiện hành"
+  ],
+  "a": 3,
+  "d": 3,
+  "ex": "Thêm bằng chứng ngoài vòng tự chấm giúp phá sai lệch chung."
+ }
+]

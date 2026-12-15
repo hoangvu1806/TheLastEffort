@@ -1,0 +1,36 @@
+<p><strong>Ý chính.</strong> Một lượt suy luận có thể cải thiện bằng ba cách riêng biệt. Làm rõ nhiệm vụ, cung cấp đúng thông tin và cho ứng dụng một cách kiểm chứng đầu ra. Mỗi cách giải quyết một nhóm lỗi khác nhau.</p><h3>3.1 · Prompt như một đặc tả hành vi</h3><p>Role xác lập góc nhìn và trình độ diễn đạt. Task mô tả phép biến đổi cần làm. Context đưa vào dữ kiện và ràng buộc. Format xác định cách giao kết quả cho người hoặc chương trình tiếp theo. Bốn thành phần này là khung soạn thảo. Điều quyết định chất lượng là mỗi yêu cầu có thể được kiểm tra tới đâu. <sup>PDF 13 · tr. 14</sup></p><p>So sánh “giải thích đoạn văn này thật dễ hiểu” với “viết cho sinh viên năm nhất, định nghĩa ba thuật ngữ trước khi dùng, giữ nguyên điều kiện của định lý, minh họa bằng một ví dụ và chỉ rõ một trường hợp không áp dụng”. Cách thứ hai giúp người đánh giá nhận ra một bản tóm tắt đã làm mất điều kiện quan trọng dù câu văn dễ đọc.</p><p>Khi viết chỉ dẫn, tách quy định bền vững khỏi dữ liệu mỗi lượt. Ứng dụng giữ chính sách vai trò và giới hạn. Người dùng cung cấp mục tiêu. Tài liệu và kết quả công cụ cung cấp bằng chứng. Một câu mệnh lệnh nằm trong bài báo đang được tóm tắt vẫn là nội dung bài báo. Phân định này cần được phản ánh cả trong cách đóng gói dữ liệu lẫn quyền thực thi. <sup>PDF 15 · tr. 43</sup></p><h3>3.2 · Zero-shot, few-shot và phân rã nhiệm vụ</h3><p>Zero-shot phù hợp khi mô tả đã rõ và cách trả lời quen thuộc. Few-shot cho model quan sát một số cặp đầu vào và đầu ra. Các ví dụ nên phủ trường hợp chuẩn, sát ranh giới và thiếu dữ kiện. Nếu tất cả ví dụ đều có nhãn, model có thể học xu hướng luôn điền nhãn kể cả khi bằng chứng chưa đủ. <sup>PDF 11 · tr. 36</sup> <sup>PDF 15 · tr. 30</sup></p><p>Với phân loại phản hồi khóa học, “bài tập khó nhưng lời giải hay” có hai khía cạnh. Nếu chỉ cho phép một nhãn tích cực hoặc tiêu cực, ngay cả người chấm cũng khó nhất quán. Sửa cấu trúc bài toán thành danh sách khía cạnh kèm đánh giá và đoạn trích. Sau đó kiểm tra từng cặp độc lập.</p><p>Phân rã phù hợp khi có bước trung gian dễ kiểm. Ví dụ trích phát biểu, nối mỗi phát biểu với một đoạn nguồn, loại các phát biểu thiếu căn cứ rồi mới tổng hợp. Mỗi bước thêm vào làm tăng độ trễ và tạo thêm điểm có thể sai. So bản nhiều bước với bản một bước trên cùng đề để biết lợi ích có bù được chi phí hay không.</p><h3>3.3 · Context engineering là bài toán lựa chọn thông tin</h3><p>Cửa sổ ngữ cảnh gồm chỉ dẫn, mô tả công cụ, lịch sử, câu hỏi, dữ liệu truy hồi, kết quả thực thi và phần dành cho đầu ra. Dung lượng tối đa và mức sử dụng thông tin hiệu quả là hai đại lượng khác nhau. Khi thêm quá nhiều đoạn gần giống, bằng chứng quan trọng có thể trở nên khó nhận ra. <sup>PDF 13 · tr. 34</sup> <sup>PDF 13 · tr. 44</sup> <sup>PDF 34 · tr. 37</sup></p><p>Ví dụ, ngân sách 16.000 token dành 2.000 cho đầu ra, 1.500 cho chỉ dẫn và công cụ, 2.500 cho lịch sử và 500 cho câu hỏi. Còn 9.500 cho nguồn và kết quả trung gian. Nếu dự kiến một công cụ trả 3.000 token, chỉ nên lập kế hoạch đưa khoảng 6.500 token tài liệu ở bước này, trước khi trừ chi phí định dạng.</p><p><strong>Chọn</strong> những phần liên quan. <strong>Nén</strong> nội dung lặp nhưng giữ con số, phủ định và điều kiện. <strong>Tách</strong> ngữ cảnh theo nhiệm vụ để tránh nhánh phụ làm nhiễu nhánh chính. <strong>Ghi ra ngoài</strong> những gì cần tồn tại lâu như lựa chọn đã xác nhận, phiên bản nguồn và tiến độ. Tóm tắt nhiều lần dễ làm sai chi tiết nên luôn giữ đường quay về nguồn. <sup>PDF 11 · tr. 49</sup></p><h3>3.4 · Structured output và ba tầng kiểm tra</h3><pre><code>{
+  "topic": "retrieval",
+  "evidence_pages": [12, 14],
+  "confidence_label": "needs_review",
+  "missing_information": ["phiên bản của bộ dữ liệu"]
+}
+</code></pre><p><strong>Cú pháp</strong> trả lời chuỗi có đọc được như JSON không. <strong>Schema</strong> kiểm kiểu dữ liệu, trường bắt buộc và miền giá trị. <strong>Ngữ nghĩa</strong> kiểm trang 12 có thật, tài liệu nào được nói tới và nội dung trang đó có hỗ trợ kết luận hay không. Giải mã có ràng buộc có thể thu hẹp token được phép sinh để bám schema. Muốn kiểm chứng ngữ nghĩa cần đối chiếu với dữ liệu độc lập. <sup>PDF 02 · tr. 88</sup> <sup>PDF 02 · tr. 89</sup></p><p>Khi một trường có thể chưa biết, thiết kế null hoặc trạng thái thiếu thông tin. Phân biệt danh sách rỗng do đã kiểm và không tìm thấy với trạng thái truy vấn thất bại. Một trường confidence do model tự sinh cần được hiệu chuẩn trên dữ liệu trước khi dùng làm ngưỡng tự động.</p><h3>3.5 · Tool calling là quá trình phối hợp</h3><p>Ứng dụng cung cấp tên hàm, mục đích, thời điểm dùng, tham số và kiểu kết quả. Model trả một đề nghị gọi hàm. Ứng dụng xác thực tham số, kiểm quyền, thực thi và gắn kết quả với mã lời gọi. Model đọc quan sát này để trả lời hoặc chọn bước tiếp. <sup>PDF 12 · tr. 32</sup> <sup>PDF 11 · tr. 75</sup></p><p>Ví dụ công cụ tìm bài báo nhận cụm từ, khoảng năm và số kết quả tối đa. Công cụ đọc toàn văn nhận mã tài liệu thuộc tập người dùng được phép xem. Hai hàm tách biệt giúp ứng dụng giới hạn chi phí đọc. Nếu người dùng yêu cầu “bài mới nhất”, cần quy ước dùng ngày xuất bản trực tuyến hay ngày phát hành số báo. Đây là vấn đề định nghĩa trường dữ liệu.</p><h3>3.6 · Debug có phương pháp</h3><div><table>
+<thead>
+<tr>
+<th>Biểu hiện</th>
+<th>Thử nghiệm phân biệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trả lời thừa phần giải thích</td>
+<td>Kiểm định dạng và ví dụ mẫu trên cùng đầu vào</td>
+</tr>
+<tr>
+<td>Dẫn nhầm nguồn</td>
+<td>Quan sát gói context cuối cùng, kiểm ID và thứ tự đoạn</td>
+</tr>
+<tr>
+<td>Không gọi công cụ cần thiết</td>
+<td>So mô tả công cụ, điều kiện dùng và danh sách thực sự khả dụng</td>
+</tr>
+<tr>
+<td>Gọi đúng hàm nhưng sai tham số</td>
+<td>Kiểm kiểu, đơn vị, múi giờ và nơi lấy giá trị</td>
+</tr>
+<tr>
+<td>Luôn chọn một nhãn</td>
+<td>Kiểm phân bố ví dụ, định nghĩa nhãn và trường hợp thiếu dữ liệu</td>
+</tr>
+</tbody>
+</table></div><p>Giữ phiên bản prompt, model và bộ kiểm cùng nhau. Khi thử một sửa đổi, ghi giả thuyết lỗi, nhóm dự kiến cải thiện và nhóm có thể bị ảnh hưởng. Một ví dụ vừa thêm nên được kiểm bằng biến thể chưa xuất hiện trong prompt. <sup>PDF 13 · tr. 74</sup></p>

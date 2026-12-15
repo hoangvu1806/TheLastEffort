@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Cosine đo đặc tính nào?",
+  "o": [
+   "Chênh lệch độ dài",
+   "Số chiều khác nhau",
+   "Hướng tương đối",
+   "Tần suất từ hiếm"
+  ],
+  "a": 2,
+  "d": 1,
+  "ex": "Tích vô hướng được chia cho tích hai chuẩn khác 0."
+ },
+ {
+  "q": "ANN đánh đổi điều gì để tìm nhanh?",
+  "o": [
+   "Số chiều bắt buộc của query",
+   "Độ mới của văn bản gốc",
+   "Số token sinh tối đa",
+   "Khả năng tìm đủ láng giềng thật"
+  ],
+  "a": 3,
+  "d": 1,
+  "ex": "Tìm gần đúng có thể bỏ lỡ một phần top-k chính xác."
+ },
+ {
+  "q": "Hai vector đơn vị có tích vô hướng 0,8. Cosine là bao nhiêu?",
+  "o": [
+   "0,8",
+   "0,2",
+   "0,4",
+   "1,6"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Hai chuẩn đều bằng 1 nên cosine bằng tích vô hướng."
+ },
+ {
+  "q": "Điểm khác biệt cơ bản của HNSW so với IVF?",
+  "o": [
+   "Duyệt một số cụm gần nhất",
+   "Đi theo đồ thị nhiều tầng",
+   "Đếm tần suất từ khóa",
+   "Quét hết mọi vector"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "HNSW điều hướng trên đồ thị, IVF phân vùng quanh tâm cụm."
+ },
+ {
+  "q": "Tại sao hai model cùng 768 chiều vẫn khó dùng chung index?",
+  "o": [
+   "Cosine đòi số chiều khác nhau",
+   "Mọi vector đều có chuẩn bằng 0",
+   "Hệ tọa độ học được có thể khác",
+   "Index chỉ lưu được từ khóa"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Cùng kích thước chỉ đảm bảo phép toán chạy được, chưa đảm bảo ý nghĩa khoảng cách."
+ },
+ {
+  "q": "ANN trả 10 đoạn, 8 trùng exact top-10, 5 được chuyên gia đánh dấu hữu ích. Recall của ANN so với exact là gì?",
+  "o": [
+   "50%",
+   "62,5%",
+   "30%",
+   "80%"
+  ],
+  "a": 3,
+  "d": 3,
+  "ex": "Chuẩn ở đây là 10 láng giềng chính xác. Độ liên quan nghiệp vụ là phép đo khác."
+ },
+ {
+  "q": "Hai vector đơn vị có cosine 0,5. Khoảng cách Euclid là bao nhiêu?",
+  "o": [
+   "1",
+   "0,5",
+   "1,5",
+   "√2"
+  ],
+  "a": 0,
+  "d": 3,
+  "ex": "Bình phương khoảng cách bằng 2 − 2 × 0,5 = 1."
+ }
+]

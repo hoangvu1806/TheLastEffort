@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Tầng nào giữ bản gốc để tái xử lý?",
+  "o": [
+   "Clean",
+   "Ready",
+   "Index",
+   "Raw"
+  ],
+  "a": 3,
+  "d": 1,
+  "ex": "Bản gốc cho phép chạy lại khi parser hoặc quy tắc làm sạch thay đổi."
+ },
+ {
+  "q": "PDF chỉ chứa ảnh quét cần bước gì để lấy chữ?",
+  "o": [
+   "OCR",
+   "Rerank",
+   "Pooling",
+   "Routing"
+  ],
+  "a": 0,
+  "d": 1,
+  "ex": "OCR nhận dạng ký tự từ ảnh trước khi kiểm tra thứ tự đọc."
+ },
+ {
+  "q": "Bảng nhiều trang bị mất nghĩa khi tách dòng. Nên lưu kèm gì?",
+  "o": [
+   "Điểm cosine của bảng",
+   "Tiêu đề cột và đơn vị",
+   "Tổng số token của tệp",
+   "Kích thước ảnh thu nhỏ"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Giá trị tách khỏi tiêu đề dễ bị gán sai đại lượng."
+ },
+ {
+  "q": "Overlap lớn gây tác dụng phụ nào?",
+  "o": [
+   "Mất toàn bộ phần giao nhau",
+   "Giảm số đoạn cần lập chỉ mục",
+   "Top-k có đoạn gần trùng",
+   "Tăng độ dài văn bản gốc"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Một bằng chứng có thể chiếm nhiều vị trí, giảm độ đa dạng ngữ cảnh."
+ },
+ {
+  "q": "Muốn trích đúng phiên bản và trang cần giữ gì?",
+  "o": [
+   "Ngày truy vấn, điểm xếp hạng",
+   "Độ dài, số từ, ngôn ngữ",
+   "Tên model, nhiệt độ, seed",
+   "Mã nguồn, phiên bản, vị trí"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Metadata nối đoạn đã xử lý về vị trí có thể kiểm chứng."
+ },
+ {
+  "q": "Văn bản 1.000 token, cửa sổ 300, overlap 100. Dừng ngay khi phủ hết. Có mấy đoạn?",
+  "o": [
+   "5",
+   "4",
+   "6",
+   "10"
+  ],
+  "a": 0,
+  "d": 3,
+  "ex": "Bước trượt 200. Các đoạn bắt đầu ở 0, 200, 400, 600 và 800."
+ },
+ {
+  "q": "Sau đổi parser, câu trả lời sai riêng PDF hai cột. Phép kiểm đầu tiên?",
+  "o": [
+   "Đổi model sinh trên cùng dữ liệu",
+   "So thứ tự đoạn clean với trang gốc",
+   "Tăng k cho mọi truy vấn",
+   "Đếm số tệp raw tải thành công"
+  ],
+  "a": 1,
+  "d": 3,
+  "ex": "Trộn hai cột phá quan hệ câu dù tỷ lệ nhận diện ký tự cao."
+ }
+]

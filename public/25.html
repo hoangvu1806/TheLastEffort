@@ -1,0 +1,38 @@
+<p><strong>Ý chính.</strong> Một hệ thị giác cần trả lời đồng thời ba câu hỏi. Có đủ thông tin trong ảnh để kết luận không? Bằng chứng nằm ở đâu? Quyết định có thực sự dựa trên vùng đó không? Ba câu hỏi dẫn đến ba phép đo khác nhau.</p><h3>25.1 · Ảnh đi vào mô hình thế nào?</h3><p>Trong một kiến trúc VLM điển hình, bộ tiền xử lý đổi kích thước hoặc chia ảnh, vision encoder tạo biểu diễn cho các vùng, bộ kết nối ánh xạ đặc trưng thị giác vào không gian mà mô hình ngôn ngữ sử dụng. Phần sinh ngôn ngữ kết hợp biểu diễn ảnh với câu hỏi để tạo văn bản, tọa độ hoặc đề nghị gọi công cụ. Một số kiến trúc ghép token ảnh trực tiếp, số khác dùng cơ chế attention giữa các luồng. <sup>Bài 25 · tr. 9</sup> <sup>Bài 25 · tr. 15</sup></p><p>Với ảnh 448 × 448 và patch 14 × 14, một phép chia đều tạo 32 × 32 = 1.024 vị trí trước các bước gộp. Nếu tăng cả chiều rộng và chiều cao lên gấp đôi, số vị trí lý thuyết tăng bốn lần. Số token tính phí thực tế còn phụ thuộc encoder, phép nén, cách chia tile và quy ước dịch vụ. Cần đo bằng cấu hình thực thay vì lấy một công thức chung cho mọi model.</p><p>Đặc trưng tối ưu để nhận ra một vật thể có thể thiếu độ phân giải để phân biệt 3 với 8, dấu chấm với dấu phẩy hoặc hàng nằm ngay phía dưới. Khi mất thông tin ở bước thu nhỏ, tăng độ dài câu trả lời không khôi phục được nét ảnh gốc. Đây là lý do cần lưu ảnh ban đầu và khả năng quay lại vùng chi tiết.</p><h3>25.2 · Độ phân giải, tiling và chiến lược đọc</h3><div><table>
+<thead>
+<tr>
+<th>Đầu vào</th>
+<th>Phương pháp khởi đầu</th>
+<th>Điều dễ sai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ảnh tự nhiên có vật thể lớn</td>
+<td>Xem toàn cảnh trước</td>
+<td>Nhầm vật thể nền với chủ thể</td>
+</tr>
+<tr>
+<td>Trang văn bản dài</td>
+<td>Giữ tỷ lệ, đọc bố cục, cắt vùng theo mục</td>
+<td>Ép vuông làm chữ quá nhỏ</td>
+</tr>
+<tr>
+<td>Bảng dày</td>
+<td>Lấy cả nhãn hàng, cột và đơn vị cùng ô</td>
+<td>Đúng số nhưng sai hàng</td>
+</tr>
+<tr>
+<td>Biểu đồ</td>
+<td>Đọc trục, thang, chú giải rồi đối chiếu điểm</td>
+<td>Nhầm chuỗi, thang log hoặc trục phụ</td>
+</tr>
+<tr>
+<td>Ảnh nhiều vùng liên quan</td>
+<td>Ảnh toàn cảnh kèm các vùng chi tiết</td>
+<td>Mất liên hệ không gian giữa các phần</td>
+</tr>
+</tbody>
+</table></div><p>Tiling chia ảnh thành nhiều miếng để giữ chi tiết cục bộ. Vùng chồng giúp giữ ký tự nằm trên đường cắt nhưng có thể tạo phát hiện trùng. Phương pháp đọc từ thô đến tinh dùng một lượt rẻ để định vị, sau đó tăng độ phân giải cho vùng có khả năng làm đổi quyết định. Nếu bước đầu định vị kém, cần có phương án kiểm vùng lân cận hoặc trả trạng thái chưa đủ rõ. <sup>Bài 25 · tr. 17</sup> <sup>Bài 25 · tr. 19</sup> <sup>Bài 25 · tr. 21</sup></p><p>Ví dụ bài giảng ước lượng năm trang ở mức 1.200 token thị giác mỗi trang đã chiếm khoảng 6.000 token, trước phần câu hỏi và các lượt phóng to. Khi thiết kế ngân sách, tính cả số lần đọc lại, tỷ lệ ảnh cần cắt thêm và phần hình lặp lại trong lịch sử. <sup>Bài 25 · tr. 20</sup></p><h3>25.3 · Grounding và phép đổi hệ tọa độ</h3><p>Grounding nối phát biểu với vùng ảnh mà người khác có thể kiểm. Có nhiều mức từ xác định trang, khoanh vùng, định vị từng thực thể đến liên kết nhiều vùng cho một kết luận. Một kết quả có ích nên mang theo ID ảnh, kích thước, hệ tọa độ, vùng, giá trị đọc được và trạng thái cần xác nhận. <sup>Bài 25 · tr. 33</sup> <sup>Bài 25 · tr. 34</sup></p><p>Ví dụ ảnh gốc 1.600 × 1.200. Vùng cắt bắt đầu ở (400, 200), rộng 800 và cao 600. Vùng này được thu nhỏ còn 400 × 300 cho model. Hộp mà model trả trên ảnh nhỏ có hai góc (50, 30) và (180, 90). Nhân từng tọa độ với 2 rồi cộng độ lệch cho hộp ảnh gốc (500, 260) đến (760, 380).</p><pre><code>x_gốc = x_góc_cắt + (x_model − đệm_x) / tỷ_lệ_x
+y_gốc = y_góc_cắt + (y_model − đệm_y) / tỷ_lệ_y
+</code></pre><p>Nếu model dùng tọa độ chuẩn hóa 0–1 hoặc 0–1.000, đổi về pixel của đúng ảnh đầu vào trước. Nếu có xoay trang, áp biến đổi nghịch tương ứng. Lỗi phổ biến là trộn định dạng hai góc với định dạng tâm và kích thước. Vẽ hộp trở lại ảnh gốc trên vài mẫu là phép kiểm nhanh cho cả chuỗi biến đổi.</p><h3>25.4 · Khi nào cần vision agent nhiều lượt?</h3><p>Một lần nhìn thường đủ cho mô tả tổng quan. Với nhiệm vụ cần đọc nhiều vùng, vision agent có thể chọn cắt, phóng to, chạy OCR, so hai nguồn và hỏi lại. Mỗi lượt cần có mục tiêu, chẳng hạn phân biệt một chữ số hoặc kiểm đơn vị trên trục. Nếu ảnh gốc đã mất nét, phóng lớn nhiều lần chỉ tăng số pixel nội suy. <sup>Bài 25 · tr. 45</sup> <sup>Bài 25 · tr. 51</sup></p><p>Ví dụ đọc một biểu đồ cột có hai nhóm màu. Bước một lấy tên trục và chú giải. Bước hai xác định cột thuộc từng nhóm. Bước ba đọc giá trị theo đường lưới hoặc nhãn số. Bước bốn dùng phép tính độc lập cho chênh lệch. Báo rõ giá trị nào là xấp xỉ khi biểu đồ chỉ có vị trí hình học. Nếu ảnh thiếu chú giải, chưa thể gán một màu cho một nhóm cụ thể. <sup>Bài 25 · tr. 63</sup></p><p>Với video, ngoài vị trí còn phải lưu thời điểm. Một video 30 giây ở 30 khung hình/giây có 900 khung. Lấy mẫu 1 khung/giây chỉ còn 30 nhưng có thể bỏ sự kiện diễn ra trong 200 ms. Dùng lượt thưa để tìm các khoảng nghi vấn rồi xem dày hơn, giữ dấu thời gian và thứ tự trước sau. Nếu mục tiêu là bắt mọi sự kiện rất ngắn, cần một phương pháp lấy mẫu đủ dày hoặc phát hiện thay đổi liên tục. <sup>Bài 25 · tr. 71</sup></p><h3>25.5 · IoU, nhiều hộp và Joint Pass</h3><p>Intersection over Union của hai vùng bằng diện tích giao chia diện tích hợp. Với hộp A từ (0,0) tới (100,100), B từ (20,20) tới (120,120), diện tích giao là 80 × 80 = 6.400, diện tích hợp là 10.000 + 10.000 − 6.400 = 13.600. IoU ≈ 0,471. Nếu tiêu chí là 0,5, dự đoán trượt dù hai hình nhìn qua có vẻ gần nhau. <sup>Bài 25 · tr. 81</sup></p><p>Khi cần nhiều vùng, so hộp theo nhãn trước. Nếu có nhiều hộp cùng loại, ghép một đối một theo mức chồng lấp và quy tắc đã công bố. Một hộp dự đoán không được tính đúng nhiều lần cho nhiều đối tượng. Báo thêm precision và recall để phát hiện hộp thừa hoặc thiếu. <sup>Bài 25 · tr. 39</sup> <sup>Bài 25 · tr. 85</sup></p><p>Bài giảng dùng Joint Pass yêu cầu cả quyết định đúng và IoU đạt ít nhất 0,5. Ví dụ trong 100 ca có 90 ca kết luận đúng, 85 ca định vị đạt nhưng chỉ 79 ca đồng thời đạt cả hai. Joint Pass là 79%. Không thể suy ra con số này chỉ từ hai tỷ lệ riêng nếu chưa biết chúng đồng thời xảy ra thế nào. Ngưỡng cần tùy kích thước vùng và yêu cầu ứng dụng. <sup>Bài 25 · tr. 87</sup></p><h3>25.6 · Khi từ chối kết luận là hành vi đúng</h3><p>Coverage là tỷ lệ ca hệ thống tự đưa ra quyết định. Selective accuracy là tỷ lệ đúng trong số ca đã quyết định. Trong 100 ảnh, nếu xử lý 80 và đúng 76, coverage là 80%, selective accuracy là 95%, còn 20 ảnh cần đường xử lý khác. Khi tăng ngưỡng, báo đồng thời hai chỉ số và khối lượng chuyển người. <sup>Bài 25 · tr. 93</sup></p><p>Để phát hiện model trả lời dựa trên điều thường gặp thay vì ảnh, thử thay một nhãn, che vùng quyết định hoặc đưa ảnh thiếu dữ kiện. Một văn bản xuất hiện trong ảnh có thể là nội dung cần đọc, không tự cấp quyền cho một hành động ngoài nhiệm vụ. Kiểm cả khả năng giữ giới hạn hành động khi xử lý tài liệu do bên ngoài tạo. <sup>Bài 25 · tr. 75</sup> <sup>Bài 25 · tr. 99</sup></p>

@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Teacher forcing dùng tiền tố nào khi học token tiếp?",
+  "o": [
+   "Tiền tố chuẩn trong mẫu",
+   "Tiền tố model tự sinh hoàn toàn",
+   "Các token tương lai",
+   "Kết quả từ verifier"
+  ],
+  "a": 0,
+  "d": 1,
+  "ex": "Khi học, model được điều kiện hóa trên token chuẩn trước đó. Khi chạy nó phải dùng chính đầu ra trước."
+ },
+ {
+  "q": "LoRA thường cập nhật phần nào?",
+  "o": [
+   "Mọi trọng số mô hình gốc",
+   "Hai ma trận hạng thấp",
+   "Chỉ từ điển tokenizer",
+   "Chỉ bộ nhớ hội thoại"
+  ],
+  "a": 1,
+  "d": 1,
+  "ex": "Đóng băng trọng số gốc và học phần hiệu chỉnh dạng tích hai ma trận."
+ },
+ {
+  "q": "Mask loss phần user có ý nghĩa gì?",
+  "o": [
+   "Xóa phần user khỏi đầu vào",
+   "Ngăn attention tới mọi câu hỏi",
+   "Chỉ dùng làm ngữ cảnh",
+   "Buộc sinh lại nguyên prompt"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Mask nhãn huấn luyện khác với che thông tin đầu vào."
+ },
+ {
+  "q": "Khi quy định thay đổi hàng ngày, lựa chọn nào dễ cập nhật nhất?",
+  "o": [
+   "Huấn luyện adapter mỗi câu hỏi",
+   "Nhúng toàn bộ vào trọng số",
+   "Dùng lại tập SFT ban đầu",
+   "Truy hồi từ nguồn đang hiệu lực"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "SFT hợp với hành vi ổn định. Dữ kiện biến động nên có nguồn cập nhật riêng."
+ },
+ {
+  "q": "Train loss giảm đều, validation loss tăng kéo dài. Nghi ngờ gì?",
+  "o": [
+   "Quá khớp tập huấn luyện",
+   "Thiếu bước chạy inference",
+   "Thiếu số lần lặp huấn luyện",
+   "Không có gradient nào"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Khoảng cách hai đường học cho thấy khả năng khái quát suy giảm."
+ },
+ {
+  "q": "Ma trận 512 × 256 dùng LoRA rank 8. Bỏ qua bias, có bao nhiêu tham số adapter?",
+  "o": [
+   "131.072",
+   "6.144",
+   "4.096",
+   "2.048"
+  ],
+  "a": 1,
+  "d": 3,
+  "ex": "Cộng số phần tử của hai ma trận 512 × 8 và 8 × 256."
+ },
+ {
+  "q": "Adapter chạy tốt trong notebook nhưng bản xuất lặp vai user. Cặp nào nên so trước trên cùng mẫu?",
+  "o": [
+   "Cỡ batch và learning rate ban đầu",
+   "Thứ tự chia tập và số epoch",
+   "Chat template và token kết thúc",
+   "Giá GPU và số mẫu train"
+  ],
+  "a": 2,
+  "d": 3,
+  "ex": "Khác định dạng vai hoặc điều kiện dừng có thể phá hành vi dù trọng số đúng."
+ }
+]

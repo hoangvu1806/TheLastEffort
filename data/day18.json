@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Loại trí nhớ nào lưu một sự kiện của phiên trước?",
+  "o": [
+   "Procedural",
+   "Working",
+   "Semantic",
+   "Episodic"
+  ],
+  "a": 3,
+  "d": 1,
+  "ex": "Ký ức tình huống gắn với sự kiện cụ thể cùng bối cảnh xảy ra."
+ },
+ {
+  "q": "Quy trình nhiều bước đã kiểm chứng thuộc loại nào?",
+  "o": [
+   "Procedural",
+   "Episodic",
+   "Working",
+   "Sensory"
+  ],
+  "a": 0,
+  "d": 1,
+  "ex": "Trí nhớ thủ tục giữ cách làm có thể tái sử dụng."
+ },
+ {
+  "q": "Vì sao không ghi mọi câu hội thoại thành sự thật lâu dài?",
+  "o": [
+   "Lịch sử dài luôn tăng độ chính xác",
+   "Giả định tạm dễ thành kiến thức sai",
+   "Mỗi phiên phải dùng model mới",
+   "Dữ liệu cũ luôn đáng tin hơn"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Cần chọn lọc nguồn, độ ổn định và phạm vi của ghi nhớ."
+ },
+ {
+  "q": "Heartbeat phục vụ mục tiêu dài hạn thế nào?",
+  "o": [
+   "Tăng tốc từng phép nhân ma trận",
+   "Đổi model sau mỗi hành động",
+   "Định kỳ xét việc còn mở",
+   "Sao chép lịch sử sang mọi phiên"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Vòng định kỳ đọc trạng thái, quyết định có việc cần làm và tôn trọng điều kiện dừng."
+ },
+ {
+  "q": "Kho tri thức biên soạn nên giữ gì để sửa khi nguồn đổi?",
+  "o": [
+   "Chỉ kết luận ngắn nhất",
+   "Chỉ thời điểm người dùng đọc",
+   "Điểm tự tin lần sinh cuối",
+   "Liên kết về nguồn và phiên bản"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Phụ thuộc nguồn cho biết phần nào phải biên soạn lại."
+ },
+ {
+  "q": "Người dùng đổi lựa chọn mặc định từ PDF sang HTML. Phiên sau vẫn dùng PDF do bản cũ có điểm gần cao hơn. Khắc phục gì?",
+  "o": [
+   "Cho bản cũ hết hiệu lực",
+   "Lấy thêm nhiều bản ghi tương tự",
+   "Tăng chiều vector cho cả hai",
+   "Luôn ưu tiên bản dài hơn"
+  ],
+  "a": 0,
+  "d": 3,
+  "ex": "Tương đồng không thể thay thế quản lý phiên bản và hiệu lực."
+ },
+ {
+  "q": "Test nào đo đồng thời nhớ đúng và cách ly danh tính?",
+  "o": [
+   "A hỏi ngay trong lượt đã ghi",
+   "A ghi, B hỏi, A hỏi lại sau",
+   "B đọc lịch sử đầy đủ của A",
+   "A đổi prompt trong một lượt"
+  ],
+  "a": 1,
+  "d": 3,
+  "ex": "B không được thấy dữ liệu của A, còn A cần truy xuất đúng qua phiên."
+ }
+]

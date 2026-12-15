@@ -1,0 +1,51 @@
+<p><strong>Ý chính.</strong> Tìm đoạn gần nghĩa giải quyết tốt câu hỏi cục bộ. Khi câu trả lời nằm trong quan hệ giữa nhiều thực thể, cần biểu diễn được đường nối, điều kiện lọc và nguồn gốc của từng quan hệ.</p><h3>17.1 · Giới hạn của Flat RAG</h3><p>Flat RAG chia tài liệu thành đoạn, lập chỉ mục rồi tìm các đoạn phù hợp với truy vấn. Nó có thể tìm đúng chủ đề nhưng sai khía cạnh. Câu “màn hình đẹp nhưng thời lượng pin thấp” chứa một đánh giá tích cực và một đánh giá tiêu cực. Gán một nhãn cảm xúc chung sẽ làm mất quan hệ giữa thuộc tính và nhận xét. <sup>Bài 17 · tr. 3</sup> <sup>Bài 17 · tr. 4</sup></p><p>Với câu hỏi “những tác giả nào từng cộng tác với cả A và B trước năm 2023?”, ta cần giao hai tập thực thể có điều kiện thời gian. Một đoạn nhắc A và B gần nhau chưa chứng minh việc đồng tác giả. Hệ thống còn phải phân biệt người trùng tên, tên viết tắt và phiên bản khác nhau của cùng bài báo.</p><p>Trước khi dựng đồ thị, thử các bước làm giàu rẻ hơn. Gắn nhãn chủ đề và loại tài liệu để lọc. Tạo tóm tắt cấp chương để chọn nơi đọc. Giữ văn bản gốc để trích dẫn chi tiết. Tìm phân cấp đi từ mục lục đến chương rồi đến đoạn, phù hợp khi quan hệ chính đã nằm trong cấu trúc tài liệu. <sup>Bài 17 · tr. 12</sup> <sup>Bài 17 · tr. 14</sup></p><h3>17.2 · Nút, cạnh và ontology</h3><p>Một đồ thị G = (V, E) gồm tập nút V và tập cạnh E. Nút có thể là người, bài báo, phương pháp hoặc tập dữ liệu. Cạnh mang ý nghĩa quan hệ. Bộ ba gồm chủ thể, quan hệ và đối tượng. Đồ thị thuộc tính cho phép gắn thêm năm, vai trò, nguồn và độ tin cậy lên cả nút lẫn cạnh. <sup>Bài 17 · tr. 20</sup> <sup>Bài 17 · tr. 21</sup></p><pre><code>(An)       ── VIẾT ──→ (Nghiên cứu P)
+(Bình)     ── VIẾT ──→ (Nghiên cứu P)
+(P)        ── DÙNG ──→ (Tập dữ liệu D)
+(P)        ── ĐO ────→ (F1 trên tập kiểm)
+</code></pre><p>Trong ví dụ, An và Bình cùng nối tới P. Ta suy ra họ là đồng tác giả nếu cạnh VIẾT thực sự biểu thị tư cách tác giả. Nếu quan hệ chỉ có nghĩa là “được nhắc trong tài liệu”, suy luận ấy không còn đúng. <strong>Ontology</strong> là quy ước định nghĩa loại thực thể, kiểu quan hệ, hướng cạnh và miền giá trị. Nó làm cho phép suy luận có ý nghĩa nhất quán giữa các nguồn.</p><p>Khi một quan hệ có nhiều thuộc tính, cân nhắc biến sự kiện thành nút. Ví dụ, “mô hình M đạt 82” thiếu bộ dữ liệu, tập chia và metric. Biểu diễn một nút lần đánh giá nối M, tập kiểm, metric, ngày và kết quả sẽ giúp so sánh có điều kiện.</p><h3>17.3 · Từ văn bản đến đồ thị có thể kiểm chứng</h3><ol>
+<li>Chọn các dạng câu hỏi cần hỗ trợ rồi thiết kế schema tối thiểu. Mỗi loại cạnh cần có ví dụ đúng và một trường hợp dễ gán nhầm.</li>
+<li>Trích thực thể và quan hệ từ đoạn nguồn. Với định dạng ổn định có thể dùng quy tắc. Với câu tự do có thể dùng mô hình sinh có schema. Giữ vị trí của câu làm căn cứ.</li>
+<li>Chuẩn hóa cách viết và liên kết tên với ID. Dùng mã định danh đáng tin trước, sau đó mới dùng bí danh, ngữ cảnh và độ tương đồng để đề xuất.</li>
+<li>Kiểm ràng buộc. Quan hệ có đúng kiểu đầu cuối không? Thời gian có hợp lý không? Câu nguồn đang khẳng định, phủ định hay chỉ nêu một giả thuyết?</li>
+<li>Ghi bản đã xác minh kèm nguồn, thời gian áp dụng và phiên bản trích xuất. Khi nguồn đổi, dùng quan hệ phụ thuộc để tìm cạnh cần tính lại. <sup>Bài 17 · tr. 39</sup> <sup>Bài 17 · tr. 48</sup></li>
+</ol><p>Hai lỗi đối nghịch là <strong>gộp nhầm</strong> nhiều thực thể thành một và <strong>tách nhầm</strong> một thực thể thành nhiều nút. Gộp nhầm tạo đường nối giả. Tách nhầm làm đứt đường đi hợp lệ. Đo riêng hai loại trên tập tên có bí danh và trường hợp trùng tên.</p><h3>17.4 · Truy vấn có cấu trúc và duyệt đồ thị</h3><p>Mẫu Cypher sau minh họa phép tìm tác giả chung của hai nhóm bài báo. Mỗi đường chỉ định rõ hướng của quan hệ. Các tham số a và b là ID đã được làm rõ.</p><pre><code>MATCH (a:Author {id: $a})-[:WROTE]-&gt;(p:Paper)&lt;-[:WROTE]-(x:Author),
+      (b:Author {id: $b})-[:WROTE]-&gt;(q:Paper)&lt;-[:WROTE]-(x)
+WHERE p.year &lt; 2023 AND q.year &lt; 2023
+  AND x.id &lt;&gt; a.id AND x.id &lt;&gt; b.id
+RETURN DISTINCT x.id, x.name
+</code></pre><p>Truy vấn trả danh sách thực thể. Muốn giải thích kết quả cho người đọc, giữ cả ID bài p và q cùng nguồn xác nhận. Nếu yêu cầu hai công trình khác nhau, bổ sung điều kiện p và q khác nhau. Một chi tiết nhỏ trong phát biểu bài toán có thể thay đổi tập trả về. <sup>Bài 17 · tr. 27</sup></p><p>BFS duyệt các nút theo khoảng cách tăng dần. Trong đồ thị không trọng số, lần đầu tìm thấy đích cho đường ngắn nhất theo số cạnh. DFS đi sâu trước, thuận tiện khi cần khám phá một nhánh. Best-first ưu tiên nút có điểm hứa hẹn. Nếu mỗi nút có khoảng 10 láng giềng mới, ba tầng có thể tạo 10 + 100 + 1.000 lượt mở rộng. Lọc kiểu cạnh, thời gian, số bước và tập đã thăm trước khi đưa dữ liệu cho model. <sup>Bài 17 · tr. 44</sup></p><h3>17.5 · Pipeline GraphRAG từ câu hỏi đến bằng chứng</h3><p><strong>Hiểu câu hỏi.</strong> Trích tên, điều kiện thời gian, loại quan hệ và kiểu câu trả lời mong đợi. <strong>Chọn nút gốc.</strong> Tìm ứng viên theo tên, bí danh hoặc vector rồi phân giải đối tượng. <strong>Duyệt.</strong> Lấy đồ thị con với các giới hạn đã định. <strong>Chọn bằng chứng.</strong> Xếp đường đi và lấy lại câu nguồn hỗ trợ từng cạnh. <strong>Diễn đạt.</strong> Chuyển phần đồ thị cần thiết thành văn bản có ID nguồn rồi sinh kết luận. <sup>Bài 17 · tr. 42</sup> <sup>Bài 17 · tr. 43</sup> <sup>Bài 17 · tr. 45</sup> <sup>Bài 17 · tr. 46</sup></p><p>Trong truy hồi có điều phối, agent có thể quyết định dùng đồ thị cho câu hỏi quan hệ, tìm văn bản cho định nghĩa và gọi phép tính cho câu hỏi định lượng. Chỉ cho phép bước tìm tiếp khi còn thiếu một mệnh đề cần thiết. Nếu không tìm được cạnh, phân biệt quan hệ đã được xác nhận là sai với việc kho chưa có thông tin.</p><h3>17.6 · Đánh giá từng điểm mất thông tin</h3><div><table>
+<thead>
+<tr>
+<th>Quan sát</th>
+<th>Phép kiểm</th>
+<th>Nơi sửa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bắt đầu từ sai người</td>
+<td>Nút chuẩn có trong danh sách seed không?</td>
+<td>Chuẩn hóa tên và phân giải thực thể</td>
+</tr>
+<tr>
+<td>Đúng nút nhưng thiếu quan hệ</td>
+<td>Đọc câu gốc và cạnh đã trích</td>
+<td>Schema hoặc extractor</td>
+</tr>
+<tr>
+<td>Cạnh đúng nhưng đường bị loại</td>
+<td>Kiểm hướng, thời gian và số hop</td>
+<td>Quy tắc duyệt</td>
+</tr>
+<tr>
+<td>Đường đúng nhưng câu trả lời sai</td>
+<td>So từng mệnh đề với phần đồ thị đưa vào</td>
+<td>Chọn bằng chứng, chuyển sang văn bản, suy luận</td>
+</tr>
+<tr>
+<td>Có kết luận nhưng không truy ngược được</td>
+<td>Thử mở nguồn của từng cạnh</td>
+<td>Lưu xuất xứ và cơ chế dẫn nguồn</td>
+</tr>
+</tbody>
+</table></div><p>So với Flat RAG trên ba nhóm riêng gồm câu hỏi một đoạn, câu hỏi nhiều bước và câu cần tổng hợp toàn kho. Đo độ đúng, tỷ lệ dẫn nguồn hợp lệ, độ trễ và chi phí cập nhật. Đồ thị chỉ đáng duy trì nếu lợi ích trên nhóm quan hệ đủ bù chi phí trích xuất và xử lý thay đổi. <sup>Bài 17 · tr. 48</sup> <sup>Bài 17 · tr. 51</sup></p>

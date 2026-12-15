@@ -1,0 +1,2082 @@
+[
+  {
+    "day": 16,
+    "d": 1,
+    "q": "Bước nào tính đạo hàm của loss theo các tham số?",
+    "o": [
+      "Forward",
+      "Backward",
+      "Validation",
+      "Khởi tạo"
+    ],
+    "a": 1,
+    "ex": "Backward lan truyền đạo hàm bằng quy tắc dây chuyền. Optimizer mới dùng chúng để cập nhật."
+  },
+  {
+    "day": 16,
+    "d": 1,
+    "q": "Khi gradient vô hướng âm và tốc độ học dương, SGD thuần làm gì với trọng số?",
+    "o": [
+      "Giảm trọng số",
+      "Giữ nguyên trọng số",
+      "Đổi dấu trọng số",
+      "Tăng trọng số"
+    ],
+    "a": 3,
+    "ex": "Trừ một số âm làm giá trị tăng, nhưng chưa chắc đổi dấu."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Một ảnh có thể đồng thời có nhãn “mưa” và “ban đêm”. Đầu ra nào cho phép hai thuộc tính cùng có xác suất cao?",
+    "o": [
+      "Softmax giữa hai thuộc tính",
+      "Một số nguyên chọn đúng một nhãn",
+      "Hai sigmoid độc lập",
+      "Hai logits luôn có tổng bằng 0"
+    ],
+    "a": 2,
+    "ex": "Softmax ép hai lớp cạnh tranh trong khi hai thuộc tính có thể cùng xuất hiện."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Ghép ba lớp affine liên tiếp mà không có kích hoạt phi tuyến. Kết quả có thể rút gọn thành gì?",
+    "o": [
+      "Một phép affine",
+      "Một hàm bậc ba tổng quát",
+      "Một phép lấy cực đại",
+      "Một hàm phân đoạn có ba ngưỡng"
+    ],
+    "a": 0,
+    "ex": "Thế biểu thức lớp trước vào lớp sau vẫn cho dạng Ax + b."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Một trọng số dùng chung ở hai nhánh đóng góp gradient +3 và −5 vào loss tổng. Gradient theo trọng số đó là gì?",
+    "o": [
+      "8",
+      "−15",
+      "−1",
+      "−2"
+    ],
+    "a": 3,
+    "ex": "Đạo hàm của tổng bằng tổng các đóng góp. Chỉ chia hai nếu loss được định nghĩa là trung bình."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Nhãn thật có xác suất 0,2 ở bản A và 0,4 ở bản B. Cross-entropy dùng log tự nhiên giảm bao nhiêu?",
+    "o": [
+      "ln 2",
+      "0,2",
+      "ln 5",
+      "Một nửa loss cũ"
+    ],
+    "a": 0,
+    "ex": "Chênh lệch là −ln(0,2) + ln(0,4) = ln 2."
+  },
+  {
+    "day": 16,
+    "d": 3,
+    "q": "Với J = (wx − y)²/2, x = 3, y = 4, w = 2 và η = 0,05, trọng số sau một bước SGD là bao nhiêu?",
+    "o": [
+      "1,9",
+      "1,7",
+      "2,3",
+      "1,4"
+    ],
+    "a": 1,
+    "ex": "Dự đoán 6, sai số 2, gradient bằng 2 × 3 = 6. Bước cập nhật trừ 0,3."
+  },
+  {
+    "day": 16,
+    "d": 3,
+    "q": "Có 5 triệu tham số FP32, lưu gradient và hai trạng thái Adam cũng FP32. Bỏ qua activation và vùng đệm, cần bao nhiêu MB thập phân?",
+    "o": [
+      "20",
+      "40",
+      "80",
+      "60"
+    ],
+    "a": 2,
+    "ex": "Bốn mảng 5 triệu phần tử, mỗi phần tử 4 byte. 20 MB chỉ đủ trọng số."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "days": [
+      16,
+      20
+    ],
+    "q": "Bộ phân loại 10 lớp có loss train xấp xỉ 2,30 suốt 2.000 bước. Thử nghiệm nào phân biệt nhanh lỗi đường huấn luyện với khó khăn khái quát hóa?",
+    "o": [
+      "Tắt tăng cường, thử học thuộc một batch đã kiểm nhãn",
+      "Lặp nguyên cấu hình thêm mười lần số epoch",
+      "Chọn checkpoint tốt nhất theo test rồi tiếp tục",
+      "Tăng nhiễu trên validation để kiểm độ bền"
+    ],
+    "a": 0,
+    "ex": "ln 10 là mốc dự đoán đều. Không học nổi một batch đáng tin là lý do kiểm gradient, nhãn và cập nhật trước."
+  },
+  {
+    "day": 16,
+    "d": 3,
+    "days": [
+      16,
+      17
+    ],
+    "q": "Đổi backbone khiến activation mỗi ảnh tăng gấp đôi, số tham số và batch giữ nguyên. Đỉnh bộ nhớ tăng nhưng chưa gấp đôi. Vì sao?",
+    "o": [
+      "Gradient tự chuyển hết về số nguyên",
+      "Activation chỉ tồn tại trong suy luận",
+      "Phần cố định như trọng số không tăng",
+      "Số lớp nhiều hơn tự giảm bộ nhớ Adam"
+    ],
+    "a": 2,
+    "ex": "Nếu bộ nhớ cũ là F + A thì mới gần F + 2A. Với F dương, tỷ lệ nhỏ hơn hai."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Một mạng 4 lớp loại trừ nhau dự đoán đều. Tính loss cho một mẫu và giải thích ý nghĩa.",
+    "hint": "Xét xác suất đúng của một trong bốn lớp.",
+    "ex": "Xác suất lớp đúng bằng 1/4 nên loss là −ln(1/4) = ln 4 ≈ 1,386. Đây là mốc so sánh cho dự đoán đều. Chỉ thấy loss trung bình gần mốc này chưa đủ kết luận mọi mẫu đều có phân phối đều.",
+    "criteria": [
+      "Tính đúng ln 4",
+      "Giải thích được giới hạn của mốc so sánh"
+    ]
+  },
+  {
+    "day": 16,
+    "d": 3,
+    "q": "Có 130 mẫu, batch 32, giữ phần dư và tích lũy gradient mỗi hai batch. Cuối epoch vẫn cập nhật phần tích lũy còn lại. Tính số lần forward và cập nhật trong 3 epoch.",
+    "hint": "Đếm theo từng epoch rồi xét quy tắc cuối epoch.",
+    "ex": "Mỗi epoch có bốn batch đầy và một batch 2 mẫu. Năm forward tạo hai cặp và một lần cập nhật cuối. Tổng 15 forward và 9 cập nhật. Nếu bỏ batch dư sẽ ra kết quả khác.",
+    "criteria": [
+      "Đếm được batch dư",
+      "Đúng 15 forward và 9 cập nhật"
+    ]
+  },
+  {
+    "day": 17,
+    "d": 1,
+    "q": "Đặc tính nào giúp CNN dùng cùng bộ phát hiện cạnh ở nhiều vị trí?",
+    "o": [
+      "Chia sẻ kernel",
+      "Tăng số lớp đầu ra",
+      "Dùng nhãn one-hot",
+      "Cố định một điểm ảnh"
+    ],
+    "a": 0,
+    "ex": "Một bộ trọng số được trượt qua các vị trí."
+  },
+  {
+    "day": 17,
+    "d": 1,
+    "q": "Kiến trúc nào mang trạng thái ẩn từ bước trước sang bước hiện tại theo định nghĩa hồi quy?",
+    "o": [
+      "MLP trên từng ảnh độc lập",
+      "RNN",
+      "Pooling toàn cục",
+      "Hồi quy tuyến tính từng khung"
+    ],
+    "a": 1,
+    "ex": "Trạng thái trước đưa thông tin lịch sử vào bước mới."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Dịch vật sang phải làm đỉnh bản đồ đặc trưng dịch phải tương ứng. Đây là gì?",
+    "o": [
+      "Bất biến theo phép dịch",
+      "Bất biến theo phép quay",
+      "Đồng biến theo phép dịch",
+      "Chuẩn hóa kênh"
+    ],
+    "a": 2,
+    "ex": "Đồng biến nghĩa là đầu ra biến đổi tương ứng. Bất biến sẽ giữ đầu ra nguyên."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Cùng khung cuối nhưng hai video có vật đi theo hướng ngược nhau. Đầu vào nào cung cấp trực tiếp bằng chứng về hướng?",
+    "o": [
+      "Chuỗi vị trí có thứ tự thời gian",
+      "Tọa độ tâm ở khung cuối duy nhất",
+      "Nhãn loại vật tại khung cuối",
+      "Histogram màu của khung cuối"
+    ],
+    "a": 0,
+    "ex": "Hướng dịch chuyển cần so vị trí khác thời điểm."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Trong attention, trọng số sau softmax được dùng vào việc gì?",
+    "o": [
+      "Đổi kích thước patch đầu vào",
+      "Cộng trực tiếp vào nhãn lớp",
+      "Kết hợp các vector value",
+      "Cập nhật optimizer theo token"
+    ],
+    "a": 2,
+    "ex": "Query và key tạo mức phù hợp, còn value chứa nội dung được phối hợp."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Đặc điểm nào giúp mô hình không gian trạng thái chọn lọc phân biệt lúc ghi thông tin mới và lúc giữ lại?",
+    "o": [
+      "Mọi hệ số bất biến với mọi đầu vào",
+      "Một số hệ số phụ thuộc token hiện tại",
+      "Xóa trạng thái sau từng token",
+      "Chỉ dùng độ dài của toàn chuỗi"
+    ],
+    "a": 1,
+    "ex": "Tính phụ thuộc đầu vào giúp thay đổi cách cập nhật theo tín hiệu từng bước."
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "q": "Conv 3 × 3, stride 2, padding 1 mỗi phía, dilation 1 nhận ảnh 64 × 64 × 3 và có 8 kênh ra. Shape theo H × W × C?",
+    "o": [
+      "33 × 33 × 8",
+      "31 × 31 × 8",
+      "32 × 32 × 3",
+      "32 × 32 × 8"
+    ],
+    "a": 3,
+    "ex": "floor((64+2−3)/2)+1 = 32. Số bộ lọc cho số kênh ra."
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "q": "Ảnh 256 × 256 đổi patch từ 32 xuống 16. Bỏ token đặc biệt. Số cặp attention đầy đủ mỗi head tăng thế nào?",
+    "o": [
+      "2 lần",
+      "4 lần",
+      "16 lần",
+      "8 lần"
+    ],
+    "a": 2,
+    "ex": "Số token từ 64 lên 256. Số cặp là bình phương số token."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "days": [
+      17,
+      18
+    ],
+    "q": "Hai backbone phân loại toàn ảnh ngang điểm nhau. Muốn tìm vị trí chính xác một vật nhỏ, quyết định nào cần kiểm trước khi tái dùng?",
+    "o": [
+      "Chỉ dùng vector sau pooling rồi tăng ngưỡng lớp",
+      "Giữ bản đồ không gian trước pooling toàn cục",
+      "Thay tên nhãn lớp bằng tọa độ tâm ảnh",
+      "Lấy điểm lớp cao nhất làm chiều rộng vật"
+    ],
+    "a": 1,
+    "ex": "Gộp toàn cục làm mất nhiều thông tin vị trí. Cần kiểm độ phân giải đặc trưng phục vụ đầu định vị."
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "days": [
+      17,
+      20
+    ],
+    "q": "A chạy inference 8 ms, tiền xử lý 18 ms. B lần lượt 15 ms và 6 ms. Cùng batch 1, tuần tự. Nếu chỉ xét thời gian đầu cuối, chọn gì?",
+    "o": [
+      "A nhanh hơn 7 ms",
+      "B nhanh hơn 12 ms",
+      "A nhanh hơn 5 ms",
+      "B nhanh hơn 5 ms"
+    ],
+    "a": 3,
+    "ex": "A cần 26 ms, B cần 21 ms. Đo mỗi kernel sẽ đảo kết luận."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Tính số tham số conv chuẩn 5 × 5, 3 kênh vào, 10 kênh ra, có một bias mỗi kênh ra.",
+    "hint": "Đếm trọng số của một bộ lọc trước.",
+    "ex": "Mỗi bộ lọc có 5 × 5 × 3 = 75 trọng số và 1 bias. Mười bộ có 760 tham số. Không nhân theo số vị trí vì kernel được dùng chung.",
+    "criteria": [
+      "Đúng số chiều và bias",
+      "Đúng 760 và lý do chia sẻ"
+    ]
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "q": "Một mô hình dự báo từ video có điểm gần như không đổi sau khi xáo khung. Nêu hai cách giải thích và một đối chứng.",
+    "hint": "Khung cuối có thể chứa gần đủ thông tin.",
+    "ex": "Có thể mô hình chưa dùng thứ tự hoặc bộ kiểm có thể giải bằng dấu hiệu tĩnh. So với baseline chỉ thấy khung cuối và tập cặp có cùng khung cuối nhưng chuyển động trái ngược. Giữ nguyên tập khung khi đảo thứ tự để cô lập yếu tố thời gian.",
+    "criteria": [
+      "Hai giả thuyết khác nhau",
+      "Phép thử phân biệt vai trò thứ tự"
+    ]
+  },
+  {
+    "day": 18,
+    "d": 1,
+    "q": "Cần tách mặt nạ của hai người đang đứng sát nhau. Đầu ra trực tiếp phù hợp nhất?",
+    "o": [
+      "Nhãn phân loại toàn ảnh",
+      "Instance segmentation",
+      "Semantic segmentation chỉ có lớp",
+      "Một hộp chung cho hai người"
+    ],
+    "a": 1,
+    "ex": "Mask riêng từng cá thể giữ được ranh giới cùng lớp."
+  },
+  {
+    "day": 18,
+    "d": 1,
+    "q": "IoU dùng mẫu số nào?",
+    "o": [
+      "Tổng diện tích không trừ giao",
+      "Diện tích hộp thật",
+      "Diện tích phần giao",
+      "Diện tích hợp hai vùng"
+    ],
+    "a": 3,
+    "ex": "Phần giao chỉ xuất hiện một lần trong diện tích hợp."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Hai hộp cùng lớp phủ cùng một vật. Trong NMS tham lam, hộp nào thường được xét giữ trước?",
+    "o": [
+      "Hộp có góc trái nhỏ nhất",
+      "Hộp có diện tích lớn nhất",
+      "Hộp có score cao nhất",
+      "Hộp nằm giữa ảnh nhất"
+    ],
+    "a": 2,
+    "ex": "Sau khi chọn hộp điểm cao, các hộp chồng quá mức có thể bị loại."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Tăng ngưỡng IoU để NMS chỉ loại khi IoU lớn hơn ngưỡng. Với cùng hai ứng viên, điều nào có thể xảy ra?",
+    "o": [
+      "Hạ score gốc của mọi hộp",
+      "Giữ lại nhiều hộp trùng hơn",
+      "Luôn giảm số hộp được giữ",
+      "Đổi nhãn lớp của hộp còn lại"
+    ],
+    "a": 1,
+    "ex": "Ngưỡng lớn khiến điều kiện loại khó thỏa hơn."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Hộp dạng tâm và kích thước (50,40,20,10) tương ứng hai góc nào nếu cùng hệ pixel liên tục?",
+    "o": [
+      "(50,40,70,50)",
+      "(30,30,70,50)",
+      "(40,30,60,50)",
+      "(40,35,60,45)"
+    ],
+    "a": 3,
+    "ex": "Lấy tâm cộng hoặc trừ một nửa chiều rộng và chiều cao."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Ghép một-một lúc huấn luyện DETR chủ yếu phục vụ mục tiêu gì?",
+    "o": [
+      "Gán mỗi nhãn thật cho một dự đoán phù hợp",
+      "Duy trì danh tính vật qua toàn video",
+      "Đưa tất cả ứng viên về cùng một score",
+      "Loại hộp cùng lớp bằng NMS ngay khi học"
+    ],
+    "a": 0,
+    "ex": "Set prediction dùng ghép để quy trách nhiệm giữa dự đoán và vật thật."
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "q": "Hai hộp 10 × 10 lệch nhau 2 theo ngang và 5 theo dọc. IoU là bao nhiêu?",
+    "o": [
+      "0,40",
+      "0,25",
+      "0,20",
+      "0,50"
+    ],
+    "a": 1,
+    "ex": "Giao 8 × 5 = 40, hợp 160. 40/100 là tỷ lệ giao trên một hộp."
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "q": "Có ba nhãn thật. Bốn dự đoán giảm dần score lần lượt trúng A, trùng A, trúng B, sai lớp. Ghép mỗi nhãn một lần. Precision và recall tại điểm này?",
+    "o": [
+      "3/4 và 1",
+      "2/3 và 1/2",
+      "1/2 và 1",
+      "1/2 và 2/3"
+    ],
+    "a": 3,
+    "ex": "Hai TP trong bốn dự đoán, hai trong ba nhãn được tìm. Hộp trùng A là FP."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "days": [
+      18,
+      23
+    ],
+    "q": "Mỗi khung đều phát hiện đủ hai người, hộp đúng, nhưng sau khi họ đi ngang nhau hệ đổi ID. Chỉ số nào cho thấy lỗi rõ hơn AP theo ảnh?",
+    "o": [
+      "AP50 trên từng khung",
+      "Số lượng hộp ở khung cuối",
+      "IDF1 trên toàn chuỗi",
+      "Tỷ lệ ảnh có ít nhất một người"
+    ],
+    "a": 2,
+    "ex": "AP không buộc theo cùng danh tính xuyên thời gian."
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "days": [
+      18,
+      21
+    ],
+    "q": "Ảnh 640 × 480 được thu theo tỷ lệ 0,5 và đệm 40 px phía trên, không đệm trái. Tâm dự đoán (120,100) trên ảnh đã xử lý. Tâm gốc là gì?",
+    "o": [
+      "(240,120)",
+      "(240,160)",
+      "(240,200)",
+      "(60,30)"
+    ],
+    "a": 0,
+    "ex": "Trừ 40 ở y rồi chia cả hai chiều cho 0,5. Đảo sai thứ tự cho kết quả khác."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Phân biệt segmentation ngữ nghĩa và instance khi hai chiếc xe chạm nhau trong ảnh.",
+    "hint": "Xem nhãn có giữ danh tính từng chiếc không.",
+    "ex": "Ngữ nghĩa gán mọi pixel xe cùng lớp, nên vùng xe chạm nhau có thể liền. Instance giữ một mask cho từng chiếc, thuận tiện tính diện tích hoặc đếm từng xe.",
+    "criteria": [
+      "Giải thích nhãn theo pixel",
+      "Giải thích mặt nạ từng vật"
+    ]
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "q": "Hai detector có AP50 tương đương. Một bản cho hộp thường lệch 5 pixel trên vật nhỏ. Đề xuất hai phép đo bổ sung và giải thích.",
+    "hint": "Ngưỡng 0,5 không phân biệt mức khít sau khi vượt ngưỡng.",
+    "ex": "So AP ở ngưỡng IoU cao hơn và sai số tâm theo pixel riêng cho nhóm vật nhỏ. Giữ cùng ảnh và quy tắc ghép. Hai hộp đều qua 0,5 có thể vẫn rất khác về vị trí, nhất là khi ảnh được dùng để định vị.",
+    "criteria": [
+      "Hai phép đo bổ sung",
+      "Chỉ ra giới hạn AP50"
+    ]
+  },
+  {
+    "day": 19,
+    "d": 1,
+    "q": "Trong dữ liệu video, đơn vị nào giúp ước lượng độ đa dạng cảnh tốt hơn số khung liên tiếp?",
+    "o": [
+      "Số lần quay độc lập",
+      "Số bản sao của từng ảnh",
+      "Số pixel trong một khung",
+      "Số hộp của một vật qua thời gian"
+    ],
+    "a": 0,
+    "ex": "Khung gần nhau có thể lặp gần như cùng thông tin."
+  },
+  {
+    "day": 19,
+    "d": 1,
+    "q": "Tập nào dùng để chọn ngưỡng trong quá trình phát triển?",
+    "o": [
+      "Test cuối đã niêm phong",
+      "Validation",
+      "Tập dữ liệu tương lai",
+      "Toàn bộ train và test gộp"
+    ],
+    "a": 1,
+    "ex": "Validation hỗ trợ lựa chọn. Test giữ riêng cho đánh giá cuối."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Một ảnh có đủ hộp đúng tọa độ hợp lệ nhưng thiếu nhãn một người đứng xa. Phép kiểm nào trực tiếp phát hiện được?",
+    "o": [
+      "Kiểm mọi hộp có chiều rộng dương",
+      "Kiểm mã lớp có thuộc danh mục",
+      "Đếm số tệp ảnh và tệp nhãn bằng nhau",
+      "Đối chiếu độc lập ảnh với toàn bộ nhãn"
+    ],
+    "a": 3,
+    "ex": "Kiểm cấu trúc chỉ nhìn được đối tượng đã có nhãn."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Khi chỉ thay độ sáng vừa phải mà hình học và khả năng nhận biết giữ nguyên, nên biến đổi tọa độ hộp thế nào?",
+    "o": [
+      "Dịch theo mức sáng",
+      "Co theo tỷ lệ cường độ",
+      "Giữ nguyên",
+      "Đổi trục x và y"
+    ],
+    "a": 2,
+    "ex": "Phép quang học này không dời vị trí vật."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Vì sao chọn duy nhất dự đoán điểm thấp để xin nhãn có thể bỏ lọt lỗi?",
+    "o": [
+      "Vật bị bỏ sót hoàn toàn không có hộp để xếp hạng",
+      "Điểm thấp đồng nghĩa vật chắc chắn đã gán đúng",
+      "Ảnh không có dự đoán luôn là nền đã xác minh",
+      "Mọi dự đoán thấp đều giống ảnh đã có"
+    ],
+    "a": 0,
+    "ex": "Cần lấy mẫu theo cảnh và kiểm khung không có dự đoán."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Khi hai người luôn vẽ khác nhau ở phần vật bị che, ưu tiên sửa gì?",
+    "o": [
+      "Số epoch của mô hình đang dùng",
+      "Độ phân giải màn hình báo cáo",
+      "Ngưỡng NMS của mô hình cuối",
+      "Quy ước bao phần nhìn thấy hay toàn vật"
+    ],
+    "a": 3,
+    "ex": "Cần thống nhất định nghĩa trước khi coi khác biệt là lỗi thao tác."
+  },
+  {
+    "day": 19,
+    "d": 3,
+    "q": "Lật ngang hộp x từ 120 đến 350 trên ảnh rộng 800. Dùng tọa độ biên liên tục từ 0 đến W. Khoảng mới?",
+    "o": [
+      "450 đến 680",
+      "449 đến 679",
+      "680 đến 450",
+      "120 đến 350"
+    ],
+    "a": 0,
+    "ex": "Biên trái mới bằng 800−350, biên phải mới bằng 800−120."
+  },
+  {
+    "day": 19,
+    "d": 3,
+    "q": "100 vật thật, chỉ 80 được gán hộp. Detector tìm đúng cả 100 và không tạo hộp khác. Nếu vùng thiếu nhãn không được bỏ qua, precision đo với nhãn thiếu là bao nhiêu?",
+    "o": [
+      "100%",
+      "80%",
+      "20%",
+      "125%"
+    ],
+    "a": 1,
+    "ex": "20 dự đoán đúng thực tế bị tính FP vì không có đối tác nhãn."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "days": [
+      19,
+      20
+    ],
+    "q": "Một bộ 20 video chia ngẫu nhiên từng frame cho kết quả cao, nhưng khi tách theo phiên thì điểm giảm mạnh. Đối chứng nào trực tiếp kiểm giả thuyết rò rỉ?",
+    "o": [
+      "Đổi model và augmentation cùng lúc với đổi split",
+      "Tăng số epoch rồi chỉ báo điểm ở split ngẫu nhiên",
+      "So hai split cùng cấu hình và rà nguồn khung gần trùng",
+      "Đưa khung lân cận của test vào train để cân bằng"
+    ],
+    "a": 2,
+    "ex": "Cần cô lập cách chia và kiểm phần chia sẻ cảnh, không dùng test để huấn luyện."
+  },
+  {
+    "day": 19,
+    "d": 3,
+    "days": [
+      19,
+      18
+    ],
+    "q": "Ảnh cắt vùng x từ 200 đến 500. Hộp cũ từ 160 đến 260. Giữ phần giao, đặt gốc mới ở 200, các miền liên tục. Hộp còn lại ở đâu?",
+    "o": [
+      "0 đến 60",
+      "−40 đến 60",
+      "0 đến 100",
+      "200 đến 260"
+    ],
+    "a": 0,
+    "ex": "Giao là 200 đến 260 trong ảnh gốc. Đổi hệ bằng trừ 200 sau khi cắt."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Vì sao có thể đạt IoU trung bình cao trên các hộp đã ghép nhưng vẫn thiếu nhãn?",
+    "hint": "Kiểm mẫu số có bao gồm vật chưa có hộp không.",
+    "ex": "Nếu 8 trong 10 vật được vẽ hoàn hảo, IoU trên 8 cặp là 1 nhưng vẫn thiếu 2 vật. Cần rà toàn ảnh và đếm số vật bị bỏ ngoài tập ghép.",
+    "criteria": [
+      "Nêu được thiên lệch tập ghép",
+      "Có cách kiểm phần thiếu"
+    ]
+  },
+  {
+    "day": 19,
+    "d": 3,
+    "q": "Bạn có 30 suất gán nhãn cho cảnh mưa hiếm. Nêu một cách phân bổ chống chọn thiên lệch và cách kiểm tác dụng.",
+    "hint": "Kết hợp chọn có mục tiêu và mẫu đối chứng.",
+    "ex": "Ví dụ lấy 12 khung mưa từ nhiều phiên, 8 khung nghi bỏ sót kể cả khi không có hộp, 5 khung nền và 5 khung ngẫu nhiên, không lặp ảnh. Giữ tập đánh giá theo phiên riêng, so recall cảnh mưa và FP trên nền trước sau với cùng mô hình.",
+    "criteria": [
+      "Có kế hoạch đủ 30 suất đa dạng",
+      "Đánh giá riêng trên dữ liệu không tham gia chọn nhãn"
+    ]
+  },
+  {
+    "day": 20,
+    "d": 1,
+    "q": "Giai đoạn tăng dần learning rate đầu quá trình tên gì?",
+    "o": [
+      "Early stopping",
+      "Pruning",
+      "Quantization",
+      "Warmup"
+    ],
+    "a": 3,
+    "ex": "Warmup tránh áp ngay bước lớn khi huấn luyện vừa bắt đầu."
+  },
+  {
+    "day": 20,
+    "d": 1,
+    "q": "Khi đóng băng backbone và chỉ huấn luyện head, bộ phận nào được optimizer cập nhật?",
+    "o": [
+      "Tham số head được cho học",
+      "Mọi trọng số backbone",
+      "Các nhãn validation",
+      "Tất cả tensor đầu vào"
+    ],
+    "a": 0,
+    "ex": "Đóng băng tham số khác với xóa tầng khỏi forward."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Train loss giảm đều, val loss giảm rồi tăng liên tục. Hướng kiểm đầu tiên?",
+    "o": [
+      "Thiếu epoch vì train còn giảm",
+      "Quá khớp sau mốc val tốt nhất",
+      "Model không nhận được gradient",
+      "Mọi nhãn train chắc chắn bị đảo"
+    ],
+    "a": 1,
+    "ex": "Đường học tách nhau gợi ý giảm khả năng khái quát, cần kiểm trên split đáng tin."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Loss dao động mạnh và thành NaN ngay sau khi tăng learning rate. Thay đổi nào cô lập nguyên nhân nhất?",
+    "o": [
+      "Đổi cả batch, model và tập validation",
+      "Nhân thêm LR rồi tăng kích thước ảnh",
+      "Khôi phục LR cũ, giữ các yếu tố khác",
+      "Chỉ thay cách hiển thị loss trên đồ thị"
+    ],
+    "a": 2,
+    "ex": "Thử lại với LR cũ giúp kiểm giả thuyết bước quá lớn."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Khi ngưỡng nhãn giả rất cao, loại ví dụ nào dễ biến mất khỏi tập được chọn?",
+    "o": [
+      "Ca khó và vật ít rõ",
+      "Mẫu được giáo viên dự đoán chắc nhất",
+      "Các lớp có độ tin cậy cao",
+      "Các hộp đứng đầu theo score"
+    ],
+    "a": 0,
+    "ex": "Ngưỡng lọc có thể làm lệch phân bố về ví dụ dễ."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Sau xuất INT8, mAP gần như giữ nguyên nhưng precision tại ngưỡng cũ giảm. Nên làm gì?",
+    "o": [
+      "Chọn ngưỡng bằng kết quả test cuối",
+      "Giữ ngưỡng vì AP không đổi nên score giống nhau",
+      "Chọn lại ngưỡng trên validation của bản xuất",
+      "Sao chép phân phối điểm của bản FP32"
+    ],
+    "a": 2,
+    "ex": "Thứ hạng có thể ổn dù thang điểm dịch. Cần đo điểm vận hành thực."
+  },
+  {
+    "day": 20,
+    "d": 3,
+    "q": "3.200 mẫu train, batch 32, 8 epoch. Nếu tăng batch lên 64, giữ số epoch và mỗi batch một update thì giảm bao nhiêu update?",
+    "o": [
+      "800",
+      "400",
+      "50",
+      "200"
+    ],
+    "a": 1,
+    "ex": "Cũ 100 × 8, mới 50 × 8. Chênh 400."
+  },
+  {
+    "day": 20,
+    "d": 3,
+    "q": "Điểm A trên ba seed là 70, 72, 74. B trên cùng seed là 73, 70, 75. Mức tăng trung bình theo cặp là bao nhiêu điểm?",
+    "o": [
+      "1",
+      "3",
+      "−2/3",
+      "2/3"
+    ],
+    "a": 3,
+    "ex": "Chênh lệch +3, −2, +1, tổng 2 chia 3, không lấy riêng lượt tốt nhất."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "days": [
+      20,
+      19
+    ],
+    "q": "Phiên bản dùng ảnh tổng hợp cải thiện trên ảnh tổng hợp mới nhưng giảm ở camera đích. Muốn quyết định có giữ phần bổ sung nên so trên tập nào?",
+    "o": [
+      "Các ảnh đã dùng để tinh chỉnh bộ sinh",
+      "Các khung liền kề ảnh train đã tăng cường",
+      "Ảnh thật giữ riêng đại diện camera đích",
+      "Tập nhân bản nhiều ảnh tổng hợp dễ"
+    ],
+    "a": 2,
+    "ex": "Mục tiêu là chuyển sang dữ liệu thật, cần tập đo đúng miền và độc lập."
+  },
+  {
+    "day": 20,
+    "d": 3,
+    "days": [
+      20,
+      28
+    ],
+    "q": "Bản mới thắng 0,4 điểm AP sau khi thử 40 cấu hình trên cùng validation. Khi nào có cơ sở mạnh hơn để nói cải thiện dùng được?",
+    "o": [
+      "Chỉ công bố lượt cao nhất của 40 cấu hình đã thử",
+      "Chốt bản, so với baseline trên ca giữ riêng và nhiều seed",
+      "Tiếp tục chỉnh theo test sau từng lần triển khai",
+      "Gộp ảnh train vào validation để tăng kích thước mẫu"
+    ],
+    "a": 1,
+    "ex": "Tối đa của nhiều thử nghiệm dễ chứa may mắn. Cần xác nhận độc lập."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Nêu một lợi ích và một rủi ro của đóng băng backbone khi ít nhãn.",
+    "hint": "Độ gần giữa miền cũ và mới có ý nghĩa gì?",
+    "ex": "Ít trọng số được cập nhật giúp giảm chi phí và nguy cơ quá khớp. Nếu đặc trưng cũ không mô tả được miền mới, giữ nguyên toàn bộ có thể giới hạn kết quả. Thử mở dần tầng cuối trên validation.",
+    "criteria": [
+      "Lợi ích cụ thể",
+      "Rủi ro do khác miền"
+    ]
+  },
+  {
+    "day": 20,
+    "d": 3,
+    "q": "Có 12 giờ GPU. Một lượt đầy đủ mất 3 giờ. Đề xuất cách thử learning rate rồi kiểm lại ứng viên với nhiều seed trong ngân sách.",
+    "hint": "Dành trước thời gian cho đối chứng và chạy xác nhận.",
+    "ex": "Một phương án là thử 6 mức trong 30 phút mỗi mức, hết 3 giờ. Dùng 9 giờ còn lại chạy ứng viên đã chọn trên 3 seed, so với baseline đã có trên đúng seed đó. Nếu chưa có baseline thì dùng 12 giờ cho 2 cấu hình × 2 seed đầy đủ và bỏ vòng quét. Không chọn theo test.",
+    "criteria": [
+      "Tổng giờ hợp lệ và rõ giả định",
+      "Có xác minh, tránh chọn trên test"
+    ]
+  },
+  {
+    "day": 21,
+    "d": 1,
+    "q": "Camera lỗ kim đã hiệu chuẩn cho một pixel đơn lẻ thông tin gì nếu chưa biết độ sâu?",
+    "o": [
+      "Một tọa độ 3D duy nhất",
+      "Vận tốc tuyệt đối của vật",
+      "Một tia trong không gian",
+      "Chiều dài thật của vật"
+    ],
+    "a": 2,
+    "ex": "Nhiều điểm ở các độ sâu khác nhau có thể chiếu lên cùng pixel."
+  },
+  {
+    "day": 21,
+    "d": 1,
+    "q": "Vận tốc radar theo phương xuyên tâm là gì?",
+    "o": [
+      "Độ lớn toàn bộ vận tốc trong mặt phẳng",
+      "Thành phần vận tốc tương đối dọc đường ngắm",
+      "Vận tốc góc quanh trục camera",
+      "Vận tốc ngang riêng của cảm biến"
+    ],
+    "a": 1,
+    "ex": "Vật chuyển động ngang đường ngắm có thể có vận tốc xuyên tâm bằng 0 ở một thời điểm."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Muốn đổi từ hệ LiDAR sang hệ camera cần thông số nào trước khi chiếu pixel?",
+    "o": [
+      "Chỉ tiêu cự camera theo pixel",
+      "Chỉ số lượng điểm LiDAR",
+      "Chỉ độ phân giải ảnh",
+      "Phép quay và tịnh tiến giữa hai hệ"
+    ],
+    "a": 3,
+    "ex": "Ngoại tại đổi hệ 3D, nội tại mới chiếu điểm hệ camera ra ảnh."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Dùng vector cột và T_A←B đổi B sang A. Chuỗi đúng từ L sang C qua B là gì?",
+    "o": [
+      "T_B←L T_C←B",
+      "T_L←B T_B←C",
+      "T_C←B T_B←L",
+      "T_C←B + T_B←L"
+    ],
+    "a": 2,
+    "ex": "Ma trận bên phải tác động trước, các hệ trung gian phải khớp."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Vì sao dấu thời gian nhận ở ứng dụng có thể không phù hợp để ghép cảm biến?",
+    "o": [
+      "Thời điểm nhận luôn sớm hơn thời điểm đo",
+      "Độ trễ truyền và chờ có thể khác nhau",
+      "Camera và IMU luôn cùng tần số",
+      "Mọi cảm biến luôn dùng chung clock"
+    ],
+    "a": 1,
+    "ex": "Dùng thời điểm đo đã quy về đồng hồ chung."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Ma trận đồng nhất chứa tịnh tiến t. Để một vector hướng chỉ bị quay, phần tử cuối nên bằng gì?",
+    "o": [
+      "1",
+      "−1",
+      "Độ dài vector",
+      "0"
+    ],
+    "a": 3,
+    "ex": "Thành phần tịnh tiến được nhân với phần tử đồng nhất. Điểm có giá trị 1, hướng có giá trị 0."
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "q": "Điểm hệ camera X=0,5 m, Z=4 m. fₓ=800 px, cₓ=320 px. Tọa độ u là gì?",
+    "o": [
+      "420 px",
+      "100 px",
+      "720 px",
+      "370 px"
+    ],
+    "a": 0,
+    "ex": "u = 800 × 0,5/4 + 320. Quên tâm ảnh cho 100."
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "q": "Hai phép đo cùng vật lệch 80 ms. Chuyển động tương đối thẳng đều 2,5 m/s. Chênh vị trí do thời gian là bao nhiêu?",
+    "o": [
+      "0,032 m",
+      "0,20 m",
+      "2 m",
+      "20 m"
+    ],
+    "a": 1,
+    "ex": "80 ms là 0,08 s. Nhân vận tốc được 0,2 m."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "days": [
+      21,
+      22
+    ],
+    "q": "Dùng h ≈ fH/Z với H thật đã biết. Vật bị che nên hộp chỉ còn nửa chiều cao lý tưởng, nhưng vẫn thay H đầy đủ. Ước lượng Z ra sao?",
+    "o": [
+      "Bằng nửa khoảng cách thật",
+      "Không đổi vì H giữ nguyên",
+      "Giảm đúng một đơn vị mét",
+      "Gấp đôi khoảng cách thật"
+    ],
+    "a": 3,
+    "ex": "Z tỷ lệ nghịch chiều cao ảnh. Sai giả định nhìn đủ vật tạo sai lệch hệ thống."
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "days": [
+      21,
+      24
+    ],
+    "q": "Chiếu điểm lên ảnh khớp lúc đứng yên, lệch tăng gần tuyến tính với tốc độ và đảo chiều khi đổi hướng. Kiểm gì trước?",
+    "o": [
+      "Tăng độ bão hòa màu của ảnh",
+      "Thay cận trên score của detector",
+      "Mốc đo và nội suy pose về cùng thời điểm",
+      "Gán một độ dịch pixel cố định cho mọi khung"
+    ],
+    "a": 2,
+    "ex": "Sai số phụ thuộc vận tốc phù hợp với vΔt. Một độ dịch cố định khó giải thích đổi dấu."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Vì sao IMU tần số cao vẫn có thể cần tham chiếu vị trí bên ngoài?",
+    "hint": "Xét điều xảy ra khi tích phân sai lệch nhỏ.",
+    "ex": "Sai lệch đo tích lũy qua tích phân làm ước lượng trôi, dù cập nhật dày. Tham chiếu ngoài phù hợp như GNSS khi thu tốt có thể hiệu chỉnh vị trí ở nhịp chậm hơn.",
+    "criteria": [
+      "Giải thích tích lũy",
+      "Vai trò tham chiếu ngoài"
+    ]
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "q": "Trong mặt phẳng, p_A = R p_B + t, R quay 90° ngược chiều kim đồng hồ, t=(3,1), p_A=(2,3). Tìm p_B và tự kiểm.",
+    "hint": "Trừ t trước khi quay ngược.",
+    "ex": "p_A − t = (−1,2). Quay thuận chiều kim đồng hồ 90° được (2,1). Kiểm xuôi, (2,1) quay thành (−1,2), cộng (3,1) thành (2,3).",
+    "criteria": [
+      "Đảo phép theo đúng thứ tự",
+      "Kết quả đúng và kiểm lại"
+    ]
+  },
+  {
+    "day": 22,
+    "d": 1,
+    "q": "Trong stereo đã chỉnh hàng, disparity thường đo chênh lệch nào?",
+    "o": [
+      "Độ sáng trung bình của hai ảnh",
+      "Góc nghiêng của hai camera",
+      "Khoảng cách vật đến tâm ảnh",
+      "Vị trí ngang của hai điểm tương ứng"
+    ],
+    "a": 3,
+    "ex": "Độ chênh tọa độ ngang dùng để suy độ sâu khi biết tiêu cự và baseline."
+  },
+  {
+    "day": 22,
+    "d": 1,
+    "q": "BEV biểu diễn cảnh chủ yếu từ hướng nào?",
+    "o": [
+      "Từ trên nhìn xuống",
+      "Từ sau nhìn tới",
+      "Từ tâm camera ra trước",
+      "Dọc từng tia cảm biến"
+    ],
+    "a": 0,
+    "ex": "BEV tổ chức vị trí trên mặt phẳng nhìn từ trên."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Một tia đo dừng ở bề mặt đầu tiên. Phía sau bề mặt chưa có quan sát nào khác. Nên gắn trạng thái gì?",
+    "o": [
+      "Free",
+      "Unknown",
+      "Occupied toàn bộ",
+      "Chắc chắn bằng trạng thái ô trước đó"
+    ],
+    "a": 1,
+    "ex": "Chưa có bằng chứng về phần khuất."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Khi disparity rất nhỏ, cùng một sai số tuyệt đối 1 pixel thường gây hệ quả gì?",
+    "o": [
+      "Độ sâu thay đổi đúng 1 m",
+      "Sai số độ sâu luôn bằng 0",
+      "Tiêu cự tự động giảm một nửa",
+      "Sai số độ sâu tăng mạnh"
+    ],
+    "a": 3,
+    "ex": "Độ nhạy của fB/d theo d có độ lớn fB/d²."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Trong ICP, sau khi tìm các cặp điểm tương ứng, bước điển hình tiếp theo là gì?",
+    "o": [
+      "Đổi mọi điểm về cùng một vị trí",
+      "Gán nhãn ngữ nghĩa cho toàn bộ cảnh",
+      "Ước lượng phép biến đổi giảm sai số cặp",
+      "Tăng baseline giữa hai camera"
+    ],
+    "a": 2,
+    "ex": "Lặp tìm cặp và cập nhật biến đổi có thể hội tụ cục bộ."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Khi nào chỉ lưu một nhãn cho mỗi ô BEV dễ làm mất thông tin quan trọng?",
+    "o": [
+      "Có hai bề mặt khác độ cao cùng tọa độ ngang",
+      "Mọi vật cùng nằm trên sàn phẳng",
+      "Chỉ cần đo chiều dài trên bản đồ trống",
+      "Không có vùng nào bị che trong ảnh"
+    ],
+    "a": 0,
+    "ex": "Chiếu sập chiều cao làm trùng các vật xếp tầng."
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "q": "Stereo có f=600 px, B=0,2 m, disparity=15 px. Z bằng bao nhiêu?",
+    "o": [
+      "2 m",
+      "45 m",
+      "20 m",
+      "8 m"
+    ],
+    "a": 3,
+    "ex": "600 × 0,2 / 15 = 8 m."
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "q": "Độ sâu theo trục Z là 4 m. X=3 m, Y=0. Khoảng cách thẳng từ tâm camera tới điểm là bao nhiêu?",
+    "o": [
+      "5 m",
+      "4 m",
+      "7 m",
+      "1 m"
+    ],
+    "a": 0,
+    "ex": "Căn của 3² + 4² là 5. Z chỉ là thành phần theo trục quang."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "days": [
+      22,
+      21
+    ],
+    "q": "Pixel (420,290), tâm ảnh (320,240), fₓ=500, fᵧ=250, Z=5 m. Điểm trong hệ camera là gì?",
+    "o": [
+      "(1; 0,5; 5) m",
+      "(1; 1; 5) m",
+      "(4; 2; 5) m",
+      "(0,2; 0,2; 5) m"
+    ],
+    "a": 1,
+    "ex": "Trừ tâm từng trục rồi nhân Z và chia tiêu cự tương ứng. Hai tiêu cự khác nhau."
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "days": [
+      22,
+      27
+    ],
+    "q": "Trong mô phỏng, giảm cạnh ô lưới voxel đặc từ 20 cm còn 10 cm trên cùng thể tích. Mỗi ô giữ cùng số byte. Ước lượng bộ nhớ mới?",
+    "o": [
+      "Gấp 4 lần",
+      "Gấp 2 lần",
+      "Gấp 8 lần",
+      "Không đổi"
+    ],
+    "a": 2,
+    "ex": "Cả ba trục đều tăng gấp đôi số ô. Kết quả gấp bốn chỉ đúng cho lưới 2D."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Nêu hai nguyên nhân khiến hai đám mây điểm cùng cảnh bị chồng lệch.",
+    "hint": "Một nguyên nhân liên quan không gian, một liên quan thời gian.",
+    "ex": "Phép quay hoặc tịnh tiến ngoại tại bị sai làm lệch hệ. Nếu thiết bị di chuyển và hai lần đo khác mốc, cần bù pose trước khi ghép. So lúc đứng yên với khi di chuyển để tách hai giả thuyết.",
+    "criteria": [
+      "Nêu sai hệ",
+      "Nêu lệch thời gian và phép đối chiếu"
+    ]
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "q": "Stereo có fB = 100 pixel·m. So tác động khi đo disparity tăng sai 1 px trong hai trường hợp d thật là 20 và 5 px.",
+    "hint": "Tính độ sâu trước và sau từng lần thay đổi.",
+    "ex": "Tại 20 px, Z từ 5 xuống 100/21 ≈ 4,762 m, sai khoảng 0,238 m. Tại 5 px, Z từ 20 xuống 100/6 ≈ 16,667 m, sai khoảng 3,333 m. Cùng lệch pixel ảnh hưởng mạnh hơn ở xa.",
+    "criteria": [
+      "Tính đúng hai độ lệch",
+      "Liên hệ nghịch đảo disparity"
+    ]
+  },
+  {
+    "day": 23,
+    "d": 1,
+    "q": "Tracker cần bổ sung khả năng nào so với detector từng khung?",
+    "o": [
+      "Liên kết danh tính theo thời gian",
+      "Chỉ dự đoán nhãn lớp từng hộp",
+      "Tăng độ phân giải ảnh đầu vào",
+      "Tính tiêu cự từ tên camera"
+    ],
+    "a": 0,
+    "ex": "Danh tính xuyên khung cho biết quan sát nào thuộc cùng một vật."
+  },
+  {
+    "day": 23,
+    "d": 1,
+    "q": "Trong mô hình Kalman, R thường mô tả gì?",
+    "o": [
+      "Hiệp phương sai nhiễu quá trình",
+      "Ma trận chuyển trạng thái",
+      "Ma trận quay camera",
+      "Hiệp phương sai nhiễu đo"
+    ],
+    "a": 3,
+    "ex": "R thể hiện bất định quan sát, Q gắn với quá trình."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Với P⁻ dương cố định và đo trực tiếp vô hướng, R tăng thì K thay đổi thế nào?",
+    "o": [
+      "Giảm",
+      "Tăng",
+      "Không đổi",
+      "Đổi dấu"
+    ],
+    "a": 0,
+    "ex": "K = P⁻/(P⁻ + R). Phép đo kém tin cậy được đặt trọng số thấp hơn."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Gating trước bước gán dùng để làm gì?",
+    "o": [
+      "Tạo thêm hộp thật cho mọi khung",
+      "Loại cặp ghép quá bất hợp lý",
+      "Tăng điểm lớp của mọi quan sát",
+      "Đảm bảo không bao giờ mất ID"
+    ],
+    "a": 1,
+    "ex": "Cổng hợp lệ hạn chế tập cặp xét trước tối ưu tổng chi phí."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "NIS tăng bất thường liên tục. Kết luận nào có căn cứ nhất?",
+    "o": [
+      "Chắc chắn chỉ do R lớn hơn thực tế",
+      "Có thể khẳng định detector luôn đúng",
+      "Cần kiểm độ lệch, mô hình nhiễu và ghép cặp",
+      "Cần giảm mọi phương sai về 0"
+    ],
+    "a": 2,
+    "ex": "NIS cao có nhiều nguyên nhân. Không thể suy duy nhất một tham số gây ra."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Tăng FPS từ 10 lên 20, vẫn giữ thời gian chờ mất track 10 khung. Khoảng thời gian danh nghĩa thay đổi thế nào?",
+    "o": [
+      "Từ 1 s còn 0,5 s",
+      "Từ 0,5 s lên 1 s",
+      "Từ 1 s lên 2 s",
+      "Vẫn là 1 s"
+    ],
+    "a": 0,
+    "ex": "Thời gian bằng số khung chia FPS, bỏ qua quy ước xóa tại khung giới hạn."
+  },
+  {
+    "day": 23,
+    "d": 3,
+    "q": "Hai track và hai phép đo có chi phí theo hàng [1,2] và [2,100]. Phải ghép đủ một-một. Tổng chi phí tối ưu?",
+    "o": [
+      "101",
+      "3",
+      "4",
+      "2"
+    ],
+    "a": 2,
+    "ex": "Ghép chéo 2 + 2 = 4. Chọn ô 1 trước để lại ô 100."
+  },
+  {
+    "day": 23,
+    "d": 3,
+    "q": "Đo vô hướng có phần dư −6, phương sai phần dư S=9. NIS là bao nhiêu?",
+    "o": [
+      "−2",
+      "4",
+      "2",
+      "36"
+    ],
+    "a": 1,
+    "ex": "NIS = (−6)²/9. Giá trị 2 là độ lớn phần dư theo độ lệch chuẩn."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "days": [
+      23,
+      24
+    ],
+    "q": "Bộ lọc dự báo vị trí 10 m với phương sai 4. Cảm biến đo 16 m, phương sai 8, lỗi độc lập. Vị trí sau cập nhật?",
+    "o": [
+      "14 m",
+      "13 m",
+      "15 m",
+      "12 m"
+    ],
+    "a": 3,
+    "ex": "K=4/12. Dịch một phần ba của sai khác 6 m từ dự báo."
+  },
+  {
+    "day": 23,
+    "d": 3,
+    "days": [
+      23,
+      18
+    ],
+    "q": "Bản mới tăng DetA từ 0,64 lên 0,81 nhưng AssA giảm từ 0,81 xuống 0,64 tại cùng một ngưỡng. HOTA ở ngưỡng đó ra sao?",
+    "o": [
+      "Tăng lên 0,81",
+      "Giảm còn 0,64",
+      "Vẫn bằng 0,72",
+      "Vẫn bằng 0,725"
+    ],
+    "a": 2,
+    "ex": "Căn tích không đổi. Trung bình cộng 0,725 không phải HOTA tại ngưỡng."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Tại sao không nên xóa track ngay lần đầu không thấy vật?",
+    "hint": "Phân biệt mất quan sát và vật biến mất thật.",
+    "ex": "Vật có thể bị che trong một khoảng ngắn. Giữ trạng thái dự báo với bất định tăng cho phép nối lại. Nhưng giữ quá lâu làm tăng nguy cơ ghép nhầm nên cần giới hạn theo thời gian và cảnh.",
+    "criteria": [
+      "Có cơ chế nối lại",
+      "Nêu đánh đổi khi giữ lâu"
+    ]
+  },
+  {
+    "day": 23,
+    "d": 3,
+    "q": "Một vật xuất hiện đủ 12 khung, detector đúng hết. ID A dùng ở 9 khung và B ở 3 khung còn lại. Không có vật khác. Tính IDF1 theo ghép danh tính toàn chuỗi.",
+    "hint": "Một ID thật chỉ được ghép với một ID dự đoán.",
+    "ex": "Ghép ID thật với A cho 9 IDTP. Ba lần mang B tạo 3 IDFP và 3 IDFN. IDF1 = 18/(18+3+3) = 0,75. Chấm hộp riêng có thể hoàn hảo dù danh tính bị đứt.",
+    "criteria": [
+      "Đếm đúng ba thành phần",
+      "Đúng 0,75 và nhận xét"
+    ]
+  },
+  {
+    "day": 24,
+    "d": 1,
+    "q": "ADE trong dự báo quỹ đạo đo gì?",
+    "o": [
+      "Trung bình khoảng cách sai ở các bước",
+      "Khoảng cách sai riêng ở điểm cuối",
+      "Tổng góc quay của đường tham chiếu",
+      "Xác suất của kịch bản đứng đầu"
+    ],
+    "a": 0,
+    "ex": "Từng bước có sai số vị trí, ADE lấy trung bình trên chân trời đã định."
+  },
+  {
+    "day": 24,
+    "d": 1,
+    "q": "Ghép muộn thường kết hợp loại thông tin nào?",
+    "o": [
+      "Tín hiệu thô trước mọi xử lý",
+      "Các giá trị pixel của camera duy nhất",
+      "Kết quả từ từng nhánh cảm biến",
+      "Gradient của từng lớp trong optimizer"
+    ],
+    "a": 2,
+    "ex": "Các nhánh đã tạo dự đoán trước khi hợp nhất."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Vì sao trung bình tọa độ hai hướng rẽ rõ ràng có thể không phù hợp?",
+    "o": [
+      "Trung bình luôn trùng một trong hai phương án",
+      "Điểm giữa có thể nằm ngoài mọi lối đi hợp lệ",
+      "Hai hướng rẽ buộc phải có xác suất bằng nhau",
+      "Trung bình tự động bảo toàn độ cong mỗi nhánh"
+    ],
+    "a": 1,
+    "ex": "Phân bố nhiều đỉnh có thể có kỳ vọng tại vùng xác suất thấp."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Đặc điểm nào phân biệt UKF với EKF cơ bản?",
+    "o": [
+      "Chỉ dùng một ma trận Jacobian tại trung bình",
+      "Bắt buộc lấy trung bình số học mọi cảm biến",
+      "Luôn biểu diễn trạng thái bằng một hộp ảnh",
+      "Truyền điểm sigma qua biến đổi phi tuyến"
+    ],
+    "a": 3,
+    "ex": "EKF tuyến tính hóa bằng đạo hàm. UKF dùng các điểm có trọng số."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Khi vật chuyển động theo cung tròn tốc độ đều, giả định nào của CTRV phù hợp hơn CV?",
+    "o": [
+      "Giữ nguyên cả vector vận tốc trong hệ thế giới",
+      "Buộc vị trí mọi bước nằm trên một đường thẳng",
+      "Cho phép hướng vận tốc đổi với tốc độ quay cố định",
+      "Không dùng thông tin tốc độ hiện tại"
+    ],
+    "a": 2,
+    "ex": "CV cố định vector vận tốc, CTRV có thành phần quay."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Khi báo minFDE@6 thấp, điều gì chưa biết?",
+    "o": [
+      "Có ứng viên nào gần đích trong sáu mẫu hay không",
+      "Bản dự báo được chọn trước có đúng không",
+      "Số ứng viên tối đa dùng để tính chỉ số",
+      "Chỉ số có sử dụng sai số điểm cuối hay không"
+    ],
+    "a": 1,
+    "ex": "Chọn mẫu tốt nhất bằng đáp án sau đó khác với chọn khi chưa thấy tương lai."
+  },
+  {
+    "day": 24,
+    "d": 3,
+    "q": "Sai số ở bốn mốc là 1, 3, 2, 0 m. ADE và FDE lần lượt là gì?",
+    "o": [
+      "0 m và 1,5 m",
+      "2 m và 0 m",
+      "6 m và 0 m",
+      "1,5 m và 0 m"
+    ],
+    "a": 3,
+    "ex": "Tổng 6 chia 4 cho ADE, FDE lấy mốc cuối."
+  },
+  {
+    "day": 24,
+    "d": 3,
+    "q": "Năm FDE lần lượt 1, 2, 3, 2 và 4 m. Quy ước trượt khi FDE lớn hơn 2 m. Miss rate là gì?",
+    "o": [
+      "40%",
+      "80%",
+      "60%",
+      "20%"
+    ],
+    "a": 0,
+    "ex": "Chỉ 3 và 4 lớn hơn 2. Mốc bằng 2 không trượt."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "days": [
+      24,
+      23
+    ],
+    "q": "Hai ước lượng thật ra là hai bản sao của cùng phép đo phương sai 9. Ghép như độc lập tạo phương sai báo cáo nào và sai ở đâu?",
+    "o": [
+      "9 vì thuật toán tự nhận ra bản sao",
+      "4,5 dù thông tin thực không tăng",
+      "18 vì hai giá trị luôn cộng nhiễu",
+      "0 vì hai phép đo trùng khít"
+    ],
+    "a": 1,
+    "ex": "Hai độ chính xác 1/9 được cộng sai thành 2/9. Tương quan hoàn toàn làm giả định độc lập thất bại."
+  },
+  {
+    "day": 24,
+    "d": 3,
+    "days": [
+      24,
+      21
+    ],
+    "q": "Hai cảm biến lệch 120 ms trên vật di chuyển tương đối 5 m/s dọc trục đang xét. Cả hai đều rất ít nhiễu. Việc nào nên làm trước khi tính trọng số?",
+    "o": [
+      "Dùng ngay trung bình đều vì phương sai nhỏ",
+      "Xem như hai quan sát mâu thuẫn cách 6 m",
+      "Tăng số kịch bản tương lai thay cho căn chỉnh",
+      "Căn thời gian để xử lý chênh khoảng 0,6 m"
+    ],
+    "a": 3,
+    "ex": "5 × 0,12 = 0,6 m. Nhiễu nhỏ không xử lý sai khác do thời điểm."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Nêu một lợi ích và một hạn chế của ghép muộn so với ghép sớm.",
+    "hint": "Nhánh nào còn giữ thông tin thô?",
+    "ex": "Có thể xem lỗi riêng của mỗi nhánh và thay từng detector. Đổi lại, nếu cả hai nhánh đều loại tín hiệu yếu trước khi xuất kết quả thì bước ghép muộn không còn đặc trưng đó để khai thác.",
+    "criteria": [
+      "Lợi ích về phân tách",
+      "Tổn thất thông tin"
+    ]
+  },
+  {
+    "day": 24,
+    "d": 3,
+    "q": "Hai phép đo vô hướng độc lập không chệch cho 12 và 18 m. Độ lệch chuẩn tương ứng 2 và 4 m. Tính giá trị ghép và phương sai.",
+    "hint": "Trước khi nghịch đảo, chuyển độ lệch chuẩn thành phương sai.",
+    "ex": "Phương sai 4 và 16. Trọng số chuẩn hóa 0,8 và 0,2. Kết quả 13,2 m, phương sai 1/(1/4+1/16)=3,2 m². Dùng trực tiếp 2 và 4 sẽ cho sai trọng số.",
+    "criteria": [
+      "Chuyển đúng phương sai và trọng số",
+      "Đúng giá trị ghép và đơn vị"
+    ]
+  },
+  {
+    "day": 25,
+    "d": 1,
+    "q": "Động học thuận của tay máy tính gì từ cấu hình khớp và hệ gốc đã biết?",
+    "o": [
+      "Mọi cấu hình cho cùng một đích",
+      "Pose đầu công tác",
+      "Xác suất nhận diện vật",
+      "Nhãn của từng điểm ảnh"
+    ],
+    "a": 1,
+    "ex": "FK đi từ biến khớp tới vị trí và hướng đầu công tác."
+  },
+  {
+    "day": 25,
+    "d": 1,
+    "q": "Yếu tố nào phân biệt trajectory với đường hình học đơn thuần?",
+    "o": [
+      "Tổng số điểm được vẽ",
+      "Màu của đường tham chiếu",
+      "Số chiều của bản đồ",
+      "Mốc thời gian đi kèm chuyển động"
+    ],
+    "a": 3,
+    "ex": "Một đường có nhiều cách phân bố thời gian."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Trong A*, g(n) biểu diễn gì?",
+    "o": [
+      "Chi phí đã đi từ đầu tới nút",
+      "Ước lượng chi phí còn lại tới đích",
+      "Tổng chi phí cả đường tối ưu đã biết",
+      "Khoảng cách ngang tới đường tham chiếu"
+    ],
+    "a": 0,
+    "ex": "g tích lũy chi phí đã đi, h dự đoán phần chưa đi."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Vì sao IK có thể có nhiều nghiệm cho cùng vị trí đích?",
+    "o": [
+      "FK luôn ngẫu nhiên dù biết đủ góc",
+      "Các cấu hình khớp khác nhau cùng tới một điểm",
+      "Mỗi khớp chỉ có đúng một vị trí khả dĩ",
+      "Đích nằm ngoài tổng chiều dài các thanh"
+    ],
+    "a": 1,
+    "ex": "Tay phẳng có thể có hai tư thế khuỷu khác nhau cho cùng vị trí."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Thành phần nào trong PID dùng sai số tích lũy theo thời gian?",
+    "o": [
+      "P",
+      "D",
+      "Giá trị đặt",
+      "I"
+    ],
+    "a": 3,
+    "ex": "Tích phân giúp xử lý sai lệch kéo dài, cần lưu ý bão hòa."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "MPC theo chân trời trượt thường làm gì sau khi tính ra cả chuỗi điều khiển?",
+    "o": [
+      "Thực thi toàn bộ chuỗi dù trạng thái đổi",
+      "Bỏ qua ràng buộc khi có phản hồi",
+      "Dùng phần đầu rồi tối ưu lại từ quan sát mới",
+      "Thay mọi dự báo bằng lệnh của bước trước"
+    ],
+    "a": 2,
+    "ex": "Cập nhật trạng thái và giải lại giúp thích ứng trong vòng kín."
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "q": "Ba nút A, B, C có (g,h) lần lượt (3,6), (5,2), (2,8). A* chuẩn ưu tiên nút nào?",
+    "o": [
+      "B vì f = 7",
+      "C vì g = 2",
+      "A vì f = 9",
+      "C vì h = 8"
+    ],
+    "a": 0,
+    "ex": "So tổng g+h là 9, 7, 10, không chọn theo g thấp nhất."
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "q": "Tay hai thanh phẳng dài 0,7 m và 0,3 m, quay tự do. Bỏ qua hướng đầu công tác. Điểm nào có thể đạt theo khoảng cách tới gốc?",
+    "o": [
+      "0,2 m",
+      "1,1 m",
+      "0,1 m",
+      "0,6 m"
+    ],
+    "a": 3,
+    "ex": "Bán kính đạt từ 0,4 đến 1,0 m. Quá gần cũng có thể vô nghiệm."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "days": [
+      25,
+      28
+    ],
+    "q": "Hai quỹ đạo có cùng đường chuẩn hóa. B thực hiện trong thời gian bằng một phần ba A. Ở cùng tiến độ, độ lớn jerk khác 0 của B gấp bao nhiêu?",
+    "o": [
+      "27 lần",
+      "9 lần",
+      "3 lần",
+      "81 lần"
+    ],
+    "a": 0,
+    "ex": "Jerk là đạo hàm thời gian bậc ba. Hệ số là 3³."
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "days": [
+      25,
+      24
+    ],
+    "q": "Một đường không giao vật thể ở ảnh đầu nhưng đến mốc dự kiến thì vùng đó bị chiếm. Thành phần nào cần bổ sung để đánh giá đúng trong mô phỏng?",
+    "o": [
+      "Chỉ tăng số điểm trên đường hình học ban đầu",
+      "Đối chiếu quỹ đạo theo thời gian với dự báo vật khác",
+      "Chỉ so chiều dài hai đường không có thời gian",
+      "Thay mọi kịch bản chuyển động bằng hộp đầu tiên"
+    ],
+    "a": 1,
+    "ex": "Cùng vị trí khác thời gian có ý nghĩa khác nhau. Phải căn mốc và xét bất định."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Vì sao đường ngắn nhất trên lưới có thể không phù hợp với mô hình xe không trượt ngang?",
+    "hint": "Hãy nghĩ đến góc gấp và hướng xe.",
+    "ex": "Lưới cơ bản có thể cho đổi hướng tức thời tại một ô. Xe có ràng buộc hướng và bán kính quay nên cần kiểm khả thi động học, chẳng hạn mở rộng nút theo hướng trong Hybrid A*.",
+    "criteria": [
+      "Chỉ ra giả định lưới",
+      "Liên hệ ràng buộc xe"
+    ]
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "q": "Trong mô hình xe đạp mô phỏng, L=2 m và tan δ=0,25. Tính bán kính. Nếu giữ đường đó nhưng rút thời lượng còn một nửa thì tốc độ và gia tốc theo tỷ lệ thời gian thay đổi thế nào?",
+    "hint": "Bán kính phụ thuộc hình học, đạo hàm phụ thuộc thời gian.",
+    "ex": "R=2/0,25=8 m. Giữ hình đường thì bán kính không đổi. Với cùng p(t/T), tốc độ gấp 2 và gia tốc gấp 4 tại cùng tiến độ. Cần kiểm lại điều kiện của mô phỏng.",
+    "criteria": [
+      "Đúng bán kính",
+      "Tách hình học với hai mức đạo hàm"
+    ]
+  },
+  {
+    "day": 26,
+    "d": 1,
+    "q": "Trong VLM, khối nào chuyển ảnh thành đặc trưng thị giác?",
+    "o": [
+      "Bộ so khớp nhãn test",
+      "Bộ lập lịch learning rate",
+      "Vision encoder",
+      "Bộ tính IoU"
+    ],
+    "a": 2,
+    "ex": "Encoder tạo biểu diễn ảnh trước khi kết nối với phần ngôn ngữ."
+  },
+  {
+    "day": 26,
+    "d": 1,
+    "q": "Yêu cầu nào đòi hỏi grounding rõ nhất?",
+    "o": [
+      "Khoanh đúng cốc bên phải quyển sách",
+      "Cho biết trong ảnh có cốc hay không",
+      "Tóm tắt văn bản hướng dẫn sử dụng",
+      "Phân loại cảnh trong nhà hay ngoài trời"
+    ],
+    "a": 0,
+    "ex": "Grounding phải nối mô tả cụ thể với vị trí."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Bộ nối giữa vision encoder và mô hình ngôn ngữ phục vụ việc gì?",
+    "o": [
+      "Tính trực tiếp số ca thành công toàn hệ",
+      "Tạo nhãn kiểm thử độc lập với dữ liệu",
+      "Đảm bảo mọi hộp đúng chuẩn pixel",
+      "Ánh xạ đặc trưng sang biểu diễn phù hợp"
+    ],
+    "a": 3,
+    "ex": "Các khối có thể dùng chiều và biểu diễn khác nhau."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Một VLM trả JSON đúng schema nhưng khoanh vật không có trong ảnh. Kiểm tra nào còn thiếu?",
+    "o": [
+      "Đối chiếu nội dung với bằng chứng ảnh",
+      "Kiểm sự hiện diện dấu ngoặc JSON",
+      "Đổi tên trường tọa độ trong schema",
+      "Đếm số ký tự phản hồi"
+    ],
+    "a": 0,
+    "ex": "Đúng cấu trúc chưa xác minh sự tồn tại và vị trí của vật."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Đánh đổi trực tiếp khi lượng tử hóa hành động liên tục thành ít mức hơn là gì?",
+    "o": [
+      "Tần số camera tự động tăng",
+      "Độ phân giải giá trị giảm",
+      "Số nhãn ảnh thực tế tăng",
+      "Sai số tích lũy luôn biến mất"
+    ],
+    "a": 1,
+    "ex": "Nhiều giá trị khác nhau có thể rơi vào cùng một mức."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Vì sao dự báo một action chunk rồi chỉ dùng vài bước đầu?",
+    "o": [
+      "Để mọi bước sau luôn được thực thi",
+      "Để loại nhu cầu khớp dấu thời gian",
+      "Để cập nhật lại theo quan sát mới",
+      "Để tăng số lần dùng ảnh cũ bằng mọi giá"
+    ],
+    "a": 2,
+    "ex": "Dự báo đoạn hỗ trợ tính liên tục, dùng một phần giữ cơ hội phản hồi."
+  },
+  {
+    "day": 26,
+    "d": 3,
+    "q": "Ảnh 640 × 480 chia patch 16 × 16 không đệm. Nếu cứ 2 × 2 patch gộp thành một token thị giác, có bao nhiêu token sau gộp?",
+    "o": [
+      "300",
+      "1.200",
+      "600",
+      "75"
+    ],
+    "a": 0,
+    "ex": "40 × 30 = 1.200 patch, mỗi bốn patch thành một token."
+  },
+  {
+    "day": 26,
+    "d": 3,
+    "q": "Quy ước hộp hai góc chuẩn hóa từ 0 đến 1.000 theo chiều rộng và cao. Trên ảnh 640 × 480, hộp (250,100,500,400) tương ứng pixel nào?",
+    "o": [
+      "(120,64,240,256)",
+      "(160,64,320,256)",
+      "(160,48,320,192)",
+      "(250,100,500,400)"
+    ],
+    "a": 2,
+    "ex": "Nhân x với 640/1.000 và y với 480/1.000. Không dùng cùng một chiều cho cả hai trục."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "days": [
+      26,
+      21
+    ],
+    "q": "Ảnh ghi ở 1,00 s. Đề xuất sinh xong ở 1,12 s và được đọc ở 1,19 s. Hạn theo tuổi ảnh là 150 ms. Kết luận nào đúng?",
+    "o": [
+      "Còn hạn 80 ms",
+      "Quá hạn 40 ms",
+      "Còn hạn 30 ms",
+      "Quá hạn 70 ms"
+    ],
+    "a": 1,
+    "ex": "Tuổi ảnh khi dùng là 190 ms. Đếm từ khi sinh xong chỉ cho 70 ms chờ."
+  },
+  {
+    "day": 26,
+    "d": 3,
+    "days": [
+      26,
+      28
+    ],
+    "q": "Policy bắt chước có MAE rất thấp trên quỹ đạo mẫu nhưng lệch dần khi tự chạy. Bằng chứng nào kiểm trực tiếp vấn đề lệch phân bố?",
+    "o": [
+      "Chỉ tính lại MAE trên đúng các khung mẫu",
+      "Tăng số lần phát lại cùng chuỗi không đổi",
+      "Đo riêng độ dài văn bản yêu cầu",
+      "Thử vòng kín có trạng thái lệch và đo khả năng phục hồi"
+    ],
+    "a": 3,
+    "ex": "Cần quan sát các trạng thái do hành động của chính policy tạo ra."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Phân biệt một câu trả lời VLM với đầu ra VLA qua ví dụ nhặt vật trong mô phỏng.",
+    "hint": "Mô tả đích và đề xuất hành động là hai loại đầu ra.",
+    "ex": "VLM có thể mô tả hoặc khoanh chiếc cốc theo chỉ dẫn. VLA nối quan sát và ngôn ngữ với đề xuất hành động hoặc một đoạn hành động. Đề xuất vẫn phải được đánh giá trong vòng phản hồi.",
+    "criteria": [
+      "Phân biệt kiểu đầu ra",
+      "Không đồng nhất đề xuất với hoàn thành"
+    ]
+  },
+  {
+    "day": 26,
+    "d": 3,
+    "q": "Hai người thị phạm vòng qua hai phía khác nhau của cùng chướng ngại. Vì sao lấy trung bình tọa độ theo từng bước có thể sai và nên đánh giá gì?",
+    "hint": "Nhìn vị trí trung bình giữa hai nhánh.",
+    "ex": "Đường trung bình có thể đi qua vùng cả hai người đều tránh. Có thể biểu diễn nhiều ứng viên, kiểm từng đường trong mô phỏng và chấm cả ứng viên được chọn cùng tỷ lệ đạt nhiệm vụ. Không chỉ báo ứng viên tốt nhất sau khi biết đích.",
+    "criteria": [
+      "Giải thích phân bố nhiều đỉnh",
+      "Có phép kiểm ứng viên được dùng"
+    ]
+  },
+  {
+    "day": 27,
+    "d": 1,
+    "q": "Sim2Real mô tả chiều chuyển nào?",
+    "o": [
+      "Từ cảnh thật sang mô hình mô phỏng",
+      "Từ tập train sang validation ngẫu nhiên",
+      "Từ môi trường mô phỏng sang thực tế",
+      "Từ ảnh màu sang ảnh xám"
+    ],
+    "a": 2,
+    "ex": "Đánh giá chuyển giao hỏi khả năng đã học trong mô phỏng còn hiệu quả bên ngoài đến đâu."
+  },
+  {
+    "day": 27,
+    "d": 1,
+    "q": "Thành phần nào cập nhật trạng thái ảo dựa trên tác động và tiếp xúc?",
+    "o": [
+      "Bộ mô phỏng vật lý",
+      "Bộ tô màu hiển thị",
+      "Trình xuất báo cáo",
+      "Bộ chia tập dữ liệu"
+    ],
+    "a": 0,
+    "ex": "Phần vật lý tiến trạng thái, cảm biến sinh quan sát từ trạng thái đó."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Mục tiêu chính của domain randomization là gì?",
+    "o": [
+      "Tạo một cảnh duy nhất đẹp nhất",
+      "Làm mọi môi trường có cùng lực ma sát",
+      "Giảm phụ thuộc vào một cấu hình giả lập",
+      "Thay toàn bộ đánh giá bằng dữ liệu train"
+    ],
+    "a": 2,
+    "ex": "Thay đổi có phạm vi giúp học trên nhiều điều kiện."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Một mô hình dùng biến vị trí hoàn hảo của simulator làm đầu vào khi chạy nhưng ngoài thực tế không có biến này. Vấn đề là gì?",
+    "o": [
+      "Số bước mô phỏng mỗi giây quá thấp",
+      "Thiếu quan sát tương ứng khi chuyển giao",
+      "Cảnh có quá nhiều vật thể được vẽ",
+      "Bản đồ có quá ít màu phân biệt"
+    ],
+    "a": 1,
+    "ex": "Thông tin đặc quyền có thể hỗ trợ chấm hoặc học nhưng không thể mặc định có lúc triển khai."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Muốn thử các tình huống giao thông theo tuyến với nhiều tác nhân, công cụ nào gắn trực tiếp với ví dụ này trong bài?",
+    "o": [
+      "Bộ tối ưu Adam",
+      "Bộ ghép Hungarian",
+      "Thuật toán ICP",
+      "CARLA"
+    ],
+    "a": 3,
+    "ex": "CARLA được dùng làm ví dụ trình mô phỏng giao thông."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Quét bề mặt một vật cho mô hình hình học chi tiết. Thuộc tính nào vẫn cần đo thêm để mô phỏng tiếp xúc?",
+    "o": [
+      "Số đỉnh của lưới đã dựng",
+      "Tọa độ các điểm trên lưới",
+      "Hệ số ma sát của cặp bề mặt",
+      "Kích thước hộp bao hình học"
+    ],
+    "a": 2,
+    "ex": "Hình dạng không xác định duy nhất tính chất vật lý."
+  },
+  {
+    "day": 27,
+    "d": 3,
+    "q": "32 môi trường ảo cùng tạo 500 bước mỗi giây mỗi môi trường. Nếu giữ tốc độ đó 25 giây thì thu được bao nhiêu bước tổng?",
+    "o": [
+      "16.000",
+      "400.000",
+      "12.500",
+      "40.000"
+    ],
+    "a": 1,
+    "ex": "32 × 500 × 25. Số bước chưa nói lên số tình huống độc lập."
+  },
+  {
+    "day": 27,
+    "d": 3,
+    "q": "Mô phỏng đạt 95/100 và tập thật đạt 72/80. Chênh lệch tỷ lệ đạt theo điểm phần trăm là bao nhiêu?",
+    "o": [
+      "23",
+      "10",
+      "7,5",
+      "5"
+    ],
+    "a": 3,
+    "ex": "Tỷ lệ thật 90%, mô phỏng 95%. Không trừ trực tiếp số ca thành công."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "days": [
+      27,
+      21
+    ],
+    "q": "Kết quả mô phỏng khớp ảnh thật lúc đứng yên nhưng lệch khi camera chuyển động. Trước khi đổi kết cấu bề mặt, nên bổ sung phép thử nào?",
+    "o": [
+      "Phát lại phân bố trễ và nhịp đo đã quan sát",
+      "Tăng số màu của nền trong mọi cảnh",
+      "Tăng gấp đôi số lần lặp cùng ảnh tĩnh",
+      "Chỉ thay kích thước tệp lưu ảnh"
+    ],
+    "a": 0,
+    "ex": "Cơ chế phụ thuộc chuyển động gợi ý kiểm mốc đo, độ trễ và đồng bộ."
+  },
+  {
+    "day": 27,
+    "d": 3,
+    "days": [
+      27,
+      28
+    ],
+    "q": "Hai simulator có điểm nhận diện ảnh giống nhau nhưng khi chạy vòng kín cho kết quả khác. Thử nghiệm nào giúp cô lập sự khác biệt động lực học?",
+    "o": [
+      "Chỉ đo độ giống hai ảnh trước hành động",
+      "Giữ trạng thái đầu và chuỗi lệnh, so quỹ đạo trạng thái",
+      "Tăng số episode rồi chỉ so reward trung bình",
+      "Cho mỗi bên dùng một policy khác nhau"
+    ],
+    "a": 1,
+    "ex": "Cùng kích thích và trạng thái đầu giúp kiểm phần chuyển trạng thái trước khi thêm phản hồi."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Nêu một ví dụ Real2Sim và một thông tin ảnh không cung cấp đủ.",
+    "hint": "Tách hình học khỏi động lực học.",
+    "ex": "Dựng hành lang ảo từ quét 3D tại hiện trường rồi kiểm vị trí tường. Cần dữ liệu khác để ước lượng ma sát, khối lượng hoặc phân bố trễ cảm biến.",
+    "criteria": [
+      "Đúng chiều thật sang ảo",
+      "Chỉ ra đại lượng cần đo riêng"
+    ]
+  },
+  {
+    "day": 27,
+    "d": 3,
+    "q": "Sau thay đổi ánh sáng và ma sát cùng lúc, tỷ lệ đạt giảm. Thiết kế thí nghiệm để tách nguyên nhân.",
+    "hint": "Lập bốn tổ hợp cũ và mới.",
+    "ex": "Chạy ánh sáng cũ/mới kết hợp ma sát cũ/mới trên cùng trạng thái đầu, seed và policy. So chênh do ánh sáng tại từng mức ma sát và ngược lại. Nếu hiệu ứng một yếu tố đổi theo yếu tố kia thì có tương tác. Đối chiếu miền tham số với đo đạc thật.",
+    "criteria": [
+      "Bốn tổ hợp có đối chứng",
+      "Nhận diện tương tác và kiểm thực tế"
+    ]
+  },
+  {
+    "day": 28,
+    "d": 1,
+    "q": "Đặc điểm quyết định của kiểm thử vòng kín là gì?",
+    "o": [
+      "Bắt buộc sử dụng robot vật lý",
+      "Chỉ dùng dữ liệu ghi sẵn",
+      "Hành động ảnh hưởng quan sát tiếp theo",
+      "Không có tham số ngẫu nhiên"
+    ],
+    "a": 2,
+    "ex": "Điểm phân biệt là đường phản hồi, tách biệt với thật hay ảo."
+  },
+  {
+    "day": 28,
+    "d": 1,
+    "q": "Chỉ số nào trực tiếp thuộc mức system trong một ca vận hành?",
+    "o": [
+      "IoU một hộp trên một ảnh",
+      "Thông lượng và lượng việc tồn",
+      "Lỗi tại một khớp ở một mốc",
+      "Nhãn lớp của một vật"
+    ],
+    "a": 1,
+    "ex": "Mức hệ thống quan tâm khả năng xử lý nhiều công việc và phục hồi."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Chạy mô hình mới trên video ngoài đời đã ghi. Khung kế tiếp luôn cố định dù đầu ra thay đổi. Đây là phép đo nào?",
+    "o": [
+      "Vòng kín trên dữ liệu thật",
+      "Vòng hở trong thế giới giả lập tương tác",
+      "Vòng kín chỉ vì có video nhiều khung",
+      "Vòng hở trên dữ liệu thật"
+    ],
+    "a": 3,
+    "ex": "Nhiều khung liên tiếp không tạo phản hồi nếu lệnh không thay đổi chuỗi."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "SLAM ước lượng đồng thời những gì?",
+    "o": [
+      "Bản đồ và vị trí của thiết bị trong môi trường",
+      "Điểm tin cậy và lớp của một hộp",
+      "Tốc độ GPU và số phiên suy luận",
+      "Hai tham số của bộ tối ưu"
+    ],
+    "a": 0,
+    "ex": "Simultaneous localization and mapping nối định vị với xây dựng bản đồ."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Action MAE có ưu điểm nào so với trung bình sai số có dấu?",
+    "o": [
+      "Tự đổi mọi đại lượng về cùng đơn vị",
+      "Sai số trái dấu không tự triệt tiêu",
+      "Chứng minh mọi nhiệm vụ đều đạt",
+      "Đo trực tiếp xác suất thành công dài hạn"
+    ],
+    "a": 1,
+    "ex": "Lấy trị tuyệt đối trước khi trung bình giữ được độ lớn sai số."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Hai báo cáo đều ghi success rate 90%. Điều nào phải kiểm trước khi xem chúng tương đương?",
+    "o": [
+      "Màu đường biểu diễn trên dashboard",
+      "Dung lượng file chứa bảng kết quả",
+      "Số chữ trong tên hệ thống",
+      "Định nghĩa đạt, số lần thử và quy tắc trợ giúp"
+    ],
+    "a": 3,
+    "ex": "Khác giao thức có thể làm hai tỷ lệ cùng số nhưng khác ý nghĩa."
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "q": "Tham chiếu vận tốc [1, 2, 1] m/s, dự đoán [1,5; 1; 1,5] m/s. Action MAE là bao nhiêu?",
+    "o": [
+      "0 m/s",
+      "1/3 m/s",
+      "2/3 m/s",
+      "2 m/s"
+    ],
+    "a": 2,
+    "ex": "Độ lệch tuyệt đối 0,5 + 1 + 0,5 = 2. Chia ba thay vì cộng có dấu."
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "q": "Có 120 lượt, 100 đến đích, 88 trong số đó đúng hạn, 8 trong số đúng hạn cần người trợ giúp. Tỷ lệ đến đúng hạn độc lập trên mọi lượt?",
+    "o": [
+      "66,7%",
+      "73,3%",
+      "80%",
+      "90,9%"
+    ],
+    "a": 0,
+    "ex": "80 lượt thỏa cả ba điều kiện, mẫu số 120."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "days": [
+      28,
+      18
+    ],
+    "q": "Bộ nhận diện đạt AP cao hơn nhưng số lượt phân loại nhầm tủ cuối hành trình tăng. Dữ liệu nào nên nối trước để tìm lỗi?",
+    "o": [
+      "Chỉ AP tổng của hai phiên bản trên ảnh khác nhau",
+      "Số lượng tham số và kích thước từng tệp model",
+      "Điểm trung bình mọi lớp không tách loại tủ",
+      "Từng quan sát, định danh tủ được chọn và kết quả thật"
+    ],
+    "a": 3,
+    "ex": "Phải phân biệt nhận biết, quyết định và tác vụ trên cùng lượt, đồng thời kiểm nhóm khó."
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "days": [
+      28,
+      25
+    ],
+    "q": "Hai chính sách cùng sai số vận tốc trên bản ghi. Trong mô phỏng một bản tự quay về quỹ đạo sau nhiễu, bản kia lệch dần. Kết luận phù hợp?",
+    "o": [
+      "Điểm vòng hở chưa đo được khả năng phục hồi",
+      "Hai policy phải tương đương vì có cùng MAE",
+      "Mô phỏng không dùng được vì không phải dữ liệu thật",
+      "Sai số trung bình bằng nhau chứng minh hành động giống nhau"
+    ],
+    "a": 0,
+    "ex": "Khi phản hồi khác, trạng thái tương lai mà mỗi policy gặp có thể khác."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Phân loại phép thử chạy policy trong môi trường ảo cập nhật trạng thái sau mỗi hành động. Giải thích theo hai trục.",
+    "hint": "Thế giới được tạo ở đâu và điều gì tạo bước kế?",
+    "ex": "Môi trường mô phỏng vì trạng thái do phần mềm tạo. Đây là vòng kín vì hành động làm đổi trạng thái và quan sát đưa lại cho policy. Hai trục có thể kết hợp độc lập.",
+    "criteria": [
+      "Nêu đúng môi trường",
+      "Giải thích đường phản hồi"
+    ]
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "q": "Một robot nhận biết đúng và dừng chờ đúng quy tắc nhưng nhiệm vụ trễ khiến tồn việc sang ca sau. Đề xuất thước đo cho bốn cấp để xác định nơi cần cải thiện.",
+    "hint": "Tách nhận thức, chính sách, việc đơn và toàn ca.",
+    "ex": "Perception đo khớp quan sát với nhãn. Policy kiểm phản hồi phù hợp theo điều kiện và thời gian. Task đo hoàn tất đúng hạn, ghi riêng nhu cầu trợ giúp. System đo thông lượng, số việc tồn và thời gian phục hồi. Hai mức đầu có thể đạt dù hai mức sau trượt.",
+    "criteria": [
+      "Đủ bốn cấp có thước đo",
+      "Không suy kết quả toàn hệ từ một bước"
+    ]
+  }
+]

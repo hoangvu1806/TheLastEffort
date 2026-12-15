@@ -1,0 +1,73 @@
+<p><strong>Ý chính.</strong> Huấn luyện có giám sát hữu ích khi hành vi mong muốn lặp lại và có đủ ví dụ tốt. Hiệu quả thực tế phụ thuộc cả chất lượng dữ liệu, định dạng chuỗi huấn luyện và sự tương thích với runtime sau xuất bản.</p><h3>21.1 · Chẩn đoán trước khi train</h3><p>Một model trích xuất thông tin sai có thể vì chưa nhận được văn bản đúng, quy tắc mơ hồ, đầu ra cần cấu trúc phức tạp hoặc chưa học cách chọn hành động phù hợp. Thử cung cấp ngữ cảnh chuẩn, thu gọn công cụ, làm rõ ví dụ và áp schema trước. Khi lỗi còn lại ổn định qua nhiều cách diễn đạt, mới có cơ sở để thử điều chỉnh trọng số. <sup>Bài 21 · tr. 27</sup> <sup>Bài 21 · tr. 30</sup></p><div><table>
+<thead>
+<tr>
+<th>Vấn đề quan sát</th>
+<th>Lựa chọn đầu tiên</th>
+<th>Dấu hiệu cần nghiên cứu sâu hơn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thông tin đổi theo thời gian</td>
+<td>Truy hồi hoặc truy vấn nguồn thật</td>
+<td>Kiểm ngày hiệu lực và quyền</td>
+</tr>
+<tr>
+<td>Cú pháp sai</td>
+<td>Schema, định dạng gọi, giới hạn đầu ra</td>
+<td>Nhiều lỗi ngữ nghĩa dù parse đúng</td>
+</tr>
+<tr>
+<td>Hành vi chuyên môn lặp lại</td>
+<td>Prompt mẫu rồi SFT</td>
+<td>Có nhiều ví dụ chuẩn, ổn định</td>
+</tr>
+<tr>
+<td>Nhiều phương án và có bộ chấm tin cậy</td>
+<td>Thử sinh và chọn, cân nhắc RL</td>
+<td>Có đủ ngân sách tạo quỹ đạo mới</td>
+</tr>
+<tr>
+<td>Chậm hoặc đắt</td>
+<td>Đo token, số bước, định tuyến</td>
+<td>Model nhỏ có thể học lại kỹ năng hẹp</td>
+</tr>
+</tbody>
+</table></div><p>Tiền huấn luyện học phân phối ngôn ngữ trên dữ liệu lớn. Hậu huấn luyện điều chỉnh hành vi theo ví dụ, ưu tiên hoặc phần thưởng. Model nhỏ có thể cạnh tranh ở tác vụ hẹp khi dạng đầu vào, hành động và tiêu chí rõ. Muốn chứng minh, dùng cùng task ID, cùng cơ hội tra cứu và cùng phép đo cho baseline prompt tốt nhất và bản tinh chỉnh.</p><h3>21.2 · SFT thực sự tối ưu đại lượng nào?</h3><p>Với đầu vào x và chuỗi đích y, SFT tăng xác suất của token đúng ở từng vị trí, có điều kiện trên x và phần đích đứng trước. Khi huấn luyện bằng teacher forcing, các token trước là token chuẩn. Khi triển khai, model phải đọc lại chính đầu ra đã sinh. Một lỗi nhỏ ở bước đầu có thể đưa nó tới trạng thái ít thấy trong tập huấn luyện. <sup>Bài 21 · tr. 9</sup> <sup>Bài 21 · tr. 33</sup></p><pre><code>L = − Σₜ mₜ log pθ(yₜ | x, y trước t) / Σₜ mₜ
+mₜ = 1 ở token mục tiêu, 0 ở token bỏ qua khi tính loss
+</code></pre><p>Ví dụ hai token cần dự đoán có xác suất 0,8 và 0,5. Mất mát trung bình theo log tự nhiên bằng −(ln 0,8 + ln 0,5)/2 ≈ 0,458. Nếu phần lớn token mục tiêu chỉ là định dạng lặp, model có thể giảm loss nhanh trong khi vẫn chọn sai tên công cụ. Theo dõi riêng parse rate, độ đúng tham số và tỷ lệ hoàn thành thật.</p><h3>21.3 · Vì sao LoRA tiết kiệm tài nguyên?</h3><p>Full fine-tuning cập nhật toàn bộ trọng số. Trong một cấu hình Adam dùng độ chính xác hỗn hợp, mỗi tham số có thể cần 2 byte trọng số, 2 byte gradient, 4 byte bản chính và 8 byte cho hai trạng thái tối ưu. Tổng 16 byte mỗi tham số trước activation và vùng nhớ tạm. Đây là phép dự toán theo cấu hình, có thể thay đổi khi lượng tử hóa hoặc phân tán trạng thái. <sup>Bài 21 · tr. 36</sup></p><p>LoRA giữ ma trận gốc W có kích thước d_out × d_in và học phần cập nhật hạng thấp. Với A có kích thước r × d_in, B có kích thước d_out × r, nhánh cập nhật dùng r(d_in + d_out) tham số. Một quy ước thường gặp là W′ = W + (α/r)BA. <sup>Bài 21 · tr. 39</sup></p><p>Ví dụ W vuông 4.096 × 4.096 có 16.777.216 phần tử. Với r = 16, hai ma trận mới có 131.072 phần tử, bằng 0,78125% số tham số của ma trận gốc. Mức giảm này áp cho phần được huấn luyện ở phép chiếu đang xét. Trọng số nền, activation và bộ nhớ phục vụ chuỗi dài vẫn cần chỗ.</p><p><strong>Rank</strong> điều khiển hạng tối đa của phần cập nhật. <strong>Alpha</strong> tham gia hệ số tỷ lệ. <strong>Target modules</strong> xác định nơi được phép thích nghi. <strong>Learning rate</strong> quy định độ lớn bước cập nhật. Thử từng thay đổi trên cùng dữ liệu và số token học. Đừng suy ra tăng rank luôn tốt hơn khi dữ liệu ít hoặc nhãn có nhiễu.</p><h3>21.4 · Chat template và loss mask</h3><p>Một danh sách message phải được biến thành chuỗi token theo quy ước cụ thể của model. Template quy định dấu mở vai, kết thúc lượt, cách biểu diễn tool call, kết quả tool và tiền tố bắt đầu câu trả lời. Chỉ cần khác vài token điều khiển giữa train và inference, model có thể học tiếp từ một tiền tố hiếm khi gặp khi chạy thật. <sup>Bài 21 · tr. 45</sup> <sup>Bài 21 · tr. 46</sup> <sup>Bài 21 · tr. 48</sup></p><div><table>
+<thead>
+<tr>
+<th>Phần hội thoại</th>
+<th>Vai trò trong input</th>
+<th>Cách xử lý phổ biến với assistant-only loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System và mô tả tool</td>
+<td>Quy tắc, khả năng</td>
+<td>Cho model đọc, bỏ khỏi loss</td>
+</tr>
+<tr>
+<td>User</td>
+<td>Nhiệm vụ</td>
+<td>Cho model đọc, bỏ khỏi loss</td>
+</tr>
+<tr>
+<td>Assistant gọi tool</td>
+<td>Hành động cần học</td>
+<td>Tính loss trên phần cần sinh</td>
+</tr>
+<tr>
+<td>Tool trả dữ liệu</td>
+<td>Quan sát từ môi trường</td>
+<td>Giữ trong context, bỏ khỏi loss</td>
+</tr>
+<tr>
+<td>Assistant trả lời</td>
+<td>Kết luận cần học</td>
+<td>Tính loss, kiểm token kết thúc</td>
+</tr>
+</tbody>
+</table></div><p>Loss mask khác attention mask. Token bị loại khỏi loss có thể vẫn là dữ kiện quan trọng để dự đoán token sau. Để kiểm, lấy một mẫu, giải mã các span được học, đối chiếu tiền tố của từng lượt với input thực khi chạy và bảo đảm còn token mục tiêu sau truncation. Nếu một template đổi cách render lượt trợ lý đã qua, dựng mẫu theo tiền tố thực của từng lần gọi.</p><h3>21.5 · Đọc đường học và kiểm bản xuất</h3><p>Loss train giảm trong khi dev xấu đi có thể là quá khớp. Loss đẹp nhưng khả năng gọi hàm sụt mạnh gợi ý kiểm mask, template và token dừng. Điểm cao trên mẫu gần trùng nhưng thấp trên tình huống mới gợi ý cần chia lại theo họ tác vụ. Chạy thử khả năng học trên một tập rất nhỏ để tìm lỗi pipeline trước thí nghiệm lớn.</p><p>Đánh giá theo chuỗi phiên bản. Đầu tiên là model nền, tiếp theo model gắn adapter, bản đã merge, bản chuyển định dạng và bản lượng tử hóa cuối cùng. Mỗi bước chạy một bộ ca cố định. Nếu điểm giảm ngay khi đổi runtime, so chuỗi token đầu vào và cấu hình giải mã trước khi kết luận huấn luyện kém. File xuất có thể kèm tokenizer và template riêng. <sup>Bài 21 · tr. 51</sup> <sup>Bài 21 · tr. 52</sup></p><h3>21.6 · Quyết định có đáng duy trì adapter</h3><p>Giả sử chi phí chuẩn bị dữ liệu và huấn luyện là 300 đơn vị, mỗi tác vụ đạt tiết kiệm 0,015 đơn vị so với cấu hình hiện tại. Điểm hòa vốn giản lược là 300/0,015 = 20.000 tác vụ đạt. Nếu phải huấn luyện lại thường xuyên hoặc vẫn phải chuyển phần lớn ca khó sang model lớn, tính thêm các chi phí đó trước khi chọn.</p><p><strong>Chốt bài.</strong> Cần bảo vệ ba kết luận riêng. Model đã học đúng hành vi trên dữ liệu mới. Bản thực sự triển khai giữ được hành vi ấy. Chi phí và độ ổn định của hệ thống đáp ứng mục đích sử dụng. <sup>Bài 21 · tr. 30</sup> <sup>Bài 21 · tr. 57</sup></p>

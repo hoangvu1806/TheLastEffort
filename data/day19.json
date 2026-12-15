@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Trajectory biểu diễn điều gì?",
+  "o": [
+   "Chỉ nhãn cuối của tác vụ",
+   "Một danh sách tên công cụ",
+   "Chuỗi tương tác theo thời gian",
+   "Một snapshot sau cùng"
+  ],
+  "a": 2,
+  "d": 1,
+  "ex": "Quỹ đạo lưu các bước quan sát, hành động và kết quả để tái hiện diễn biến."
+ },
+ {
+  "q": "Observation khác state thế nào?",
+  "o": [
+   "Là toàn bộ dữ liệu nội bộ",
+   "Là trạng thái đích bắt buộc",
+   "Là lệnh sắp được chọn",
+   "Là phần agent quan sát được"
+  ],
+  "a": 3,
+  "d": 1,
+  "ex": "Môi trường có thể giữ biến ẩn không nằm trong observation."
+ },
+ {
+  "q": "Vì sao không đưa đáp án verifier vào prompt của actor khi tạo mẫu?",
+  "o": [
+   "Gây rò rỉ tín hiệu đích",
+   "Làm tăng tính đa dạng",
+   "Làm giảm độ dài trajectory",
+   "Ngăn agent đọc công cụ"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Agent có thể chép đáp án mà không học cách thực hiện."
+ },
+ {
+  "q": "Muốn tái chạy một quỹ đạo cần giữ thêm gì ngoài hành động?",
+  "o": [
+   "Điểm trung bình toàn bộ tập",
+   "Trạng thái đầu và phiên bản môi trường",
+   "Tên người đọc báo cáo",
+   "Số mẫu đã bị loại"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Cùng hành động trên hai trạng thái đầu có thể dẫn tới kết quả khác nhau."
+ },
+ {
+  "q": "Các biến thể đổi tên từ cùng một ca nên chia tập thế nào?",
+  "o": [
+   "Rải ngẫu nhiên từng câu",
+   "Chỉ chia theo độ dài",
+   "Chia theo ca gốc",
+   "Chia theo thứ tự chữ cái"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Tách theo họ ca ngăn ghi nhớ cấu trúc gốc làm tăng điểm giả."
+ },
+ {
+  "q": "Tạo 500 mẫu, 80% chạy được, 60% số chạy được qua kiểm, 75% số qua kiểm còn lại sau khử trùng. Thu bao nhiêu?",
+  "o": [
+   "240",
+   "300",
+   "225",
+   "180"
+  ],
+  "a": 3,
+  "d": 3,
+  "ex": "Hiệu suất toàn phễu bằng tích các tỷ lệ có điều kiện, 500 × 0,8 × 0,6 × 0,75."
+ },
+ {
+  "q": "Agent vi phạm hạn mức tại bước 2 rồi bù lại ở bước 3. Verifier cuối vẫn cho qua. Thiếu gì?",
+  "o": [
+   "Kiểm bất biến sau từng lần ghi",
+   "Chấm độ dài lời giải cuối",
+   "Tăng số mẫu đạt trạng thái đích",
+   "Kiểm lại đúng snapshot cuối"
+  ],
+  "a": 0,
+  "d": 3,
+  "ex": "Bất biến phải đúng ở mọi trạng thái đã cam kết, kể cả khi kết thúc hợp lệ."
+ }
+]

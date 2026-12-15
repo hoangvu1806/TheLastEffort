@@ -1,0 +1,86 @@
+[
+ {
+  "q": "VAD nhận diện điều gì?",
+  "o": [
+   "Từ tiếp theo trong câu",
+   "Danh tính người nói",
+   "Ý định cuối cùng",
+   "Khoảng có tiếng nói"
+  ],
+  "a": 3,
+  "d": 1,
+  "ex": "Voice activity detection phân biệt hoạt động giọng nói với phần còn lại."
+ },
+ {
+  "q": "TTS thực hiện phép chuyển nào?",
+  "o": [
+   "Văn bản thành âm thanh lời nói",
+   "Âm thanh thành văn bản",
+   "Âm thanh thành nhãn cảm xúc",
+   "Văn bản thành vector tìm kiếm"
+  ],
+  "a": 0,
+  "d": 1,
+  "ex": "Tổng hợp tiếng nói nằm ở đầu ra của pipeline thoại."
+ },
+ {
+  "q": "Vì sao endpointing khó hơn chỉ phát hiện im lặng?",
+  "o": [
+   "Mọi khoảng lặng đều dài bằng nhau",
+   "Người nói có thể ngập ngừng",
+   "VAD đã xác định đầy đủ ý định",
+   "TTS luôn chặn âm thanh đầu vào"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Kết thúc lượt cần cân bằng cắt lời và chờ quá lâu."
+ },
+ {
+  "q": "Khác biệt điển hình của RNN-T so với CTC cơ bản là gì?",
+  "o": [
+   "Không cần đặc trưng âm thanh",
+   "Chỉ xử lý được cả tệp hoàn chỉnh",
+   "Dùng lịch sử nhãn đã phát",
+   "Không có cơ chế căn chỉnh"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Prediction network cung cấp lịch sử đầu ra khi phối hợp với encoder."
+ },
+ {
+  "q": "Khi người dùng ngắt lời, vì sao phải xóa cả hàng đợi audio cũ?",
+  "o": [
+   "Để giảm WER của câu đã nói",
+   "Để giữ nguyên lượt trả lời trước",
+   "Để tăng độ dài khoảng lặng",
+   "Để âm đã đệm không tiếp tục phát"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Dừng sinh mới chưa thu hồi được âm đã gửi vào bộ đệm."
+ },
+ {
+  "q": "Tham chiếu 40 từ, có 3 thay thế, 2 xóa và 1 chèn. WER bằng gì?",
+  "o": [
+   "15%",
+   "12,5%",
+   "7,5%",
+   "16,7%"
+  ],
+  "a": 0,
+  "d": 3,
+  "ex": "WER = (3 + 2 + 1) / 40. Mẫu số là số từ tham chiếu."
+ },
+ {
+  "q": "Xử lý 12 giây audio mất 3 giây nhưng người nghe chờ lâu sau khi nói. Kết luận nào đúng?",
+  "o": [
+   "RTF 4, chắc chắn xử lý quá chậm",
+   "RTF 0,25, cần đo thêm độ trễ kết lượt",
+   "RTF 0,25, phản hồi đầu luôn tức thì",
+   "RTF 3, cần đổi bộ mã hóa"
+  ],
+  "a": 1,
+  "d": 3,
+  "ex": "RTF là thời gian xử lý chia thời lượng âm. Endpointing và thời gian tới âm đầu vẫn ảnh hưởng trải nghiệm."
+ }
+]

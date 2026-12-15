@@ -1,0 +1,41 @@
+<p><strong>Ý chính.</strong> Sau khi phát hành, hệ thống cần trả lời ba câu hỏi khác nhau. Dịch vụ đang hoạt động ra sao? Chất lượng công việc có đạt không? Lợi ích đạt được có xứng với chi phí và rủi ro không? Cần thu dữ liệu ở cả ba tầng để ra quyết định.</p><h3>13.1 · Metrics, logs và traces bổ sung cho nhau</h3><p><strong>Metrics</strong> là các đại lượng tổng hợp theo thời gian. Counter đếm sự kiện tích lũy, gauge đo giá trị tại thời điểm quan sát, histogram gom quan sát theo các khoảng để nghiên cứu phân phối. Chọn nhãn có tập giá trị giới hạn như loại tác vụ, phiên bản và trạng thái. Đưa mọi mã người dùng vào nhãn có thể tạo quá nhiều chuỗi thời gian.</p><p><strong>Logs</strong> mô tả những sự kiện riêng lẻ. Một log có cấu trúc cần thời gian, thành phần, loại sự kiện, mã tương quan, phiên bản và dữ liệu chẩn đoán cần thiết. Tránh mặc định ghi toàn bộ đầu vào và đầu ra. <strong>Trace</strong> nối các bước thuộc cùng yêu cầu. Mỗi span có thời điểm bắt đầu, kết thúc, trạng thái và quan hệ với bước khác. <sup>PDF 65 · tr. 17</sup> <sup>PDF 65 · tr. 32</sup> <sup>PDF 65 · tr. 47</sup></p><p>Ví dụ, một truy vấn cần 100 ms chuẩn bị, hai phép tìm kiếm song song mất 400 và 700 ms, sau đó 200 ms xếp lại và 1.500 ms sinh câu trả lời. Thời gian lý tưởng là 100 + max(400, 700) + 200 + 1.500 = 2.500 ms. Nếu cộng thời lượng từng span, kết quả là 2.900 ms. Tối ưu nhánh 400 ms xuống 200 ms có thể không giảm tổng thời gian vì nhánh 700 ms vẫn quyết định lúc ghép. Đó là ý nghĩa của đường găng.</p><h3>13.2 · Đọc một dashboard AI</h3><div><table>
+<thead>
+<tr>
+<th>Góc nhìn</th>
+<th>Đại lượng nên xem</th>
+<th>Câu hỏi chẩn đoán</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lưu lượng</td>
+<td>Yêu cầu mỗi giây, phiên hoạt động, token mỗi phút</td>
+<td>Có thay đổi về số lượng hay độ dài đầu vào?</td>
+</tr>
+<tr>
+<td>Độ trễ</td>
+<td>p50, p95, p99, thời gian đến token đầu</td>
+<td>Chậm trước khi sinh hay trong lúc sinh?</td>
+</tr>
+<tr>
+<td>Lỗi</td>
+<td>Timeout, lỗi phụ thuộc, phản hồi sai schema, tác vụ thất bại</td>
+<td>Sự cố tập trung vào phiên bản hay loại việc nào?</td>
+</tr>
+<tr>
+<td>Bão hòa</td>
+<td>Độ sâu hàng đợi, mức sử dụng bộ nhớ, hạn mức còn lại</td>
+<td>Thành phần nào sắp chạm trần?</td>
+</tr>
+<tr>
+<td>Chất lượng</td>
+<td>Độ đúng theo mẫu, tỷ lệ thiếu bằng chứng, sửa và làm lại</td>
+<td>Dịch vụ trả lời thành công nhưng kết quả có dùng được?</td>
+</tr>
+<tr>
+<td>Chi phí</td>
+<td>Chi theo tính năng, lượt gọi, ca hoàn tất</td>
+<td>Tốn hơn vì giá model, ngữ cảnh hay vòng lặp?</td>
+</tr>
+</tbody>
+</table></div><p>Bốn tín hiệu đầu mô tả sức khỏe dịch vụ. Đối với AI, cần quan sát cả chất lượng và chi phí bởi HTTP 200 có thể đi kèm nội dung sai hoặc một vòng xử lý quá đắt. <sup>PDF 65 · tr. 20</sup> <sup>PDF 65 · tr. 27</sup> <sup>PDF 65 · tr. 68</sup></p><h3>13.3 · Tại sao phải đo phần đuôi phân phối?</h3><p>p50 gần với trải nghiệm ở giữa phân phối. p95 là ngưỡng mà khoảng 95% quan sát không vượt quá. p99 nhấn mạnh phần đuôi. Khi gộp nhiều máy, dùng histogram hoặc mẫu gốc phù hợp để tính lại phân vị. Trung bình cộng các p95 riêng không cho p95 của toàn hệ.</p><p>Giả sử mỗi lượt có xác suất 1% vượt năm giây và các lượt độc lập. Xác suất không có lượt chậm sau 10 lượt là 0,99¹⁰. Xác suất có ít nhất một lượt chậm xấp xỉ 9,56%. Một tỷ lệ nhỏ trên từng lượt có thể ảnh hưởng nhiều phiên dài. Nếu các lượt cùng chịu một sự cố, cần đo phân phối theo phiên vì giả định độc lập không còn phù hợp. <sup>PDF 65 · tr. 22</sup> <sup>PDF 65 · tr. 23</sup></p><p>Chọn mẫu trace ở đầu yêu cầu có chi phí thấp nhưng dễ bỏ sót trường hợp hiếm. Chọn ở cuối có thể ưu tiên ca lỗi, chậm hoặc tốn kém nhưng phải lưu tạm trong lúc xử lý. Tập trace được chọn thiên về lỗi hữu ích cho điều tra. Muốn ước lượng tỷ lệ lỗi toàn hệ, dùng bộ đếm có mẫu số đầy đủ hoặc hiệu chỉnh theo xác suất lấy mẫu. <sup>PDF 65 · tr. 49</sup></p><h3>13.4 · SLI, SLO, SLA và ngân sách lỗi</h3><p>SLI là đại lượng đo được, chẳng hạn tỷ lệ yêu cầu hợp lệ hoàn thành trong hai giây. SLO là mục tiêu của đại lượng ấy trong cửa sổ xác định. SLA là thỏa thuận dịch vụ, có thể kèm nghĩa vụ khi vi phạm. Hãy định nghĩa cụ thể thế nào là yêu cầu hợp lệ, thế nào là tốt và cửa sổ bắt đầu ở đâu.</p><p>Với mục tiêu 99,9% tính theo thời gian trên 30 ngày, ngân sách gián đoạn là 0,001 × 30 × 24 × 60 = 43,2 phút. Nếu mục tiêu áp trên một triệu yêu cầu, ngân sách là 1.000 yêu cầu xấu. Nếu tỷ lệ xấu tăng lên 1% với mục tiêu cho phép 0,1%, tốc độ tiêu ngân sách là 10 lần mức dự tính. <sup>PDF 65 · tr. 77</sup> <sup>PDF 72 · tr. 179</sup></p><p>Một cảnh báo hữu ích dẫn đến hành động cụ thể. Ghi phạm vi ảnh hưởng, cách xem trace, phiên bản gần nhất, ai trực và khi nào cần giảm tải hoặc rollback. Nếu một cảnh báo xuất hiện hằng ngày mà không dẫn đến quyết định, xem lại ngưỡng, cửa sổ và người nhận.</p><h3>13.5 · Unit economics của sản phẩm AI</h3><p>Chi phí biến đổi thường gồm suy luận, lưu trữ và truy vấn, công cụ bên ngoài, người kiểm và xử lý lại. Chi phí cố định có thể gồm phát triển, hạ tầng nền và vận hành. Khi tính theo ca thành công, tử số chứa chi phí của cả phần thất bại. Nếu token đã cộng trên mọi lần gọi, tránh cộng lại cùng khoản trong mục retry. <sup>PDF 63 · tr. 12</sup> <sup>PDF 65 · tr. 87</sup></p><p>Ví dụ giả định trong một tháng, hạ tầng cố định tốn 600 đơn vị tiền, mỗi tác vụ tốn thêm 0,08 và giá trị tiết kiệm trung bình là 0,20. Phần đóng góp trên mỗi tác vụ là 0,12. Ngưỡng hòa vốn là 600/0,12 = 5.000 tác vụ, nếu các giả định ổn định và mọi khoản đã tính cùng phạm vi. Nếu thời gian duyệt làm tăng biến phí thêm 0,06, ngưỡng tăng thành 10.000. Phân tích độ nhạy giúp tìm giả định đáng đo nhất. <sup>PDF 63 · tr. 17</sup> <sup>PDF 63 · tr. 22</sup></p><p>Ba cách hạ chi cần đánh giá lại chất lượng. Rút bớt context có thể mất ngoại lệ. Định tuyến việc dễ sang model nhỏ phụ thuộc độ đúng của router. Cache chỉ an toàn khi khóa phản ánh phiên bản, quyền và dữ liệu liên quan. Đo tiết kiệm ở cấp tác vụ hoàn tất để tránh một thay đổi rẻ mỗi lượt nhưng làm tăng số lần thử. <sup>PDF 65 · tr. 84</sup></p><h3>13.6 · Pilot, đối chứng và suy luận nhân quả</h3><p>Phân biệt mức dùng, kết quả trung gian và tác động cuối. Số lượt tạo tóm tắt là mức dùng. Thời gian tìm được tài liệu thích hợp là kết quả trung gian. Mức hiểu sau đọc có thể là tác động cuối. Người tự chọn dùng công cụ thường khác với người không dùng ở động lực và kinh nghiệm. So trực tiếp hai nhóm dễ lẫn tác động của sản phẩm với khác biệt sẵn có. <sup>PDF 63 · tr. 32</sup> <sup>PDF 66 · tr. 33</sup></p><p>Chốt trước đối tượng, cách chia nhóm, chỉ số chính, chỉ số bảo vệ, mức cải thiện tối thiểu đáng quan tâm và ngày đọc kết quả. Nếu người trong một lớp chia sẻ cách làm, phân ngẫu nhiên theo cá nhân có thể khiến hai nhóm ảnh hưởng nhau. Khi chia theo lớp, các quan sát trong cùng lớp thường tương quan. Với m người mỗi cụm và tương quan nội cụm ICC, hệ số thiết kế xấp xỉ 1 + (m−1) × ICC. Nếu m = 25 và ICC = 0,05 thì hệ số là 2,2. Một mẫu 220 quan sát như vậy có lượng thông tin xấp xỉ 100 quan sát độc lập theo mô hình này. <sup>PDF 63 · tr. 49</sup></p><p>Giám sát an toàn có thể diễn ra liên tục. Với kiểm định có cỡ mẫu cố định, tránh dừng ngay khi kết quả lần đầu có ý nghĩa thống kê. Muốn đọc và ra quyết định nhiều lần, dùng thiết kế tuần tự phù hợp. Chờ đủ cửa sổ quan sát của chỉ số trước khi kết luận. <sup>PDF 63 · tr. 50</sup></p>

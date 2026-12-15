@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Tín hiệu nào nối các span qua nhiều dịch vụ?",
+  "o": [
+   "Trace",
+   "Metric",
+   "Histogram",
+   "Counter"
+  ],
+  "a": 0,
+  "d": 1,
+  "ex": "Trace biểu diễn quan hệ giữa các bước của cùng một yêu cầu."
+ },
+ {
+  "q": "SLO là gì?",
+  "o": [
+   "Giá trị đo của một request",
+   "Mục tiêu cho chỉ số dịch vụ",
+   "Điều khoản bồi thường hợp đồng",
+   "Tên một sự kiện trong log"
+  ],
+  "a": 1,
+  "d": 1,
+  "ex": "SLI là đại lượng đo, SLO đặt mức cần đạt trong cửa sổ xét."
+ },
+ {
+  "q": "p95 độ trễ là 4 giây. Cách đọc sát nhất?",
+  "o": [
+   "Trung bình mỗi yêu cầu mất 4 giây",
+   "95% yêu cầu mất đúng 4 giây",
+   "Khoảng 95% yêu cầu mất tối đa 4 giây",
+   "Yêu cầu chậm nhất mất 4 giây"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Phân vị mô tả ngưỡng tích lũy, phần đuôi vẫn có thể chậm hơn nhiều."
+ },
+ {
+  "q": "Vì sao đo chi phí trên ca thành công?",
+  "o": [
+   "Loại bỏ chi phí lần thử hỏng",
+   "So riêng giá token đầu vào",
+   "Đếm số người dùng duy nhất",
+   "Tính cả tài nguyên lãng phí do lỗi"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Tổng chi phí chia số ca đạt mục tiêu phản ánh hiệu quả đầu cuối."
+ },
+ {
+  "q": "Các lượt cùng người dùng có tương quan cao. Đếm chúng như mẫu độc lập dễ gây gì?",
+  "o": [
+   "Đánh giá thấp độ bất định",
+   "Tăng độ trễ suy luận",
+   "Tăng số người khác nhau",
+   "Làm mất tương quan thực tế"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Thông tin mới của các lượt cùng cụm thấp hơn số quan sát danh nghĩa."
+ },
+ {
+  "q": "SLO thành công 99,5% trên 20.000 lượt. Đã hỏng 72 lượt. Còn được hỏng thêm bao nhiêu trong ngân sách này?",
+  "o": [
+   "72",
+   "28",
+   "100",
+   "128"
+  ],
+  "a": 1,
+  "d": 3,
+  "ex": "Ngân sách lỗi 0,5% × 20.000 = 100. Trừ 72 còn 28."
+ },
+ {
+  "q": "A mất 2 giây rồi B và C chạy song song 3 và 7 giây. Giảm B còn 1 giây tiết kiệm bao nhiêu?",
+  "o": [
+   "2 giây",
+   "3 giây",
+   "0 giây",
+   "4 giây"
+  ],
+  "a": 2,
+  "d": 3,
+  "ex": "Đường găng vẫn là A rồi C, tổng 9 giây."
+ }
+]

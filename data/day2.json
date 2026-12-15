@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Sau Discover trong Double Diamond là bước nào?",
+  "o": [
+   "Develop",
+   "Deliver",
+   "Deploy",
+   "Define"
+  ],
+  "a": 3,
+  "d": 1,
+  "ex": "Thu bằng chứng rồi hội tụ về một phát biểu vấn đề trước khi mở rộng phương án."
+ },
+ {
+  "q": "Baseline trong đánh giá cải tiến là gì?",
+  "o": [
+   "Mốc kết quả để so sánh",
+   "Mục tiêu sau triển khai",
+   "Ngân sách cho dự án",
+   "Danh mục các tính năng"
+  ],
+  "a": 0,
+  "d": 1,
+  "ex": "Mốc có thể là quy trình thủ công hoặc một quy tắc đơn giản chạy trên cùng loại ca."
+ },
+ {
+  "q": "Câu phỏng vấn nào dễ thu được bằng chứng hành vi nhất?",
+  "o": [
+   "Bạn có muốn dùng AI không?",
+   "Lần gần nhất bạn xử lý ra sao?",
+   "Bạn thích chat hay biểu mẫu?",
+   "Tự động hóa chắc sẽ nhanh hơn chứ?"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Một ca cụ thể cho phép xem thao tác, thời gian và ngoại lệ thực tế."
+ },
+ {
+  "q": "Ai giúp phát hiện chi phí sửa lỗi bị bỏ sót khi chỉ hỏi người mua?",
+  "o": [
+   "Người cấp ngân sách năm",
+   "Nhà cung cấp mô hình",
+   "Người trực tiếp xử lý ngoại lệ",
+   "Nhóm thiết kế thương hiệu"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Người gánh hậu quả ở bước sau có thể khác với người mua và người dùng đầu tiên."
+ },
+ {
+  "q": "Phát biểu nào mô tả nhu cầu có thể đo được?",
+  "o": [
+   "Xây chatbot có trí nhớ dài",
+   "Cài tìm kiếm vector đa ngôn ngữ",
+   "Đưa agent vào trang nội bộ",
+   "Giảm thời gian tìm biểu mẫu đúng"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Thời gian tìm đúng là kết quả có thể đo trước và sau nhiều giải pháp."
+ },
+ {
+  "q": "Một ca mất 30 phút, trong đó viết nháp 3 phút, chờ duyệt 27 phút. Nếu chỉ tự động viết, trần cải thiện thời gian là bao nhiêu?",
+  "o": [
+   "10%",
+   "27%",
+   "90%",
+   "30%"
+  ],
+  "a": 0,
+  "d": 3,
+  "ex": "Ngay cả khi viết tức thời vẫn còn 27 phút. Nên xem lại điểm nghẽn trước khi đầu tư."
+ },
+ {
+  "q": "Nhóm muốn dự đoán lỗi nhưng chưa có nhãn. Hồ sơ lại có đủ trường để kiểm tra tính đầy đủ. Quyết định Reframe hợp lý là gì?",
+  "o": [
+   "Coi mọi ca chưa gắn nhãn là đúng",
+   "Thử phát hiện thiếu trường trước",
+   "Lấy độ tự tin làm nhãn chuẩn",
+   "Đánh giá dự báo bằng tốc độ trả lời"
+  ],
+  "a": 1,
+  "d": 3,
+  "ex": "Đổi sang mục tiêu kiểm chứng được, đồng thời tích lũy nhãn để thử dự báo sau."
+ }
+]

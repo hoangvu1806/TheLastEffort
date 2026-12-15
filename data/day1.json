@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Mục tiêu tiền huấn luyện tự hồi quy là gì?",
+  "o": [
+   "Dự đoán token kế tiếp",
+   "Xác nhận từng sự kiện",
+   "Xếp hạng nguồn trích dẫn",
+   "Tối ưu số ký tự mỗi câu"
+  ],
+  "a": 0,
+  "d": 1,
+  "ex": "Mô hình học phân phối có điều kiện trên tiền tố, nên câu trôi chảy vẫn có thể sai."
+ },
+ {
+  "q": "Thành phần nào biểu diễn thứ tự trong chuỗi đầu vào?",
+  "o": [
+   "Hàm mất mát",
+   "Thông tin vị trí",
+   "Nhiệt độ giải mã",
+   "Bộ định tuyến expert"
+  ],
+  "a": 1,
+  "d": 1,
+  "ex": "Thông tin vị trí giúp phân biệt cùng tập token được sắp xếp khác nhau."
+ },
+ {
+  "q": "Hai đoạn cùng số chữ có chi phí đầu vào khác nhau trên cùng API. Nên kiểm tra gì trước?",
+  "o": [
+   "Số expert được kích hoạt",
+   "Nhiệt độ khi lấy mẫu",
+   "Số token sau khi mã hóa",
+   "Số lớp attention"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Từ hiếm có thể bị chia thành nhiều mảnh. Đơn vị tính phí ở đây là token."
+ },
+ {
+  "q": "Trong attention, sau khi so khớp Q với K và chuẩn hóa, trọng số dùng để làm gì?",
+  "o": [
+   "Chọn một K duy nhất",
+   "Cập nhật tham số Q",
+   "Loại V có chuẩn nhỏ",
+   "Tính tổng có trọng số các V"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Q và K quyết định mức chú ý. V mang nội dung được phối hợp."
+ },
+ {
+  "q": "Vì sao tổng tham số của MoE chưa đủ dự đoán chi phí tính mỗi token?",
+  "o": [
+   "Router chỉ chọn một số expert",
+   "Các expert dùng chung mọi trọng số",
+   "MoE rút ngắn chuỗi đầu vào",
+   "Router thay thế toàn bộ attention"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Phải phân biệt tham số lưu trữ và tham số thực sự hoạt động trên từng token."
+ },
+ {
+  "q": "Phân phối đã sắp giảm là 0,45 / 0,30 / 0,15 / 0,10. Top-p bằng 0,8 giữ bao nhiêu token?",
+  "o": [
+   "1",
+   "3",
+   "2",
+   "4"
+  ],
+  "a": 1,
+  "d": 3,
+  "ex": "Hai token đầu mới đạt 0,75. Thêm token thứ ba thì tổng đạt 0,90."
+ },
+ {
+  "q": "Cửa sổ 8.192 token, dành 1.024 cho đầu ra, prompt và lịch sử chiếm 2.800. Còn tối đa bao nhiêu cho tài liệu?",
+  "o": [
+   "5.392",
+   "7.168",
+   "4.368",
+   "4.392"
+  ],
+  "a": 2,
+  "d": 3,
+  "ex": "Ngân sách chung trừ cả phần đã nhập và phần dự trữ, tức 8.192 − 2.800 − 1.024."
+ }
+]

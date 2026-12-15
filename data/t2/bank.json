@@ -1,0 +1,2082 @@
+[
+  {
+    "day": 16,
+    "d": 1,
+    "q": "Thành phần nào phân phối yêu cầu giữa các replica sẵn sàng?",
+    "o": [
+      "Kho đối tượng",
+      "Load balancer",
+      "Bộ lập lịch huấn luyện",
+      "Trình quản lý image"
+    ],
+    "a": 1,
+    "ex": "Cân bằng tải chọn đích phục vụ trong nhóm đủ điều kiện."
+  },
+  {
+    "day": 16,
+    "d": 1,
+    "q": "Trong Kubernetes, đơn vị thường được scheduler đặt lên node là gì?",
+    "o": [
+      "Service",
+      "Namespace",
+      "Container image",
+      "Pod"
+    ],
+    "a": 3,
+    "ex": "Scheduler chọn node cho Pod phù hợp."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Cần thử nhanh một tính năng mà chưa muốn vận hành engine và phần cứng. Chọn điểm bắt đầu nào?",
+    "o": [
+      "Tự lắp cụm GPU nhiều vùng",
+      "Tự viết kernel cho mô hình",
+      "Dịch vụ API phù hợp",
+      "Vận hành máy vật lý tại chỗ"
+    ],
+    "a": 2,
+    "ex": "API giảm việc vận hành ban đầu, vẫn cần xem phạm vi dữ liệu."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Một Pod được tạo lại có địa chỉ khác. Client trong cụm nên dùng gì làm đích ổn định?",
+    "o": [
+      "Service của ứng dụng",
+      "IP cũ của Pod",
+      "Tên máy đang giữ image",
+      "ID của tiến trình cũ"
+    ],
+    "a": 0,
+    "ex": "Service tách tên truy cập khỏi vòng đời từng Pod."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Khi tải tăng vượt công suất mọi replica, vì sao chỉ thêm bộ cân bằng tải chưa đủ?",
+    "o": [
+      "Nó chỉ lưu model trên đĩa",
+      "Nó luôn nhân đôi yêu cầu",
+      "Nó loại GPU khỏi đường xử lý",
+      "Phân tải không tạo thêm máy"
+    ],
+    "a": 3,
+    "ex": "Muốn tăng năng lực cần thêm tài nguyên hoặc tăng hiệu suất."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Để workload đọc một kho dữ liệu riêng theo phạm vi công việc, cấu hình nào hợp lý?",
+    "o": [
+      "Vai trò giới hạn gắn với workload",
+      "Dùng quyền quản trị chung của nhóm",
+      "Sao chép khóa cố định vào mỗi image",
+      "Cấp quyền đọc mọi kho trong tổ chức"
+    ],
+    "a": 0,
+    "ex": "Quyền ngắn hạn theo vai trò giảm phạm vi và thời gian phơi lộ."
+  },
+  {
+    "day": 16,
+    "d": 3,
+    "q": "Model 13 tỷ tham số ở 2 byte mỗi phần tử. Dùng GB thập phân, riêng trọng số cần bao nhiêu?",
+    "o": [
+      "13 GB",
+      "26 GB",
+      "6,5 GB",
+      "52 GB"
+    ],
+    "a": 1,
+    "ex": "13 tỷ × 2 byte = 26 tỷ byte, chưa gồm KV."
+  },
+  {
+    "day": 16,
+    "d": 3,
+    "q": "Máy A giá 3 đơn vị/giờ xử lý 150 ca đạt/giờ. B giá 5 xử lý 300. So chi phí mỗi ca đạt khi chạy đủ tải.",
+    "o": [
+      "A thấp hơn 40% so với B",
+      "B thấp hơn 50% so với A",
+      "B rẻ hơn A khoảng 16,7%",
+      "Hai máy bằng nhau"
+    ],
+    "a": 2,
+    "ex": "A 0,02, B 0,01667. Mức giảm tương đối lấy A làm mẫu số."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "days": [
+      16,
+      17
+    ],
+    "q": "Deployment muốn 4 replica, hiện chỉ 2 chạy, hai Pod còn lại Pending vì không có thiết bị phù hợp. Tăng desired lên 8 sẽ giải quyết thế nào?",
+    "o": [
+      "Thêm Pod chờ nếu vẫn thiếu GPU",
+      "Tự giảm VRAM cần cho mỗi Pod",
+      "Tự chuyển mọi Pod sang CPU",
+      "Tự nhân đôi GPU vật lý trên node"
+    ],
+    "a": 0,
+    "ex": "Số bản sao mong muốn không giải quyết thiếu thiết bị nếu không có cơ chế cấp thêm node."
+  },
+  {
+    "day": 16,
+    "d": 3,
+    "days": [
+      16,
+      25
+    ],
+    "q": "Một vùng có 3 máy cùng chịu 40 yêu cầu/s mỗi máy. Muốn giữ tải 90/s khi một máy mất, cần thêm tối thiểu bao nhiêu máy tương đương?",
+    "o": [
+      "0",
+      "2",
+      "1",
+      "3"
+    ],
+    "a": 2,
+    "ex": "Cần ba máy còn lại. Phải có bốn trước sự cố."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Phân biệt thêm replica và phân phối tải bằng một ví dụ.",
+    "hint": "Hỏi ai tạo công suất, ai chọn đích.",
+    "ex": "Thêm từ hai lên ba replica tăng công suất nếu còn tài nguyên. Load balancer phân yêu cầu tới ba bản đã sẵn sàng. Nếu bản thứ ba chưa nạp xong thì chưa nên nhận việc.",
+    "criteria": [
+      "Phân biệt hai cơ chế",
+      "Có điều kiện sẵn sàng"
+    ]
+  },
+  {
+    "day": 16,
+    "d": 3,
+    "q": "Một endpoint mất 70 giây cho yêu cầu đầu nhưng sau đó mất 1 giây. Đề xuất cách đo và lựa chọn khi cần phản hồi trong 5 giây.",
+    "hint": "Tách đo lạnh và nóng.",
+    "ex": "Đo riêng cấp máy, tải model, khởi tạo engine và thời gian suy luận. Duy trì ít nhất một replica nóng cùng readiness sau khởi tạo, kiểm lại ở đợt tăng tải. So phí giữ nóng với lợi ích đạt hạn.",
+    "criteria": [
+      "Tách khởi động khỏi chạy ổn định",
+      "Phương án và đánh đổi"
+    ]
+  },
+  {
+    "day": 17,
+    "d": 1,
+    "q": "KV cache giữ gì trong suy luận attention?",
+    "o": [
+      "Key và value của token đã xử lý",
+      "Gradient của lần cập nhật trước",
+      "Tệp cài driver GPU",
+      "Danh sách mọi nhãn huấn luyện"
+    ],
+    "a": 0,
+    "ex": "Tái sử dụng K và V từ tiền tố đã xử lý."
+  },
+  {
+    "day": 17,
+    "d": 1,
+    "q": "Thành phần nào công bố thiết bị GPU cho Kubernetes theo cơ chế plugin?",
+    "o": [
+      "Ingress",
+      "Device plugin",
+      "Service DNS",
+      "Storage class"
+    ],
+    "a": 1,
+    "ex": "Plugin làm tài nguyên thiết bị xuất hiện với cụm."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Pod có toleration phù hợp. Điều nào vẫn chưa được bảo đảm?",
+    "o": [
+      "Pod có thể chịu taint tương ứng",
+      "Quy tắc toleration đã được khai báo",
+      "Pod được cấp GPU và đặt đúng node",
+      "Taint đó không còn là rào cản riêng lẻ"
+    ],
+    "a": 2,
+    "ex": "Toleration cho phép, không chọn node hay bảo đảm còn GPU."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Chia một phép nhân trong cùng lớp lên nhiều GPU là dạng nào?",
+    "o": [
+      "Tensor parallel",
+      "Data parallel thuần",
+      "Pipeline theo lớp",
+      "Sao lưu checkpoint"
+    ],
+    "a": 0,
+    "ex": "Tensor parallel chia phép toán trong lớp."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Chia chuỗi lớp thành nhiều chặng nối tiếp giữa các GPU phù hợp khái niệm nào?",
+    "o": [
+      "Data parallel",
+      "Prefix caching",
+      "Pipeline parallel",
+      "Dynamic batching"
+    ],
+    "a": 2,
+    "ex": "Các chặng xử lý từng phần của model, có thể gối vi lô."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "VRAM dùng 95% nhưng GPU hiếm khi tính toán. Giả thuyết hợp lý nào cần kiểm?",
+    "o": [
+      "GPU chắc chắn đã đạt thông lượng tối đa",
+      "Model đang thường trú nhưng thiếu yêu cầu",
+      "Mọi phép toán đều tràn bộ nhớ",
+      "KV cache đã tự tăng chất lượng model"
+    ],
+    "a": 1,
+    "ex": "Lượng bộ nhớ cấp phát khác mức sử dụng đơn vị tính."
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "q": "KV có 32 lớp, 8 KV head, chiều 128, 2 byte mỗi phần tử. Một token cần bao nhiêu KiB?",
+    "o": [
+      "64",
+      "256",
+      "32",
+      "128"
+    ],
+    "a": 3,
+    "ex": "Cả K và V nên 2 × 32 × 8 × 128 × 2 = 131.072 byte."
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "q": "Mỗi token cần 128 KiB KV. Có 8 phiên, mỗi phiên giữ 4.096 token riêng. Tổng KV theo GiB?",
+    "o": [
+      "8",
+      "2",
+      "4",
+      "0,5"
+    ],
+    "a": 2,
+    "ex": "32.768 × 128 KiB = 4 GiB, bỏ qua chia sẻ và phân mảnh."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "days": [
+      17,
+      22
+    ],
+    "q": "Còn 6 GiB cho KV sau khi trừ mọi phần khác. Một phiên đầy đủ 8.192 token ở 128 KiB/token. Không chia sẻ. Tối đa bao nhiêu phiên đầy đủ về lý thuyết?",
+    "o": [
+      "12",
+      "6",
+      "3",
+      "48"
+    ],
+    "a": 1,
+    "ex": "Một phiên cần 1 GiB. Lượng token phải gồm cả prompt và phần đã sinh."
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "days": [
+      17,
+      27
+    ],
+    "q": "Scale-to-zero tiết kiệm 2 đơn vị mỗi đợt rỗi. Mỗi lần đánh thức có xác suất 0,4 mất một ca trị giá 6. Bỏ qua chi phí khác, chênh lợi ích kỳ vọng mỗi đợt khi có đúng một lần đánh thức?",
+    "o": [
+      "Được 2",
+      "Mất 2,4",
+      "Được 0,4",
+      "Mất 0,4"
+    ],
+    "a": 3,
+    "ex": "Tiết kiệm 2 trừ thiệt hại kỳ vọng 2,4."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Khi nào data parallel không giải quyết được lỗi một bản model quá lớn cho một GPU?",
+    "hint": "Xem mỗi thiết bị giữ phần nào.",
+    "ex": "Trong data parallel thuần, mỗi thiết bị cần chứa bản sao model. Nếu riêng trọng số không vừa, cần xem chia lớp, chia tensor hoặc nén trước khi nhân bản.",
+    "criteria": [
+      "Nêu bản sao đầy đủ",
+      "Nêu phương án chia hoặc nén"
+    ]
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "q": "Một model có 32 query head nhưng 8 KV head. Đồng đội dùng 32 để tính KV. Chỉ ra sai số và tác động lên dự báo đồng thời.",
+    "hint": "Kích thước KV tuyến tính theo số KV head.",
+    "ex": "Với cùng lớp, chiều và kiểu, dùng 32 thay 8 làm dự báo bộ nhớ KV cao gấp bốn. Nếu KV là giới hạn duy nhất, dự báo số phiên chỉ xấp xỉ một phần tư thực tế trước làm tròn. Trọng số không nhân bốn.",
+    "criteria": [
+      "Đúng tỷ lệ 4",
+      "Tách KV khỏi bộ nhớ cố định"
+    ]
+  },
+  {
+    "day": 18,
+    "d": 1,
+    "q": "CDC viết tắt cho cơ chế nào?",
+    "o": [
+      "Dự đoán cấu hình cụm",
+      "Thu thay đổi nguồn",
+      "Nén tài liệu đầu vào",
+      "Đồng bộ xung nhịp GPU"
+    ],
+    "a": 1,
+    "ex": "Change Data Capture lấy các thay đổi ở nguồn."
+  },
+  {
+    "day": 18,
+    "d": 1,
+    "q": "Đặc tính của at-least-once là gì?",
+    "o": [
+      "Mỗi sự kiện chỉ được giao một lần",
+      "Mọi bản ghi luôn đúng thứ tự toàn cục",
+      "Không cần lưu tiến độ đọc",
+      "Có thể giao lại cùng sự kiện"
+    ],
+    "a": 3,
+    "ex": "Khi mất xác nhận hệ thống có thể phát lại."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Polling theo updated_at thường bỏ sót trường hợp nào?",
+    "o": [
+      "Dòng vẫn tồn tại có timestamp mới hơn mốc",
+      "Dòng mới đã commit trước lượt đọc",
+      "Dòng bị xóa vật lý giữa hai lượt quét",
+      "Dòng cập nhật còn nguyên trong nguồn"
+    ],
+    "a": 2,
+    "ex": "Sau xóa không còn dòng để truy vấn timestamp."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Outbox cần ghi ở đâu để đồng bộ với thay đổi nghiệp vụ?",
+    "o": [
+      "Sau khi client nhận phản hồi",
+      "Trong cùng giao dịch nguồn",
+      "Trong bảng log độc lập ghi theo giờ",
+      "Ở bộ nhớ cục bộ trước khi gửi"
+    ],
+    "a": 1,
+    "ex": "Giao dịch chung làm hai thay đổi cùng commit hoặc cùng hủy."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Snapshot đang quét thì khóa K được sửa trên luồng. Nguy cơ nếu chỉ nối theo giờ tới?",
+    "o": [
+      "Mọi sự kiện đổi thành xóa",
+      "Log tự mất thứ tự commit ở nguồn",
+      "Mọi bản ghi tự trùng mã sự kiện",
+      "Snapshot cũ đè bản mới"
+    ],
+    "a": 3,
+    "ex": "Giờ giao không phản ánh chắc chắn thứ tự nguồn."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Muốn giữ nhiều cập nhật hợp lệ của cùng khách nhưng loại giao lại y hệt, dùng khóa nào để khử trùng sự kiện?",
+    "o": [
+      "Mã sự kiện bền qua lần phát lại",
+      "Mã khách cho toàn bộ lịch sử",
+      "Mã worker nhận sự kiện",
+      "Thời điểm nhận tại máy đích"
+    ],
+    "a": 0,
+    "ex": "Mã khách có thể gộp nhầm nhiều thay đổi khác nhau."
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "q": "Đích giữ bản số 8. Nhận lần lượt phiên bản 10, 9, 10 của cùng mã. Nếu chỉ nhận version cao hơn, bao nhiêu lần thay đổi trạng thái?",
+    "o": [
+      "2",
+      "1",
+      "3",
+      "0"
+    ],
+    "a": 1,
+    "ex": "Chỉ bản 10 đầu tiên tiến phiên bản. Bản 9 cũ, 10 sau lặp."
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "q": "Hàng đợi có 30.000 sự kiện tồn, nguồn tiếp tục 300/s. Đích xử lý 500/s. Cần bao lâu để bắt kịp?",
+    "o": [
+      "60 giây",
+      "100 giây",
+      "37,5 giây",
+      "150 giây"
+    ],
+    "a": 3,
+    "ex": "Công suất ròng 200 sự kiện/s."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "days": [
+      18,
+      19
+    ],
+    "q": "Dòng bị xóa ở phiên bản 12. Sau đó phát lại snapshot chứa bản 10. Merge chỉ kiểm phiên bản trên dòng còn tồn tại. Biện pháp nào ngăn hồi sinh sai?",
+    "o": [
+      "Xóa cả lịch sử phiên bản ngay khi xóa dòng",
+      "Xếp mọi snapshot sau sự kiện xóa",
+      "Giữ mốc xóa theo khóa và bỏ các bản cũ hơn",
+      "Ưu tiên dữ liệu có giờ nhận mới nhất"
+    ],
+    "a": 2,
+    "ex": "Thiếu dấu xóa làm đích tưởng chưa từng có bản mới hơn."
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "days": [
+      18,
+      20
+    ],
+    "q": "Một sự kiện thanh toán đã ghi vào kho, crash trước ack nên được giao lại. View báo cáo khử trùng nên tổng đúng, nhưng bảng đích có hai dòng. Điều gì chưa được chứng minh?",
+    "o": [
+      "Ghi vật lý tại đích có tính idempotent",
+      "View có thể trả tổng đúng trong ca này",
+      "Sự kiện có thể được giao lại",
+      "Bảng đích chứa bản lặp"
+    ],
+    "a": 0,
+    "ex": "Một view đúng không bảo đảm tác động đã xảy ra một lần ở đích."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Nếu giao dịch nguồn bị rollback, một outbox đúng phải có trạng thái gì?",
+    "hint": "Hai dòng thuộc cùng giao dịch.",
+    "ex": "Cả thay đổi nghiệp vụ và dòng outbox liên quan đều không được commit. Relay không được phát một sự kiện thành công cho thay đổi bị hủy.",
+    "criteria": [
+      "Cùng rollback",
+      "Không phát thay đổi giả"
+    ]
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "q": "Tại sao có transaction trong broker vẫn phải thiết kế ghi lặp an toàn ở dịch vụ ngoài?",
+    "hint": "Xét khoảng sau tác động nhưng trước xác nhận.",
+    "ex": "Dịch vụ ngoài có thể đã ghi khi consumer dừng trước commit tiến độ. Broker phát lại thì tác động ngoài có thể lặp. Dùng mã thao tác ổn định với giao dịch khử trùng ở đích, thử phát lại và đối chiếu trạng thái.",
+    "criteria": [
+      "Chỉ ra khoảng lỗi",
+      "Biện pháp cùng phép kiểm"
+    ]
+  },
+  {
+    "day": 19,
+    "d": 1,
+    "q": "Trong Iceberg, thành phần nào thường dẫn tới metadata hiện hành của bảng?",
+    "o": [
+      "Catalog",
+      "Model registry",
+      "Vector index",
+      "KV cache"
+    ],
+    "a": 0,
+    "ex": "Catalog lưu hoặc phân giải con trỏ tới metadata."
+  },
+  {
+    "day": 19,
+    "d": 1,
+    "q": "Thao tác nào đọc bản lịch sử mà không đổi bản hiện hành?",
+    "o": [
+      "Rollback",
+      "Time travel",
+      "Compaction",
+      "Ghi đè bảng"
+    ],
+    "a": 1,
+    "ex": "Truy vấn chọn snapshot lịch sử riêng."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Vì sao tạo snapshot mới không nhất thiết sao chép toàn bộ dữ liệu?",
+    "o": [
+      "Mọi dòng luôn nằm trong catalog",
+      "Snapshot chỉ lưu tên người ghi",
+      "Bảng không lưu dữ liệu trên đĩa",
+      "Dùng lại file chưa đổi"
+    ],
+    "a": 3,
+    "ex": "Metadata ghi tập file thuộc trạng thái mới."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Lý do không đọc mọi file Parquet trong thư mục bảng bằng glob là gì?",
+    "o": [
+      "Parquet chỉ đọc được qua GPU",
+      "Mọi file đều chứa đúng một dòng",
+      "Đọc nhầm file ngoài snapshot",
+      "Glob luôn bỏ mọi file mới"
+    ],
+    "a": 2,
+    "ex": "Lớp bảng quyết định tập file và thông tin xóa có hiệu lực."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Tác dụng trực tiếp của compaction là gì?",
+    "o": [
+      "Giảm chi phí mở file nhỏ",
+      "Đổi ý nghĩa schema nghiệp vụ",
+      "Tạo lại mọi vector bằng model mới",
+      "Tăng độ dài đoạn văn nguồn"
+    ],
+    "a": 0,
+    "ex": "Gộp vật lý nhằm giảm chi phí mở và quản lý file."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Đổi model nhúng nhưng giữ nguyên tài liệu và cách cắt. Tầng nào có thể tái sử dụng trực tiếp?",
+    "o": [
+      "Mọi điểm cosine đã tính cũ",
+      "Index ANN đã huấn luyện cho vector cũ",
+      "Embedding khác không gian cũ",
+      "Các chunk đúng phiên bản"
+    ],
+    "a": 3,
+    "ex": "Các đoạn vẫn hợp lệ, vector và index phụ thuộc model."
+  },
+  {
+    "day": 19,
+    "d": 3,
+    "q": "Snapshot S1 trỏ A,B,C. S2 giữ A,C và thay B bằng D. Nếu còn cả hai snapshot, có bao nhiêu file dữ liệu phân biệt?",
+    "o": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "a": 0,
+    "ex": "Hợp hai tập là A,B,C,D."
+  },
+  {
+    "day": 19,
+    "d": 3,
+    "q": "Hai writer dựa vào cùng metadata cũ. Writer thứ nhất công bố trước. Writer sau nên làm gì nếu cập nhật có điều kiện thất bại?",
+    "o": [
+      "Ghi đè con trỏ theo phiên bản cũ",
+      "Đọc lại và kiểm xung đột trước commit",
+      "Xóa file của writer đã thành công",
+      "Coi xung đột tương đương thành công"
+    ],
+    "a": 1,
+    "ex": "Kiểm soát đồng thời ngăn vô tình đánh mất commit khác."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "days": [
+      19,
+      18
+    ],
+    "q": "Dữ liệu trực tuyến đã xóa đúng theo CDC nhưng time travel còn đọc thấy. Kết luận nào chặt chẽ?",
+    "o": [
+      "CDC chắc chắn chưa nhận delete",
+      "File lịch sử luôn là bản đang công bố",
+      "Snapshot cũ có thể giữ dòng đã xóa",
+      "Cần phát lại insert để xóa lịch sử"
+    ],
+    "a": 2,
+    "ex": "Kiểm snapshot hiện hành trước, rồi xem phạm vi lưu giữ phiên bản."
+  },
+  {
+    "day": 19,
+    "d": 3,
+    "days": [
+      19,
+      21
+    ],
+    "q": "Parser mới đổi ranh giới đoạn nhưng không đổi doc_id. Tìm kiếm vẫn trả vị trí nguồn cũ. Cần kiểm quan hệ nào?",
+    "o": [
+      "Parser, chunk và phiên bản index",
+      "Chỉ kiểm số tài liệu gốc",
+      "Chỉ tăng nprobe trên index cũ",
+      "Chỉ giảm độ trễ sinh token"
+    ],
+    "a": 0,
+    "ex": "doc_id không đủ phân biệt hai tập đoạn dẫn xuất."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Nêu ví dụ cần time travel thay vì rollback.",
+    "hint": "Có cần thay điều mọi người đang đọc không?",
+    "ex": "Để tái hiện một phép đo cũ, ghim snapshot lúc chạy và thực hiện riêng truy vấn đối chứng. Bản hiện hành tiếp tục phục vụ mọi người. Rollback sẽ đổi điểm đọc mặc định.",
+    "criteria": [
+      "Đúng nhu cầu lịch sử",
+      "Không đổi bản hiện hành"
+    ]
+  },
+  {
+    "day": 19,
+    "d": 3,
+    "q": "Thiết kế định danh để biết một vector sinh từ tài liệu nào khi cả parser và model đều có thể đổi.",
+    "hint": "Lần theo ba bảng dẫn xuất.",
+    "ex": "Dùng doc_id cùng doc_version và hash nguồn. Gắn chunk_id với phiên bản tài liệu, parser và vị trí. Embedding tham chiếu chunk cùng mã model, phiên bản và chiều. Lưu snapshot đã dùng khi công bố index.",
+    "criteria": [
+      "Truy từ vector về đúng đoạn và nguồn",
+      "Phân biệt phiên bản parser và model"
+    ]
+  },
+  {
+    "day": 20,
+    "d": 1,
+    "q": "Dữ liệu đến sau thời hạn cần dùng vi phạm chiều nào trực tiếp nhất?",
+    "o": [
+      "Duy nhất",
+      "Đầy đủ",
+      "Đúng kiểu",
+      "Kịp thời"
+    ],
+    "a": 3,
+    "ex": "Đến muộn có thể xảy ra ngay cả khi giá trị đúng."
+  },
+  {
+    "day": 20,
+    "d": 1,
+    "q": "Grain của bảng mô tả gì?",
+    "o": [
+      "Đơn vị của một bản ghi",
+      "Số byte mỗi trường",
+      "Số worker đọc bảng",
+      "Tổng số bản sao"
+    ],
+    "a": 0,
+    "ex": "Cần biết đơn vị để chọn khóa và mẫu số."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Mã chi nhánh thuộc danh mục cho phép nhưng gán nhầm khách. Chiều nào không đạt?",
+    "o": [
+      "Hợp lệ theo danh mục",
+      "Chính xác",
+      "Đầy đủ trường mã",
+      "Kịp thời nếu giao đúng hạn"
+    ],
+    "a": 1,
+    "ex": "Dữ liệu hợp lệ vẫn có thể sai với thực tế."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Kỳ đo không có hồ sơ đủ điều kiện. Báo gì cho tỷ lệ đạt?",
+    "o": [
+      "100% vì không quan sát lỗi",
+      "0% vì không có dòng đạt",
+      "NO_DATA và kiểm nguyên nhân",
+      "Giữ số kỳ trước như kết quả mới"
+    ],
+    "a": 2,
+    "ex": "Mẫu số bằng 0 làm tỷ lệ không xác định."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Muốn biết dashboard nào có thể sai sau lỗi nguồn, lần theo hướng nào?",
+    "o": [
+      "Lineage xuôi từ nguồn",
+      "Lineage ngược từ nguồn về trước",
+      "Theo thứ tự tên dashboard",
+      "Theo phí lưu trữ giảm dần"
+    ],
+    "a": 0,
+    "ex": "Các phụ thuộc phía sau chịu tác động."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Đơn vị giá đổi từ đồng sang nghìn đồng, kiểu vẫn là số. Nên quản lý thế nào?",
+    "o": [
+      "Cho qua vì không đổi kiểu",
+      "Chỉ đổi tên người sở hữu bảng",
+      "Cập nhật hợp đồng và báo trước",
+      "Tăng số dòng mẫu không ghi đơn vị"
+    ],
+    "a": 2,
+    "ex": "Hợp đồng dữ liệu chứa đơn vị và ý nghĩa."
+  },
+  {
+    "day": 20,
+    "d": 3,
+    "q": "Gold lệch +80 ở miền Bắc và −80 ở miền Nam. Tổng sai lệch tuyệt đối theo vùng là gì?",
+    "o": [
+      "0",
+      "160",
+      "80",
+      "−160"
+    ],
+    "a": 1,
+    "ex": "Tổng độ lớn từng sai lệch không triệt tiêu như tổng có dấu."
+  },
+  {
+    "day": 20,
+    "d": 3,
+    "q": "Một khách có 3 giao dịch, bảng liên hệ có 2 dòng cùng mã khách. JOIN chỉ theo mã khách tạo bao nhiêu dòng cho khách ấy?",
+    "o": [
+      "3",
+      "2",
+      "5",
+      "6"
+    ],
+    "a": 3,
+    "ex": "Mỗi giao dịch khớp hai dòng, có thể làm nhân doanh thu."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "days": [
+      20,
+      18
+    ],
+    "q": "Một sự kiện nhận ba lần với ba ingest_id khác nhau. Muốn đo tỷ lệ bản giao thừa trên số lần nhận, chỉ có ba dòng đó. Kết quả?",
+    "o": [
+      "0",
+      "1/3",
+      "2/3",
+      "1"
+    ],
+    "a": 2,
+    "ex": "Có một sự kiện gốc và hai bản thừa dù mã lần nhận khác nhau."
+  },
+  {
+    "day": 20,
+    "d": 3,
+    "days": [
+      20,
+      19
+    ],
+    "q": "Bảng ứng viên mới hợp lệ nhưng view agent có thêm trường ngoài quyền đã duyệt. Nên công bố thế nào?",
+    "o": [
+      "Công bố vì dữ liệu đều đúng kiểu",
+      "Sửa view trước khi thay bản cũ",
+      "Chỉ che tên trường trong giao diện",
+      "Công bố rồi xóa bản cũ để tránh nhầm"
+    ],
+    "a": 1,
+    "ex": "Chất lượng và quyền là hai điều kiện độc lập."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Giải thích bằng ví dụ vì sao đủ dữ liệu không đồng nghĩa đúng.",
+    "hint": "Cột có giá trị vẫn có thể sai người.",
+    "ex": "Toàn bộ hồ sơ có mã khoa nên kiểm đầy đủ đạt. Một sinh viên bị gán mã khoa khác có thật, vẫn qua danh mục. Phải đối chiếu hồ sơ chuẩn để đo chính xác.",
+    "criteria": [
+      "Phân biệt có giá trị với đúng",
+      "Nguồn kiểm"
+    ]
+  },
+  {
+    "day": 20,
+    "d": 3,
+    "q": "Viết cổng công bố doanh thu tránh lỗi cộng trừ triệt tiêu giữa nhóm.",
+    "hint": "Kiểm cùng kỳ và grain.",
+    "ex": "So Gold với Silver đã lọc cùng kỳ, đơn vị và trạng thái. Kiểm tổng lẫn chênh từng nhóm, số giao dịch riêng và tỷ lệ nhân sau JOIN. Nếu vi phạm giữ bản trước, báo độ cũ và giao chủ bảng điều tra.",
+    "criteria": [
+      "Có kiểm theo nhóm",
+      "Hành động khi trượt"
+    ]
+  },
+  {
+    "day": 21,
+    "d": 1,
+    "q": "nprobe trong IVF điều khiển gì?",
+    "o": [
+      "Chiều của từng vector",
+      "Số mã người dùng",
+      "Số cụm được dò",
+      "Số lớp model nhúng"
+    ],
+    "a": 2,
+    "ex": "nlist là số cụm toàn bộ, nprobe là số cụm được xét."
+  },
+  {
+    "day": 21,
+    "d": 1,
+    "q": "PQ tiết kiệm bộ nhớ nhờ cơ chế nào?",
+    "o": [
+      "Lưu thêm cạnh cho mọi cặp",
+      "Lưu mã đại diện các vector con",
+      "Nhân số chiều lên nhiều lần",
+      "Chỉ đổi thứ tự vector"
+    ],
+    "a": 1,
+    "ex": "Mỗi đoạn con ánh xạ tới một mục codebook."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Với HNSW, tham số nào thường điều chỉnh độ rộng tìm khi truy vấn?",
+    "o": [
+      "efConstruction",
+      "Số KV head",
+      "nlist",
+      "efSearch"
+    ],
+    "a": 3,
+    "ex": "efConstruction ảnh hưởng giai đoạn xây graph."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "ANN đạt recall so exact cao nhưng người dùng vẫn không thấy tài liệu hữu ích. Nên kiểm gì?",
+    "o": [
+      "Chỉ số lượng cạnh của graph",
+      "Chỉ thời gian build của ANN",
+      "Độ liên quan theo nhãn thật",
+      "Dung lượng trống trên máy"
+    ],
+    "a": 2,
+    "ex": "Exact cũng có thể trả sai ngữ nghĩa."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Giữ nguyên bộ nhớ và tăng M của HNSW có thể gặp đánh đổi nào?",
+    "o": [
+      "Vector tự giảm số chiều",
+      "Cạnh chiếm thêm RAM cho mỗi điểm",
+      "Mọi truy vấn chuyển sang vét cạn",
+      "Các đoạn nguồn bị cắt ngắn"
+    ],
+    "a": 1,
+    "ex": "Liên kết là phần chi phí ngoài vector."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Vì sao hệ dùng SSD để lưu phần lớn index phải đo p99?",
+    "o": [
+      "SSD khiến mọi kết quả mất nhãn",
+      "p99 đo độ chính xác vector",
+      "Bộ nhớ đệm cố định mọi độ trễ",
+      "Một số lượt phải đọc đĩa nhiều"
+    ],
+    "a": 3,
+    "ex": "Cache miss không đều có thể làm đuôi độ trễ dài."
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "q": "IVF có 2 triệu điểm chia đều 2.000 cụm, nprobe 16. Số ứng viên gần đúng trước lọc?",
+    "o": [
+      "16.000",
+      "2.000",
+      "125.000",
+      "32.000"
+    ],
+    "a": 0,
+    "ex": "1.000 điểm mỗi cụm nhân 16."
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "q": "Vector 768 chiều float32 được thay bằng 96 mã một byte. Bỏ codebook và metadata, tỷ lệ dung lượng gốc trên mã?",
+    "o": [
+      "8 lần",
+      "32 lần",
+      "96 lần",
+      "24 lần"
+    ],
+    "a": 1,
+    "ex": "3.072 byte chia 96 byte."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "days": [
+      21,
+      20
+    ],
+    "q": "Hai hệ tìm kiếm áp bộ lọc quyền khác nhau. Báo ANN recall thấp so exact chưa lọc. Muốn cô lập sai số xấp xỉ cần gì?",
+    "o": [
+      "Tăng k chỉ ở ANN để bù quyền",
+      "Bỏ kiểm quyền trên hệ phục vụ thật",
+      "Tính tỷ lệ tài liệu được cấp quyền toàn kho",
+      "So cùng quyền lọc và cùng metric"
+    ],
+    "a": 3,
+    "ex": "Khác không gian ứng viên làm đối chứng sai."
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "days": [
+      21,
+      25
+    ],
+    "q": "Cấu hình A p95 80 ms, recall 0,93. B 120 ms và 0,98. C 95 ms và 0,96. Bắt buộc recall ít nhất 0,95 và p95 tối đa 100 ms. Chọn gì?",
+    "o": [
+      "A",
+      "B",
+      "C",
+      "Không cấu hình nào"
+    ],
+    "a": 2,
+    "ex": "A thiếu recall, B quá chậm. C thỏa đồng thời."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "So sánh mất recall do IVF và do PQ.",
+    "hint": "Một cơ chế loại ứng viên, một cơ chế xấp xỉ khoảng cách.",
+    "ex": "IVF có thể không dò cụm chứa điểm đúng. PQ có thể xếp sai ngay khi điểm đúng đã nằm trong tập dò. Tăng số cụm tác động chủ yếu cơ chế đầu.",
+    "criteria": [
+      "Nêu mất điểm ngoài cụm",
+      "Nêu sai thứ hạng do nén"
+    ]
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "q": "Top-10 ANN trùng 7 với exact. Có 6 tài liệu trong ANN được chuyên gia xem là hữu ích. Tính hai chỉ số và giải thích.",
+    "hint": "Chuẩn so sánh của mỗi tỷ lệ khác nhau.",
+    "ex": "ANN recall@10 so exact là 70%. Precision@10 theo liên quan thực là 60%. Chưa biết recall nghiệp vụ vì không biết có bao nhiêu tài liệu hữu ích toàn kho.",
+    "criteria": [
+      "Đúng hai tỷ lệ",
+      "Chỉ ra mẫu số thiếu"
+    ]
+  },
+  {
+    "day": 22,
+    "d": 1,
+    "q": "TTFT kết thúc tại mốc nào?",
+    "o": [
+      "Token cuối được sinh",
+      "Model nạp xong khi khởi động",
+      "Lúc scheduler tạo Pod",
+      "Token đầu tới người gọi"
+    ],
+    "a": 3,
+    "ex": "TTFT đo trải nghiệm chờ đến đầu ra đầu tiên."
+  },
+  {
+    "day": 22,
+    "d": 1,
+    "q": "Pha nào xử lý tiền tố đầu vào để khởi tạo KV?",
+    "o": [
+      "Prefill",
+      "Decode từng token mới",
+      "Quantization",
+      "Compaction"
+    ],
+    "a": 0,
+    "ex": "Prefill tính trạng thái cho prompt trước sinh tiếp."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Continuous batching giúp gì khi một chuỗi kết thúc sớm?",
+    "o": [
+      "Buộc toàn batch dừng cùng lúc",
+      "Nhận chuỗi khác vào chỗ trống",
+      "Xóa toàn bộ KV các phiên khác",
+      "Chỉ nhận prompt cùng độ dài"
+    ],
+    "a": 1,
+    "ex": "Ghép động giảm thời gian chờ chuỗi dài nhất."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Nên đặt mã thời gian thay đổi từng request ở đâu nếu muốn tái dùng tiền tố dài và ngữ nghĩa cho phép?",
+    "o": [
+      "Trước token đầu hướng dẫn",
+      "Giữa mọi dòng hướng dẫn",
+      "Trước schema dùng chung",
+      "Sau phần hướng dẫn cố định"
+    ],
+    "a": 3,
+    "ex": "Khác biệt sớm có thể làm mất khả năng dùng lại các block tiếp theo."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "QAT khác PTQ ở điểm nào?",
+    "o": [
+      "Không cần tập dữ liệu nào",
+      "Chỉ nén sau khi đã triển khai",
+      "Mô phỏng nén trong lúc học",
+      "Chỉ dùng cho index vector"
+    ],
+    "a": 2,
+    "ex": "QAT giúp trọng số thích nghi với ảnh hưởng nén khi học."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Khi draft model thường đề xuất sai, speculative decoding có thể chậm hơn vì sao?",
+    "o": [
+      "Công kiểm thêm vượt lợi ích",
+      "Model đích không còn kiểm token",
+      "Mọi prompt phải ghi xuống đĩa",
+      "Không thể phát token nếu draft sai"
+    ],
+    "a": 0,
+    "ex": "Lợi ích phụ thuộc số token được chấp nhận mỗi lần xác minh."
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "q": "Phản hồi gồm 21 token, tổng 2,5 s, TTFT 0,5 s. Thời gian trung bình mỗi token sau token đầu?",
+    "o": [
+      "95,2 ms",
+      "119 ms",
+      "125 ms",
+      "100 ms"
+    ],
+    "a": 3,
+    "ex": "2 giây còn lại chia 20 khoảng."
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "q": "Trong 10 giây có 100 yêu cầu, 90 đạt TTFT, 80 đạt tốc độ sau token đầu, 5 trượt cả hai. Goodput thỏa cả hai?",
+    "o": [
+      "7,5 yêu cầu/s",
+      "8 yêu cầu/s",
+      "9 yêu cầu/s",
+      "7,2 yêu cầu/s"
+    ],
+    "a": 0,
+    "ex": "Hợp 95 nên giao 75, chia 10 giây."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "days": [
+      22,
+      25
+    ],
+    "q": "Một client gửi yêu cầu tiếp theo khi đã nhận hết kết quả. Khi máy chủ chậm, lưu lượng vào tự giảm. Muốn đo hàng đợi ở tốc độ đến cố định nên làm gì?",
+    "o": [
+      "Chỉ tăng thời gian nghĩ sau mỗi câu trả lời",
+      "Phát tải open-loop độc lập thời gian hoàn tất",
+      "Bỏ các lượt chờ dài khỏi thống kê",
+      "Giữ một client duy nhất và đo số lượt xong"
+    ],
+    "a": 1,
+    "ex": "Closed-loop tự làm nhẹ tải khi dịch vụ chậm."
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "days": [
+      22,
+      17
+    ],
+    "q": "Model nén giảm 6 GiB trọng số, KV vẫn 128 KiB/token. Nếu chuyển hết phần tiết kiệm sang KV thì chứa thêm tối đa bao nhiêu token?",
+    "o": [
+      "6.144",
+      "48.000",
+      "49.152",
+      "98.304"
+    ],
+    "a": 2,
+    "ex": "6 × 1.048.576 KiB / 128 = 49.152."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Giải thích vì sao thông lượng token cao hơn vẫn có thể phục vụ ít người đúng hạn hơn.",
+    "hint": "Xét thời gian chờ token đầu.",
+    "ex": "Ghép batch lớn có thể tăng tổng token/s nhưng kéo dài thời gian chờ của từng người. Đếm yêu cầu đạt cả TTFT và tốc độ sinh trong một giây để đo goodput.",
+    "criteria": [
+      "Một cơ chế đánh đổi",
+      "Chỉ số đúng mục tiêu"
+    ]
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "q": "Thiết kế đối chứng để quyết định giữ PTQ 4 bit hay bản gốc.",
+    "hint": "Chất lượng, tốc độ và phần cứng phải cùng được xét.",
+    "ex": "Giữ GPU, engine tương thích, phân phối prompt và tải như nhau. Khởi động nóng rồi đo VRAM, goodput, p95 và tỷ lệ đạt ca nghiệp vụ. Chỉ chọn bản nén nếu qua ngưỡng chất lượng và lợi ích tài nguyên đủ lớn. Báo cold start riêng.",
+    "criteria": [
+      "Giữ điều kiện so",
+      "Có cổng chất lượng và đo hiệu năng"
+    ]
+  },
+  {
+    "day": 23,
+    "d": 1,
+    "q": "Trong function calling, model trực tiếp trả gì?",
+    "o": [
+      "Đề nghị gọi kèm đối số",
+      "Bằng chứng chắc chắn đã ghi dữ liệu",
+      "Quyền mới của người dùng",
+      "Mã xác thực từ mọi dịch vụ"
+    ],
+    "a": 0,
+    "ex": "Runtime mới quyết định thực thi."
+  },
+  {
+    "day": 23,
+    "d": 1,
+    "q": "MCP resources phù hợp nhất với nhu cầu nào?",
+    "o": [
+      "Chia tensor giữa GPU",
+      "Đo p95 hệ thống",
+      "Huấn luyện adapter",
+      "Đọc dữ liệu theo URI"
+    ],
+    "a": 3,
+    "ex": "Resources là dữ liệu có địa chỉ."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Registry trong hệ nhiều tool giúp gì?",
+    "o": [
+      "Tìm dịch vụ theo phiên bản",
+      "Chấm điểm đầu ra model",
+      "Lưu KV của từng token",
+      "Nén bảng dữ liệu"
+    ],
+    "a": 0,
+    "ex": "Khám phá dịch vụ và quyết định cấp quyền là hai việc."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "A2A phù hợp hơn lời gọi hàm ngắn khi nào?",
+    "o": [
+      "Cộng hai số đã biết",
+      "Ủy nhiệm tác vụ có vòng đời riêng",
+      "Kiểm kiểu một trường",
+      "Đọc đồng hồ hệ thống"
+    ],
+    "a": 1,
+    "ex": "Nhiệm vụ ủy nhiệm có thể chờ, tiến triển và trả artifact."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "MCP gateway có trách nhiệm nào khác trọng tâm AI gateway?",
+    "o": [
+      "Chọn model theo giá token",
+      "Đo tốc độ sinh văn bản",
+      "Áp chính sách truy cập công cụ",
+      "Chọn định dạng lượng tử hóa"
+    ],
+    "a": 2,
+    "ex": "AI gateway chủ yếu điều phối model, MCP gateway điều phối tool."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Workflow đợi phê duyệt 6 giờ. Thiết kế nào không cần chiếm worker suốt thời gian chờ?",
+    "o": [
+      "Chờ bằng trạng thái bền và tín hiệu",
+      "Giữ worker ngủ đủ 6 giờ",
+      "Gọi model liên tục để hỏi đã duyệt chưa",
+      "Tạo bản sao workflow sau mỗi phút"
+    ],
+    "a": 0,
+    "ex": "Chờ bền vững dựa vào lịch sử và sự kiện."
+  },
+  {
+    "day": 23,
+    "d": 3,
+    "q": "Mỗi tác vụ có 3 lời gọi model và 2 lần đọc công cụ. 10 tác vụ đều chạy đủ, 2 tác vụ phải gọi lại đúng một lần đọc. Bao nhiêu lần đọc tới gateway công cụ?",
+    "o": [
+      "52",
+      "20",
+      "22",
+      "32"
+    ],
+    "a": 2,
+    "ex": "Mỗi tác vụ hai lần đọc cộng hai lần thử lại. Model không đi qua gateway này theo giả định."
+  },
+  {
+    "day": 23,
+    "d": 3,
+    "q": "Model tạo đúng schema, server chấp nhận yêu cầu nhưng trạng thái cuối vẫn cũ. Điều gì đủ để kết luận hoàn tất?",
+    "o": [
+      "Chỉ cần trace model có tên tool",
+      "Đọc lại thay đổi ở đúng đích",
+      "Chỉ cần server trả mã đã nhận",
+      "Chỉ cần kết quả được diễn đạt tự tin"
+    ],
+    "a": 1,
+    "ex": "Chấp nhận xử lý có thể khác hoàn thành bất đồng bộ."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "days": [
+      23,
+      18
+    ],
+    "q": "Worker đã thực hiện một hoạt động ngoài rồi lỗi trước khi ghi kết quả vào lịch sử. Runtime có thể chạy lại. Chọn thiết kế nào?",
+    "o": [
+      "Khóa mới mỗi lần worker khởi động",
+      "Đánh dấu thành công trước khi gọi",
+      "Lưu khóa duy nhất trong RAM worker cũ",
+      "Khóa ổn định mà đích nhận diện"
+    ],
+    "a": 3,
+    "ex": "Phát lại workflow không tự khử lặp tại hệ ngoài."
+  },
+  {
+    "day": 23,
+    "d": 3,
+    "days": [
+      23,
+      26
+    ],
+    "q": "Trace có 3 s model, 5 s tool và 1 s tổng hợp nối tiếp. Đổi model nhanh gấp ba, các bước còn lại giữ nguyên. Độ trễ mới là gì?",
+    "o": [
+      "3 s",
+      "6 s",
+      "7 s",
+      "8 s"
+    ],
+    "a": 2,
+    "ex": "Chỉ 3 s đầu giảm còn 1 s. Tổng 1 + 5 + 1."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Phân biệt khám phá tool và quyền gọi bằng một tình huống.",
+    "hint": "Có thể nhìn thấy công cụ mà vẫn không dùng được không?",
+    "ex": "Danh mục cho biết có hàm đọc báo cáo và schema mã báo cáo. Runtime vẫn phải xác minh người gọi có quyền trên báo cáo cụ thể trước khi cung cấp dữ liệu.",
+    "criteria": [
+      "Nêu chức năng discovery",
+      "Kiểm phạm vi thực thi"
+    ]
+  },
+  {
+    "day": 23,
+    "d": 3,
+    "q": "Mô tả cách tiếp tục tác vụ chờ người duyệt sau khi máy chạy bị thay.",
+    "hint": "Những gì phải bền qua thay worker?",
+    "ex": "Ghi mã việc, đề nghị và phiên bản, trạng thái chờ cùng hạn vào lịch sử bền. Worker mới dựng lại trạng thái, nhận tín hiệu khớp mã và kiểm đúng phiên bản. Hoạt động ngoài dùng khóa chống lặp.",
+    "criteria": [
+      "Phục hồi đúng việc",
+      "Kiểm quyết định và tác động ngoài"
+    ]
+  },
+  {
+    "day": 24,
+    "d": 1,
+    "q": "Egress chỉ hướng lưu lượng nào?",
+    "o": [
+      "Từ môi trường ra ngoài",
+      "Từ người dùng đi vào",
+      "Giữa hai phép nhân nội bộ",
+      "Từ GPU đến thanh ghi"
+    ],
+    "a": 0,
+    "ex": "Chính sách egress giới hạn liên lạc đi ra."
+  },
+  {
+    "day": 24,
+    "d": 1,
+    "q": "Mục đích chính của giới hạn thời gian cho tác vụ là gì?",
+    "o": [
+      "Chứng minh kết quả đúng nghĩa",
+      "Xác minh danh tính tác giả",
+      "Giới hạn thời gian chiếm tài nguyên",
+      "Đảm bảo mọi chương trình chạy xong"
+    ],
+    "a": 2,
+    "ex": "Hạn thời gian giảm hậu quả của tác vụ không dừng."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Vì sao cần xem xét thêm mức cô lập ngoài việc đóng gói container?",
+    "o": [
+      "Container tự cấm mọi giao tiếp mạng",
+      "Có thể chia sẻ kernel với host",
+      "Container luôn tạo máy ảo riêng",
+      "Image luôn xác minh mọi đầu ra"
+    ],
+    "a": 1,
+    "ex": "Đóng gói và ranh giới cô lập là hai thuộc tính khác nhau."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Dịch vụ cần một trường từ kho riêng. Cách cấp nào giảm dữ liệu lộ cho tác vụ nhất?",
+    "o": [
+      "Gắn toàn bộ kho vào mỗi phiên xử lý",
+      "Chép khóa dài hạn vào thư mục tác vụ",
+      "Cho tác vụ tự quyết phạm vi dữ liệu",
+      "Chỉ trả trường đã được duyệt"
+    ],
+    "a": 3,
+    "ex": "Thu hẹp thao tác và giữ bí mật ngoài vùng xử lý."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Một chính sách từ chối mọi việc kể cả việc hợp lệ. Đánh giá nào phù hợp?",
+    "o": [
+      "Đạt đủ vì không thao tác nào được chạy",
+      "Chỉ cần giảm độ trễ trả lỗi",
+      "Cần kiểm cả cho phép đúng và từ chối đúng",
+      "Có thể bỏ các ca kiểm chức năng"
+    ],
+    "a": 2,
+    "ex": "Kiểm soát cần giữ khả năng thực hiện phần được phép."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Sau phiên, dữ liệu tạm còn xuất hiện trong phiên người khác. Lớp nào nên xem trước?",
+    "o": [
+      "Thứ tự token trong câu trả lời",
+      "Cách ly và dọn vùng tạm",
+      "Tốc độ phát sự kiện giao diện",
+      "Số chiều vector tài liệu"
+    ],
+    "a": 1,
+    "ex": "Phiên mới phải có phạm vi dữ liệu riêng, bao gồm dữ liệu còn lại sau phiên cũ."
+  },
+  {
+    "day": 24,
+    "d": 3,
+    "q": "Máy có 16 GiB, dành riêng 4 GiB cho hệ thống. Mỗi tác vụ cần tối đa 1,5 GiB riêng. Bỏ qua chi phí khác, số tác vụ đồng thời bảo đảm đủ bộ nhớ?",
+    "o": [
+      "10",
+      "12",
+      "6",
+      "8"
+    ],
+    "a": 3,
+    "ex": "12 GiB còn lại chia 1,5."
+  },
+  {
+    "day": 24,
+    "d": 3,
+    "q": "Có 100 ca hợp lệ và 40 ca phải chặn. Chính sách cho qua 94 ca hợp lệ và chặn 39 ca cần chặn. Tỷ lệ từ chối nhầm trong ca hợp lệ?",
+    "o": [
+      "6%",
+      "2,5%",
+      "5%",
+      "4,29%"
+    ],
+    "a": 0,
+    "ex": "6 trên 100 bị từ chối nhầm. 1/40 là tỷ lệ lọt trong nhóm cần chặn."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "days": [
+      24,
+      23
+    ],
+    "q": "Agent được phép gọi dịch vụ xuất bản nháp nhưng sandbox không cần nhận thông tin xác thực dài hạn. Thiết kế nào phù hợp?",
+    "o": [
+      "Nhúng thông tin xác thực vào mẫu mã",
+      "Runtime kiểm quyền và gọi thay",
+      "Đưa quyền chung vào đầu ra cho mọi phiên",
+      "Ghi thông tin xác thực trong lịch sử hội thoại"
+    ],
+    "a": 1,
+    "ex": "Tách quyền thực thi khỏi vùng chạy mã không tin cậy."
+  },
+  {
+    "day": 24,
+    "d": 3,
+    "days": [
+      24,
+      26
+    ],
+    "q": "Sau khi nâng runtime, báo cáo kiểm của phiên bản trước còn dùng được đến đâu?",
+    "o": [
+      "Chứng minh bản mới có mức cô lập giống hệt",
+      "Cho phép xóa mọi dấu vết policy hiện tại",
+      "Thay thế kiểm tra vì mã ứng dụng giữ nguyên",
+      "Làm mốc so sánh và chạy lại trên cấu hình mới"
+    ],
+    "a": 3,
+    "ex": "Ranh giới thực tế phụ thuộc cả phiên bản runtime và cấu hình."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Vì sao quota CPU không thay thế chính sách dữ liệu đi ra?",
+    "hint": "Hai chính sách quản lý hai loại tài nguyên.",
+    "ex": "Quota giới hạn khả năng chiếm tài nguyên tính toán. Nó không xác định dữ liệu nào được chuyển tới đâu. Cần chính sách giao tiếp và quyền riêng.",
+    "criteria": [
+      "Vai trò CPU",
+      "Vai trò quyền dữ liệu"
+    ]
+  },
+  {
+    "day": 24,
+    "d": 3,
+    "q": "Thiết kế báo cáo kiểm cô lập cho tác vụ xử lý tệp mẫu, chỉ dùng dữ liệu giả.",
+    "hint": "Nêu giới hạn và kết quả quan sát được.",
+    "ex": "Ghi phiên bản runtime, policy, phạm vi tệp và hạn mức. Kiểm đọc mẫu hợp lệ, từ chối tài nguyên ngoài phạm vi, dọn dữ liệu khi xong. Ghi kỳ vọng, quan sát và phạm vi chưa kiểm. Không suy rộng từ một cấu hình sang tất cả.",
+    "criteria": [
+      "Có cả ca cho phép và từ chối",
+      "Bằng chứng cùng giới hạn"
+    ]
+  },
+  {
+    "day": 25,
+    "d": 1,
+    "q": "SLI là gì?",
+    "o": [
+      "Giá trị mục tiêu cần đạt",
+      "Đại lượng đo mức dịch vụ",
+      "Hợp đồng đền bù",
+      "Lịch trực của đội"
+    ],
+    "a": 1,
+    "ex": "SLO đặt mục tiêu lên SLI."
+  },
+  {
+    "day": 25,
+    "d": 1,
+    "q": "Lượng việc đang chờ tăng liên tục thường phản ánh tín hiệu nào?",
+    "o": [
+      "Độ đúng ngữ nghĩa",
+      "Số phiên bản prompt",
+      "Độ mới của nhãn",
+      "Bão hòa"
+    ],
+    "a": 3,
+    "ex": "Nhu cầu có thể vượt năng lực xử lý."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Tại sao HTTP 200 chưa đủ làm chỉ số duy nhất cho agent?",
+    "o": [
+      "Có thể trả 200 nhưng làm sai",
+      "HTTP 200 luôn có nghĩa trễ hạn",
+      "HTTP không cho phép theo dõi lưu lượng",
+      "Mọi agent đều không dùng HTTP"
+    ],
+    "a": 0,
+    "ex": "Cần quan sát tác động thực hoặc nhãn xác minh."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Load shedding nhằm đạt điều gì khi quá tải?",
+    "o": [
+      "Giữ mọi yêu cầu trong hàng đợi vô hạn",
+      "Bỏ bớt tải để giữ dịch vụ",
+      "Tăng số lần thử lại trên mọi máy",
+      "Tự động nâng mục tiêu SLO"
+    ],
+    "a": 1,
+    "ex": "Chặn tải vượt mức giúp tránh sụp dây chuyền."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Thử nghiệm sự cố có kiểm soát cần xác định gì trước khi bắt đầu?",
+    "o": [
+      "Kết luận rằng hệ chắc chắn phục hồi",
+      "Thời điểm xóa toàn bộ log",
+      "Danh sách lỗi sẽ bỏ qua sau thử",
+      "Trạng thái ổn định và ngưỡng dừng"
+    ],
+    "a": 3,
+    "ex": "Giới hạn phạm vi và tiêu chí dừng bảo vệ quá trình đánh giá."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Vì sao dùng cả cửa sổ cảnh báo dài và ngắn?",
+    "o": [
+      "Tăng gấp đôi ngân sách lỗi",
+      "Thay đổi kết quả lịch sử đã chốt",
+      "Kiểm mức tiêu và tính tiếp diễn",
+      "Loại bỏ nhu cầu đo tỷ lệ lỗi"
+    ],
+    "a": 2,
+    "ex": "Cửa sổ dài đo ảnh hưởng tích lũy, cửa sổ ngắn kiểm hiện trạng."
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "q": "SLO 99,95% trên 200.000 lượt. Đã lỗi 70. Còn bao nhiêu lỗi trong ngân sách?",
+    "o": [
+      "30",
+      "100",
+      "130",
+      "930"
+    ],
+    "a": 0,
+    "ex": "0,05% của 200.000 là 100, còn 30."
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "q": "SLO 99,9%, tỷ lệ lỗi hiện tại 0,4%. Nếu giữ đều và lưu lượng ổn định, ngân sách trọn 30 ngày sẽ hết trong bao lâu?",
+    "o": [
+      "12 ngày",
+      "4 ngày",
+      "0,75 ngày",
+      "7,5 ngày"
+    ],
+    "a": 3,
+    "ex": "Burn rate 4 nên 30/4 ngày."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "days": [
+      25,
+      22
+    ],
+    "q": "Máy xử lý 50 yêu cầu/s nhưng chỉ 35 đạt hạn. Sau tối ưu máy xử lý 45 và 40 đạt hạn. Goodput thay đổi thế nào?",
+    "o": [
+      "Tăng 5 yêu cầu/s",
+      "Giảm 5 yêu cầu/s",
+      "Tăng 10 yêu cầu/s",
+      "Không đổi"
+    ],
+    "a": 0,
+    "ex": "Đếm phần đạt hạn 40 so 35, dù tổng giảm."
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "days": [
+      25,
+      26
+    ],
+    "q": "Ngân sách lỗi đã cạn và quy tắc hiện hành đóng băng thay đổi tính năng. Bản mới có tính năng hấp dẫn nhưng chưa xử lý sự cố. Nên làm gì?",
+    "o": [
+      "Tăng canary đầy tải để nhanh có số liệu",
+      "Giữ bản cũ, ưu tiên phục hồi",
+      "Đổi SLO hồi tố để đủ ngân sách",
+      "Gỡ cảnh báo trước khi phát hành"
+    ],
+    "a": 1,
+    "ex": "Chính sách phải dẫn đến hành động nhất quán khi rủi ro đã vượt mức."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Viết SLI cho trợ lý trả lời trong 3 giây và đúng dữ kiện.",
+    "hint": "Cùng một yêu cầu phải qua cả hai.",
+    "ex": "Lấy số yêu cầu hợp lệ được xác minh đúng và xong trong 3 giây chia tổng yêu cầu hợp lệ trong kỳ. Giữ cả timeout trong mẫu số và quy định lúc nhận nhãn muộn.",
+    "criteria": [
+      "Đúng giao hai điều kiện",
+      "Rõ mẫu số và kỳ đo"
+    ]
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "q": "Dịch vụ lỗi 2% trong 30 phút với SLO 99,9% cho 30 ngày. Lưu lượng đều. Tính burn rate và phần ngân sách cả kỳ đã dùng trong 30 phút đó.",
+    "hint": "Tốc độ tiêu nhân tỷ lệ thời gian.",
+    "ex": "Burn rate = 2% / 0,1% = 20. Cửa sổ chiếm 30/43.200 thời gian kỳ nên đã dùng 20 × 30/43.200 ≈ 1,39% ngân sách. Không nhầm 20 lần với đã tiêu 20%.",
+    "criteria": [
+      "Đúng tốc độ 20",
+      "Đúng tỷ lệ 1,39%"
+    ]
+  },
+  {
+    "day": 26,
+    "d": 1,
+    "q": "Metric nào hợp với số yêu cầu đang chờ tại một thời điểm?",
+    "o": [
+      "Counter tăng dần",
+      "Histogram chi phí",
+      "Gauge",
+      "Mã định danh trace"
+    ],
+    "a": 2,
+    "ex": "Gauge có thể tăng giảm theo trạng thái."
+  },
+  {
+    "day": 26,
+    "d": 1,
+    "q": "Một span thường biểu diễn gì?",
+    "o": [
+      "Một bước có thời lượng",
+      "Tất cả hoạt động của một tháng",
+      "Tên model duy nhất",
+      "Một ngưỡng chất lượng"
+    ],
+    "a": 0,
+    "ex": "Nhiều span ghép lại mô tả đường đi của yêu cầu."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Đổi prompt qua registry nhưng commit code giữ nguyên. Để tái hiện hành vi cũ cần thêm gì?",
+    "o": [
+      "Chỉ tên nhánh code",
+      "Tổng dung lượng máy chủ",
+      "Số thành viên nhóm",
+      "Phiên bản prompt đã dùng"
+    ],
+    "a": 3,
+    "ex": "Code không chốt mọi thành phần động."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Vì sao tránh dùng request_id làm nhãn metric phổ thông?",
+    "o": [
+      "Tạo quá nhiều chuỗi thời gian riêng",
+      "Khiến mọi request có cùng thời lượng",
+      "Làm mất khả năng đếm tổng về toán học",
+      "Bắt buộc phải đổi mô hình"
+    ],
+    "a": 0,
+    "ex": "Nên để mã chi tiết trong trace hoặc log, nhãn metric có số giá trị hữu hạn nhỏ."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Hai nhánh chạy đồng thời 3 và 4 giây rồi ghép 2 giây. Thời gian lý tưởng?",
+    "o": [
+      "9 giây",
+      "6 giây",
+      "5 giây",
+      "4 giây"
+    ],
+    "a": 1,
+    "ex": "Đường găng đi qua nhánh dài nhất và bước ghép."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Bản canary mới có 3 lượt, chưa có lỗi. Quy tắc yêu cầu tối thiểu 100 lượt trước mở rộng. Nên làm gì?",
+    "o": [
+      "Đẩy ngay lên 100%",
+      "Kết luận xác suất lỗi bằng 0",
+      "Tạm giữ và thu thêm dữ liệu",
+      "Xóa điều kiện về mẫu vì chưa có lỗi"
+    ],
+    "a": 2,
+    "ex": "Chưa đủ mẫu khác với đã đạt ngưỡng."
+  },
+  {
+    "day": 26,
+    "d": 3,
+    "q": "Một counter đầu kỳ là 1.200, cuối 1.650 sau 90 giây, không reset. Tốc độ trung bình?",
+    "o": [
+      "5/s",
+      "18,33/s",
+      "450/s",
+      "13,33/s"
+    ],
+    "a": 0,
+    "ex": "Chênh 450 trong 90 giây."
+  },
+  {
+    "day": 26,
+    "d": 3,
+    "q": "Trace cha 10 s. Hai span con từ giây 1 tới 6 và giây 4 tới 8. Bao nhiêu giây không có span con nào bao phủ?",
+    "o": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "a": 2,
+    "ex": "Hợp hai khoảng từ 1 đến 8 dài 7. Phần ngoài là 3, chưa xác định nguyên nhân."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "days": [
+      26,
+      19
+    ],
+    "q": "Sau rollback model, lỗi do tài liệu sai vẫn còn. Muốn phục hồi chính xác bản tốt cần kiểm thêm gì?",
+    "o": [
+      "Số lần UI làm mới trang",
+      "Snapshot và index đi kèm",
+      "Mức sử dụng CPU trước khi rollback",
+      "Kích thước cửa sổ trình duyệt"
+    ],
+    "a": 1,
+    "ex": "Dữ liệu có thể đổi độc lập model."
+  },
+  {
+    "day": 26,
+    "d": 3,
+    "days": [
+      26,
+      25
+    ],
+    "q": "Hai bản có độ trễ trung vị giống nhau. Bản mới có nhiều lần gọi tool lặp và p99 tăng. Dữ liệu nào hữu ích nhất để định vị?",
+    "o": [
+      "Chỉ p50 gộp cả hai bản",
+      "Tổng số người dùng toàn năm",
+      "Tên file model sau khi triển khai",
+      "Trace ca chậm theo bản và vòng"
+    ],
+    "a": 3,
+    "ex": "Phân tích đuôi theo span và số lần gọi giúp tách thay đổi hiếm."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Chọn metric cho tổng lỗi và phân phối độ trễ. Vì sao không dùng cùng một loại?",
+    "hint": "Tổng tích lũy khác hình dạng phân phối.",
+    "ex": "Counter cho số lỗi tích lũy, histogram phân nhóm thời gian để ước lượng phân vị. Một bộ đếm tổng không giữ thông tin vùng đuôi.",
+    "criteria": [
+      "Đúng hai loại",
+      "Nêu giới hạn số tổng"
+    ]
+  },
+  {
+    "day": 26,
+    "d": 3,
+    "q": "Một bản mới qua kiểm offline nhưng lỗi tăng khi nhận 5% tải thật. Mô tả quyết định và bằng chứng cần lưu.",
+    "hint": "So mốc rollback với dữ liệu cùng tải.",
+    "ex": "Đối chiếu tỷ lệ lỗi trên từng nhóm với ngưỡng đã định và đủ mẫu. Khi vi phạm, dừng tăng tải và chuyển về bản ổn định. Lưu version prompt, model, tool, snapshot, trace lỗi đã che dữ liệu và ca hồi quy trước khi thử lại.",
+    "criteria": [
+      "Điều kiện và hành động",
+      "Hồ sơ tái hiện"
+    ]
+  },
+  {
+    "day": 27,
+    "d": 1,
+    "q": "Showback khác chargeback ở điểm chính nào?",
+    "o": [
+      "Tính theo giây thay vì theo ngày",
+      "Loại toàn bộ chi phí cố định",
+      "Báo mức chi nhưng chưa phân bổ hóa đơn",
+      "Chỉ áp dụng cho GPU vật lý"
+    ],
+    "a": 2,
+    "ex": "Đòn bẩy chính là cách quy trách nhiệm ngân sách."
+  },
+  {
+    "day": 27,
+    "d": 1,
+    "q": "Mẫu số của cost per resolved ticket là gì?",
+    "o": [
+      "Số ca đã giải quyết",
+      "Số lần model được gọi",
+      "Số token không cache",
+      "Số ticket mới vào"
+    ],
+    "a": 0,
+    "ex": "Một ticket có thể gồm nhiều lượt và vẫn chưa giải quyết."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Để quy nhiều request về cùng việc cần giữ trường nào?",
+    "o": [
+      "Độ dài mỗi câu",
+      "Địa chỉ replica",
+      "Mã tác vụ chung",
+      "Đơn giá token đầu ra"
+    ],
+    "a": 2,
+    "ex": "Mã tác vụ nối các lượt và lần thử lại."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Nếu reasoning đã nằm trong output tính tiền, cộng thêm toàn bộ reasoning cùng giá gây gì?",
+    "o": [
+      "Bỏ sót cache",
+      "Tính trùng",
+      "Giảm đơn giá",
+      "Tăng tỷ lệ đạt"
+    ],
+    "a": 1,
+    "ex": "Phải đối chiếu định nghĩa từng dòng hóa đơn."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Cách cắt ngữ cảnh nào có căn cứ hơn?",
+    "o": [
+      "Cắt cố định nửa sau mọi nguồn",
+      "Bỏ mọi ngoại lệ để rút ngắn",
+      "Chỉ giữ hướng dẫn không có bằng chứng",
+      "Bỏ đoạn lặp và kiểm lại tỷ lệ giải đúng"
+    ],
+    "a": 3,
+    "ex": "Đo chất lượng sau cắt giúp phát hiện mất căn cứ."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Khi nào tự vận hành có thể đắt hơn thuê API dù giá mỗi token lúc tải đầy thấp?",
+    "o": [
+      "Tải luôn đều và đủ lớn",
+      "Không có chi phí cố định",
+      "Phải trả cả giờ máy rỗi",
+      "Tỷ lệ dùng đạt tối đa thường xuyên"
+    ],
+    "a": 2,
+    "ex": "Cần phân bổ chi phí thời gian rỗi trên sản lượng thật."
+  },
+  {
+    "day": 27,
+    "d": 3,
+    "q": "Đầu vào thường 2.000 token giá 2/triệu, đọc cache 4.000 giá 0,5/triệu, đầu ra 500 giá 8/triệu. Tổng theo cùng đơn vị?",
+    "o": [
+      "0,013",
+      "0,010",
+      "0,016",
+      "0,006"
+    ],
+    "a": 1,
+    "ex": "0,004 + 0,002 + 0,004 = 0,010."
+  },
+  {
+    "day": 27,
+    "d": 3,
+    "q": "Tự chạy tốn cố định 900/tháng cộng 0,02 mỗi việc. API tốn 0,05 mỗi việc. Cùng chất lượng, điểm cân bằng?",
+    "o": [
+      "18.000 việc",
+      "45.000 việc",
+      "12.857 việc",
+      "30.000 việc"
+    ],
+    "a": 3,
+    "ex": "900/(0,05 − 0,02) = 30.000."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "days": [
+      27,
+      22
+    ],
+    "q": "Tối ưu cache giảm phí một request từ 5 còn 4. Số request trung bình mỗi ca đạt tăng từ 2 lên 3. Tổng phí mỗi ca thay đổi thế nào?",
+    "o": [
+      "Tăng 20%",
+      "Giảm 20%",
+      "Tăng 50%",
+      "Không đổi"
+    ],
+    "a": 0,
+    "ex": "Tổng từ 10 lên 12, nên tăng 2/10."
+  },
+  {
+    "day": 27,
+    "d": 3,
+    "days": [
+      27,
+      25
+    ],
+    "q": "Phiên bản rẻ tốn 60 và có 80 ca đạt hạn. Phiên bản đắt tốn 75 có 100 ca đạt hạn. Nếu chất lượng tương đương, phí mỗi ca đúng hạn thế nào?",
+    "o": [
+      "Bản rẻ thấp hơn 20%",
+      "Cùng 0,75",
+      "Bản đắt thấp hơn 25%",
+      "Cùng 1,25"
+    ],
+    "a": 1,
+    "ex": "Phải chia từng tổng cho số kết quả đạt riêng."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Nêu hai chiều gắn nhãn để giải thích hóa đơn theo sản phẩm và môi trường.",
+    "hint": "Cần phân biệt ai dùng và chạy ở đâu.",
+    "ex": "Gắn product_id và environment như staging hoặc production vào dữ liệu usage. Nối với mã tác vụ để đối soát nhiều lần gọi, không đưa nội dung riêng vào nhãn.",
+    "criteria": [
+      "Đúng hai chiều",
+      "Có cách đối soát"
+    ]
+  },
+  {
+    "day": 27,
+    "d": 3,
+    "q": "Model nhỏ tốn 1 mỗi lần và xử lý được 70% ca. Phần còn lại gọi thêm model lớn giá 5 và đều đạt. So với dùng model lớn ngay cho mọi ca.",
+    "hint": "Mọi ca đều đã trả tiền bước nhỏ.",
+    "ex": "Chi phí kỳ vọng 1 + 0,3 × 5 = 2,5 mỗi ca, giảm 50% so với 5. Chỉ đúng khi nhận diện được ca cần chuyển, không làm sai ca đã nhận và chất lượng cuối tương đương.",
+    "criteria": [
+      "Đúng 2,5",
+      "Có điều kiện chất lượng và chuyển tuyến"
+    ]
+  },
+  {
+    "day": 28,
+    "d": 1,
+    "q": "Đâu là bằng chứng trực tiếp nhất một yêu cầu đã dùng đúng model dự kiến?",
+    "o": [
+      "Tên model trong tài liệu giới thiệu",
+      "Ảnh chụp cấu hình tuần trước",
+      "Trace gateway ghi model thực phục vụ",
+      "Độ dài câu trả lời"
+    ],
+    "a": 2,
+    "ex": "Phải đối chiếu đường chạy thật với cấu hình mong đợi."
+  },
+  {
+    "day": 28,
+    "d": 1,
+    "q": "Kho trạng thái phiên giúp gì khi đổi worker?",
+    "o": [
+      "Tăng tốc GPU vật lý",
+      "Khôi phục phiên theo mã",
+      "Tạo nhãn cho mọi câu hỏi",
+      "Tự chấm đúng đầu ra"
+    ],
+    "a": 1,
+    "ex": "Trạng thái cần bền qua vòng đời worker."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Công cụ trả dữ liệu đúng, prompt không chứa kết quả đó. Kiểm khâu nào trước?",
+    "o": [
+      "Đơn giá token đầu vào",
+      "Nguồn cấp điện máy chủ",
+      "Giao diện trang lịch sử",
+      "Ghép kết quả vào context"
+    ],
+    "a": 3,
+    "ex": "Dữ liệu đã tới runtime nhưng mất trước model."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Vì sao cần gắn cùng mã tác vụ vào chất lượng và chi phí?",
+    "o": [
+      "Tính phí theo việc đạt",
+      "Để mọi model có cùng giá",
+      "Để xóa nhu cầu lưu thời gian",
+      "Để thay thế xác thực"
+    ],
+    "a": 0,
+    "ex": "Cần nối tử số chi phí và mẫu số kết quả cùng phạm vi."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Ứng dụng hiển thị nguồn đúng tên nhưng sai nội dung phiên bản. Dữ kiện nào thiếu nhất?",
+    "o": [
+      "Màu hiển thị liên kết",
+      "Version hoặc hash đoạn",
+      "Số lượt mở giao diện",
+      "Độ dài tên tệp gốc"
+    ],
+    "a": 1,
+    "ex": "Tên tệp có thể giữ nguyên qua nhiều phiên bản."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Một container đang chạy nhưng tuyến trả lời không dùng được. Phép kiểm nào gần trải nghiệm người dùng nhất?",
+    "o": [
+      "Đếm số container đang chạy",
+      "Kiểm dung lượng image",
+      "Kiểm tên mạng nội bộ",
+      "Kiểm đầu cuối có đáp án"
+    ],
+    "a": 3,
+    "ex": "Kiểm đầu cuối đi qua cả kết nối và hành vi."
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "q": "Trong 200 ca, 180 qua truy hồi, 150 trong số này trả đúng, 135 trong số đúng đạt hạn. Tỷ lệ đạt cả ba trên tổng?",
+    "o": [
+      "75%",
+      "90%",
+      "67,5%",
+      "83,3%"
+    ],
+    "a": 2,
+    "ex": "135/200, không chia cho tập đã lọc."
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "q": "Một luồng có 2 s chuẩn bị, hai nhánh đồng thời 4 và 6 s, rồi 3 s tổng hợp. Nếu chỉ giảm nhánh 6 xuống 3, tổng giảm bao nhiêu?",
+    "o": [
+      "2 s",
+      "3 s",
+      "1 s",
+      "0 s"
+    ],
+    "a": 0,
+    "ex": "Từ 11 xuống 9, nhánh 4 trở thành đường găng."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "days": [
+      28,
+      19
+    ],
+    "q": "Trace cho thấy nguồn và snapshot đã là v5, index đang phục vụ vẫn ghi v4. Trước khi thay model nên làm gì?",
+    "o": [
+      "Tăng số token sinh câu trả lời",
+      "Quay nguồn về v4 để khớp chỉ mục",
+      "Chỉ đổi mô tả công cụ tìm kiếm",
+      "Kiểm xuất bản index v5"
+    ],
+    "a": 3,
+    "ex": "Sai lệch đầu tiên nằm sau snapshot trước truy hồi."
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "days": [
+      28,
+      23
+    ],
+    "q": "Agent con đã tạo tệp nhưng giao diện mất kết nối ngay trước lúc nhận. Muốn tránh sinh tệp lần hai, nên làm gì?",
+    "o": [
+      "Tra tác vụ và tệp trước khi thử lại",
+      "Khởi động lại bằng mã tác vụ mới",
+      "Chỉ xóa lịch sử giao diện",
+      "Tạo thêm hai bản rồi lấy bản mới nhất"
+    ],
+    "a": 0,
+    "ex": "Việc mất hiển thị không cho biết tác động đã mất."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Nêu ba bằng chứng để kiểm một câu trả lời có dùng đúng nguồn.",
+    "hint": "Đi từ kho tới model.",
+    "ex": "Đối chiếu snapshot nguồn, mã và phiên bản chunk truy hồi, rồi phần bằng chứng có trong prompt thực tế. So nội dung kết luận với đoạn đó để kiểm căn cứ.",
+    "criteria": [
+      "Có phiên bản nguồn và chunk",
+      "Kiểm phần được đưa vào model"
+    ]
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "q": "Tạo kịch bản hồi quy đầu cuối cho sự kiện thay đổi chính sách.",
+    "hint": "Thử trước và sau cập nhật, kể cả phiên đã dùng bản cũ.",
+    "ex": "Ghi mã nguồn và kết quả v1. Phát cập nhật v2, kiểm CDC, snapshot công bố, chunk và index trong thời hạn cho phép. Hỏi lại từ phiên cũ lẫn mới, kiểm đáp án cùng trích dẫn v2, lưu trace, chi phí và độ trễ.",
+    "criteria": [
+      "Kiểm dây chuyền phiên bản",
+      "Có kết quả cuối và bằng chứng"
+    ]
+  }
+]

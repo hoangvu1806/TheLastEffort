@@ -1,0 +1,23 @@
+{
+  "name": "last-effort",
+  "private": true,
+  "scripts": {
+    "wiki": "node build-wiki.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests.mjs"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "latest",
+    "@fontsource/be-vietnam-pro": "latest",
+    "@fontsource-variable/manrope": "latest",
+    "@radix-ui/react-dialog": "latest"
+  },
+  "devDependencies": {
+    "prettier": "latest"
+  }
+}

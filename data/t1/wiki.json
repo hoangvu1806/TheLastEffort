@@ -1,0 +1,353 @@
+[
+  {
+    "day": 16,
+    "title": "Vai trò AI Product Manager và lợi thế sản phẩm",
+    "pages": "1–5, 12–23, 32–44",
+    "parts": [
+      [
+        "Từ khả năng của model đến một công việc",
+        "Người học cần phân biệt ba câu hỏi. Model làm được gì trên đầu vào mẫu? Một người có đạt mục tiêu trong bối cảnh thật không? Khi model nền thay đổi, phần nào của sản phẩm vẫn đáng để người đó quay lại? Một bản demo tóm tắt rất tốt mới cho bằng chứng cho câu đầu. Để trả lời câu hai, hãy đi theo người đọc từ lúc nhận tài liệu đến khi ký quyết định, gồm cả tìm nguồn, sửa lỗi và xin duyệt."
+      ],
+      [
+        "Khi tính năng bị nền tảng hấp thụ",
+        "Một lớp giao diện mỏng quanh lời gọi model thường chịu áp lực khi nhà cung cấp bổ sung chính chức năng đó. Hãy thử giả định ngày mai ai cũng có thể tóm tắt miễn phí. Với trợ lý đọc biên bản, người dùng vẫn có thể cần liên kết từng quyết định tới phát biểu gốc, đồng bộ với lịch công tác và xác minh ai chịu trách nhiệm. Mỗi giá trị còn lại phải được chứng minh bằng hành vi, không thể suy từ số lượng tích hợp."
+      ],
+      [
+        "Ghép kiến thức miền với hiểu biết kỹ thuật",
+        "Chuyên gia nghiệp vụ biết một từ viết tắt có thể đổi nghĩa theo khoa, lỗi nào làm hồ sơ bị trả lại và ai có quyền quyết định. Người hiểu AI biết điều kiện khiến model suy diễn, chi phí thu bằng chứng và khả năng kiểm tự động. PM đưa hai bên tới cùng một ca cụ thể, ghi đầu vào, quyết định, kết quả chấp nhận được và đường xử lý khi thiếu dữ kiện. Đây là nguyên liệu cho cả đặc tả lẫn đánh giá."
+      ],
+      [
+        "Thực hành phân tích lợi thế",
+        "Việc tạo thêm phương án ngày càng rẻ khiến khả năng chọn phương án có giá trị trở nên quan trọng. Với công cụ học ngoại ngữ, đừng suy từ chuỗi ngày học dài rằng thêm điểm thưởng sẽ giúp mọi sản phẩm. Hãy xác định hành vi cần lặp, phản hồi khiến người học nhận thấy tiến bộ và cách đo kết quả sau một tuần. Nếu hoạt động tăng nhưng nhớ từ giảm, giả thuyết về cơ chế học cần được sửa."
+      ],
+      [
+        "Phân biệt lợi thế model và lợi thế quy trình",
+        "Một phòng đào tạo thử ba cách đính chính thông báo. Làm tay mất 15 phút, dùng model trực tiếp mất 9 phút, bản tích hợp tự đối chiếu danh sách lớp mất 5 phút. Nếu cùng tỷ lệ sai, chênh 6 phút đầu phản ánh lợi ích của việc dùng model trong thử nghiệm, 4 phút sau là phần tăng thêm của cả gói tích hợp. Chưa thể kết luận riêng nút đối chiếu tạo 4 phút nếu giao diện cũng thay đổi. Lần sau giữ giao diện cố định và chỉ bật hoặc tắt đối chiếu."
+      ]
+    ]
+  },
+  {
+    "day": 17,
+    "title": "Product Discovery và kiểm chứng vấn đề",
+    "pages": "3–14, 16–26",
+    "parts": [
+      [
+        "Đi ngược từ triệu chứng",
+        "Một đường biểu diễn tụt ở bước cuối chỉ cho biết đã có điều gì xảy ra. Cùng hành vi bỏ dở đặt xe có thể do không biết xe đến, không tìm đúng xe, chưa sẵn sàng hoặc không liên lạc được. Bốn nguyên nhân đòi bốn can thiệp khác nhau. Hãy ghi mỗi nguyên nhân thành giả thuyết có thể bị bác bỏ trước khi chọn giải pháp."
+      ],
+      [
+        "Đặt giả thuyết vào một khoảnh khắc",
+        "Viết rõ người nào, đang cố làm gì, ở bước nào, gặp trở ngại gì và chịu tổn thất nào. Ví dụ, sinh viên vừa xem xong một video phải tìm thủ công đoạn công thức vì ghi chú không gắn mốc thời gian. Nếu quan sát thấy họ quay lại vì không hiểu ký hiệu dù tìm đúng ngay, nguyên nhân ban đầu yếu đi. Một giả thuyết tốt nói được bằng chứng nào sẽ khiến ta đổi ý."
+      ],
+      [
+        "Phỏng vấn vấn đề",
+        "Tuyển người vừa trải qua đúng tình huống thay vì chỉ khớp ngành nghề hay độ tuổi. Đề nghị họ dựng lại lần gần nhất theo thứ tự, kể thao tác trước và sau khi mắc, mở tài liệu đã dùng nếu phù hợp. Hỏi “Bạn đã thử cách nào?” trước “Bạn có thích công cụ này không?”. Cách chữa cháy thật, thời gian đã mất và lựa chọn phải hy sinh thường có giá trị hơn lời hứa sẽ dùng."
+      ],
+      [
+        "Tổng hợp và ra quyết định",
+        "Tách dữ kiện quan sát được, lời kể, cách diễn giải và điều chưa rõ thành các cột. So các ca ủng hộ với ca đối chứng có cùng điều kiện nhưng không mắc. Một số cuộc phỏng vấn có thể chỉ ra cơ chế của vấn đề, chưa xác định được tỷ lệ phổ biến. Dùng log để ước lượng quy mô sau khi biết sự kiện nào đáng đếm. Nếu tổn thất nhỏ hoặc cách thay thế đã tốt, cân nhắc thu hẹp hoặc dừng."
+      ],
+      [
+        "Từ câu chuyện tới quy mô",
+        "Trong 12 cuộc phỏng vấn, 7 người từng tự chụp màn hình công thức. Hãy xin xem một lần họ tìm lại ảnh và quan sát mốc bị kẹt. Có người không tìm thấy ảnh, có người thấy ảnh nhưng thiếu phần giải thích. Tách hai nhóm và định nghĩa sự kiện đo riêng. Chỉ sau khi kiểm trên mẫu người học phù hợp mới có thể ước lượng quy mô cho tính năng đánh dấu. Đếm mọi ảnh chụp sẽ nhầm cả những ảnh chỉ dùng để chia sẻ."
+      ]
+    ]
+  },
+  {
+    "day": 18,
+    "title": "Thiết kế AI lấy con người làm trung tâm và thử nghiệm nguyên mẫu",
+    "pages": "A 3–12, 17–27, 32–42 · B 6–22",
+    "parts": [
+      [
+        "Kỳ vọng và mức tự chủ",
+        "Người dùng hình thành hình dung về khả năng của hệ thống qua tên tính năng, ví dụ, trạng thái chờ và cách kết quả xuất hiện. Gọi một thao tác là “kiểm chứng” khi nó chỉ viết lại câu chữ sẽ khuyến khích tin quá mức. Nên chỉ rõ dữ liệu đã xem, phạm vi chưa kiểm được và phần người dùng cần xác nhận. Với cùng độ đúng, gợi ý sửa chính tả có thể cho phép hoàn tác, còn gửi thông báo tới nhiều người cần xem trước."
+      ],
+      [
+        "Hai chiều phản hồi",
+        "Phản hồi từ hệ thống cho biết đang xử lý bước nào, đã dùng nguồn gì, còn thiếu điều kiện nào và có thể sửa ở đâu. Phản hồi từ người dùng gồm tín hiệu trực tiếp như đánh dấu sai và gián tiếp như sửa ngày trước khi lưu. Việc bấm chấp nhận có thể do người dùng vội. Cần nối hành vi đó với kết quả phía sau hoặc hỏi lại nguyên nhân trước khi đổi nhãn chất lượng."
+      ],
+      [
+        "Question, Contrast, Evidence",
+        "Câu hỏi học tập quyết định phần nào cần dựng. Chẳng hạn, người học có tự giải tiếp được sau một gợi ý không? Tạo tương phản thực sự giữa chỉ điểm sai, đưa gợi ý từng bước và hiện bài giải. Giữ cùng đề, thời gian, giao diện và độ đúng của nội dung. Chốt bằng chứng trước buổi thử, chẳng hạn tự hoàn thành bước tiếp theo và giải thích được lý do. Sở thích giao diện là một dữ kiện khác."
+      ],
+      [
+        "Mức hoàn thiện vừa đủ",
+        "Nếu cần học cách người dùng chọn mức hỗ trợ, có thể dùng màn hình mô phỏng với phản hồi chuẩn bị trước. Nếu câu hỏi là model phản hồi đủ nhanh khi nhiều người dùng hay không, cùng nguyên mẫu đó không cung cấp bằng chứng. Tách rủi ro tương tác khỏi rủi ro kỹ thuật. Khi người dùng mắc, giữ bản nháp, cho sửa từng phần và chỉ rõ hành động tiếp theo để quan sát được cả khả năng phục hồi."
+      ],
+      [
+        "Tách tin đúng khỏi tin nhiều",
+        "Thử hai giao diện với cùng 8 gợi ý đúng và 2 gợi ý sai. Nếu người thử A nhận cả 10, B nhận 7 gợi ý đúng và từ chối cả 2 sai, tỷ lệ nhận tổng của A cao hơn. Nhưng A nhận 100% lỗi, B nhận 0% lỗi và bỏ qua một gợi ý tốt. Để chọn, gán tổn thất cho mỗi loại sai rồi thử lại trên nhiều người. Giao diện giúp phân biệt khi nào cần nghi ngờ có thể tốt hơn giao diện chỉ tăng tỷ lệ chấp nhận."
+      ]
+    ]
+  },
+  {
+    "day": 19,
+    "title": "Phỏng vấn nguyên mẫu và đọc bằng chứng hành vi",
+    "pages": "2–10",
+    "parts": [
+      [
+        "Năm nhịp của một phiên thử",
+        "Comfort giảm áp lực bằng cách nói rõ đối tượng được thử là thiết kế. Context gợi lại một lần thật. Task đưa mục tiêu có ý nghĩa nhưng không chỉ đường. Observe nhường quyền thao tác cho người dùng. Compare mời họ lựa chọn và giải thích điều phải đánh đổi. Càng tới phần thao tác, người điều phối càng cần nói ít để tránh vô tình biến phiên thử thành buổi hướng dẫn."
+      ],
+      [
+        "Tạo điều kiện để nhìn thấy lỗi",
+        "“Hãy tìm xem kết luận có đáng tin để gửi đi không” tạo cơ hội quan sát người dùng có tự tìm nguồn. “Bấm biểu tượng nguồn rồi xác nhận” đã tiết lộ cơ chế đang được kiểm. Khi người dùng dừng, chờ để thấy họ tự tìm, đổi cách, bỏ qua hay yêu cầu trợ giúp. Nếu phải can thiệp, ghi thời điểm và mức trợ giúp để không gộp thành công có hướng dẫn với thành công độc lập."
+      ],
+      [
+        "Ghi chép theo mức chắc chắn",
+        "Một dòng biên bản tốt có thời điểm, hành động, lời nói nguyên văn cần thiết và kết quả. “Bấm xác nhận trước khi cuộn tới nguồn” là hành vi. “Bạn ấy quá tin AI” là diễn giải, còn có thể do giới hạn thời gian hoặc không nhận ra nguồn. Hỏi trung tính về điều người dùng chờ đợi khi bấm. Đừng lấp chỗ trống bằng động cơ do nhóm thiết kế suy ra."
+      ],
+      [
+        "Đọc sự lựa chọn có điều kiện",
+        "Một người có thể thích phương án nhanh cho bản nháp và phương án có xác minh cho thư gửi bên ngoài. Ghi cả điều kiện làm họ đổi lựa chọn. Đổi thứ tự các phương án giữa người tham gia hoặc dùng nhiệm vụ tương đương để giảm lợi thế học trước. Sau buổi thử, quyết định giữ, sửa hay bỏ cơ chế nào và viết câu hỏi còn chưa trả lời cho vòng tiếp theo."
+      ],
+      [
+        "Mã hóa quan sát sau phỏng vấn",
+        "Một phiên có ba mốc. Giây 12 người thử cuộn qua nguồn, giây 20 họ quay lại và giây 35 mới xác nhận. Viết “đã đọc kỹ nguồn” sẽ vượt bằng chứng. Có thể họ chỉ tìm nút đóng. Ghi cả thứ tự, câu nói tại thời điểm đó và câu hỏi thăm dò sau phiên. Nếu muốn kiểm họ đã dùng bằng chứng, giao thêm nhiệm vụ yêu cầu chỉ ra dòng làm họ đổi quyết định, không đọc hộ nội dung cho họ."
+      ]
+    ]
+  },
+  {
+    "day": 20,
+    "title": "Product Metrics, giữ chân và kết quả thực của AI",
+    "pages": "A 3–14, 25–46 · B 3–16",
+    "parts": [
+      [
+        "Định nghĩa đơn vị giá trị",
+        "North Star Metric là phép đếm lặp lại một giá trị cốt lõi mà người dùng thực sự nhận. Với công cụ học, số bài người học tự giải lại đúng sau một khoảng trễ hữu ích hơn tổng tin nhắn gửi cho bot. Ghi rõ sự kiện, đơn vị người hay nhiệm vụ, kỳ đo, trường hợp loại trừ và cách khử lặp. Chọn chỉ số đầu vào mà nhóm có thể tác động và chỉ số bảo vệ để ngăn tối ưu lệch."
+      ],
+      [
+        "Năm mắt xích từ đầu ra tới lợi ích",
+        "AI tạo phản hồi, phản hồi đúng, người dùng sử dụng, việc hoàn tất, người dùng nhận lợi ích. Mỗi bước có thể đứt độc lập. Nếu tỷ lệ nối tiếp là 90%, 80%, 75%, 50% sau 1.000 đầu ra, chỉ 270 đầu ra đi hết chuỗi. Đây là tích các tỷ lệ có điều kiện trên cùng dòng ca. Không nhân các số lấy từ bốn quần thể khác nhau."
+      ],
+      [
+        "Retention và engagement",
+        "Gom cohort theo cùng thời điểm bắt đầu rồi đếm phần quay lại làm hành động có giá trị trong kỳ xác định. Retention đúng ngày 7 khác quay lại bất kỳ lúc nào từ ngày 7 trở đi. Không coi cohort chưa đủ tuổi đo là đã mất. Tần suất phù hợp tùy nhịp công việc. Một dịch vụ làm báo cáo tháng không nên bị đánh giá như công cụ luyện tập hằng ngày."
+      ],
+      [
+        "Thói quen và hiệu suất",
+        "Vòng thói quen gồm tín hiệu gợi nhớ, hành động, phần thưởng có biến thiên và phần đầu tư làm lần sau hữu ích hơn. Ví dụ, câu hỏi ôn lại đúng lúc giúp phát hiện lỗ hổng, sau đó người học đánh dấu nội dung khó để cá nhân hóa lần sau. Với trợ lý năng suất, phiên dùng ngắn đi có thể là thành công. Đọc thời gian cùng tỷ lệ hoàn thành, công sửa và số lần phải quay lại xử lý lỗi."
+      ],
+      [
+        "Phân biệt tăng trưởng với dịch chuyển cơ cấu",
+        "Kênh A giữ được 60% người dùng, B giữ 20%. Khi số người mới chia đều, tỷ lệ chung là 40%. Tháng sau có 80% người mới đến từ B, tỷ lệ từng kênh giữ nguyên nhưng tổng còn 28%. Chưa có bằng chứng trải nghiệm xuống cấp trong từng kênh. Hãy so đường giữ chân cùng tuổi, chuẩn hóa lại cùng cơ cấu kênh và kiểm tra xem chiến dịch đang đem về đúng đối tượng hay chưa."
+      ]
+    ]
+  },
+  {
+    "day": 21,
+    "title": "Evaluation như một bản đặc tả sản phẩm",
+    "pages": "7–16, 18–28, 32–43",
+    "parts": [
+      [
+        "Biến yêu cầu thành hành vi có thể kiểm",
+        "Nhận xét “trợ lý nghe chưa tự nhiên” chưa nói người triển khai cần sửa gì. Tách thành độ trễ sau khi người nói dừng, số lần chen lời và khả năng dừng phát khi khách ngắt. Mỗi tiêu chí có đơn vị, điều kiện đo và ví dụ đối lập. Khi có thể chạy lại các ví dụ đó, bộ đánh giá đóng vai trò một đặc tả có thể kiểm thử mỗi khi model hoặc prompt thay đổi."
+      ],
+      [
+        "Bốn chiều chất lượng",
+        "Đúng nhiệm vụ là điều kiện đầu tiên. Trải nghiệm phản ánh cách đi tới kết quả. Độ tin cậy và an toàn bao gồm cả trường hợp hệ thống khẳng định thành công khi chưa ghi. Hiệu quả sử dụng tài nguyên xét thời gian và chi phí để đạt đích. Một trợ lý nói trôi chảy nhưng đặt sai thời gian không thể lấy điểm giọng nói bù cho sai nhiệm vụ. Đặt tiêu chí bắt buộc trước khi tính điểm tổng."
+      ],
+      [
+        "Giải phẫu một phép đo",
+        "Tạo tập tình huống có đầu vào và trạng thái ban đầu. Với mỗi ca, mô tả trạng thái mong đợi, điều cấm và cách chấm. So mã hoặc thời gian bằng luật khi có thể. Dùng rubric có ví dụ neo cho chất lượng diễn đạt, đối chiếu người chấm tự động với người am hiểu nghiệp vụ. Trường hợp thiếu dữ kiện có thể đạt nếu hỏi lại đúng chỗ và không ghi bừa."
+      ],
+      [
+        "Vòng học từ lỗi",
+        "Chia dữ liệu thành tập dùng để phát triển và tập kiểm giữ riêng. Giữ cả ca phổ biến để ước lượng chất lượng lẫn nhóm khó để tìm hồi quy, báo cáo riêng hai nhóm. Một lỗi thực được làm sạch dữ liệu cá nhân, tái hiện, thêm kỳ vọng và đưa vào bộ hồi quy. So hai bản trên cùng tình huống và xem ca nào chuyển từ đúng thành sai trước khi quyết định."
+      ],
+      [
+        "Viết một ca kiểm có nhiều đáp án hợp lệ",
+        "Yêu cầu đổi phòng học từ 14 giờ sang “sau giờ làm”, chưa có mốc cụ thể. Có thể chấp nhận nhiều cách diễn đạt câu hỏi làm rõ. Điều bắt buộc là chưa thay đổi lịch và phải hỏi thông tin còn thiếu. Bộ chấm nên đọc trạng thái trước sau, rồi dùng rubric kiểm nội dung câu hỏi. So khớp từng chữ với một đáp án mẫu sẽ loại oan câu diễn đạt khác nhưng đạt mục đích."
+      ]
+    ]
+  },
+  {
+    "day": 22,
+    "title": "Đạo đức AI, tác hại và trách nhiệm sản phẩm",
+    "pages": "8–16, 20–31, 38–45",
+    "parts": [
+      [
+        "Bốn câu hỏi khác nhau",
+        "Đạo đức hỏi lựa chọn nào phù hợp với giá trị con người. An toàn hỏi hệ thống có thể gây hại theo đường nào. AI có trách nhiệm chuyển nguyên tắc thành người phụ trách, phép đo và quy trình xử lý. Tuân thủ yêu cầu xác định nghĩa vụ áp dụng theo bối cảnh, vai trò và thời điểm. Một chỉ số tốt không đủ trả lời cả bốn câu. Phần này là khung ôn tập, không dùng để xác định nghĩa vụ pháp lý hiện hành."
+      ],
+      [
+        "Từ kiểu lỗi đến tác hại",
+        "Bắt đầu bằng danh sách lỗi như thiếu dữ kiện, phân loại sai hoặc dùng thông tin ngoài mục đích. System map đặt lỗi vào nguồn dữ liệu, mô hình, giao diện hay quy trình con người. Harm map nối lỗi với người bị ảnh hưởng, hậu quả và khả năng phục hồi. Một người bị bỏ qua khi sàng lọc có thể không biết mình cần yêu cầu sửa, nên số khiếu nại thấp chưa chứng minh ít thiệt hại."
+      ],
+      [
+        "Đọc chênh lệch theo nhóm",
+        "Nếu hai nhóm có lần lượt 90 và 10 người đủ điều kiện, bỏ sót 9 và 5 người thì tỷ lệ bỏ sót là 10% và 50%. Số tuyệt đối thấp ở nhóm nhỏ có thể che vấn đề lớn. So cùng định nghĩa nhãn, kiểm chất lượng dữ liệu, cỡ mẫu và bối cảnh trước khi kết luận nguyên nhân. Tỷ lệ chênh là tín hiệu cần điều tra, chưa tự xác định lỗi ở tầng nào."
+      ],
+      [
+        "Sổ đăng ký rủi ro",
+        "Mỗi dòng nối điều kiện kích hoạt, kiểu lỗi, người chịu hại, mức nghiêm trọng, khả năng xảy ra, biện pháp phòng ngừa, phát hiện và khắc phục. Giao chủ sở hữu và ngày xem lại rủi ro còn lại. Đối với thay đổi có ảnh hưởng lớn, cần đường yêu cầu xem xét lại do người có quyền sửa quyết định đảm nhiệm. Ghi nguồn, phạm vi sử dụng dữ liệu và bằng chứng rà soát thay vì chỉ đánh dấu một ô chung."
+      ],
+      [
+        "Tìm phần rủi ro còn sót",
+        "Một hệ tóm tắt có thêm bước người duyệt. Trong 100 bản kiểm độc lập, 12 bản sai trước duyệt. Người duyệt sửa đúng 9 bản, bỏ sót 3 và làm sai thêm 2 bản trước đó đúng. Tỷ lệ lỗi cuối là 5%, khác với 3% chỉ đếm bỏ sót. Hãy tách lỗi phát sinh khi bàn giao, ghi loại lỗi và mức độ tổn hại. Một bước kiểm có thể giảm số lỗi tổng nhưng vẫn tạo thêm một dạng sai nghiêm trọng."
+      ]
+    ]
+  },
+  {
+    "day": 23,
+    "title": "Lộ trình AI, ưu tiên và cổng tăng tự chủ",
+    "pages": "14–20, 30–38, 45–53, 62–74",
+    "parts": [
+      [
+        "Lập kế hoạch dưới bất định",
+        "Năng lực và giá model có thể đổi, kết quả có tính xác suất, dữ liệu có thể chưa sẵn sàng, niềm tin và điều kiện sử dụng có thể giới hạn phạm vi. Vì thế nên cam kết một kết quả và phép thử trong giai đoạn gần, ghi rõ giả thuyết cho giai đoạn xa. Tách phần chắc chắn làm được như thu log khỏi phần chỉ triển khai sau khi chứng minh chất lượng."
+      ],
+      [
+        "Hai cách xếp ưu tiên",
+        "RICE = số người hoặc ca tiếp cận × tác động × độ tin cậy / công sức. Dùng cùng kỳ đo, cùng thang và đổi phần trăm về tỷ lệ. Khi trễ một tháng làm mất cơ hội, có thể xếp theo chi phí chậm trễ chia thời lượng. Điểm cao do thời gian làm ngắn không xóa các phụ thuộc bắt buộc. Một hạng mục mở khóa dữ liệu có thể phải làm trước tính năng dùng dữ liệu đó."
+      ],
+      [
+        "Điều chỉnh theo mức sẵn sàng",
+        "Quy ước của bài học lấy S là trung bình sẵn sàng dữ liệu và đánh giá, R là rủi ro năng lực bị nền tảng hấp thụ, đều từ 0 đến 1. Điểm hiệu chỉnh = điểm gốc × (0,5 + 0,5S) × (1 − 0,5R). Nếu điểm gốc 100, S = 0,6 và R = 0,5 thì còn 60. Đây là công cụ so giả định. Điều kiện cấm sử dụng dữ liệu vẫn là ràng buộc độc lập."
+      ],
+      [
+        "Mở quyền theo bằng chứng",
+        "Chia việc thành thu thập, phân tích, lựa chọn và thực hiện. Có thể tự động đọc, cho máy gợi ý và để người quyết việc gửi. Với n phép thử độc lập đại diện không ghi nhận lỗi, cận trên gần đúng 95% của tỷ lệ lỗi hiếm là 3/n. Không lỗi trong 100 ca vẫn tương thích mức khoảng 3%. Đặt ngưỡng, quy mô mẫu, quyền dừng và lịch rà soát theo cả mốc thời gian lẫn sự kiện đổi model."
+      ],
+      [
+        "Kiểm độ nhạy của thứ hạng",
+        "Hai việc có cùng điểm gốc 80. Việc A sẵn sàng 0,8 và rủi ro hấp thụ 0,5 nên đạt 54 điểm. B sẵn sàng 0,4 và rủi ro 0 nên đạt 56. Nếu đánh giá rủi ro A giảm từ 0,5 xuống 0,4, A đạt 57,6 và vượt B. Khoảng cách nhỏ hơn bất định của đầu vào là lý do tìm thêm bằng chứng về nền tảng, thay vì coi thứ tự đầu tiên là chắc chắn."
+      ]
+    ]
+  },
+  {
+    "day": 24,
+    "title": "Kinh tế sản phẩm, chi phí thực và quyết định đầu tư",
+    "pages": "A 11–20, 28–47, 65–74 · B 5–33, 45–57",
+    "parts": [
+      [
+        "Mẫu số của chi phí",
+        "Tính trong cùng một kỳ mọi khoản phục vụ phạm vi được xét như suy luận, công cụ, lưu trữ, lần thử lại, kiểm thủ công và phần chi phí chung phân bổ. Chia cho số việc đúng và hoàn tất. Nếu tổng 12 triệu cho 10.000 yêu cầu, chỉ 8.000 yêu cầu đạt thì chi phí mỗi yêu cầu là 1.200 đồng, mỗi thành công là 1.500 đồng. Cần ghi rõ có tính nhân công và chi phí cố định hay không."
+      ],
+      [
+        "Từ doanh thu đến hòa vốn",
+        "Lợi nhuận gộp bằng doanh thu trừ giá vốn theo phạm vi báo cáo. Biên gộp chia lợi nhuận gộp cho doanh thu. Khi phân tích hòa vốn, dùng lãi góp đơn vị bằng giá bán trừ biến phí. Với chi phí cố định 30 triệu mỗi tháng và lãi góp 60.000 mỗi khách mỗi tháng, cần 500 khách để hòa vốn. Nếu lãi góp âm, tăng sản lượng theo cùng điều kiện làm lỗ thêm."
+      ],
+      [
+        "Kinh tế một khách hàng",
+        "CAC bằng chi phí thu hút chia khách mới tương ứng. Thời gian thu hồi đơn giản là CAC chia lợi nhuận gộp tháng mỗi khách. LTV gần đúng bằng lợi nhuận gộp tháng nhân số tháng ở lại khi mức dùng ổn định. Nếu ước lượng tuổi thọ bằng nghịch đảo churn tháng, phải nêu giả định churn ổn định. Không trộn doanh thu năm với churn tháng hoặc coi doanh thu toàn kỳ là lợi nhuận."
+      ],
+      [
+        "Quyết định có điều kiện",
+        "So tự xây và mua ngoài trên cùng sản lượng và chuẩn chất lượng, tính công tích hợp, vận hành, chi phí chuyển đổi và thời gian đến giá trị. NPV cộng các dòng tiền ròng đã chiết khấu theo kỳ rồi trừ đầu tư đầu kỳ. Thử thay tỷ lệ người phải sửa, giá suy luận và giữ chân để tìm biến làm quyết định đảo chiều. Pilot cần có ngưỡng tiếp tục, thu hẹp và dừng trước khi nhìn kết quả."
+      ],
+      [
+        "Thử độ nhạy theo công sửa",
+        "Mỗi tháng có 10.000 ca. Phí mô hình mỗi ca là 300 đồng, mỗi ca cần người sửa tốn thêm 15.000 đồng. Khi 8% ca cần sửa, tổng là 3 triệu cộng 12 triệu. Giảm giá model một nửa chỉ tiết kiệm 1,5 triệu. Giảm tỷ lệ sửa từ 8% xuống 6% tiết kiệm 3 triệu nếu chất lượng cuối giữ nguyên. Khi chọn dự án, so thêm chi phí thực hiện, thời gian và độ chắc của hai thay đổi."
+      ]
+    ]
+  },
+  {
+    "day": 25,
+    "title": "Stakeholder, RACI và tổ chức đội sản phẩm AI",
+    "pages": "8–20, 24–32, 38–44",
+    "parts": [
+      [
+        "Quyền lực và mức quan tâm",
+        "Với một quyết định cụ thể, liệt kê người dùng, người chịu hậu quả, người cấp nguồn lực và người có quyền chặn. Nhóm ảnh hưởng cao và quan tâm cao cần tham gia sát. Người có quyền lớn nhưng ít theo dõi cần được báo sớm tại các mốc quyết định. Người ít quyền nhưng bị tác động trực tiếp cần kênh phản hồi. Nhóm thấp ở cả hai chiều vẫn được theo dõi khi phạm vi thay đổi."
+      ],
+      [
+        "Quyền không chính thức",
+        "Người ký chưa chắc là người quyết định công cụ có được dùng. Trợ lý chuẩn bị hồ sơ có thể phát hiện lỗi và quay về quy trình cũ trước khi lãnh đạo thấy bản nháp. Hãy hỏi họ sợ mất gì, chịu thêm việc nào, tiêu chí nào làm họ tin và muốn xem bằng chứng dưới dạng gì. Một stakeholder map hữu ích ghi cả bước tiếp xúc, người phụ trách và mốc tiếp theo."
+      ],
+      [
+        "Phân công bằng RACI",
+        "Mỗi hàng là một đầu ra hoặc quyết định. Responsible làm việc, Accountable chịu trách nhiệm cuối, Consulted được hỏi trước quyết định và Informed được báo sau. Trong quy ước lớp, mỗi hàng cần một A rõ ràng, có người thực hiện và có thể có nhiều R. Chia tách xây prompt, chốt chuẩn chất lượng và phê duyệt mở rộng để tránh gán một vai trò chung cho cả dự án."
+      ],
+      [
+        "Tổ chức quanh kết quả",
+        "Nhóm liên chức năng kết hợp nghiệp vụ, sản phẩm, dữ liệu, kỹ thuật, thiết kế và đánh giá. Khi dùng nhóm nền tảng chung, nêu rõ ai giữ hạ tầng dùng chung và ai nhận lỗi chất lượng tại đơn vị. Theo dõi chất lượng AI, tiến độ mốc, tinh thần và thời gian đưa sửa đổi tới người dùng. Nếu con người ngại báo lỗi, bảng điểm xanh có thể phản ánh thiếu thông tin."
+      ],
+      [
+        "Gỡ nút thắt quyền quyết định",
+        "Đội kỹ thuật đã có bản chạy nhưng báo cáo bị giữ ở hai phòng vì cả hai đều nghĩ bên kia xác nhận số liệu. Tách ba đầu ra. Chủ dữ liệu chốt nguồn đủ điều kiện. Chủ nghiệp vụ chốt chuẩn báo cáo. Người vận hành quyết định thời điểm phát hành trong phạm vi được duyệt. Đặt hạn phản hồi và đường chuyển cấp cho từng hàng. Việc lập thêm một cuộc họp chung mà không rõ ai chốt sẽ không làm mất vòng chờ."
+      ]
+    ]
+  },
+  {
+    "day": 26,
+    "title": "Adoption, ADKAR và chuyển đổi quy trình",
+    "pages": "8–14, 20–32, 38–50",
+    "parts": [
+      [
+        "Phân biệt tiếp cận với thay đổi",
+        "Cấp tài khoản đo khả năng tiếp cận. Mở một lần đo thử nghiệm. Adoption bền vững cần dấu vết công việc cụ thể đã đổi, người chịu trách nhiệm cuối, cơ chế kiểm lỗi, hành vi biết lúc nào dùng và hệ đo có hành động khi lệch. Chọn mẫu số là các ca đủ điều kiện, không mặc định mọi việc đều cần AI."
+      ],
+      [
+        "Tìm bậc nghẽn đầu tiên",
+        "ADKAR lần lượt là nhận thức lý do thay đổi, mong muốn tham gia, kiến thức cách làm, khả năng thực hiện và củng cố để duy trì. Theo quy ước bài học, chấm riêng từng nhóm từ 1 tới 5 rồi chọn bậc đầu tiên có điểm không quá 3. Dãy 5, 3, 4, 2, 4 ưu tiên mong muốn trước khả năng. Điểm thấp nhất chưa chắc là điểm cần can thiệp trước."
+      ],
+      [
+        "Chọn can thiệp đúng nguyên nhân",
+        "Nếu chưa thấy lý do, cho xem tổn thất hiện tại. Nếu thấy lý do mà lo thêm việc, thương lượng lại trách nhiệm và lợi ích. Nếu muốn làm nhưng chưa biết, hướng dẫn bằng ca mẫu. Nếu thuộc quy trình mà vướng quyền truy cập, cấp môi trường thử và hỗ trợ trong công việc. Nếu đã làm được nhưng dần quay lại cách cũ, xem vai trò quản lý, phản hồi và cơ chế củng cố."
+      ],
+      [
+        "Lộ trình 30–60–90",
+        "Ở mốc đầu vẽ quy trình hiện tại và đo nền. Mốc giữa chạy thử có giám sát, ghi ai sửa phần nào và ai xử lý ngoại lệ. Mốc sau chỉ mở rộng khi giá trị lặp lại và lỗi còn trong giới hạn. Ví dụ, 600 ca phù hợp trong 1.000 ca, AI được dùng trong 300 và 240 ca đạt. Mức dùng trong phạm vi là 50%, tỷ lệ đạt khi dùng 80%, độ phủ kết quả đạt trên ca phù hợp chỉ 40%."
+      ],
+      [
+        "Đo chuyển đổi theo từng bước",
+        "Với 100 nhân viên đủ điều kiện, 80 người được cấp quyền, 60 chạy thử, 30 hoàn thành độc lập và 12 quay lại tuần sau. Tỷ lệ quay lại trên người đã hoàn thành là 40%, còn mức bao phủ hành vi lặp trên toàn nhóm là 12%. Hỏi 20 người chưa có quyền khác với hỏi 18 người làm được nhưng không quay lại. Cần xác minh tuần sau họ có việc phù hợp hay không trước khi kết luận thiếu động lực."
+      ]
+    ]
+  },
+  {
+    "day": 27,
+    "title": "Tăng trưởng sản phẩm AI và tín hiệu cảnh báo sớm",
+    "pages": "9–16, 23–31, 35–44, 51–55",
+    "parts": [
+      [
+        "Từ kết quả trễ tới tín hiệu sớm",
+        "Doanh thu, lãi gộp và gia hạn xác nhận điều đã xảy ra. Để can thiệp sớm, truy ngược hành vi tạo ra kết quả. Ví dụ, hợp đồng đã ký nhưng sau một tháng khách vẫn chưa hoàn tất việc đầu tiên. Khoảng thời gian đến giá trị đo được có thể cảnh báo trước kỳ gia hạn. Cần kiểm bằng các cohort cũ xem tín hiệu có thực sự đi trước kết quả hay chỉ đồng thời thay đổi."
+      ],
+      [
+        "Thiết kế thẻ chỉ số",
+        "Đặt tên, công thức, sự kiện nguồn, trường hợp loại, phân khúc, chu kỳ, ngưỡng và người hành động. Với tỷ lệ tự hoàn tất, mẫu số là nhu cầu hợp lệ đã vào luồng, tử số chỉ đếm kết quả đúng không cần người sửa. Phải ghi riêng ca bị chuyển cấp để tránh làm đẹp tỷ lệ bằng cách loại ca khó sau khi thấy kết quả. Mỗi trạng thái cảnh báo cần hành động có thể thực hiện."
+      ],
+      [
+        "Đường tăng trưởng B2C và B2B",
+        "B2C cần đọc kích hoạt lần đầu, đường giữ chân theo cohort và chi phí nhóm dùng nhiều. Người dùng nặng có thể tạo giá trị cao nhưng làm lỗ gói phí cố định. B2B cần nhìn thời gian triển khai sau ký, tỷ lệ qua mua sắm, giá trị cơ hội khả thi so chỉ tiêu và mở rộng trong tài khoản. Hợp đồng lớn chưa tạo giá trị nếu bộ phận sử dụng chưa thể kết nối dữ liệu."
+      ],
+      [
+        "Pre-mortem và quy tắc hành động",
+        "Giả định 90 ngày sau kế hoạch thất bại rồi lần ngược dấu hiệu có thể quan sát từ tuần đầu. Nếu chiến dịch mang nhiều người thử nhưng tỷ lệ hoàn thành lần đầu giảm, kiểm nguồn khách và điểm kẹt trước khi tăng ngân sách. Nếu nhiều tài khoản đã kích hoạt nhưng chưa quay lại, kiểm giá trị lặp lại và nhịp nhu cầu. Các ngưỡng minh họa phải được hiệu chỉnh theo sản phẩm thật."
+      ],
+      [
+        "Phân tích tăng trưởng B2B",
+        "Mười tài khoản mới ký có bốn tài khoản kết nối dữ liệu, ba tài khoản tạo báo cáo và hai tài khoản được quản lý xác nhận có giá trị. Nếu chỉ tính trên nhóm đã kết nối, tỷ lệ đạt là 50%. Trên toàn bộ tài khoản mới, tỷ lệ chỉ 20%. Cần xem thời gian chờ và người sở hữu bước tích hợp của sáu tài khoản còn lại. Tăng số demo chưa chắc làm nhanh hơn mắt xích này."
+      ]
+    ]
+  },
+  {
+    "day": 28,
+    "title": "Định giá, GTM và bằng chứng để khách quyết định",
+    "pages": "8–20, 26–32, 38–44, 48–50",
+    "parts": [
+      [
+        "Ai dùng, ai trả và ai có thể chặn",
+        "Người thực hiện muốn hoàn thành việc nhanh hơn. Người giữ ngân sách quan tâm giá trị sau chi phí. Người kiểm soát rủi ro cần biết dữ liệu, trách nhiệm và khả năng dừng. Trong giao dịch nhỏ ba vai có thể trùng nhau. Khi tách vai, chuẩn bị minh chứng riêng, chẳng hạn phiên dùng thực, bảng chi phí cùng đối chứng và kết quả kiểm thử ngoại lệ."
+      ],
+      [
+        "Bốn đơn vị tính giá",
+        "Seat tính theo người, thuận dự toán nhưng nhà cung cấp chịu biến động dùng nặng. Usage tính phút hoặc lượt, đi gần chi phí nhưng người mua cần kiểm soát hóa đơn. Outcome tính việc đạt, đòi định nghĩa việc xong và quy tắc quy kết. Hybrid dùng phí nền cùng phần vượt mức. Chọn đơn vị mà khách hiểu, kiểm tra được và có tương quan với giá trị lẫn chi phí."
+      ],
+      [
+        "Giá là giả thuyết",
+        "Bắt đầu từ chi phí phục vụ, giá trị tiết kiệm được và phương án khách đang trả. Nếu một ca được tính thành công rồi mở lại, hợp đồng phải xác định cửa sổ xác nhận, cách khấu trừ và nguồn đối soát. Thử các gói ở nhóm tương đương, quan sát chuyển đổi, sử dụng, biên gộp và gia hạn. Giá làm nhiều người đăng ký nhưng khiến nhóm dùng nặng lỗ có thể chưa bền vững."
+      ],
+      [
+        "Chọn kênh theo thời điểm phát sinh nhu cầu",
+        "GTM bắt đầu ở phân khúc gặp vấn đề đủ thường xuyên và có quyền chi. Trợ lý rà soát văn bản nên xuất hiện khi người viết sắp trình, có thể trong trình soạn thảo họ đang dùng. Tách nơi khách biết đến sản phẩm, nơi sử dụng và nơi ra quyết định mua. Đo phễu từ lần tiếp cận tới việc đầu tiên, thanh toán và tiếp tục dùng, rồi sửa mắt xích yếu nhất."
+      ],
+      [
+        "Mô phỏng hóa đơn trước khi báo giá",
+        "So gói theo ghế 300.000 đồng mỗi tháng với gói 5.000 đồng mỗi việc đạt cho một người. Mốc ngang giá là 60 việc. Người có 20 việc tiết kiệm nếu trả theo kết quả, người có 100 việc thích phí cố định. Nếu chỉ khách dùng nhiều chọn gói cố định thì chi phí phục vụ trung bình của gói này tăng. Ước lượng theo lựa chọn thực của từng nhóm trước khi quyết định hạn mức hay phí vượt."
+      ]
+    ]
+  }
+]

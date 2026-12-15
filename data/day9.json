@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Routing thực hiện chức năng gì?",
+  "o": [
+   "Chọn nhánh xử lý",
+   "Gộp các kết quả",
+   "Lặp đến khi đạt chuẩn",
+   "Tách văn bản thành đoạn"
+  ],
+  "a": 0,
+  "d": 1,
+  "ex": "Bộ định tuyến ánh xạ đầu vào sang một luồng phù hợp."
+ },
+ {
+  "q": "Mẫu nào cho phép chạy đồng thời tác vụ độc lập?",
+  "o": [
+   "Prompt chaining",
+   "Parallelization",
+   "Reflection",
+   "Sequential handoff"
+  ],
+  "a": 1,
+  "d": 1,
+  "ex": "Không có phụ thuộc dữ liệu thì các nhánh có thể chạy song song rồi hợp nhất."
+ },
+ {
+  "q": "Handoff giúp bên nhận biết khi nào xong nhờ trường nào?",
+  "o": [
+   "Tên của agent gửi",
+   "Độ dài lịch sử",
+   "Tiêu chí hoàn thành",
+   "Thời điểm khởi tạo"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Tiêu chí rõ giúp bên nhận kiểm đầu ra và biết khi cần báo lỗi."
+ },
+ {
+  "q": "Khi nào mô hình orchestrator–workers có lợi?",
+  "o": [
+   "Mọi ca có cùng hai bước tuần tự",
+   "Chỉ cần kiểm một biểu thức",
+   "Các nhánh dùng chung một lệnh cố định",
+   "Số việc con tùy nội dung từng ca"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Bộ điều phối phân rã động rồi tổng hợp kết quả từ worker."
+ },
+ {
+  "q": "Hai agent cùng sửa một bản nháp gây ghi đè. Sửa thế nào?",
+  "o": [
+   "Một nơi hợp nhất các đề xuất",
+   "Cho các agent thêm lịch sử",
+   "Đổi agent sang cùng một model",
+   "Tăng số vòng tranh luận"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Quyền ghi rõ ràng ngăn kết quả phụ thuộc thứ tự về đích."
+ },
+ {
+  "q": "Ba nhánh độc lập mất 2, 4 và 5 giây. Sau khi có đủ, tổng hợp mất 1 giây. Thời gian lý tưởng?",
+  "o": [
+   "12 giây",
+   "6 giây",
+   "5 giây",
+   "7 giây"
+  ],
+  "a": 1,
+  "d": 3,
+  "ex": "Phải chờ nhánh dài nhất rồi mới tổng hợp, tức max(2,4,5) + 1."
+ },
+ {
+  "q": "Hai agent cứ bàn giao lại cùng một ca thiếu dữ kiện. Thiết kế nào xử lý tận gốc?",
+  "o": [
+   "Tăng ngân sách chuyển giao",
+   "Cho mỗi bên một cách gọi ca khác",
+   "Chỉ định chủ ca để hỏi thêm",
+   "Đổi thứ tự khởi chạy hai agent"
+  ],
+  "a": 2,
+  "d": 3,
+  "ex": "Cần một chủ thể chịu trách nhiệm kết thúc hoặc chuyển cấp khi thiếu đầu vào."
+ }
+]

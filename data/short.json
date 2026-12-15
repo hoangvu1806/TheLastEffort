@@ -1,0 +1,134 @@
+[
+  {
+    "day": 1,
+    "q": "Một người nói “model trả lời giống hệt ba lần nên thông tin chắc chắn đúng”. Hãy chỉ ra lỗ hổng trong một câu và đề xuất một cách kiểm.",
+    "hint": "Thử nghĩ đến một câu trả lời sai nhưng có xác suất sinh rất cao.",
+    "ex": "Ba lần giống nhau cho thấy tính lặp lại trong điều kiện thử. Đối chiếu mệnh đề chính với tài liệu gốc đúng phiên bản, vì cả ba lượt có thể cùng tái hiện một thông tin sai.",
+    "criteria": [
+      "Phân biệt ổn định với đúng",
+      "Có cách kiểm dựa trên nguồn"
+    ],
+    "d": 2
+  },
+  {
+    "day": 3,
+    "q": "Viết một cặp ví dụ đối lập để dạy model phân biệt “đã hủy” với “muốn hủy” trong tin nhắn đặt lịch. Giữ phần còn lại gần giống nhau.",
+    "hint": "Chỉ thay chi tiết cho biết trạng thái đã hoàn tất hay mới là ý định.",
+    "ex": "“Tôi muốn hủy buổi học thứ Sáu” → yêu cầu hủy. “Tôi đã hủy buổi học thứ Sáu” → thông báo đã hủy. Đổi đúng cụm chỉ trạng thái giúp mô hình chú ý vào khác biệt quyết định.",
+    "criteria": [
+      "Có hai nhãn đúng",
+      "Giữ bối cảnh giống nhau, thay dấu hiệu về trạng thái"
+    ],
+    "d": 2
+  },
+  {
+    "day": 6,
+    "q": "Một đoạn chỉ còn “Áp dụng từ tháng 9, mức 750.000”. Muốn đoạn này dùng được khi tra cứu học phí, hãy đề xuất hai nhóm thông tin cần khôi phục và giải thích ngắn.",
+    "hint": "Người đọc cần biết tiền cho cái gì, tính thế nào và theo văn bản nào.",
+    "ex": "Khôi phục tiêu đề về chương trình, năm áp dụng và đơn vị như đồng mỗi tín chỉ từ bảng gốc. Kèm mã tài liệu, phiên bản và trang để kiểm chứng. Nếu nguồn thiếu đơn vị thì đánh dấu thiếu thay vì tự điền.",
+    "criteria": [
+      "Khôi phục ngữ nghĩa từ nguồn",
+      "Có dấu vết để kiểm lại"
+    ],
+    "d": 2
+  },
+  {
+    "day": 8,
+    "q": "Tại sao câu hỏi “Mã EC-17 nghĩa là gì?” có thể hưởng lợi từ kết hợp tìm kiếm từ khóa và tìm kiếm ngữ nghĩa? Trả lời bằng hai ý.",
+    "hint": "Tách phần định danh và phần diễn giải trong câu hỏi.",
+    "ex": "Tìm từ khóa giữ mã EC-17 chính xác, tránh nhầm mã gần giống. Tìm ngữ nghĩa có thể lấy thêm phần giải thích dùng từ đồng nghĩa. Khi tổng hợp phải xác minh phần giải thích thực sự nói về đúng mã.",
+    "criteria": [
+      "Vai trò của khớp mã",
+      "Vai trò của tương đồng ý nghĩa"
+    ],
+    "d": 2
+  },
+  {
+    "day": 12,
+    "q": "Bản mới đang nhận 5% lưu lượng thật và trả câu trả lời cho nhóm đó. Đây là canary hay shadow? Nêu một thay đổi để chuyển sang cách còn lại.",
+    "hint": "Điểm phân biệt là người dùng nhìn thấy đầu ra của bản nào.",
+    "ex": "Đây là canary. Muốn chuyển sang shadow, giữ bản cũ trả lời người dùng, chỉ gửi bản sao yêu cầu sang bản mới để so sánh và cô lập các thao tác ghi.",
+    "criteria": [
+      "Nhận diện canary",
+      "Chuyển sang bản sao không tác động người dùng"
+    ],
+    "d": 2
+  },
+  {
+    "day": 14,
+    "q": "Top-4 có đúng một tài liệu liên quan ở vị trí 2. Toàn kho có 5 tài liệu liên quan. Tính Precision@4 và Recall@4, ghi mẫu số của mỗi phép tính.",
+    "hint": "Một mẫu số là số kết quả được trả. Mẫu số kia là số kết quả cần tìm.",
+    "ex": "Precision@4 = 1/4 = 25%. Recall@4 = 1/5 = 20%. Vị trí thứ hai chỉ ảnh hưởng chỉ số theo thứ hạng, không đổi hai tỷ lệ này.",
+    "criteria": [
+      "Đúng 1/4",
+      "Đúng 1/5"
+    ],
+    "d": 2
+  },
+  {
+    "day": 16,
+    "q": "Một agent tự viết “đã gửi email”. Nêu một bằng chứng tốt hơn để xác nhận đã gửi và một điều bằng chứng ấy chưa chứng minh được.",
+    "hint": "Phân biệt máy chủ gửi chấp nhận với người nhận đã đọc.",
+    "ex": "Có thể tra mã thư và trạng thái đã gửi ở hộp thư gửi của đúng tài khoản, đối chiếu người nhận. Điều này chưa chứng minh thư vào hộp thư đến hay đã được người nhận đọc.",
+    "criteria": [
+      "Bằng chứng ngoài lời kể",
+      "Biết giới hạn của bằng chứng"
+    ],
+    "d": 2
+  },
+  {
+    "day": 18,
+    "q": "Phân loại hai ghi nhớ “Hôm qua tôi đã xuất tệp PDF” và “Muốn xuất PDF thì mở menu Tệp rồi chọn Xuất”. Giải thích ngắn.",
+    "hint": "Một ghi nhớ kể sự kiện, một ghi nhớ chỉ cách thực hiện.",
+    "ex": "Câu đầu là episodic vì ghi một lần xảy ra cụ thể. Câu sau là procedural vì mô tả thao tác có thể lặp lại ở nhiệm vụ khác.",
+    "criteria": [
+      "Gắn sự kiện với episodic",
+      "Gắn quy trình với procedural"
+    ],
+    "d": 2
+  },
+  {
+    "day": 19,
+    "q": "Một agent chỉ thấy dòng chữ “còn chỗ” còn môi trường giữ chính xác số ghế trống. Chỉ ra đâu là state, đâu là observation và điều agent chưa thể suy ra.",
+    "hint": "Cùng một dòng chữ có thể xuất hiện với nhiều số ghế khác nhau.",
+    "ex": "Số ghế thật là một phần state. Dòng “còn chỗ” là observation. Chưa thể kết luận đủ bốn ghế cho một nhóm vì một ghế và mười ghế có thể cho cùng thông báo.",
+    "criteria": [
+      "Đúng state và observation",
+      "Nêu được một kết luận không đủ căn cứ"
+    ],
+    "d": 2
+  },
+  {
+    "day": 21,
+    "q": "Cho cặp tin nhắn user hỏi và assistant trả lời. Muốn SFT chỉ học sinh phần trả lời, phần nào cần nhìn thấy và phần nào cần tính loss?",
+    "hint": "Phân biệt đầu vào dùng làm điều kiện với đích được chấm.",
+    "ex": "Cả câu hỏi và tiền tố trả lời phải có trong chuỗi đầu vào theo đúng thứ tự nhân quả. Mask nhãn của phần user, tính loss trên token cần sinh của assistant. Xóa hẳn câu hỏi sẽ làm mất điều kiện trả lời.",
+    "criteria": [
+      "Giữ câu hỏi làm ngữ cảnh",
+      "Chỉ chấm token trả lời"
+    ],
+    "d": 2
+  },
+  {
+    "day": 26,
+    "q": "Người dùng ngắt lời khi trợ lý vẫn đang phát giọng nói. Nêu hai việc hệ thống phải làm để phần trả lời cũ không tiếp tục phát.",
+    "hint": "Âm thanh đã sinh có thể đang chờ trong bộ đệm.",
+    "ex": "Hủy luồng sinh hoặc tổng hợp đang chạy của lượt cũ, đồng thời ngừng phát và xóa dữ liệu âm thanh đã đệm. Có thể bỏ gói đến muộn theo mã lượt.",
+    "criteria": [
+      "Dừng sinh tiếp",
+      "Xử lý phần đã nằm trong hàng đợi"
+    ],
+    "d": 2
+  },
+  {
+    "day": 27,
+    "q": "Một nút “Lưu” dịch sang bên phải sau khi giao diện đổi kích thước. Nêu cách tìm nút ít phụ thuộc bố cục và cách kiểm sau khi bấm.",
+    "hint": "Tìm theo ý nghĩa rồi kiểm dữ liệu, thay vì chỉ kiểm vị trí.",
+    "ex": "Trong đúng biểu mẫu, tìm phần tử có vai trò button và tên Lưu. Sau khi bấm, mở lại bản ghi đúng mã và kiểm giá trị đã được lưu. Tọa độ cũ hay hiệu ứng bấm không chứng minh kết quả.",
+    "criteria": [
+      "Định vị theo vai trò, tên và phạm vi",
+      "Kiểm được dữ liệu sau khi lưu"
+    ],
+    "d": 2
+  }
+]

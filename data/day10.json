@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Trong ELT, biến đổi chính xảy ra khi nào?",
+  "o": [
+   "Trước bước trích xuất",
+   "Giữa trích xuất và nạp",
+   "Trước khi tạo dữ liệu",
+   "Sau khi nạp vào đích"
+  ],
+  "a": 3,
+  "d": 1,
+  "ex": "ELT lần lượt trích xuất, nạp rồi biến đổi tại hệ đích."
+ },
+ {
+  "q": "Lineage giúp trả lời câu hỏi nào?",
+  "o": [
+   "Báo cáo này đến từ nguồn nào?",
+   "Độ trễ p99 hiện tại là bao nhiêu?",
+   "Có bao nhiêu người trực tuyến?",
+   "Model cần bao nhiêu bộ nhớ?"
+  ],
+  "a": 0,
+  "d": 1,
+  "ex": "Lineage lưu đường đi và các phép biến đổi của dữ liệu."
+ },
+ {
+  "q": "Bảng đủ dòng nhưng lần cập nhật cuối cách đây ba ngày thay vì một giờ. Sai tiêu chí nào?",
+  "o": [
+   "Tính duy nhất",
+   "Độ mới",
+   "Đúng kiểu dữ liệu",
+   "Toàn vẹn khóa ngoài"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Freshness đo độ trễ so với yêu cầu có dữ liệu mới."
+ },
+ {
+  "q": "Watermark giúp xử lý vấn đề gì?",
+  "o": [
+   "Mã hóa định danh trước lưu trữ",
+   "Nén dữ liệu trong hàng đợi",
+   "Chốt cửa sổ khi sự kiện đến muộn",
+   "Chia máy chủ theo tải"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Watermark biểu diễn tiến độ thời gian sự kiện và hỗ trợ chính sách nhận bản ghi muộn."
+ },
+ {
+  "q": "Cột giá chuyển từ đồng sang nghìn đồng, kiểu vẫn là số. Cần bổ sung gì vào contract?",
+  "o": [
+   "Tên máy chủ xử lý",
+   "Số worker đang chạy",
+   "Tần suất nén tập tin",
+   "Đơn vị và miền giá trị"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Schema kiểu dữ liệu không phát hiện được thay đổi ngữ nghĩa."
+ },
+ {
+  "q": "Đầu vào 120 sự kiện/s, xử lý 95/s liên tục. Sau 2 phút hàng đợi rỗng ban đầu có bao nhiêu sự kiện?",
+  "o": [
+   "3.000",
+   "1.500",
+   "11.400",
+   "14.400"
+  ],
+  "a": 0,
+  "d": 3,
+  "ex": "Mỗi giây tồn thêm 25, nhân 120 giây được 3.000 nếu không mất bản ghi."
+ },
+ {
+  "q": "Sự kiện xảy ra 09:58, tới hệ thống 10:03. Cửa sổ theo giờ xảy ra vẫn mở. Gán vào đâu?",
+  "o": [
+   "10:00 đến trước 11:00",
+   "09:00 đến trước 10:00",
+   "Cả hai cửa sổ liên tiếp",
+   "Loại vì sang giờ mới"
+  ],
+  "a": 1,
+  "d": 3,
+  "ex": "Event time quyết định cửa sổ. Processing time chỉ cho biết lúc xử lý."
+ }
+]

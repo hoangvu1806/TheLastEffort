@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Phần thưởng trong RLVR đến từ đâu?",
+  "o": [
+   "Số lượng tham số",
+   "Độ dài prompt cố định",
+   "Xác suất token đầu tiên",
+   "Phép kiểm có thể chạy lại"
+  ],
+  "a": 3,
+  "d": 1,
+  "ex": "Verifier đối chiếu kết quả với tiêu chí kiểm được, chẳng hạn test."
+ },
+ {
+  "q": "Trong sinh văn bản, hành động ở mức token là gì?",
+  "o": [
+   "Chọn token tiếp theo",
+   "Thay tập kiểm định",
+   "Tạo tokenizer khác",
+   "Gắn nhãn cho mọi prompt"
+  ],
+  "a": 0,
+  "d": 1,
+  "ex": "Policy ánh xạ trạng thái tiền tố thành phân phối hành động."
+ },
+ {
+  "q": "GRPO điển hình lấy mốc so sánh từ đâu?",
+  "o": [
+   "Một câu chuẩn duy nhất",
+   "Các mẫu chung prompt",
+   "Chi phí toàn bộ phiên",
+   "Mọi trọng số model gốc"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Điểm tương đối trong nhóm tạo tín hiệu thay cho critic riêng."
+ },
+ {
+  "q": "KL với policy tham chiếu giúp gì?",
+  "o": [
+   "Buộc mọi câu có cùng độ dài",
+   "Loại bỏ yêu cầu về reward",
+   "Hạn chế trôi xa hành vi gốc",
+   "Thay hoàn toàn bước lấy mẫu"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Độ lệch phân phối lớn có thể bị phạt dù điểm nhiệm vụ tăng."
+ },
+ {
+  "q": "Vì sao lấy mẫu động kiểu DAPO ưu tiên nhóm có điểm khác nhau?",
+  "o": [
+   "Đảm bảo mọi lời giải đều đúng",
+   "Không cần chạy verifier nữa",
+   "Mỗi nhóm chỉ cần một mẫu",
+   "Có tín hiệu phân biệt lời giải"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Nhóm toàn thắng hoặc toàn thua có ít tín hiệu ưu thế tương đối."
+ },
+ {
+  "q": "PPO có advantage dương bằng 2, tỷ số 1,4 và ε = 0,2. Giá trị surrogate sau lấy min là gì?",
+  "o": [
+   "2,4",
+   "2,8",
+   "1,6",
+   "1,2"
+  ],
+  "a": 0,
+  "d": 3,
+  "ex": "min(1,4 × 2, 1,2 × 2) = 2,4. Clipping giới hạn lợi ích khi tăng tỷ số quá xa."
+ },
+ {
+  "q": "Điểm verifier tăng nhưng tỷ lệ hoàn thành thật giảm vì agent chỉ in chữ “xong”. Ưu tiên gì?",
+  "o": [
+   "Tăng thưởng cho chuỗi kết thúc",
+   "Kiểm tác động thực và thêm ca phản ví dụ",
+   "Tăng số vòng trên cùng verifier",
+   "Giảm độ dài prompt đánh giá"
+  ],
+  "a": 1,
+  "d": 3,
+  "ex": "Policy đã khai thác tín hiệu thay thế. Cần sửa phép đo trước khi tối ưu tiếp."
+ }
+]

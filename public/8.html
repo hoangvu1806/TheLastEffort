@@ -1,0 +1,36 @@
+<p><strong>Ý chính.</strong> RAG kết hợp truy hồi thông tin với sinh ngôn ngữ. Chất lượng cuối phụ thuộc chuỗi điều kiện liên tiếp. Kho phải có bằng chứng, truy vấn phải tìm được nó, ngữ cảnh phải giữ được nó và mô hình phải dùng đúng.</p><h3>8.1 · Hai tuyến xử lý và ba câu hỏi cần tách</h3><p>Tuyến ngoại tuyến biến tài liệu thành kho có thể tìm kiếm. Tuyến trực tuyến nhận câu hỏi, truy hồi ứng viên, tổ chức bằng chứng và sinh câu trả lời. Khi nguồn thay đổi, tuyến ngoại tuyến có thể làm mới kho mà vẫn dùng cùng trọng số model. <sup>PDF 36 · tr. 4</sup> <sup>PDF 35 · tr. 10</sup></p><p>Khi chọn giữa RAG, ngữ cảnh dài và fine-tuning, hỏi tri thức có thay đổi thường xuyên không, tác vụ cần dẫn nguồn đến mức nào và lỗi hiện tại nằm ở kiến thức hay hành vi. Với vài trang cần so trực tiếp, đưa toàn văn vào có thể đủ. Với kho lớn, thay đổi thường xuyên và có phân quyền, cần truy hồi. Khi cần học một phong cách, cấu trúc hoặc quy trình lặp lại qua nhiều ví dụ, có thể cân nhắc tinh chỉnh sau khi đã có baseline. Các phương pháp có thể kết hợp.</p><h3>8.2 · Trước truy hồi, hiểu câu hỏi cần bằng chứng gì</h3><p>Câu “còn cách thứ hai thì sao?” cần khôi phục chủ thể từ hội thoại. Câu “so hai thuật toán về tốc độ và bộ nhớ” có thể tách thành nhiều nhu cầu bằng chứng. Câu hỏi có số hiệu phiên bản phải giữ đúng chuỗi gốc. Ghi cả truy vấn ban đầu lẫn truy vấn đã viết lại để chẩn đoán khi hệ thống tự thay đổi ý nghĩa. <sup>PDF 34 · tr. 15</sup></p><p>Multi-query tạo vài cách diễn đạt rồi gộp kết quả để tăng độ bao phủ. Query decomposition tách vấn đề phức hợp thành các câu con. HyDE sinh một văn bản giả định có phong cách giống tài liệu đích, sau đó dùng nó làm truy vấn ngữ nghĩa. Do giả định có thể sai, chỉ sử dụng văn bản thật tìm được để làm chứng cứ. <sup>PDF 35 · tr. 49</sup></p><h3>8.3 · Sparse, dense và hybrid search</h3><p>BM25 ưu tiên thuật ngữ có giá trị phân biệt, giảm lợi ích cận biên khi một từ lặp nhiều và điều chỉnh ảnh hưởng của độ dài văn bản. Dense retrieval tìm theo vector nên hữu ích khi câu hỏi và tài liệu dùng cách diễn đạt khác nhau. Một truy vấn như “lỗi E217 do bộ tích điện nóng” vừa có mã cần khớp chính xác vừa có cụm “bộ tích điện” có thể tương ứng với “pin”. Hybrid search cho phép dùng cả hai tín hiệu. <sup>PDF 26 · tr. 56</sup> <sup>PDF 36 · tr. 18</sup></p><p>Khi hai hệ có thang điểm khác nhau, Reciprocal Rank Fusion dùng vị trí thay cho điểm thô. Với mỗi tài liệu, cộng 1/(c + r) trên các danh sách chứa nó. Giả sử c = 60. A đứng hạng 1 ở một danh sách và vắng ở danh sách khác, được khoảng 0,0164. B đứng hạng 3 và 4, được khoảng 0,0315. B vượt A vì có tín hiệu ở cả hai phía. Đây là đặc tính của cách gộp, cần kiểm xem có lợi cho truy vấn mã chính xác hay không.</p><h3>8.4 · Retrieve rộng, rerank hẹp</h3><p>Bi-encoder mã hóa riêng câu hỏi và tài liệu, nhờ vậy có thể tính trước phần tài liệu. Cross-encoder đọc cặp truy vấn và đoạn văn cùng nhau để chấm mức phù hợp chi tiết hơn, nhưng phải chạy lại theo từng cặp. Thiết kế hai tầng tận dụng tốc độ của bước đầu và khả năng phân biệt của bước sau. <sup>PDF 35 · tr. 75</sup> <sup>PDF 32 · tr. 23</sup></p><p>Ví dụ lấy 40 ứng viên, xếp lại rồi đưa 5 đoạn vào model. Nếu đoạn chuẩn vắng trong 40, thay reranker không thể làm nó xuất hiện. Nếu đoạn chuẩn đứng đầu trong 40 nhưng bị loại khi ghép context, tăng số ứng viên chưa chắc giúp gì. Lưu kết quả của từng tầng, gồm cả lý do loại và số token thực tế.</p><h3>8.5 · Đóng gói, sinh và kiểm chứng</h3><p>Mỗi đoạn nên có ID, tên tài liệu, mục, trang, phiên bản và nội dung. Giảm đoạn gần trùng, giữ phần định nghĩa cùng ngoại lệ. Khi có nhiều nguồn, gom theo câu hỏi con và chỉ rõ bất đồng. Thử thay đổi thứ tự để xem câu trả lời có phụ thuộc bất thường vào vị trí bằng chứng. Hiện tượng mô hình dùng kém thông tin ở giữa ngữ cảnh dài thường được gọi là lost in the middle. <sup>PDF 34 · tr. 37</sup> <sup>PDF 35 · tr. 88</sup></p><p>Sau khi sinh, tách câu trả lời thành các khẳng định. Với từng khẳng định, kiểm đoạn dẫn có tồn tại, có cùng chủ thể và thời gian, có thực sự hỗ trợ mức độ khẳng định hay không. “Có liên hệ” mạnh yếu khác với “gây ra”. Một dẫn nguồn ở cuối đoạn không bảo đảm mọi mệnh đề trong đoạn đều được hỗ trợ. Nếu thiếu bằng chứng, trả lời phần có thể xác minh và nêu phần còn thiếu. <sup>PDF 34 · tr. 48</sup> <sup>PDF 36 · tr. 25</sup></p><h3>8.6 · Chẩn đoán bằng cách thay từng thành phần</h3><div><table>
+<thead>
+<tr>
+<th>Thử nghiệm</th>
+<th>Nếu kết quả tốt lên</th>
+<th>Điều cần kiểm tra tiếp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thay văn bản trích bằng bản chép đúng</td>
+<td>Sai do đọc hoặc chuẩn hóa</td>
+<td>OCR, thứ tự cột và tiêu đề bảng</td>
+</tr>
+<tr>
+<td>Dùng truy vấn do chuyên gia viết</td>
+<td>Sai do diễn giải nhu cầu</td>
+<td>Thực thể, thuật ngữ và ngữ cảnh hội thoại</td>
+</tr>
+<tr>
+<td>Chèn đoạn chuẩn vào tập ứng viên</td>
+<td>Thiếu độ bao phủ</td>
+<td>Filter, embedding và phạm vi tìm</td>
+</tr>
+<tr>
+<td>Đưa đoạn chuẩn lên đầu context</td>
+<td>Nhạy với xếp hạng hoặc vị trí</td>
+<td>Rerank, loại trùng, độ dài</td>
+</tr>
+<tr>
+<td>Cho model đúng bằng chứng duy nhất</td>
+<td>Nếu vẫn sai, xem lại bước sinh</td>
+<td>Chỉ dẫn, suy luận, câu hỏi và đáp án chuẩn</td>
+</tr>
+</tbody>
+</table></div><p>Agentic RAG cho phép hệ thống chọn tìm thêm, đổi truy vấn hoặc đọc nguồn bổ sung khi bằng chứng chưa đủ. Cần tiêu chí dừng cụ thể, chẳng hạn đã có bằng chứng cho từng câu con, không tìm được thông tin mới hoặc hết ngân sách. Đo số vòng và lợi ích của từng lượt tìm thêm. <sup>PDF 36 · tr. 39</sup> <sup>PDF 35 · tr. 136</sup></p><p><strong>Chốt bài.</strong> Chấm riêng độ liên quan của ngữ cảnh, khả năng bao phủ bằng chứng, mức bám nguồn và độ đúng của kết luận. Một câu trả lời có thể trung thành với bản tài liệu lỗi thời. Một câu trả lời trùng đáp án tham khảo cũng có thể thiếu bằng chứng trong tài liệu được cấp.</p>

@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Image khác container ở điểm nào?",
+  "o": [
+   "Image là tiến trình đang phục vụ",
+   "Image là mẫu để tạo môi trường chạy",
+   "Container là mã nguồn chưa đóng gói",
+   "Container là nơi lưu mọi image"
+  ],
+  "a": 1,
+  "d": 1,
+  "ex": "Container là thực thể được tạo từ image, có vòng đời riêng."
+ },
+ {
+  "q": "Canary release chuyển phiên bản mới tới đâu trước?",
+  "o": [
+   "Mọi người dùng cùng lúc",
+   "Chỉ dữ liệu huấn luyện",
+   "Một phần lưu lượng thật",
+   "Chỉ bộ kiểm thử đơn vị"
+  ],
+  "a": 2,
+  "d": 1,
+  "ex": "Canary giới hạn phạm vi ảnh hưởng và tạo cơ hội so với bản cũ."
+ },
+ {
+  "q": "Ứng dụng còn sống nhưng chưa nạp xong chỉ mục. Probe nào ngăn nhận yêu cầu?",
+  "o": [
+   "Liveness",
+   "Latency",
+   "Throughput",
+   "Readiness"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Readiness báo khả năng phục vụ. Tiến trình còn sống có thể chưa sẵn sàng."
+ },
+ {
+  "q": "Tách trạng thái phiên ra kho dùng chung hỗ trợ gì?",
+  "o": [
+   "Đổi replica giữa hai lượt",
+   "Loại bỏ nhu cầu định danh",
+   "Giảm số token từng câu hỏi",
+   "Đảm bảo không có lỗi mạng"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Replica khác đọc được trạng thái khi cân bằng tải hoặc thay máy."
+ },
+ {
+  "q": "Trong shadow test, đầu ra bản mới được dùng thế nào?",
+  "o": [
+   "Trả cho nhóm khách đầu tiên",
+   "So sánh ngầm với bản chính",
+   "Thay ngay mọi kết quả cũ",
+   "Ghi thêm một giao dịch thật"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Bản chính vẫn trả lời người dùng. Nhánh bóng cần cô lập tác dụng phụ."
+ },
+ {
+  "q": "Hệ ổn định nhận 12 yêu cầu/s, mỗi yêu cầu ở hệ thống trung bình 2,5 giây. Số yêu cầu trung bình trong hệ?",
+  "o": [
+   "4,8",
+   "14,5",
+   "30",
+   "24"
+  ],
+  "a": 2,
+  "d": 3,
+  "ex": "Định luật Little cho L = λW = 12 × 2,5."
+ },
+ {
+  "q": "Model cần 90 giây khởi động nhưng bị kiểm tra sống và khởi động lại sau 30 giây. Sửa gì?",
+  "o": [
+   "Tăng tần suất liveness probe",
+   "Nhận lưu lượng từ giây đầu",
+   "Tắt kiểm tra readiness",
+   "Kéo dài cửa sổ startup probe"
+  ],
+  "a": 3,
+  "d": 3,
+  "ex": "Startup probe bảo vệ giai đoạn khởi tạo chậm trước khi đánh giá sức khỏe thường kỳ."
+ }
+]

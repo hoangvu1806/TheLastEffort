@@ -1,0 +1,86 @@
+[
+ {
+  "q": "IoU lấy diện tích giao chia cho gì?",
+  "o": [
+   "Diện tích hợp",
+   "Diện tích hộp dự đoán",
+   "Diện tích toàn ảnh",
+   "Tổng diện tích hai hộp"
+  ],
+  "a": 0,
+  "d": 1,
+  "ex": "Phần giao chỉ được tính một lần trong hợp."
+ },
+ {
+  "q": "Grounding trong bài toán thị giác nối gì?",
+  "o": [
+   "Âm thanh với khoảng lặng",
+   "Mô tả với vùng ảnh tương ứng",
+   "Chi phí với độ trễ",
+   "Nhãn với lịch huấn luyện"
+  ],
+  "a": 1,
+  "d": 1,
+  "ex": "Grounding cho phép kiểm tra đối tượng được nhắc tới nằm ở đâu."
+ },
+ {
+  "q": "Tại sao các tile nên có phần chồng nhau?",
+  "o": [
+   "Giảm số pixel cần đọc",
+   "Loại bước hợp nhất hộp",
+   "Giữ vật thể nằm sát đường cắt",
+   "Tránh đổi tọa độ về ảnh gốc"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Đối tượng bị cắt ở tile này có thể còn nguyên ở tile kế bên."
+ },
+ {
+  "q": "Thu nhỏ cả trang làm mất chữ nhỏ. Nếu biết vùng cần đọc, làm gì?",
+  "o": [
+   "Phóng to ảnh thu nhỏ đã mất chi tiết",
+   "Giảm số pixel thêm một nửa",
+   "Tăng nhiệt độ giải mã",
+   "Cắt ROI từ ảnh gốc rồi phóng phù hợp"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Crop từ nguồn giữ chi tiết cần thiết và giảm phần ảnh không liên quan."
+ },
+ {
+  "q": "Nếu hệ thống chỉ trả lời ca dễ, cần báo thêm gì bên cạnh độ đúng trên ca đã trả lời?",
+  "o": [
+   "Tỷ lệ bao phủ",
+   "Số token của nhãn",
+   "Số lớp mô hình",
+   "Chiều rộng ảnh"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Coverage cho biết phần nào của tổng nhu cầu được phục vụ."
+ },
+ {
+  "q": "ROI bắt đầu ở (100,50), được phóng 2 lần không đệm. Điểm (60,40) trên hình phóng ứng với đâu trên ảnh gốc?",
+  "o": [
+   "(160,90)",
+   "(130,70)",
+   "(220,130)",
+   "(80,45)"
+  ],
+  "a": 1,
+  "d": 3,
+  "ex": "Chia tọa độ cục bộ cho 2 trước, sau đó cộng gốc ROI."
+ },
+ {
+  "q": "100 mẫu có 85 mẫu đúng nhãn, 80 đạt vị trí, 10 sai cả hai. Joint Pass là gì?",
+  "o": [
+   "80%",
+   "68%",
+   "75%",
+   "90%"
+  ],
+  "a": 2,
+  "d": 3,
+  "ex": "Có 90 mẫu đạt ít nhất một điều kiện. Giao bằng 85 + 80 − 90 = 75."
+ }
+]

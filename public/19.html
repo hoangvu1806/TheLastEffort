@@ -1,0 +1,75 @@
+<p><strong>Ý chính.</strong> Chất lượng dữ liệu agent nằm ở quan hệ giữa nhiệm vụ, môi trường, chuỗi hành động và cách kiểm chứng. Một đoạn hội thoại nghe hợp lý vẫn có thể mô tả hành động chưa từng xảy ra hoặc dựa vào thông tin không có ở thời điểm quyết định.</p><h3>19.1 · Ai tạo ví dụ và ai quyết định đúng sai?</h3><p>Dữ liệu do con người viết thường mang theo tri thức ngầm về bối cảnh và ngoại lệ. Khó khăn là chi phí, mức nhất quán giữa người gán nhãn và độ phủ phần đuôi. Dùng mô hình tạo dữ liệu cho phép mở rộng số lượng, thay đổi cách diễn đạt và chủ động tạo tình huống hiếm. Khi đó câu hỏi chuyển sang việc đo độ đa dạng, độ đúng và mức tương đồng với tác vụ thực. <sup>Bài 19 · tr. 9</sup> <sup>Bài 19 · tr. 15</sup></p><div><table>
+<thead>
+<tr>
+<th>Cách tạo và chấm</th>
+<th>Điểm mạnh</th>
+<th>Điều cần kiểm soát</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Người viết, người chấm</td>
+<td>Giàu bối cảnh và phán đoán chuyên môn</td>
+<td>Nhãn bất đồng, chi phí, lệch theo nhóm người</td>
+</tr>
+<tr>
+<td>Model viết, người chấm</td>
+<td>Sinh nhanh nhiều ứng viên</td>
+<td>Người chấm bị ảnh hưởng bởi văn phong trôi chảy</td>
+</tr>
+<tr>
+<td>Model viết, model chấm</td>
+<td>Mở rộng được với nhiệm vụ ngữ nghĩa</td>
+<td>Lỗi tương quan, thiên vị độ dài và kiểu trình bày</td>
+</tr>
+<tr>
+<td>Model sinh, chương trình kiểm</td>
+<td>Tái chấm nhanh khi tiêu chí xác định được</td>
+<td>Phạm vi verifier, độ trung thực của môi trường</td>
+</tr>
+</tbody>
+</table></div><p>Self-Instruct bắt đầu từ một tập nhiệm vụ mồi, sinh chỉ dẫn mới, tạo đầu vào và đáp án rồi lọc các ví dụ kém hoặc quá giống nhau. Tập mồi quyết định vùng hành vi dễ được sinh ra. Nếu toàn bộ ví dụ ban đầu chỉ có một bước, tăng số lần sinh có thể tạo hàng nghìn cách diễn đạt của chính kiểu việc ấy. Nên xây ma trận độ khó, công cụ, số bước, trường hợp thiếu dữ liệu và yêu cầu làm rõ. <sup>Bài 19 · tr. 15</sup> <sup>Bài 19 · tr. 21</sup></p><h3>19.2 · Một trajectory cần chứa gì?</h3><p>Một trajectory là quỹ đạo có thứ tự, gồm bối cảnh ban đầu, quan sát mà agent nhận, hành động đã chọn, phản hồi từ môi trường và điều kiện dừng. Phân biệt <strong>state</strong> là trạng thái đầy đủ của môi trường với <strong>observation</strong> là phần agent được nhìn thấy. Bộ chấm có thể đọc state đầy đủ nhưng dữ liệu đưa cho policy phải phản ánh đúng thông tin có sẵn ở bước đó. <sup>Bài 19 · tr. 37</sup> <sup>Bài 19 · tr. 39</sup></p><pre><code>task_id        LIB-08
+initial_state  phòng A còn chỗ, phòng B đang dùng
+goal           chọn phòng đủ sức chứa trong khung giờ cho phép
+t0 observe     nhóm 12 người, cần máy chiếu
+t1 action      tìm phòng theo sức chứa và thời gian
+t1 result      A đủ chỗ, chưa có dữ liệu thiết bị
+t2 action      kiểm tra thiết bị phòng A
+t2 result      không có máy chiếu
+t3 outcome     đề nghị khung giờ khác, giữ nguyên lịch hiện tại
+</code></pre><p>Một quỹ đạo dừng để hỏi thêm có thể là ví dụ tốt nếu đề bài thiếu dữ kiện. Nếu tập chỉ giữ các trường hợp kết thúc bằng hành động ghi, model có thể học xu hướng cố làm bằng được kể cả khi chưa đủ điều kiện.</p><h3>19.3 · Môi trường, action space và khoảng cách mô phỏng</h3><p>Môi trường xác định những gì agent được quan sát, các thao tác hợp lệ và quy tắc chuyển trạng thái. Công cụ quá thô như “giải toàn bộ bài toán” che năng lực định tuyến cần học. Công cụ quá nhỏ làm chuỗi dài và biến phép đo suy luận thành phép đo khả năng giữ đúng giao thức. Chọn độ chi tiết tương ứng với sản phẩm đích.</p><p>Một simulator luôn trả phản hồi ngay, không có trường thiếu và luôn hiểu đúng câu hỏi sẽ khiến policy ít học cách phục hồi. Đưa vào các biến thể có căn cứ như dữ liệu đến muộn, thay đổi trạng thái giữa hai lần đọc, người dùng trả lời chưa đủ và kết quả hợp lệ nhưng rỗng. So phân bố độ dài, loại lỗi, số lần hỏi lại với một mẫu thực đã xử lý phù hợp. Đây là cách nhận ra <strong>reality gap</strong>, khoảng cách giữa môi trường học và nơi triển khai. <sup>Bài 19 · tr. 41</sup></p><h3>19.4 · Verifier cần kiểm đích và bất biến</h3><p>Goal check hỏi trạng thái cuối có đạt yêu cầu không. Invariant là điều kiện cần giữ sau mỗi lần thay đổi có hiệu lực. Kiểm phạm vi thay đổi còn trả lời liệu những tài nguyên ngoài nhiệm vụ có bị đụng tới hay không. <sup>Bài 19 · tr. 45</sup></p><p>Ví dụ một lịch chỉ cho phép mỗi phòng có tối đa một nhóm trong một khung giờ. Chuỗi số lượt đặt có hiệu lực sau các lần ghi là 0 → 1 → 2 → 1. Bản cuối có đúng một lượt, nhưng ở trạng thái trung gian đã phát sinh xung đột. Nếu hai nhóm đều nhận thông báo tại thời điểm đó, sửa lịch cuối chưa khắc phục toàn bộ tác động.</p><p>Kiểm bộ chấm bằng ba nhóm đối chứng. Một lời giải chuẩn phải đạt. Một agent đứng yên phải trượt khi nhiệm vụ bắt buộc thay đổi. Một đường đi tới đích nhưng vi phạm bất biến phải trượt đúng điều kiện ấy. Thử thêm hai lời giải hợp lệ có thứ tự thao tác khác nhau để phát hiện verifier vô tình ép mọi người đi theo một kịch bản.</p><h3>19.5 · Từ lượt sinh đến mẫu dùng được</h3><p>Slide minh họa 600 lượt mỗi giờ. Tỷ lệ parse thành công là 98%. Trong số đọc được, 55% đạt đích. Trong số đạt đích, 85% giữ bất biến. Sau loại trùng còn 80%. Sản lượng kỳ vọng là 600 × 0,98 × 0,55 × 0,85 × 0,80 ≈ <strong>220 mẫu mỗi giờ</strong>. Các tỷ lệ là có điều kiện theo bước trước. <sup>Bài 19 · tr. 51</sup></p><div><table>
+<thead>
+<tr>
+<th>Công đoạn</th>
+<th>Số còn lại xấp xỉ</th>
+<th>Khi hao hụt nhiều</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sinh</td>
+<td>600</td>
+<td>Kiểm tốc độ và ngân sách</td>
+</tr>
+<tr>
+<td>Parse</td>
+<td>588</td>
+<td>Xem template, schema và đầu ra bị cắt</td>
+</tr>
+<tr>
+<td>Đạt mục tiêu</td>
+<td>323</td>
+<td>Phân tích bước sai đầu tiên</td>
+</tr>
+<tr>
+<td>Giữ bất biến</td>
+<td>275</td>
+<td>Kiểm hành vi và định nghĩa môi trường</td>
+</tr>
+<tr>
+<td>Loại trùng</td>
+<td>220</td>
+<td>Tăng đa dạng nhiệm vụ và trạng thái gốc</td>
+</tr>
+</tbody>
+</table></div><p>Nếu chỉ tăng tốc generator trong khi đa số ví dụ là bản lặp, chi phí mỗi mẫu hữu ích có thể tăng. Theo dõi cả số họ nhiệm vụ, độ phủ ngoại lệ và tỷ trọng ca cần hỏi thêm. Giữ tập ca thất bại có nhãn để phân tích và đánh giá, tách khỏi tập hành động mẫu dùng cho SFT.</p><h3>19.6 · Chia tập và bàn giao</h3><p>Gắn nhãn kết quả, bước sai đầu tiên, loại lỗi, độ dài, phiên bản môi trường và checker. Khi một kịch bản gốc sinh nhiều cách diễn đạt, chia train, dev và test theo nhóm kịch bản gốc. Nếu chỉ xáo từng câu, mô hình có thể gặp lại cùng cấu trúc và thông tin ở cả hai phía. <sup>Bài 19 · tr. 62</sup> <sup>Bài 19 · tr. 63</sup></p><p>Lưu đầu ra thật, kết quả công cụ, snapshot và cấu hình để tái chấm. Một seed chỉ kiểm soát một phần nguồn ngẫu nhiên. Các phiên bản dịch vụ, thứ tự xử lý và trạng thái ngoài có thể thay đổi. Dữ liệu tổng hợp cũng có thể dần thu hẹp phân bố khi lặp sinh từ các mẫu đã lọc. Giữ một tập tham chiếu do người kiểm và theo dõi các dạng hành vi biến mất. <sup>Bài 19 · tr. 64</sup> <sup>Bài 19 · tr. 67</sup></p>

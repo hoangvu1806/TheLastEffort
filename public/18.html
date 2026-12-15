@@ -1,0 +1,44 @@
+<p><strong>Ý chính.</strong> Khả năng nhớ của một sản phẩm phụ thuộc quyết định ghi gì, lưu ở đâu, lấy lại lúc nào và xử lý thế nào khi thông tin thay đổi. Duy trì liên tục qua nhiều phiên là một bài toán quản lý trạng thái và quyền.</p><h3>18.1 · Vì sao agent quên?</h3><p>Mỗi lần suy luận chỉ dựa trên đầu vào có mặt ở lần gọi đó cùng tri thức đã học trong trọng số. Khi mở phiên mới, ứng dụng quyết định phần lịch sử nào sẽ được nạp. Kể cả trong cùng phiên, dữ kiện có thể bị cắt, bị tóm tắt sai, hoặc nằm giữa quá nhiều thông tin cạnh tranh. <sup>Bài 18 · tr. 3</sup> <sup>Bài 18 · tr. 9</sup></p><p>Khi agent “quên rằng tôi chọn Python”, kiểm theo trình tự. Lúc đầu nó có nhận ra đây là sở thích bền vững không? Bản ghi đã được lưu thành công chưa? Khi đổi phiên, hệ thống có truy vấn đúng người và đúng dự án không? Bản ghi có được đưa vào prompt cuối không? Nếu mọi bước đều đúng, mới xem mức ưu tiên của chỉ dẫn hoặc khả năng sử dụng dữ kiện của model.</p><h3>18.2 · Phân biệt bốn loại bộ nhớ</h3><div><table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Câu hỏi được trả lời</th>
+<th>Ví dụ</th>
+<th>Cách truy cập</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Working memory</td>
+<td>Đang làm gì ngay lúc này?</td>
+<td>Đoạn code đang xem, lỗi hiện tại</td>
+<td>Ngữ cảnh của lượt chạy</td>
+</tr>
+<tr>
+<td>Long-term declarative</td>
+<td>Dữ kiện nào cần giữ qua nhiều phiên?</td>
+<td>Sở thích đã xác nhận, quy ước dự án</td>
+<td>Khóa người dùng, dự án, thuộc tính</td>
+</tr>
+<tr>
+<td>Episodic</td>
+<td>Điều gì xảy ra trong lần làm việc cụ thể?</td>
+<td>Một lần thử, phản hồi và kết quả</td>
+<td>Mốc thời gian, loại tác vụ, sự kiện</td>
+</tr>
+<tr>
+<td>Semantic</td>
+<td>Khái niệm và quan hệ nào có thể tái sử dụng?</td>
+<td>Định nghĩa, hướng dẫn đã tổng hợp</td>
+<td>Tìm kiếm, vector hoặc đồ thị</td>
+</tr>
+</tbody>
+</table></div><p>Đây là các góc nhìn chức năng. Ký ức sự kiện và tri thức ngữ nghĩa đều có thể tồn tại lâu dài. Một cơ sở dữ liệu có thể lưu nhiều loại. Chọn thiết kế dựa trên cách đọc, kiểu cập nhật và phạm vi chia sẻ. <sup>Bài 18 · tr. 11</sup></p><h3>18.3 · Khi nào giữ nguyên, khi nào tóm tắt?</h3><p>Giữ nguyên lịch sử dễ triển khai nhưng chi phí tích lũy nhanh. Sliding window giữ K lượt gần nhất, phù hợp cho tham chiếu “đoạn vừa rồi”. Summary nén phần cũ nhưng có thể mất chi tiết. Thiết kế kết hợp thường giữ chỉ dẫn bền vững, tóm tắt có cấu trúc, vài lượt gần nhất và dữ liệu truy hồi đúng lúc. <sup>Bài 18 · tr. 12</sup> <sup>Bài 18 · tr. 27</sup></p><p>Ví dụ ngân sách 12.000 token, dự trữ 2.000 cho đầu ra, 1.500 cho hướng dẫn và tool, 3.000 cho bằng chứng, còn 5.500 cho hội thoại và trạng thái. Nếu phiên đã chiếm 8.000 token, có thể giữ 3.500 token gần đây và dùng 2.000 cho tóm tắt phần trước. Với công thức, đường dẫn và lựa chọn đã xác nhận, giữ bản chính xác trong state rồi tham chiếu. Các tỷ lệ ở đây minh họa cách tính, cần đo lại theo nhiệm vụ.</p><h3>18.4 · Vòng đời ghi, đọc, sửa và quên</h3><p><strong>Ghi.</strong> Phân biệt điều người dùng xác nhận với suy đoán từ một hành động. “Hôm nay dùng Python” có thể chỉ áp dụng trong một bài. “Trong dự án A luôn dùng Python” có phạm vi dài hơn nhưng vẫn giới hạn ở A. Ghi cấu trúc đủ để phân biệt hai trường hợp.</p><pre><code>subject        learner-07
+scope          project-A
+key            example_language
+value          Python
+source         user-confirmed / session-12
+valid_from     thời điểm xác nhận
+supersedes     ID bản trước nếu có
+status         active
+</code></pre><p><strong>Đọc.</strong> Lọc quyền, phạm vi, hiệu lực trước khi xếp theo độ liên quan. Một bản ghi rất gần về ngữ nghĩa vẫn không phù hợp nếu thuộc dự án khác. Với dữ kiện quyết định hành động, ưu tiên trường có nguồn xác nhận và kiểm lại khi có dấu hiệu thay đổi.</p><p><strong>Sửa.</strong> Khi người dùng chuyển sang Rust, ghi rõ bản mới thay bản nào. Nếu chỉ nối bản ghi mới, truy hồi tương đồng có thể đưa cả hai vào context. <strong>Quên.</strong> Khi thu hồi thông tin, cần xử lý bản gốc, tóm tắt, embedding, cache và bản sao dẫn xuất theo chính sách lưu giữ. Kiểm lại bằng chính câu hỏi từng gợi nhớ dữ kiện cũ. <sup>Bài 18 · tr. 21</sup> <sup>Bài 18 · tr. 25</sup> <sup>Bài 18 · tr. 36</sup></p><h3>18.5 · Identity, compiled knowledge base và vòng mục tiêu</h3><p>Một ứng dụng có thể tách quy tắc làm việc, giọng điệu, tri thức bền vững và việc đang chờ thành các vùng riêng. Slide dùng các tên tệp AGENTS.md, SOUL.md, MEMORY.md và TASKS.md để minh họa. Điều có thể chuyển sang hệ thống khác là trách nhiệm của từng vùng và quyền sửa tương ứng. Dữ kiện lấy từ một nguồn bên ngoài chỉ nên đi vào vùng dữ liệu phù hợp. <sup>Bài 18 · tr. 29</sup></p><p><strong>Compiled KB</strong> chưng cất nhiều lần đọc thành bài tri thức có liên kết, xuất xứ, thời gian và chỗ còn mâu thuẫn. Chi phí xử lý nằm nhiều ở lúc cập nhật. Nếu cùng tài liệu được hỏi đi hỏi lại, bản tổng hợp giúp giảm việc đọc lại. Nếu kho đổi liên tục và câu hỏi ít lặp, truy hồi trực tiếp dễ giữ độ mới hơn. Có thể dùng wiki để định hướng và mở văn bản gốc để kiểm chi tiết. <sup>Bài 18 · tr. 33</sup> <sup>Bài 18 · tr. 34</sup></p><p>Với mục tiêu kéo dài, lưu điều kiện hoàn tất, bước tiếp theo, phụ thuộc, người sở hữu và thời điểm cần xem lại. Một heartbeat là lần đánh thức theo lịch hoặc sự kiện để kiểm những việc còn mở. Nó có thể hợp nhất ghi chú trùng, làm mới danh sách và phát hiện việc chờ lâu. Nếu chưa có dữ liệu mới, đặt lần kiểm tiếp theo thay vì tiếp tục suy luận liên tục. <sup>Bài 18 · tr. 31</sup></p><h3>18.6 · Đo trí nhớ bằng chuỗi phiên</h3><p>Thiết kế một bài kiểm nhiều lượt. Phiên một ghi sở thích và một ngoại lệ. Phiên hai mở lại sau khi khởi động tiến trình mới, hỏi một câu cần sở thích ấy. Phiên ba đổi lựa chọn. Phiên bốn thử ở dự án khác. Phiên năm thu hồi rồi hỏi lại. Chấm riêng tỷ lệ nhớ đúng khi cần, tỷ lệ gọi nhầm khi không cần, tỷ lệ dùng bản lỗi thời, khả năng quên và chi phí token.</p><p><strong>Câu hỏi sâu.</strong> Một agent nhớ đúng mọi thông tin nhưng đưa chi tiết cá nhân vào câu trả lời không liên quan có phải bộ nhớ tốt? Một thước đo chỉ thưởng recall sẽ bỏ qua lỗi này. Cần đo cả độ chính xác của lựa chọn, phạm vi sử dụng và mức phù hợp của hành vi sau khi đọc.</p>

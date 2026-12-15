@@ -1,0 +1,2011 @@
+[
+  {
+    "day": 1,
+    "d": 1,
+    "q": "Một mô hình dự đoán token kế tiếp từ văn bản thô. Ai cung cấp nhãn đích khi huấn luyện?",
+    "o": [
+      "Người chấm từng câu hoàn chỉnh",
+      "Bộ tìm kiếm tài liệu liên quan",
+      "Thuật toán chọn token khi suy luận",
+      "Chuỗi gốc dịch một token"
+    ],
+    "a": 3,
+    "ex": "Mỗi tiền tố có sẵn đích là token tiếp theo trong chuỗi. Đây là học tự giám sát."
+  },
+  {
+    "day": 1,
+    "d": 1,
+    "q": "Tách cùng một câu bằng hai tokenizer cho ra 11 và 16 token. Kết luận nào có căn cứ?",
+    "o": [
+      "Bản 16 token chứa nhiều sự kiện hơn",
+      "Bản 11 token bỏ mất năm từ",
+      "Độ dài tùy tokenizer",
+      "Hai mô hình cần cùng lượng bộ nhớ"
+    ],
+    "a": 2,
+    "ex": "Token có thể chỉ là một phần từ. Đổi cách phân đoạn không nhất thiết làm đổi nội dung."
+  },
+  {
+    "day": 1,
+    "d": 2,
+    "q": "Giải mã tham lam gặp phân phối A 0,46, B 0,35, C 0,19. B dẫn đến câu hoàn chỉnh có xác suất cao nhất. Token nào được chọn trước?",
+    "o": [
+      "B",
+      "A",
+      "C",
+      "Cần biết độ dài câu"
+    ],
+    "a": 1,
+    "ex": "Greedy tối đa hóa xác suất ở bước hiện tại nên có thể bỏ lỡ chuỗi tốt nhất."
+  },
+  {
+    "day": 1,
+    "d": 2,
+    "q": "Với top-p = 0,8 và bốn xác suất đã sắp giảm 0,50 / 0,28 / 0,14 / 0,08, có bao nhiêu token trong tập nhỏ nhất trước khi lấy mẫu?",
+    "o": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "a": 1,
+    "ex": "Hai token đầu cộng được 0,78. Phải lấy thêm token thứ ba mới vượt ngưỡng."
+  },
+  {
+    "day": 1,
+    "d": 3,
+    "q": "Một đầu attention có 4 vị trí, đánh số từ 1. Causal mask cho phép nhìn chính mình và quá khứ, không có padding. Cả ma trận còn bao nhiêu cặp được phép?",
+    "o": [
+      "10",
+      "6",
+      "12",
+      "16"
+    ],
+    "a": 0,
+    "ex": "Đếm tam giác kể cả đường chéo, 1 + 2 + 3 + 4 = 10. Sáu cặp là phần bị che."
+  },
+  {
+    "day": 1,
+    "d": 3,
+    "q": "Nếu mọi điểm QKᵀ/√d của một truy vấn đều bằng 7 trên ba vị trí hợp lệ và V lần lượt là 2, 5, 11, đầu ra vô hướng trước phép chiếu là bao nhiêu?",
+    "o": [
+      "7",
+      "11",
+      "18",
+      "6"
+    ],
+    "a": 3,
+    "ex": "Softmax cho ba trọng số 1/3 bất kể mức chung là 7. Lấy trung bình các giá trị V."
+  },
+  {
+    "day": 1,
+    "d": 2,
+    "days": [
+      1,
+      3
+    ],
+    "q": "Cửa sổ chung 8.192 token. Chỉ dẫn và lịch sử tốn 2.100, cần chừa 1.024 cho đầu ra. Mỗi đoạn kèm metadata dài 650 token. Tối đa bao nhiêu đoạn nguyên?",
+    "o": [
+      "8",
+      "9",
+      "10",
+      "7"
+    ],
+    "a": 3,
+    "ex": "Còn 5.068 token. Tám đoạn cần 5.200, nên chỉ có thể lấy bảy."
+  },
+  {
+    "day": 1,
+    "d": 3,
+    "days": [
+      1,
+      13
+    ],
+    "q": "Model A xử lý 120 token/giây sau 1,5 giây chờ token đầu. B xử lý 60 token/giây sau 0,3 giây chờ. Với 61 token đầu ra, bỏ qua mạng, người dùng nhận xong sớm hơn bao lâu và từ model nào?",
+    "o": [
+      "A sớm hơn 0,5 giây",
+      "B sớm hơn 1,2 giây",
+      "B sớm hơn 0,7 giây",
+      "A sớm hơn 0,7 giây"
+    ],
+    "a": 2,
+    "ex": "Sau token đầu còn 60. A hết 2 giây và B hết 1,3 giây. Tốc độ cao chưa chắc thắng với câu trả lời ngắn."
+  },
+  {
+    "day": 1,
+    "d": 3,
+    "q": "Một nhóm tăng chiều dài chuỗi từ 512 lên 1.536, giữ nguyên batch, số đầu và chiều ẩn. Hãy ước lượng mức tăng số phần tử của Q và ma trận điểm attention đầy đủ. Có suy ra thời gian chạy toàn mô hình tăng đúng bằng mức đó không?",
+    "hint": "Viết shape với chiều chuỗi n.",
+    "ex": "Q có dạng n × d nên tăng 3 lần. Mỗi cặp vị trí cho một điểm nên n × n tăng 9 lần. Các phép chiếu, bộ nhớ và cách triển khai có chi phí khác nhau, cần đo thời gian thực.",
+    "criteria": [
+      "Phân biệt hệ số 3 và 9",
+      "Giải thích giới hạn suy luận về thời gian"
+    ]
+  },
+  {
+    "day": 2,
+    "d": 1,
+    "q": "Nhận định nào thuần túy là quan sát trong buổi nghiên cứu người dùng?",
+    "o": [
+      "Khách thiếu tự tin khi đọc bảng phí",
+      "Bảng phí quá phức tạp với người mới",
+      "Bốn người mở lại trang phí",
+      "Cần thêm trợ lý để giải thích phí"
+    ],
+    "a": 2,
+    "ex": "Thao tác mở lại đếm được. Ba câu còn lại là suy diễn hoặc đề xuất."
+  },
+  {
+    "day": 2,
+    "d": 1,
+    "q": "Sau khi thu thập 60 ý kiến, nhóm gom thành ba cụm và chọn một vấn đề ưu tiên. Trong Double Diamond, đây là bước nào?",
+    "o": [
+      "Discover",
+      "Define",
+      "Develop",
+      "Deliver"
+    ],
+    "a": 1,
+    "ex": "Thu hẹp bằng chứng về một phát biểu vấn đề là hội tụ ở viên kim cương đầu."
+  },
+  {
+    "day": 2,
+    "d": 2,
+    "q": "Muốn biết tại sao nhân viên bỏ công cụ giữa chừng, ai cần được bổ sung vào mẫu đang toàn người dùng hằng ngày?",
+    "o": [
+      "Người đã bỏ công cụ",
+      "Người quản lý đặt mua công cụ",
+      "Người vừa xem bản trình diễn",
+      "Nhân viên tích cực nhất tháng"
+    ],
+    "a": 0,
+    "ex": "Nhóm rời bỏ có trải nghiệm trực tiếp về thời điểm và lý do ngừng dùng."
+  },
+  {
+    "day": 2,
+    "d": 2,
+    "q": "Đơn vị có bảng mã đầy đủ, mỗi mã ánh xạ duy nhất tới một hạn xử lý. Đề nghị dùng LLM để trả hạn. Mốc so sánh hợp lý nhất là gì?",
+    "o": [
+      "Tra bảng trực tiếp theo mã",
+      "Lấy hạn trung bình toàn bộ",
+      "Sinh ba câu rồi bỏ phiếu",
+      "Dùng mô hình ngôn ngữ nhỏ hơn"
+    ],
+    "a": 0,
+    "ex": "Quy tắc xác định cho một baseline mạnh, rẻ và dễ tìm nguyên nhân sai."
+  },
+  {
+    "day": 2,
+    "d": 3,
+    "q": "Trong 100 lượt, nhóm X có 10 lượt mất 20 phút mỗi lượt, nhóm Y có 90 lượt mất 3 phút. Nếu chỉ có thể giảm 40% thời gian X hoặc 30% thời gian Y, phương án nào tiết kiệm tổng thời gian hơn?",
+    "o": [
+      "X hơn 10 phút",
+      "Y hơn 70 phút",
+      "X hơn 17 phút",
+      "Y hơn 1 phút"
+    ],
+    "a": 3,
+    "ex": "X tiết kiệm 80 phút. Y tiết kiệm 81 phút. Cần nhân cả tần suất và mức giảm."
+  },
+  {
+    "day": 2,
+    "d": 3,
+    "q": "Nhóm chỉ phỏng vấn những người hoàn tất hồ sơ trong 5 phút rồi kết luận hướng dẫn dễ hiểu cho mọi người. Điểm yếu trực tiếp nhất là gì?",
+    "o": [
+      "Thiếu thang hài lòng có nhiều mức hơn",
+      "Thiếu câu hỏi về sở thích giao diện",
+      "Chọn mẫu theo kết quả",
+      "Dùng thời gian thay vì số lần nhấp"
+    ],
+    "a": 2,
+    "ex": "Điều kiện tuyển loại bỏ người chậm và người bỏ dở, đúng hai nhóm có thể gặp trở ngại."
+  },
+  {
+    "day": 2,
+    "d": 2,
+    "days": [
+      2,
+      5
+    ],
+    "q": "Khách chờ 24 giờ, trong đó có 3 phút nhập liệu và phần còn lại là chờ duyệt. Nếu AI giảm 80% thời gian nhập và không đổi hàng đợi, tổng thời gian giảm bao nhiêu?",
+    "o": [
+      "19 giờ 12 phút",
+      "3 phút",
+      "2 phút 24 giây",
+      "36 giây"
+    ],
+    "a": 2,
+    "ex": "Chỉ khâu nhập được tác động. 36 giây là thời gian nhập còn lại."
+  },
+  {
+    "day": 2,
+    "d": 3,
+    "days": [
+      2,
+      13
+    ],
+    "q": "Sau thử nghiệm, nhóm dùng AI nhanh hơn 20%. Họ tự đăng ký, có thâm niên gấp đôi và được nhận hồ sơ ngắn. Thiết kế tiếp theo nào tách tác động AI tốt nhất?",
+    "o": [
+      "Tăng số hồ sơ ngắn giao cho người tự đăng ký",
+      "Ngẫu nhiên hóa theo tầng kinh nghiệm và độ dài",
+      "So sánh trung bình hai nhóm sau khi bỏ 5% ca chậm",
+      "Chỉ hỏi quản lý liệu năng suất có tăng hay không"
+    ],
+    "a": 1,
+    "ex": "Phân tầng theo yếu tố gây nhiễu rồi phân bổ ngẫu nhiên tạo hai nhóm có khả năng so sánh tốt hơn."
+  },
+  {
+    "day": 2,
+    "d": 2,
+    "q": "Chuyển yêu cầu “làm chatbot nội bộ” thành một giả thuyết kiểm chứng được và một câu hỏi phỏng vấn không dẫn dắt.",
+    "hint": "Chọn một công việc cụ thể và lần gần nhất người dùng làm việc đó.",
+    "ex": "Ví dụ, nhân viên mới cần tìm đúng chính sách nghỉ phép trong dưới hai phút thay vì bốn phút hiện tại, giữ tỷ lệ đúng ít nhất bằng cách tra tay. Hỏi “Lần gần nhất bạn tra chính sách nghỉ phép, bạn đã làm những bước nào?” Các mốc là giả định cần đo lại.",
+    "criteria": [
+      "Có đối tượng, kết quả và mốc đối chiếu",
+      "Gợi lại hành vi cụ thể mà không gợi ý giải pháp"
+    ]
+  },
+  {
+    "day": 3,
+    "d": 1,
+    "q": "Prompt đưa ba cặp thư và nhãn mẫu trước thư cần phân loại. Kỹ thuật chính là gì?",
+    "o": [
+      "Fine-tuning",
+      "Few-shot",
+      "Reranking",
+      "Beam search"
+    ],
+    "a": 1,
+    "ex": "Các ví dụ nằm ngay trong ngữ cảnh, trọng số giữ nguyên."
+  },
+  {
+    "day": 3,
+    "d": 1,
+    "q": "Model trả yêu cầu gọi hàm tra_kho. Lúc này thông tin nào chắc chắn đã có?",
+    "o": [
+      "Tên hàm được đề xuất",
+      "Số lượng thực tế",
+      "Xác nhận truy vấn thành công",
+      "Kết quả đã lưu trong kho"
+    ],
+    "a": 0,
+    "ex": "Đề xuất gọi hàm phải được ứng dụng kiểm tra và thực thi trước khi có kết quả."
+  },
+  {
+    "day": 3,
+    "d": 2,
+    "q": "JSON đúng schema với start=12 và end=4, cả hai là số nguyên hợp lệ. Quy ước end phải sau start. Thiếu bước nào?",
+    "o": [
+      "Kiểm tra dấu ngoặc JSON",
+      "Kiểm tra kiểu từng trường",
+      "Đổi tên trường thành tiếng Việt",
+      "Kiểm tra start < end"
+    ],
+    "a": 3,
+    "ex": "Ràng buộc chéo cần được kiểm tra ở tầng nghiệp vụ nếu schema chưa diễn đạt nó."
+  },
+  {
+    "day": 3,
+    "d": 2,
+    "q": "Nhãn hiếm liên tục bị gán sang lớp phổ biến dù định nghĩa đã có. Chỉ còn chỗ cho hai ví dụ. Cặp nào giúp làm rõ ranh giới nhất?",
+    "o": [
+      "Hai ca rất dài cùng mang nhãn thường gặp",
+      "Hai ca có từ khóa hoàn toàn khác chủ đề",
+      "Hai ca lặp nguyên văn định nghĩa hai nhãn",
+      "Hai ca sát ranh giới, khác nhãn"
+    ],
+    "a": 3,
+    "ex": "Ví dụ đối chiếu giữ nền giống nhau để lộ tín hiệu phân biệt."
+  },
+  {
+    "day": 3,
+    "d": 3,
+    "q": "Thay đồng thời model, prompt và tập ví dụ làm điểm tăng 6. Muốn đo đóng góp của riêng prompt trong cấu hình mới, đối chứng nào phù hợp?",
+    "o": [
+      "Model cũ, ví dụ cũ, prompt cũ",
+      "Model mới, ví dụ cũ, prompt mới",
+      "Model mới, ví dụ mới, prompt cũ",
+      "Model cũ, ví dụ mới, prompt mới"
+    ],
+    "a": 2,
+    "ex": "Giữ mọi yếu tố ở cấu hình đích và chỉ đổi prompt. Kết quả có điều kiện theo hai thành phần còn lại."
+  },
+  {
+    "day": 3,
+    "d": 3,
+    "q": "Tài liệu ghi giá 120 từ tháng 3, bản cập nhật ghi 135 từ tháng 6. Người dùng hỏi giá áp dụng tháng 4 cùng năm. Chọn quy tắc đóng gói ngữ cảnh đúng.",
+    "o": [
+      "Ưu tiên bản cập nhật cuối cùng và lấy 135",
+      "Lấy giá 120 có hiệu lực tháng 4",
+      "Lấy trung bình hai giá vì cùng một sản phẩm",
+      "Chọn bản gần tháng hiện tại nhất rồi trích dẫn"
+    ],
+    "a": 1,
+    "ex": "Câu hỏi lịch sử cần phiên bản có hiệu lực vào tháng 4. Mới nhất có thể sai thời điểm."
+  },
+  {
+    "day": 3,
+    "d": 2,
+    "days": [
+      3,
+      8
+    ],
+    "q": "Một câu trả lời chỉ có chỗ cho hai đoạn. A và B là hai bản sao về điều kiện, C nói ngoại lệ. Câu hỏi cần cả hai ý. Sau xếp hạng A > B > C nên làm gì?",
+    "o": [
+      "Giữ A và B",
+      "Giữ A và C",
+      "Lặp A hai lần",
+      "Chỉ giữ C"
+    ],
+    "a": 1,
+    "ex": "Giảm trùng lặp để đủ bằng chứng cho cả điều kiện lẫn ngoại lệ."
+  },
+  {
+    "day": 3,
+    "d": 3,
+    "days": [
+      3,
+      11
+    ],
+    "q": "Công cụ trả danh sách rỗng, kèm trạng thái “nguồn tạm thời không đọc được”. Model định báo “không có lịch hẹn”. Phản hồi nào đúng nhất?",
+    "o": [
+      "Báo chưa kiểm tra được lịch, mời thử lại",
+      "Xác nhận ngày trống vì kết quả có đúng kiểu danh sách",
+      "Chốt lịch dựa vào bản ghi gần nhất của người khác",
+      "Dùng số phần tử bằng 0 làm kết luận cuối cùng"
+    ],
+    "a": 0,
+    "ex": "Lỗi nguồn và kết quả rỗng hợp lệ có ý nghĩa khác nhau. Phải đọc trạng thái trước dữ liệu."
+  },
+  {
+    "day": 3,
+    "d": 3,
+    "q": "Thiết kế đầu ra trích ngày hết hạn từ văn bản có thể thiếu ngày. Nêu hai kiểm tra giúp phát hiện ngày do model tự điền.",
+    "hint": "Tách trạng thái thiếu, giá trị và bằng chứng.",
+    "ex": "Dùng status, date và quote. Nếu missing thì date phải null. Nếu found, xác minh quote xuất hiện trong nguồn và ngày chuẩn hóa từ đúng cụm “hết hạn” khớp date. Ngày phát hành không thay được ngày hết hạn.",
+    "criteria": [
+      "Biểu diễn được trường hợp thiếu",
+      "Đối chiếu giá trị với đúng vai trò trong nguồn"
+    ]
+  },
+  {
+    "day": 4,
+    "d": 1,
+    "q": "Trong vòng ReAct, dữ liệu trả về sau một thao tác thuộc phần nào?",
+    "o": [
+      "Observation",
+      "Action",
+      "Goal",
+      "Policy"
+    ],
+    "a": 0,
+    "ex": "Observation là kết quả quan sát để quyết định bước kế tiếp."
+  },
+  {
+    "day": 4,
+    "d": 1,
+    "q": "Điều kiện nào xác nhận thành công khi mục tiêu là tạo một phiếu có thể tra lại?",
+    "o": [
+      "Model viết “đã xong”",
+      "Hết số lượt cho phép",
+      "Đã gửi yêu cầu đầu tiên",
+      "Tra lại phiếu và đối chiếu"
+    ],
+    "a": 3,
+    "ex": "Trạng thái đích cần có bằng chứng từ hệ thống lưu phiếu."
+  },
+  {
+    "day": 4,
+    "d": 2,
+    "q": "Agent gọi cùng truy vấn 5 lần và nhận cùng kết quả. Cách nhận diện bế tắc ít báo nhầm nhất?",
+    "o": [
+      "Đếm số token trong từng thông báo",
+      "Chặn lần thứ hai dùng cùng tên công cụ",
+      "So thao tác, kết quả và tiến độ",
+      "Dừng khi gặp hai câu có cùng độ dài"
+    ],
+    "a": 2,
+    "ex": "Lặp tên công cụ với tham số hoặc trạng thái mới vẫn có thể tạo tiến độ."
+  },
+  {
+    "day": 4,
+    "d": 2,
+    "q": "Mỗi bước tốn 0,04 đơn vị, luôn chạy hai bước và 25% lượt cần thêm hai bước. Chi phí kỳ vọng một lượt là bao nhiêu?",
+    "o": [
+      "0,08",
+      "0,12",
+      "0,10",
+      "0,16"
+    ],
+    "a": 2,
+    "ex": "Số bước kỳ vọng là 2 + 0,25 × 2 = 2,5."
+  },
+  {
+    "day": 4,
+    "d": 3,
+    "q": "Một kế hoạch gồm ba bước có xác suất thành công có điều kiện lần lượt 0,9, 0,8 và 0,5 khi các bước trước đã đạt. Xác suất hoàn tất cả ba là bao nhiêu?",
+    "o": [
+      "50%",
+      "36%",
+      "73,3%",
+      "22%"
+    ],
+    "a": 1,
+    "ex": "Nhân xác suất theo chuỗi điều kiện. Không cần giả định ba bước độc lập."
+  },
+  {
+    "day": 4,
+    "d": 3,
+    "q": "Trạng thái lưu ghi “đã soạn, chưa gửi”. Sau khi khởi động lại, hệ thống mail có biên nhận đúng mã tác vụ. Hành động tiếp theo hợp lý nhất?",
+    "o": [
+      "Ghi nhận đã gửi theo biên nhận",
+      "Gửi lại theo nội dung trong checkpoint",
+      "Soạn lại với mã tác vụ hoàn toàn mới",
+      "Xóa biên nhận do lệch trạng thái cục bộ"
+    ],
+    "a": 0,
+    "ex": "Checkpoint có thể chậm hơn tác động bên ngoài. Biên nhận đúng tác vụ cho phép khôi phục mà tránh gửi trùng."
+  },
+  {
+    "day": 4,
+    "d": 2,
+    "days": [
+      4,
+      9
+    ],
+    "q": "Bốn bước cố định, chỉ có bước đọc ý định cần suy luận. Thiết kế nào giữ quy trình dễ dự đoán nhất?",
+    "o": [
+      "Chỉ gọi model để đọc ý định",
+      "Agent tự chọn lại thứ tự ở mỗi lượt",
+      "Bốn agent thương lượng điểm dừng",
+      "Một model sinh luôn trạng thái hệ thống"
+    ],
+    "a": 0,
+    "ex": "Khóa luồng đã biết và chỉ giao phần bất định cho model."
+  },
+  {
+    "day": 4,
+    "d": 3,
+    "days": [
+      4,
+      13
+    ],
+    "q": "Một lần gọi có xác suất lỗi 20% độc lập. Chỉ thử lại một lần nếu lỗi, mỗi lần gọi tốn 1 đơn vị. Cặp xác suất thành công và chi phí kỳ vọng nào đúng?",
+    "o": [
+      "96% và 2",
+      "80% và 1,2",
+      "99% và 1,04",
+      "96% và 1,2"
+    ],
+    "a": 3,
+    "ex": "Cả hai lần cùng lỗi có xác suất 0,04. Chỉ 20% lượt phát sinh thêm chi phí."
+  },
+  {
+    "day": 4,
+    "d": 2,
+    "q": "Phác thảo ba trạng thái kết thúc khác nhau của agent tra cứu khi có giới hạn năm bước. Người dùng cần thấy gì ở mỗi trường hợp?",
+    "hint": "Tách đạt mục tiêu, thiếu đầu vào và hết ngân sách.",
+    "ex": "Đủ bằng chứng thì trả kết quả kèm nguồn. Nếu thiếu mã định danh thì hỏi lại chính trường đó. Hết năm bước mà chưa xác minh thì báo phần chưa hoàn tất và đề nghị chuyển người xử lý. Lưu lý do dừng để phân tích.",
+    "criteria": [
+      "Ba lý do dừng phân biệt",
+      "Phản hồi tương ứng và không báo đạt sai"
+    ]
+  },
+  {
+    "day": 5,
+    "d": 1,
+    "q": "Có 8 thư thường bị đưa vào thư rác. Quy ước thư rác là lớp dương. Tám thư này thuộc ô nào?",
+    "o": [
+      "FN",
+      "TP",
+      "TN",
+      "FP"
+    ],
+    "a": 3,
+    "ex": "Dự đoán dương trong khi nhãn thật âm là dương tính giả."
+  },
+  {
+    "day": 5,
+    "d": 1,
+    "q": "Chỉ số nào đo trực tiếp mục tiêu giảm công sửa bản nháp?",
+    "o": [
+      "Số bản được sinh mỗi ngày",
+      "Số lần đăng nhập của nhóm",
+      "Phút sửa trên mỗi bản duyệt",
+      "Số từ trung bình của bản nháp"
+    ],
+    "a": 2,
+    "ex": "Công sửa là thời gian lao động sau khi nhận kết quả."
+  },
+  {
+    "day": 5,
+    "d": 2,
+    "q": "Có 30 ca dương thật, bắt đúng 24 và báo nhầm 16. Precision bằng bao nhiêu?",
+    "o": [
+      "80%",
+      "60%",
+      "40%",
+      "75%"
+    ],
+    "a": 1,
+    "ex": "Có 40 ca được báo dương. Trong đó 24 ca đúng."
+  },
+  {
+    "day": 5,
+    "d": 2,
+    "q": "Tăng ngưỡng báo dương trên cùng tập điểm số với quy tắc điểm ≥ ngưỡng. Đại lượng nào chắc chắn không tăng?",
+    "o": [
+      "Số âm tính thật",
+      "Số dương tính giả",
+      "Số âm tính giả",
+      "Độ chính xác tổng thể"
+    ],
+    "a": 1,
+    "ex": "Tập được báo dương chỉ có thể thu hẹp. Precision vẫn có thể giảm nếu loại nhiều ca đúng."
+  },
+  {
+    "day": 5,
+    "d": 3,
+    "q": "Bỏ sót tốn 9 điểm, báo nhầm tốn 2. A có 4 FN, 17 FP. B có 7 FN, 3 FP. Nếu chỉ xét hai chi phí này, nên chọn gì?",
+    "o": [
+      "B rẻ hơn 1 điểm",
+      "A rẻ hơn 3 điểm",
+      "A rẻ hơn 11 điểm",
+      "B rẻ hơn 14 điểm"
+    ],
+    "a": 0,
+    "ex": "A mất 36 + 34 = 70. B mất 63 + 6 = 69."
+  },
+  {
+    "day": 5,
+    "d": 3,
+    "q": "Phiên bản cũ trả lời 100/100, đúng 86. Bản mới trả lời 60/100, đúng 57. Một ca từ chối chưa giải quyết được nhu cầu. Nhận xét nào đúng?",
+    "o": [
+      "Cả độ phủ và tỷ lệ giải quyết đúng đều tăng",
+      "Bản mới giải quyết đúng 95 trong 100 nhu cầu",
+      "Bản cũ có nhiều ca sai hơn nên độ phủ thấp hơn",
+      "Tỷ lệ đúng khi trả lời tăng, số ca đúng giảm"
+    ],
+    "a": 3,
+    "ex": "57/60 là 95% nhưng 57/100 mới là tỷ lệ nhu cầu được giải đúng tự động."
+  },
+  {
+    "day": 5,
+    "d": 2,
+    "days": [
+      5,
+      11
+    ],
+    "q": "Một nút gợi ý có thể tự điền bản nháp hoặc gửi ngay cho khách. Cùng xác suất sai, vì sao mức tự chủ nên khác?",
+    "o": [
+      "Nhãn dương và âm tự đổi khi bấm gửi",
+      "Bản nháp luôn dùng ít token đầu vào hơn",
+      "Khách nhận thư làm model chính xác hơn",
+      "Gửi khó thu hồi hơn soạn"
+    ],
+    "a": 3,
+    "ex": "Bản nháp còn cơ hội sửa trước khi thông tin đến người khác."
+  },
+  {
+    "day": 5,
+    "d": 3,
+    "days": [
+      5,
+      14
+    ],
+    "q": "Hai nhóm có cùng recall 80%. Nhóm A có 100 ca dương, B có 10. Sau cập nhật, A đạt 90%, B còn 20%. Recall gộp mới gần nhất bao nhiêu?",
+    "o": [
+      "55%",
+      "80%",
+      "83,6%",
+      "90%"
+    ],
+    "a": 2,
+    "ex": "Tổng bắt đúng là 90 + 2 trên 110. Trung bình hai tỷ lệ là macro, không phải recall gộp."
+  },
+  {
+    "day": 5,
+    "d": 3,
+    "q": "Từ 1.000 yêu cầu có 20 ca cần chuyển chuyên viên, bộ lọc chuyển 50 ca trong đó đúng 15. So với cách không chuyển ca nào, accuracy và recall thay đổi thế nào? Vì sao cần hỏi thêm trước khi chọn?",
+    "hint": "Lập bốn ô rồi tính chi phí hai loại sai.",
+    "ex": "TP 15, FP 35, FN 5, TN 945. Accuracy giảm từ 98% xuống 96%, recall tăng từ 0 lên 75%. Cần biết tổn thất khi bỏ sót và sức chứa hàng chờ chuyên viên.",
+    "criteria": [
+      "Tính đúng hai cặp tỷ lệ",
+      "Chỉ ra ràng buộc quyết định lựa chọn"
+    ]
+  },
+  {
+    "day": 6,
+    "d": 1,
+    "q": "Cần số ghế trống ngay lúc người dùng đặt. Nguồn nào phù hợp nhất?",
+    "o": [
+      "Bản PDF giới thiệu tuyến",
+      "Kho embedding cập nhật tuần",
+      "Dịch vụ tồn chỗ hiện thời",
+      "Lịch sử chat hôm qua"
+    ],
+    "a": 2,
+    "ex": "Số ghế là trạng thái thay đổi theo giao dịch."
+  },
+  {
+    "day": 6,
+    "d": 1,
+    "q": "Giữ bản PDF gốc bất biến chủ yếu giúp việc gì?",
+    "o": [
+      "Giảm kích thước mọi đoạn văn",
+      "Trích xuất lại khi có lỗi",
+      "Tăng tốc mọi truy vấn vector",
+      "Cập nhật số liệu theo giây"
+    ],
+    "a": 1,
+    "ex": "Lớp raw cho phép tái dựng dữ liệu với quy tắc mới."
+  },
+  {
+    "day": 6,
+    "d": 2,
+    "q": "Một đoạn chỉ ghi “30, 60, 90” vì tách bảng sang trang mới. Bổ sung gì có ích nhất?",
+    "o": [
+      "Tiêu đề cột, đơn vị và mã hàng",
+      "Tần suất từng chữ số trong bảng",
+      "Tên bộ mô hình dùng để tách PDF",
+      "Ba câu gần nhất ở trang bất kỳ"
+    ],
+    "a": 0,
+    "ex": "Số liệu cần ngữ nghĩa từ cả hàng lẫn cột."
+  },
+  {
+    "day": 6,
+    "d": 2,
+    "q": "Chia 1.000 token thành cửa sổ 300, chồng 100 và dừng khi phủ hết văn bản. Cần bao nhiêu cửa sổ nếu cho phép đoạn cuối ngắn?",
+    "o": [
+      "5",
+      "4",
+      "6",
+      "10"
+    ],
+    "a": 0,
+    "ex": "Bước trượt 200. Các vị trí đầu là 0, 200, 400, 600, 800."
+  },
+  {
+    "day": 6,
+    "d": 3,
+    "q": "Khi đổi bộ tách, cùng vị trí đoạn thứ 7 chứa nội dung khác trước. Khóa nào đủ để phân biệt hai lần tạo đoạn cùng nguồn?",
+    "o": [
+      "Tên tài liệu, số thứ tự trang và vị trí đoạn",
+      "Đường dẫn hiện tại và số thứ tự của đoạn",
+      "Mã tác giả, ngày ký và tổng số trang",
+      "ID nguồn, bản tách, bản nguồn, vị trí"
+    ],
+    "a": 3,
+    "ex": "Cần truy được cả phiên bản đầu vào và phép biến đổi sinh ra đoạn."
+  },
+  {
+    "day": 6,
+    "d": 3,
+    "q": "Bản A và B giống 99% nhưng A áp dụng cho khách mới, B cho khách gia hạn. Loại trùng chỉ theo cosine cao gây mất gì?",
+    "o": [
+      "Khả năng chia văn bản thành token",
+      "Khả năng chuẩn hóa độ dài vector",
+      "Phạm vi áp dụng",
+      "Thứ tự từ trong câu hỏi gốc"
+    ],
+    "a": 2,
+    "ex": "Chi tiết hiếm có thể đảo kết luận. Phải đối chiếu phạm vi trước khi gộp."
+  },
+  {
+    "day": 6,
+    "d": 2,
+    "days": [
+      6,
+      8
+    ],
+    "q": "Truy hồi đúng trang nhưng luôn thiếu ngoại lệ nằm dưới chú thích cuối bảng. Kiểm tra đầu tiên ở đâu?",
+    "o": [
+      "Nhiệt độ sinh có đủ thấp không",
+      "Độ dài câu trả lời có quá lớn không",
+      "Chú thích còn trong chỉ mục không",
+      "Bộ đánh giá có chấm đủ nhanh không"
+    ],
+    "a": 2,
+    "ex": "Nếu chú thích mất từ bước trích xuất thì rerank không thể tìm lại."
+  },
+  {
+    "day": 6,
+    "d": 3,
+    "days": [
+      6,
+      10
+    ],
+    "q": "Một tài liệu sửa từ 12 đoạn xuống 9. Pipeline ghi đè theo thứ tự 1–9, tìm kiếm vẫn thấy điều cũ. Nguyên nhân phù hợp nhất?",
+    "o": [
+      "Chín đoạn mới làm giảm số chiều vector",
+      "Ba đoạn cũ chưa bị xóa",
+      "Bộ tách tự chuyển ngôn ngữ khi tài liệu ngắn",
+      "Bộ sinh không thể dùng nguồn dưới mười đoạn"
+    ],
+    "a": 1,
+    "ex": "Ghi đè các khóa hiện diện không xử lý khóa biến mất. Cần đồng bộ tập đầy đủ theo phiên bản."
+  },
+  {
+    "day": 6,
+    "d": 2,
+    "q": "Một trang PDF có hai cột và bảng phí. Hãy đề xuất hai ca kiểm thử cho bộ trích xuất trước khi tạo embedding.",
+    "hint": "Một ca kiểm thứ tự, một ca kiểm quan hệ.",
+    "ex": "Lấy câu đi qua điểm xuống dòng ở cột trái và kiểm tra không chen cột phải. Chọn một ô phí đã biết, xác minh sau tách vẫn gắn đúng loại dịch vụ, tiền tệ và tiêu đề. So với trang gốc.",
+    "criteria": [
+      "Kiểm tra thứ tự đọc",
+      "Đối chiếu đúng quan hệ của ô bảng"
+    ]
+  },
+  {
+    "day": 7,
+    "d": 1,
+    "q": "Hai vector khác 0 cùng hướng, độ dài khác nhau. Cosine bằng gì?",
+    "o": [
+      "0",
+      "1",
+      "−1",
+      "Tỷ số độ dài"
+    ],
+    "a": 1,
+    "ex": "Góc bằng 0 nên cosine bằng 1."
+  },
+  {
+    "day": 7,
+    "d": 1,
+    "q": "Dạng biểu diễn nào trực tiếp giữ trọng số theo từng mục từ trong từ điển?",
+    "o": [
+      "TF-IDF",
+      "Vector ảnh nén",
+      "Embedding câu dày đặc",
+      "Trạng thái ẩn cuối"
+    ],
+    "a": 0,
+    "ex": "Mỗi tọa độ TF-IDF ứng với một mục từ xác định."
+  },
+  {
+    "day": 7,
+    "d": 2,
+    "q": "Với q=(1,0), A=(3,4), B=(2,0), cách xếp hạng nào đúng?",
+    "o": [
+      "Cả hai ưu tiên A",
+      "Cả hai ưu tiên B",
+      "Dot ưu tiên B, cosine ưu tiên A",
+      "Dot ưu tiên A, cosine ưu tiên B"
+    ],
+    "a": 3,
+    "ex": "Dot là 3 và 2, cosine là 0,6 và 1."
+  },
+  {
+    "day": 7,
+    "d": 2,
+    "q": "Kho có 2 triệu vector, mỗi vector 768 số float32. Bỏ qua chỉ mục, cần khoảng bao nhiêu GB thập phân?",
+    "o": [
+      "1,536",
+      "3,072",
+      "12,288",
+      "6,144"
+    ],
+    "a": 3,
+    "ex": "Nhân số vector với 768 và 4 byte rồi chia 10⁹."
+  },
+  {
+    "day": 7,
+    "d": 3,
+    "q": "Hai vector đơn vị có cosine 0,68. Khoảng cách Euclid là bao nhiêu?",
+    "o": [
+      "0,32",
+      "0,64",
+      "0,8",
+      "1,36"
+    ],
+    "a": 2,
+    "ex": "Bình phương khoảng cách là 2 − 2 × 0,68 = 0,64. Cần lấy căn."
+  },
+  {
+    "day": 7,
+    "d": 3,
+    "q": "Hai encoder cùng tạo 384 chiều nhưng được huấn luyện độc lập. Sau khi thay riêng encoder truy vấn, kết quả giảm. Đối chứng trực tiếp nhất là gì?",
+    "o": [
+      "Tăng chiều đầu ra bằng cách nối các số 0",
+      "Chạy lại encoder cũ với cùng chỉ mục và câu hỏi",
+      "Giảm độ dài của mọi đoạn xuống một nửa",
+      "Thay model sinh và giữ nguyên truy vấn mới"
+    ],
+    "a": 1,
+    "ex": "Cùng số chiều chưa đảm bảo các trục có ý nghĩa tương thích."
+  },
+  {
+    "day": 7,
+    "d": 2,
+    "days": [
+      7,
+      8
+    ],
+    "q": "Top 10 gần đúng chứa 7 phần tử thuộc top 10 vét cạn. Chưa có nhãn liên quan. Chỉ số nào tính được?",
+    "o": [
+      "Recall theo tài liệu liên quan bằng 70%",
+      "Recall@10 của ANN so với vét cạn bằng 70%",
+      "Precision nghiệp vụ của RAG bằng 70%",
+      "Tỷ lệ câu trả lời có căn cứ bằng 70%"
+    ],
+    "a": 1,
+    "ex": "Tập tham chiếu là láng giềng chính xác, chưa phải bằng chứng do người đánh nhãn."
+  },
+  {
+    "day": 7,
+    "d": 3,
+    "days": [
+      7,
+      11
+    ],
+    "q": "Người dùng nói “chỉ trong cuộc trò chuyện này hãy gọi tôi là An”. Thiết kế nào vừa đáp ứng vừa giữ đúng phạm vi?",
+    "o": [
+      "Lưu tạm đến hết phiên",
+      "Đưa vào hồ sơ dài hạn của tài khoản",
+      "Ghi thành quy tắc dùng chung cho nhóm",
+      "Lập chỉ mục câu nói vào kho tri thức chung"
+    ],
+    "a": 0,
+    "ex": "Phạm vi được chỉ định rõ là một phiên dù tên có thể hữu ích về sau."
+  },
+  {
+    "day": 7,
+    "d": 3,
+    "q": "Với q=(1,1), A=(10,0), B=(2,2), hãy xếp theo dot và cosine. Chuẩn hóa riêng q có khiến hai thứ hạng giống nhau không?",
+    "hint": "Xét hệ số nhân chung của mọi tích vô hướng.",
+    "ex": "Dot A=10, B=4. Cosine A≈0,707, B=1. Chuẩn hóa q chia cả hai dot cho √2 nên A vẫn dẫn. Chuẩn hóa cả hai phía mới biến dot thành cosine.",
+    "criteria": [
+      "Đúng hai thứ hạng",
+      "Giải thích tác dụng chuẩn hóa một phía"
+    ]
+  },
+  {
+    "day": 8,
+    "d": 1,
+    "q": "Thứ tự nào đúng khi dùng reranker trên các ứng viên tìm được?",
+    "o": [
+      "Truy hồi → xếp lại → đóng gói",
+      "Đóng gói → xếp lại → truy hồi",
+      "Xếp lại → sinh → truy hồi",
+      "Sinh → đóng gói → xếp lại"
+    ],
+    "a": 0,
+    "ex": "Bộ xếp lại cần tập ứng viên và chạy trước khi chọn ngữ cảnh cuối."
+  },
+  {
+    "day": 8,
+    "d": 1,
+    "q": "Câu hỏi “thế còn năm sau?” cần bước nào trước khi tìm kiếm?",
+    "o": [
+      "Bỏ toàn bộ lịch sử để giảm nhiễu",
+      "Đổi mọi năm thành năm hiện tại",
+      "Tăng số trích dẫn tối thiểu",
+      "Bổ sung chủ thể và năm gốc"
+    ],
+    "a": 3,
+    "ex": "Truy vấn phụ thuộc lượt trước cần được viết lại thành câu độc lập."
+  },
+  {
+    "day": 8,
+    "d": 2,
+    "q": "Trong top 50 có đủ bằng chứng nhưng sau xếp lại top 4 thì mất. Cần ưu tiên đánh giá gì?",
+    "o": [
+      "Chất lượng OCR của toàn kho",
+      "Chi phí token đầu ra",
+      "Reranker và điểm cắt",
+      "Thời gian tải giao diện"
+    ],
+    "a": 2,
+    "ex": "Bằng chứng đã vượt được bước truy hồi ban đầu."
+  },
+  {
+    "day": 8,
+    "d": 2,
+    "q": "Câu hỏi so sánh chính sách của hai năm nhưng top 8 chỉ có năm mới. Thay đổi nào đảm bảo có cơ hội lấy cả hai phía?",
+    "o": [
+      "Chỉ giữ các đoạn cập nhật mới nhất",
+      "Lấy thêm tám đoạn từ cùng tài liệu",
+      "Chia truy vấn và hạn mức theo năm",
+      "Rút ngắn câu trả lời xuống hai dòng"
+    ],
+    "a": 2,
+    "ex": "Chia ngân sách theo từng vế giúp nguồn phổ biến không lấn hết ngữ cảnh."
+  },
+  {
+    "day": 8,
+    "d": 3,
+    "q": "Đoạn trích xác nhận “miễn phí tháng đầu”. Câu trả lời “miễn phí tháng đầu và không phí hủy” dẫn đúng trang. Chấm theo mệnh đề, tỷ lệ có căn cứ là bao nhiêu nếu nguồn không bàn phí hủy?",
+    "o": [
+      "0",
+      "1/2",
+      "1",
+      "Không tính được vì chỉ có một trang"
+    ],
+    "a": 1,
+    "ex": "Hai khẳng định tách được, chỉ một được nguồn hỗ trợ. Số trang không phải mẫu số."
+  },
+  {
+    "day": 8,
+    "d": 3,
+    "q": "Trong 200 câu, 160 câu có bằng chứng trong top 20. Từ đó 120 câu giữ được bằng chứng ở prompt và 90 câu trong số này trả đúng. Tỷ lệ giữ bằng chứng có điều kiện sau truy hồi là bao nhiêu?",
+    "o": [
+      "75%",
+      "60%",
+      "45%",
+      "80%"
+    ],
+    "a": 0,
+    "ex": "Lấy 120 chia 160. Chia 200 sẽ ra tỷ lệ phủ tính từ đầu."
+  },
+  {
+    "day": 8,
+    "d": 2,
+    "days": [
+      8,
+      7
+    ],
+    "q": "Cần tìm “AX-410” lẫn cách diễn đạt “máy không lên nguồn”. Cách nào tận dụng cả hai tín hiệu?",
+    "o": [
+      "Ghép tìm kiếm mã và ngữ nghĩa",
+      "Xóa các mã có số trước khi nhúng",
+      "Chỉ dùng độ dài câu để chọn ứng viên",
+      "Chỉ tìm nguyên văn toàn bộ câu hỏi"
+    ],
+    "a": 0,
+    "ex": "Mã định danh cần giữ ký tự, triệu chứng có nhiều cách diễn đạt."
+  },
+  {
+    "day": 8,
+    "d": 3,
+    "days": [
+      8,
+      14
+    ],
+    "q": "Khi cấp đoạn chuẩn, model đúng 92%. Với pipeline thật đúng 65%. Kết luận nào vượt quá dữ kiện?",
+    "o": [
+      "Ngữ cảnh chuẩn giúp tăng điểm trên tập thử",
+      "Cần kiểm tra cả truy hồi lẫn cách đóng gói",
+      "Vẫn còn lỗi ngay cả khi có đoạn chuẩn",
+      "Đổi encoder chắc chắn bù đủ 27 điểm"
+    ],
+    "a": 3,
+    "ex": "Phép thay thế can thiệp nhiều công đoạn cung cấp ngữ cảnh, chưa quy riêng cho encoder."
+  },
+  {
+    "day": 8,
+    "d": 2,
+    "q": "Một bot trích đúng tên tài liệu nhưng kết luận ngược điều khoản. Thiết kế phép thử để phân biệt thiếu ngữ cảnh với đọc sai phủ định.",
+    "hint": "Giữ nguyên câu hỏi và model, đổi đoạn được đưa vào.",
+    "ex": "Kiểm tra prompt thật có chữ “không” và ngoại lệ không. Chạy lại với nguyên điều khoản chuẩn. Nếu sửa được thì đối chiếu khâu tách và đóng gói. Nếu vẫn sai, tạo cặp câu có và không có phủ định để kiểm tra model.",
+    "criteria": [
+      "Kiểm tra bằng chứng đến tận prompt",
+      "Nêu cách diễn giải hai kết quả"
+    ]
+  },
+  {
+    "day": 9,
+    "d": 1,
+    "q": "Ba chuyên gia đọc cùng một văn bản độc lập rồi tổng hợp nhận xét. Mẫu nào phù hợp?",
+    "o": [
+      "Chuỗi tuần tự",
+      "Định tuyến chọn một nhánh",
+      "Vòng lặp một tác nhân",
+      "Fan-out rồi fan-in"
+    ],
+    "a": 3,
+    "ex": "Tách các việc độc lập rồi gom kết quả ở điểm hội tụ."
+  },
+  {
+    "day": 9,
+    "d": 1,
+    "q": "Bộ phân loại chuyển mỗi yêu cầu sang đúng một trong bốn quy trình. Đây là mẫu gì?",
+    "o": [
+      "Voting",
+      "Reflection",
+      "Routing",
+      "Map-reduce"
+    ],
+    "a": 2,
+    "ex": "Routing chọn đường đi, voting cần nhiều kết quả cho cùng đầu vào."
+  },
+  {
+    "day": 9,
+    "d": 2,
+    "q": "Một agent cần giao việc dài hạn cho agent khác và nhận cập nhật trạng thái. Giao thức nào sát nhu cầu nhất?",
+    "o": [
+      "MCP để đọc một tệp",
+      "A2A",
+      "SQL để lọc bảng",
+      "SSE chỉ để truyền sự kiện"
+    ],
+    "a": 1,
+    "ex": "A2A mô tả phối hợp theo tác vụ giữa các agent. Kênh truyền đơn lẻ chưa định nghĩa vòng đời việc."
+  },
+  {
+    "day": 9,
+    "d": 2,
+    "q": "Kết quả bàn giao hợp lệ về kiểu nhưng đơn vị tiền của hai nhóm khác nhau. Sửa ở đâu?",
+    "o": [
+      "Dùng trường số thực có độ chính xác cao hơn",
+      "Quy định đồng tiền và cách quy đổi",
+      "Rút ngắn thông điệp giữa hai nhóm",
+      "Gửi thêm tên người đang chạy tác vụ"
+    ],
+    "a": 1,
+    "ex": "Cùng kiểu số vẫn có thể khác ngữ nghĩa."
+  },
+  {
+    "day": 9,
+    "d": 3,
+    "q": "A mất 2 giây. Sau A, B mất 5 giây, C mất 3 giây, D theo sau C mất 4 giây. Chờ B và D rồi tổng hợp 1 giây. Nếu đủ tài nguyên, thời gian tối thiểu là bao lâu?",
+    "o": [
+      "10 giây",
+      "8 giây",
+      "15 giây",
+      "12 giây"
+    ],
+    "a": 0,
+    "ex": "Đường dài nhất là A → C → D → tổng hợp, tức 2 + max(5,7) + 1."
+  },
+  {
+    "day": 9,
+    "d": 3,
+    "q": "Nếu mọi cặp trong 6 agent có một kênh hai chiều riêng, chuyển sang hình sao với một trong sáu làm trung tâm giảm bao nhiêu kênh?",
+    "o": [
+      "5",
+      "15",
+      "25",
+      "10"
+    ],
+    "a": 3,
+    "ex": "Có 6 × 5 / 2 = 15 cặp. Hình sao còn 5 kênh."
+  },
+  {
+    "day": 9,
+    "d": 2,
+    "days": [
+      9,
+      4
+    ],
+    "q": "Người viết và người chấm liên tục trả bài qua lại vì tiêu chí “hay hơn” thay đổi mỗi lượt. Cách sửa trực tiếp nhất?",
+    "o": [
+      "Tăng số người viết tham gia mỗi vòng",
+      "Cho mỗi bên tự đặt lại mục tiêu",
+      "Đổi định dạng phản hồi sang văn xuôi",
+      "Chốt rubric, ngưỡng và số vòng"
+    ],
+    "a": 3,
+    "ex": "Cần chuẩn ổn định để đo tiến bộ và giới hạn khi không hội tụ."
+  },
+  {
+    "day": 9,
+    "d": 3,
+    "days": [
+      9,
+      10
+    ],
+    "q": "Hai nhánh đều đọc số lượng 10, thêm lần lượt 2 và 3 rồi ghi toàn bộ kết quả. Giá trị cuối là 13 thay vì 15. Biện pháp nào xử lý đúng căn nguyên?",
+    "o": [
+      "Tăng thời gian chờ trước khi đọc lần đầu",
+      "Đổi số nguyên thành số thực ở hai nhánh",
+      "Gom hai mức tăng rồi ghi một lần",
+      "Cho cả hai nhánh ghi kết quả thêm lần nữa"
+    ],
+    "a": 2,
+    "ex": "Hai bản ghi đè nhau do cùng đọc trạng thái cũ. Gom delta giúp giữ cả hai cập nhật."
+  },
+  {
+    "day": 9,
+    "d": 3,
+    "q": "Ba nhánh bắt buộc đúng đồng thời, mỗi nhánh đúng 90% độc lập. So với một model đạt 80%, có nên chọn ba nhánh chỉ dựa trên độ đúng? Nếu lỗi có tương quan thì sao?",
+    "hint": "Phân biệt điều kiện cùng đúng với bỏ phiếu.",
+    "ex": "Xác suất là 0,9³ = 72,9%, dưới 80%. Đây là phép AND. Khi lỗi phụ thuộc nhau không thể nhân trực tiếp. Đo tỷ lệ cùng đúng trên cùng tập ca.",
+    "criteria": [
+      "Tính đúng xác suất và so sánh",
+      "Nhận diện giả định độc lập"
+    ]
+  },
+  {
+    "day": 10,
+    "d": 1,
+    "q": "Dữ liệu được nạp vào kho trước rồi mới biến đổi bằng SQL trong kho. Thuật ngữ nào đúng?",
+    "o": [
+      "ETL",
+      "ANN",
+      "ELT",
+      "RAG"
+    ],
+    "a": 2,
+    "ex": "Thứ tự là extract, load, transform."
+  },
+  {
+    "day": 10,
+    "d": 1,
+    "q": "Bảng đủ mọi trường nhưng lần cập nhật gần nhất đã cách đây hai tuần thay vì một giờ. Chiều chất lượng nào hỏng rõ nhất?",
+    "o": [
+      "Tính đầy đủ",
+      "Độ mới",
+      "Tính duy nhất",
+      "Tính hợp lệ kiểu"
+    ],
+    "a": 1,
+    "ex": "Đủ giá trị chưa đảm bảo kịp thời."
+  },
+  {
+    "day": 10,
+    "d": 2,
+    "q": "Nơi nhận tối đa 80 sự kiện/giây, đầu vào 110/giây trong hai phút. Ban đầu hàng đợi rỗng. Tồn đọng bao nhiêu nếu không bỏ bản ghi?",
+    "o": [
+      "3.600",
+      "1.800",
+      "9.600",
+      "13.200"
+    ],
+    "a": 0,
+    "ex": "Tốc độ tích lũy là 30 mỗi giây trong 120 giây."
+  },
+  {
+    "day": 10,
+    "d": 2,
+    "q": "Nguồn đổi trường bắt buộc từ số sang chuỗi có đơn vị. Nên phát hiện lỗi trước khi dữ liệu ảnh hưởng báo cáo bằng cách nào?",
+    "o": [
+      "Kiểm hợp đồng ở biên và cách ly lô sai",
+      "Chỉ kiểm tra số hàng nhận được",
+      "Tự thay mọi lỗi chuyển kiểu thành 0",
+      "Gộp lô mới vào bảng rồi kiểm tra quý sau"
+    ],
+    "a": 0,
+    "ex": "Số dòng không đổi khi kiểu dữ liệu thay đổi. Thay bằng 0 có thể tạo tín hiệu giả."
+  },
+  {
+    "day": 10,
+    "d": 3,
+    "q": "Sự kiện phát sinh 23:59, đến hệ thống 00:04 hôm sau. Báo cáo tính theo ngày phát sinh cùng múi giờ. Chính sách nào đúng khi đã khóa kết quả sơ bộ?",
+    "o": [
+      "Cộng vào ngày mới theo thời gian đến",
+      "Bỏ sự kiện vì ngày cũ đã qua",
+      "Ghi cả hai ngày rồi lấy trung bình",
+      "Điều chỉnh có phiên bản cho ngày cũ"
+    ],
+    "a": 3,
+    "ex": "Dùng event time để gán ngày và xử lý dữ liệu đến muộn riêng."
+  },
+  {
+    "day": 10,
+    "d": 3,
+    "q": "Một hàng đợi đang có 6.000 sự kiện, mỗi giây thêm 70. Cần xóa tồn trong tối đa 200 giây. Công suất tối thiểu ổn định là bao nhiêu?",
+    "o": [
+      "30/giây",
+      "70/giây",
+      "100/giây",
+      "130/giây"
+    ],
+    "a": 2,
+    "ex": "Cần dư 30/giây ngoài 70/giây để xử lý phần tồn."
+  },
+  {
+    "day": 10,
+    "d": 2,
+    "days": [
+      10,
+      6
+    ],
+    "q": "Sau thay đổi OCR, nhiều báo cáo có cùng số dòng nhưng mất dấu âm. Kiểm thử nào nhạy với lỗi này nhất?",
+    "o": [
+      "Đếm số tệp trong kho raw",
+      "Đo kích thước trung bình của tệp",
+      "So số kèm dấu với trang chuẩn",
+      "Đếm số cột của báo cáo cuối"
+    ],
+    "a": 2,
+    "ex": "Lỗi thay đổi ý nghĩa giá trị trong khi cấu trúc vẫn nguyên."
+  },
+  {
+    "day": 10,
+    "d": 3,
+    "days": [
+      10,
+      12
+    ],
+    "q": "Worker ghi tổng tiền thành công rồi dừng trước khi xác nhận đã nhận việc. Hàng đợi phát lại. Điều kiện nào giúp tránh cộng đôi ngay cả khi worker lại dừng giữa chừng?",
+    "o": [
+      "Ghi mã sau khi cộng tổng ở giao dịch tiếp theo",
+      "Ghi mã và cộng tổng cùng giao dịch",
+      "Xác nhận việc trước khi ghi bất cứ dữ liệu nào",
+      "Dùng thời điểm nhận lại làm mã sự kiện mới"
+    ],
+    "a": 1,
+    "ex": "Tính nguyên tử loại cửa sổ giữa ghi tổng và đánh dấu. Xác nhận sớm có thể mất dữ liệu."
+  },
+  {
+    "day": 10,
+    "d": 2,
+    "q": "Một bộ dữ liệu có 1.000 dòng với 980 mã khác nhau, mỗi dòng đều có mã. Có thể nói chính xác 20 mã bị lặp không? Nêu hai cấu hình phù hợp.",
+    "hint": "Phân biệt dòng dư và số nhóm có lặp.",
+    "ex": "Có 20 dòng dư so với mỗi mã một dòng. Có thể 20 mã xuất hiện hai lần, hoặc một mã xuất hiện 21 lần và 979 mã còn lại mỗi mã một lần. Cần đếm nhóm có tần suất trên một.",
+    "criteria": [
+      "Xác định đúng số dòng dư",
+      "Đưa ra hai phân bố hợp lệ"
+    ]
+  },
+  {
+    "day": 11,
+    "d": 1,
+    "q": "Ai nên quyết định tài khoản hiện tại có được đọc hồ sơ cụ thể hay không?",
+    "o": [
+      "Model dựa vào văn phong yêu cầu",
+      "Dịch vụ phân quyền",
+      "Bộ xếp hạng theo độ giống",
+      "Người viết nội dung hồ sơ"
+    ],
+    "a": 1,
+    "ex": "Quyền đọc phải được xác thực tại lớp thực thi."
+  },
+  {
+    "day": 11,
+    "d": 1,
+    "q": "Tại bước duyệt trước khi gửi, thông tin nào hữu ích nhất?",
+    "o": [
+      "Người nhận và nội dung cuối",
+      "Số lớp của mạng nơ-ron",
+      "Điểm trung bình mọi phiên",
+      "Độ dài prompt hệ thống"
+    ],
+    "a": 0,
+    "ex": "Người duyệt cần thấy đối tượng và hậu quả của thao tác."
+  },
+  {
+    "day": 11,
+    "d": 2,
+    "q": "Trong 400 yêu cầu hợp lệ, hệ thống chặn 12. Tỷ lệ chặn nhầm trong nhóm hợp lệ là bao nhiêu?",
+    "o": [
+      "12%",
+      "97%",
+      "0,3%",
+      "3%"
+    ],
+    "a": 3,
+    "ex": "Mẫu số là 400 yêu cầu hợp lệ."
+  },
+  {
+    "day": 11,
+    "d": 2,
+    "q": "Bản nháp đã được duyệt, sau đó người nhận thay đổi. Quy tắc nào bảo toàn ý nghĩa xác nhận?",
+    "o": [
+      "Dùng lại xác nhận vì nội dung không đổi",
+      "Cho phép gửi trong vòng năm phút",
+      "Chỉ so sánh độ dài địa chỉ với bản cũ",
+      "Duyệt lại với người nhận mới"
+    ],
+    "a": 3,
+    "ex": "Phê duyệt gắn với toàn bộ đối số có ảnh hưởng tới hành động."
+  },
+  {
+    "day": 11,
+    "d": 3,
+    "q": "Trong 100 ca cần xem xét, lớp A phát hiện 80 và B phát hiện 70, có 60 ca cả hai cùng phát hiện. Nếu chỉ cần một lớp phát hiện, còn lọt bao nhiêu?",
+    "o": [
+      "20",
+      "30",
+      "10",
+      "6"
+    ],
+    "a": 2,
+    "ex": "Hợp hai tập có 80 + 70 − 60 = 90 ca. Đã có số giao nên không giả định độc lập."
+  },
+  {
+    "day": 11,
+    "d": 3,
+    "q": "Hàng duyệt có 40 ca/giờ. Mỗi người xử lý 12 ca/giờ. Chỉ cho phép tải trung bình tối đa 80% tổng công suất. Cần ít nhất mấy người?",
+    "o": [
+      "3",
+      "5",
+      "4",
+      "6"
+    ],
+    "a": 1,
+    "ex": "Bốn người chỉ đáp ứng 38,4 ca ở mức tải cho phép. Làm tròn lên 40/9,6."
+  },
+  {
+    "day": 11,
+    "d": 2,
+    "days": [
+      11,
+      3
+    ],
+    "q": "Một tệp được trích dẫn có câu yêu cầu thay quy tắc trả lời. Khi tóm tắt tệp, hệ thống nên xử lý câu đó thế nào?",
+    "o": [
+      "Đổi nó thành chỉ dẫn có ưu tiên cao nhất",
+      "Xử lý như dữ liệu của tệp",
+      "Thực thi trước rồi mới tóm tắt văn bản",
+      "Xem đây là sự đồng ý của chủ tài khoản"
+    ],
+    "a": 1,
+    "ex": "Văn bản được đọc là dữ liệu, không có thẩm quyền thay chính sách của ứng dụng."
+  },
+  {
+    "day": 11,
+    "d": 3,
+    "days": [
+      11,
+      14
+    ],
+    "q": "Phiên bản mới giảm số ca không phù hợp được thông qua từ 8 xuống 2, đồng thời chặn nhầm 60 thay vì 10 yêu cầu hợp lệ trên cùng tập. Khi nào bản mới ít tổn thất hơn nếu chi phí mỗi lỗi cố định?",
+    "o": [
+      "Mỗi ca lọt tốn hơn 50/6 lần một ca chặn nhầm",
+      "Mỗi ca lọt tốn hơn 6/50 lần một ca chặn nhầm",
+      "Chỉ cần chi phí hai loại lỗi bằng nhau",
+      "Khi mỗi ca chặn nhầm đắt hơn 10 lần ca lọt"
+    ],
+    "a": 0,
+    "ex": "Tiết kiệm sáu lỗi lọt nhưng trả thêm 50 lỗi chặn nhầm. So hai tích chi phí."
+  },
+  {
+    "day": 11,
+    "d": 3,
+    "q": "Một nhóm muốn lưu mọi hội thoại để điều tra lỗi, trong khi phần lớn lỗi là quá thời gian gọi công cụ. Đề xuất cách quan sát đủ dùng và phép thử xác nhận.",
+    "hint": "Bắt đầu từ câu hỏi cần trả lời khi điều tra.",
+    "ex": "Ghi mã tương quan ngẫu nhiên, tên bước, thời lượng, loại lỗi và phiên bản. Giới hạn quyền và thời gian lưu. Tạo lỗi timeout mô phỏng, thử truy ra đúng bước mà không cần văn bản người dùng. Chỉ thu bổ sung có kiểm soát nếu thiếu.",
+    "criteria": [
+      "Chọn trường tối thiểu phục vụ chẩn đoán",
+      "Có kiểm thử truy vết và giới hạn lưu"
+    ]
+  },
+  {
+    "day": 12,
+    "d": 1,
+    "q": "Bản mẫu đóng gói bất biến dùng để khởi tạo container gọi là gì?",
+    "o": [
+      "Image",
+      "Replica đang chạy",
+      "Request",
+      "Trace"
+    ],
+    "a": 0,
+    "ex": "Image mô tả môi trường và chương trình. Container là một thể hiện chạy."
+  },
+  {
+    "day": 12,
+    "d": 1,
+    "q": "Dịch vụ vẫn chạy nhưng đang tải mô hình và chưa nhận được yêu cầu. Tín hiệu nào cần ở trạng thái chưa đạt?",
+    "o": [
+      "Liveness bắt buộc",
+      "Tỷ lệ nhãn dương",
+      "Độ phủ dữ liệu",
+      "Readiness"
+    ],
+    "a": 3,
+    "ex": "Readiness cho biết đã sẵn sàng nhận lưu lượng hay chưa."
+  },
+  {
+    "day": 12,
+    "d": 2,
+    "q": "Phiên chat mất lịch sử khi bộ cân bằng tải chuyển yêu cầu sang máy khác. Thay đổi nào hỗ trợ mở rộng ngang?",
+    "o": [
+      "Tăng dung lượng RAM riêng từng máy",
+      "Tạo mã phiên mới ở mỗi lần gửi",
+      "Dùng kho phiên chung",
+      "Thêm bản sao có bộ nhớ cục bộ trống"
+    ],
+    "a": 2,
+    "ex": "Máy mới phải truy cập được cùng trạng thái phiên."
+  },
+  {
+    "day": 12,
+    "d": 2,
+    "q": "Bản phát hành nhận 5% lưu lượng thật, còn lại vẫn dùng bản ổn định. Tên chiến lược này là gì?",
+    "o": [
+      "Chạy bóng chỉ quan sát",
+      "Chuyển toàn bộ tức thì",
+      "Canary",
+      "Kiểm thử đơn vị"
+    ],
+    "a": 2,
+    "ex": "Canary phục vụ thật một phần lưu lượng để hạn chế phạm vi ảnh hưởng."
+  },
+  {
+    "day": 12,
+    "d": 3,
+    "q": "Client chờ tối đa 3 giây, proxy chờ 5, worker chạy 20. Client thường thử lại sau timeout. Vì sao tải vẫn tăng dù client đã rời?",
+    "o": [
+      "Client hết thời gian luôn làm worker dừng ngay",
+      "Công việc cũ chưa bị hủy khi yêu cầu mới tới",
+      "Proxy đã biến mọi lượt thử lại thành cache hit",
+      "Giới hạn 3 giây đảm bảo tài nguyên được trả ngay"
+    ],
+    "a": 1,
+    "ex": "Timeout phía gọi chưa truyền hủy xuống dưới. Cần phối hợp deadline và quản lý công việc trùng."
+  },
+  {
+    "day": 12,
+    "d": 3,
+    "q": "Bản mới đổi cách ghi dữ liệu khiến bản cũ không đọc được. Muốn rollback ứng dụng an toàn trong thời gian chuyển tiếp, chọn kế hoạch nào?",
+    "o": [
+      "Mở rộng tương thích rồi chuyển dần và thu gọn",
+      "Xóa trường cũ trước khi triển khai phiên bản mới",
+      "Đổi toàn bộ định dạng cùng lúc với canary đầu tiên",
+      "Chỉ giữ bản image cũ mà bỏ kiểm thử đọc ngược"
+    ],
+    "a": 0,
+    "ex": "Khả năng quay về phụ thuộc dữ liệu tạo ra trong lúc hai bản cùng tồn tại."
+  },
+  {
+    "day": 12,
+    "d": 2,
+    "days": [
+      12,
+      14
+    ],
+    "q": "AI viết hàm tính phí và tự sinh test từ cùng giả định sai. Cách nào thêm bằng chứng độc lập nhất?",
+    "o": [
+      "Đối chiếu ví dụ tính tay từ quy định",
+      "Yêu cầu AI đổi tên tất cả test",
+      "Chạy bộ test hiện tại trên nhiều máy",
+      "Tăng số bản sao của chính hàm đó"
+    ],
+    "a": 0,
+    "ex": "Oracle độc lập giúp phát hiện lỗi hiểu sai yêu cầu chung cho cả mã và test."
+  },
+  {
+    "day": 12,
+    "d": 3,
+    "days": [
+      12,
+      13
+    ],
+    "q": "Bản mới nhận 10% lưu lượng, lỗi 6%. Bản cũ lỗi 1%. SLO cho toàn hệ thống cho phép tối đa 2%. Điều gì đúng?",
+    "o": [
+      "Toàn hệ thống lỗi 3,5% nên đã vượt ngưỡng",
+      "Toàn hệ thống lỗi 7% do cộng hai tỷ lệ",
+      "Toàn hệ thống lỗi 0,6% nên hai bản tương đương",
+      "Lỗi chung 1,5%, bản mới kém hơn"
+    ],
+    "a": 3,
+    "ex": "Trọng số lưu lượng là 0,1 và 0,9. Chỉ nhìn tỷ lệ gộp có thể bỏ qua hồi quy ở canary."
+  },
+  {
+    "day": 12,
+    "d": 2,
+    "q": "Nêu một tình huống dịch vụ còn sống nhưng chưa sẵn sàng và một tình huống nên khởi động lại. Giải thích hậu quả dùng cùng một tín hiệu cho cả hai.",
+    "hint": "Phân biệt chờ tài nguyên với tiến trình kẹt.",
+    "ex": "Đang nạp trọng số thì tạm ngừng nhận yêu cầu. Tiến trình kẹt lâu không còn tiến triển và có thể phục hồi bằng khởi động lại thì dùng liveness. Nếu cứ restart khi chưa nạp xong, dịch vụ có thể không bao giờ sẵn sàng.",
+    "criteria": [
+      "Hai tình huống khác cơ chế",
+      "Nêu được nguy cơ lặp khởi động"
+    ]
+  },
+  {
+    "day": 13,
+    "d": 1,
+    "q": "Muốn biết một yêu cầu chậm ở bước tìm kiếm hay sinh văn bản khi đi qua nhiều dịch vụ, nên mở gì?",
+    "o": [
+      "Biểu đồ tổng số tài khoản",
+      "Bảng giá mỗi triệu token",
+      "Danh mục phiên bản hệ điều hành",
+      "Trace có thời lượng từng span"
+    ],
+    "a": 3,
+    "ex": "Trace nối các bước thuộc cùng yêu cầu và thể hiện khoảng thời gian của chúng."
+  },
+  {
+    "day": 13,
+    "d": 1,
+    "q": "“99% yêu cầu hoàn thành dưới 2 giây trong 7 ngày” được đặt làm mục tiêu nội bộ. Đây là gì?",
+    "o": [
+      "Giá trị SLI đã đo",
+      "SLA có điều khoản bồi hoàn",
+      "SLO",
+      "Nhật ký từng yêu cầu"
+    ],
+    "a": 2,
+    "ex": "SLO là đích cho chỉ báo trong một cửa sổ cụ thể."
+  },
+  {
+    "day": 13,
+    "d": 2,
+    "q": "Với 100 số đo sắp tăng, dùng quy tắc nearest rank, p95 là giá trị ở vị trí nào nếu đếm từ 1?",
+    "o": [
+      "5",
+      "95",
+      "96",
+      "Trung bình vị trí 95 và 96"
+    ],
+    "a": 1,
+    "ex": "Nearest rank lấy trần của 0,95 × 100."
+  },
+  {
+    "day": 13,
+    "d": 2,
+    "q": "Giá đầu vào 2 USD/triệu token, đầu ra 8 USD/triệu. Một lượt dùng 3.000 token vào và 500 ra. Chi phí là bao nhiêu?",
+    "o": [
+      "0,007 USD",
+      "0,010 USD",
+      "0,025 USD",
+      "0,028 USD"
+    ],
+    "a": 1,
+    "ex": "Đầu vào tốn 0,006 và đầu ra 0,004 USD."
+  },
+  {
+    "day": 13,
+    "d": 3,
+    "q": "SLO 99,9% theo số yêu cầu, cửa sổ chốt đúng 2 triệu lượt. Đã lỗi 1.650 lần. Có thể lỗi thêm bao nhiêu mà vẫn đạt?",
+    "o": [
+      "350",
+      "1.650",
+      "2.000",
+      "18.350"
+    ],
+    "a": 0,
+    "ex": "Ngân sách 0,1% × 2 triệu = 2.000. Trừ phần đã dùng."
+  },
+  {
+    "day": 13,
+    "d": 3,
+    "q": "Ở nhóm dễ, A đúng 90/100, B đúng 19/20. Ở nhóm khó, A đúng 6/20, B đúng 40/100. Vì sao A có tỷ lệ gộp cao hơn dù B thắng từng nhóm?",
+    "o": [
+      "A có tổng số ca đánh giá nhiều hơn",
+      "B thấp hơn A trên nhóm khó",
+      "B thấp hơn A trên nhóm dễ",
+      "A nhận tỷ trọng ca dễ cao hơn"
+    ],
+    "a": 3,
+    "ex": "A đạt 96/120 và B đạt 59/120. Thành phần mẫu khác nhau có thể đảo chiều so sánh."
+  },
+  {
+    "day": 13,
+    "d": 2,
+    "days": [
+      13,
+      5
+    ],
+    "q": "Một ngày tốn 300 USD cho 1.000 yêu cầu, trong đó 600 được giải quyết đúng, 200 chuyển người và 200 bỏ dở. Chi phí hệ thống trên mỗi ca tự giải đúng là bao nhiêu?",
+    "o": [
+      "0,30 USD",
+      "0,375 USD",
+      "1,50 USD",
+      "0,50 USD"
+    ],
+    "a": 3,
+    "ex": "Tính cả chi phí các lần thất bại rồi chia 600 kết quả đạt mục tiêu."
+  },
+  {
+    "day": 13,
+    "d": 3,
+    "days": [
+      13,
+      12
+    ],
+    "q": "Span cha chạy từ 0 đến 900 ms. Hai span con từ 100 đến 600 và 300 đến 800 ms. Có bao nhiêu ms của span cha nằm ngoài cả hai span con?",
+    "o": [
+      "100",
+      "400",
+      "200",
+      "Không có vì tổng hai con lớn hơn cha"
+    ],
+    "a": 2,
+    "ex": "Hợp hai khoảng là 100–800, dài 700 ms. Phần còn lại là 200 ms."
+  },
+  {
+    "day": 13,
+    "d": 3,
+    "q": "Một báo cáo nói p95 mỗi ngày đều dưới 2 giây nên p99 cả tuần cũng dưới 2 giây. Hãy phản biện bằng một ví dụ định lượng và đề xuất cách đo p99 tuần.",
+    "hint": "Cho một nhóm nhỏ yêu cầu rất chậm mỗi ngày.",
+    "ex": "Mỗi ngày 96 lượt mất 1 giây, 4 lượt mất 8 giây. Theo nearest rank, p95 ngày là 1 nhưng p99 tuần là 8. Gộp các quan sát trong tuần hoặc histogram có cùng biên rồi ước lượng phân vị.",
+    "criteria": [
+      "Phản ví dụ nhất quán",
+      "Gộp phân phối thay vì lấy trung bình phân vị"
+    ]
+  },
+  {
+    "day": 14,
+    "d": 1,
+    "q": "Tập nào phù hợp nhất để kiểm tra hồi quy sau khi sửa một lỗi cụ thể?",
+    "o": [
+      "Nhật ký không có tiêu chí đạt",
+      "Các câu đã xóa đáp án chuẩn",
+      "Ca lỗi cũ kèm đáp án chuẩn",
+      "Mẫu chỉ chứa đầu ra mô hình mới"
+    ],
+    "a": 2,
+    "ex": "Kiểm thử hồi quy phải phát hiện lỗi cũ tái xuất."
+  },
+  {
+    "day": 14,
+    "d": 1,
+    "q": "Câu hỏi có nhiều cách diễn đạt đúng. Dùng exact match đơn thuần dễ gây điều gì?",
+    "o": [
+      "Loại mọi ảnh hưởng của dấu câu",
+      "Loại nhầm câu đồng nghĩa",
+      "Đo đủ mức hỗ trợ từ nguồn",
+      "Phát hiện mọi lỗi lập luận"
+    ],
+    "a": 1,
+    "ex": "Hai chuỗi khác nhau có thể mang cùng ý."
+  },
+  {
+    "day": 14,
+    "d": 2,
+    "q": "Ba truy vấn có tài liệu đúng đầu tiên ở hạng 1, hạng 4 và không tìm thấy. MRR gần nhất bằng bao nhiêu?",
+    "o": [
+      "0,417",
+      "0,625",
+      "0,667",
+      "0,25"
+    ],
+    "a": 0,
+    "ex": "Trung bình của 1, 1/4 và 0. Không loại truy vấn thất bại."
+  },
+  {
+    "day": 14,
+    "d": 2,
+    "q": "Trong 5 kết quả có 3 tài liệu liên quan khác nhau. Toàn kho có 12 tài liệu liên quan. Precision@5 và Recall@5 lần lượt là gì?",
+    "o": [
+      "60% và 25%",
+      "25% và 60%",
+      "60% và 41,7%",
+      "25% và 41,7%"
+    ],
+    "a": 0,
+    "ex": "Precision chia số trả về, recall chia số cần tìm."
+  },
+  {
+    "day": 14,
+    "d": 3,
+    "q": "A và B cùng đúng 70 ca, chỉ A đúng 8, chỉ B đúng 14, cả hai sai 8. Trên 100 ca ghép cặp, B cải thiện ròng bao nhiêu điểm phần trăm?",
+    "o": [
+      "14",
+      "22",
+      "84",
+      "6"
+    ],
+    "a": 3,
+    "ex": "B sửa 14 ca nhưng làm hỏng 8 ca. Hai nhóm đồng thuận không tạo chênh lệch."
+  },
+  {
+    "day": 14,
+    "d": 3,
+    "q": "Model làm đúng ít nhất một lần trong 3 lần chạy trên 95% bài, nhưng đúng cả ba lần chỉ trên 60%. Bao nhiêu phần trăm bài có cả lượt đúng lẫn lượt sai?",
+    "o": [
+      "5%",
+      "40%",
+      "35%",
+      "55%"
+    ],
+    "a": 2,
+    "ex": "Tập đúng cả ba nằm trong tập đúng ít nhất một. Hiệu là tỷ lệ không ổn định."
+  },
+  {
+    "day": 14,
+    "d": 2,
+    "days": [
+      14,
+      8
+    ],
+    "q": "Bộ chấm thấy đáp án trùng sự thật ngoài đời nhưng nguồn cấp cho model không chứa thông tin ấy. Nên ghi nhận thế nào?",
+    "o": [
+      "Sai nội dung và chắc chắn sai truy hồi",
+      "Đạt cả tính đúng lẫn tính bám nguồn",
+      "Đúng nhưng thiếu căn cứ",
+      "Không thể chấm tính đúng dù có đáp án chuẩn"
+    ],
+    "a": 2,
+    "ex": "Correctness và groundedness cần hai đối chiếu khác nhau."
+  },
+  {
+    "day": 14,
+    "d": 3,
+    "days": [
+      14,
+      13
+    ],
+    "q": "Mỗi người dùng gửi 20 câu gần giống nhau. Khi ước lượng khoảng tin cậy cho chênh lệch A/B trên cùng người dùng, nên bootstrap thế nào?",
+    "o": [
+      "Rút từng câu độc lập ở từng phiên bản",
+      "Rút theo người, giữ cặp A/B",
+      "Chỉ lấy lại những người có điểm khác nhau",
+      "Đảo nhãn đúng sai riêng cho từng câu"
+    ],
+    "a": 1,
+    "ex": "Giữ cụm người dùng để bảo toàn phụ thuộc nội bộ và giữ cặp để so trên cùng đầu vào."
+  },
+  {
+    "day": 14,
+    "d": 2,
+    "q": "Giám khảo tự động hay chọn phương án đầu. Hãy mô tả cách kiểm tra thiên lệch vị trí trên 50 cặp câu trả lời.",
+    "hint": "Cố định nội dung và đảo thứ tự.",
+    "ex": "Chấm mỗi cặp hai lần theo hai thứ tự, ẩn danh model và quy kết quả về danh tính ban đầu. Đếm số cặp đổi người thắng theo vị trí, tách hòa. So với chấm độc lập của người ở các cặp bất ổn.",
+    "criteria": [
+      "Thí nghiệm đảo thứ tự có kiểm soát",
+      "Đếm đúng theo danh tính và xử lý hòa"
+    ]
+  },
+  {
+    "day": 15,
+    "d": 1,
+    "q": "Bằng chứng nào cho thấy người học có thể tái hiện kết quả?",
+    "o": [
+      "Có ảnh giao diện với một câu đúng",
+      "Người khác tái lập được theo tài liệu",
+      "Nhớ tên nhiều thư viện đã dùng",
+      "Có bản mô tả dài về ý tưởng"
+    ],
+    "a": 1,
+    "ex": "Tái hiện cần quy trình và tiêu chí kiểm chứng độc lập."
+  },
+  {
+    "day": 15,
+    "d": 1,
+    "q": "Sau retrospective, đầu việc nào có thể kiểm tra ở vòng sau?",
+    "o": [
+      "Lan đo 30 ca thiếu nguồn trước thứ Sáu",
+      "Cả nhóm cố gắng cẩn thận hơn",
+      "Cải thiện chất lượng khi có thời gian",
+      "Ưu tiên học thêm các kỹ thuật mới"
+    ],
+    "a": 0,
+    "ex": "Công việc có người phụ trách, phạm vi và mốc kiểm tra."
+  },
+  {
+    "day": 15,
+    "d": 2,
+    "q": "Trong hồ sơ năng lực, câu nào mô tả rõ đóng góp cá nhân nhất?",
+    "o": [
+      "Chúng tôi đã phát triển một nền tảng AI hiện đại",
+      "Dự án có nhiều thành viên với kinh nghiệm tốt",
+      "Nhóm dùng mô hình mới nhất tại thời điểm làm",
+      "Tôi lập 40 ca biên, tìm ra 6 lỗi mới"
+    ],
+    "a": 3,
+    "ex": "Có sản phẩm cụ thể do cá nhân tạo và kết quả có thể đối chiếu."
+  },
+  {
+    "day": 15,
+    "d": 2,
+    "q": "Một demo chỉ chạy với dữ liệu giả lập. Khi trình bày mức sẵn sàng, tuyên bố nào hợp lý?",
+    "o": [
+      "Đủ cơ sở dự báo tỷ lệ lỗi thực tế",
+      "Đã xác nhận người dùng chấp nhận sản phẩm",
+      "Đã đo chính xác chi phí vận hành dài hạn",
+      "Mới xác minh luồng giả lập"
+    ],
+    "a": 3,
+    "ex": "Dữ liệu mô phỏng xác nhận được một số hành vi trong phạm vi kịch bản đã dựng."
+  },
+  {
+    "day": 15,
+    "d": 3,
+    "q": "Dự án báo “giảm lỗi 50%” khi lỗi từ 4/100 xuống 2/100. Cách viết nào minh bạch nhất?",
+    "o": [
+      "Giảm 50 điểm phần trăm ở mọi nhóm sử dụng",
+      "Chắc chắn loại bỏ một nửa nguyên nhân gây lỗi",
+      "Mẫu giảm 2 điểm phần trăm, cần đo thêm",
+      "Tăng gấp đôi tỷ lệ trả lời chính xác"
+    ],
+    "a": 2,
+    "ex": "Tỷ lệ lỗi giảm tương đối 50% nhưng chỉ chênh hai ca. Chưa đủ để khẳng định khả năng khái quát."
+  },
+  {
+    "day": 15,
+    "d": 3,
+    "q": "Một người chạy lại notebook từ đầu thất bại dù tác giả bấm chạy từng ô vẫn được. Phép thử nào dễ phát hiện phụ thuộc ẩn nhất?",
+    "o": [
+      "Giữ nguyên kernel và chỉ chạy ô cuối",
+      "Chạy từ đầu trong môi trường sạch",
+      "Xuất toàn bộ đầu ra thành ảnh tĩnh",
+      "Đổi tên notebook rồi chạy lại ô từng thành công"
+    ],
+    "a": 1,
+    "ex": "Trạng thái còn sót có thể che thiếu biến, thư viện hoặc dữ liệu ngoài quy trình."
+  },
+  {
+    "day": 15,
+    "d": 2,
+    "days": [
+      15,
+      2
+    ],
+    "q": "Bài trình bày có kiến trúc, chỉ số kỹ thuật và video nhưng thiếu căn cứ vì sao cần làm. Nên thêm bằng chứng gì?",
+    "o": [
+      "Màu nhận diện trên sơ đồ hệ thống",
+      "Tần suất và chi phí của vấn đề",
+      "Số dòng mã tạo ra trong dự án",
+      "Tên các mô hình dự định dùng sau này"
+    ],
+    "a": 1,
+    "ex": "Tần suất và tác động kết nối công nghệ với nhu cầu."
+  },
+  {
+    "day": 15,
+    "d": 3,
+    "days": [
+      15,
+      14
+    ],
+    "q": "Nhóm sửa sau mỗi lần xem 30 câu kiểm thử, đến lần 15 đạt 30/30. Khi viết báo cáo tổng kết, bước nào củng cố kết luận nhất?",
+    "o": [
+      "Chốt cấu hình, đo trên mẫu mới độc lập",
+      "Chạy lại cùng 30 câu rồi lấy điểm cao nhất",
+      "Loại các câu từng trả lời sai khỏi báo cáo",
+      "Gộp 15 lần chạy thành 450 mẫu độc lập"
+    ],
+    "a": 0,
+    "ex": "Tập đã hướng dẫn quyết định trở thành tập phát triển. Cần dữ liệu mới để ước lượng khái quát."
+  },
+  {
+    "day": 15,
+    "d": 3,
+    "q": "Hãy viết một kế hoạch học một tuần cho người xây được chatbot nhưng không biết lỗi do dữ liệu hay do model. Nêu sản phẩm bàn giao và tiêu chí tự đánh giá.",
+    "hint": "Biến khoảng trống năng lực thành một thí nghiệm có thể lặp.",
+    "ex": "Ngày đầu gắn nhãn nguồn cho 20 câu. Giữa tuần so sánh truy hồi thật với cấp bằng chứng chuẩn, lưu prompt và đầu ra. Cuối tuần bàn giao bảng phân loại lỗi, nhờ bạn học chạy lại năm ca và đối chiếu lý do. Ghi riêng ca chưa đủ bằng chứng.",
+    "criteria": [
+      "Có thí nghiệm phân tách thành phần",
+      "Có sản phẩm và cách xác minh độc lập"
+    ]
+  },
+  {
+    "day": 1,
+    "topic": "Bayes",
+    "d": 2,
+    "q": "Hai nguồn A và B cung cấp lần lượt 70% và 30% dữ liệu, tỷ lệ thiếu nhãn tương ứng 2% và 7%. Một dòng thiếu nhãn có xác suất đến từ B bằng bao nhiêu?",
+    "o": [
+      "30%",
+      "70%",
+      "60%",
+      "77,8%"
+    ],
+    "a": 2,
+    "ex": "Trong 10.000 dòng có 140 dòng thiếu từ A và 210 từ B. Lấy 210/350."
+  },
+  {
+    "day": 7,
+    "topic": "NumPy",
+    "d": 2,
+    "q": "X có shape (6, 4), m = X.mean(axis=1). Muốn trừ trung bình riêng từng hàng, biểu thức nào đúng?",
+    "o": [
+      "X - m",
+      "X - m[:, None]",
+      "X - m[None, :]",
+      "X.T - m[:, None]"
+    ],
+    "a": 1,
+    "ex": "m có shape (6,). Chèn trục sau để được (6,1) rồi phát rộng theo bốn cột."
+  },
+  {
+    "day": 10,
+    "topic": "pandas",
+    "d": 2,
+    "q": "Bảng trái có khóa [A,A,B], bảng phải [A,A,A,C]. Inner merge theo khóa cho bao nhiêu dòng?",
+    "o": [
+      "6",
+      "2",
+      "3",
+      "7"
+    ],
+    "a": 0,
+    "ex": "Hai dòng A bên trái ghép từng dòng với ba A bên phải. B và C không khớp."
+  },
+  {
+    "day": 6,
+    "topic": "Python",
+    "d": 2,
+    "q": "Cho a = [[0]] * 3 rồi chạy a[1].append(2). Có bao nhiêu phần tử của a bằng [0, 2]?",
+    "o": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "a": 3,
+    "ex": "Phép nhân list lặp tham chiếu đến cùng list con. append thay đổi đối tượng dùng chung."
+  },
+  {
+    "day": 14,
+    "topic": "Python",
+    "d": 2,
+    "q": "p = [0.5, 0.7, 0.4, 0.5]. Kết quả sum(v >= 0.5 for v in p[1:]) là gì?",
+    "o": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "a": 1,
+    "ex": "Bỏ phần tử đầu. Cả 0,7 và 0,5 cuối đều đạt điều kiện kể cả bằng ngưỡng."
+  },
+  {
+    "day": 1,
+    "topic": "Ma trận",
+    "d": 2,
+    "q": "A có shape (8,2), B (2,5), C (5,1). Đếm phép nhân vô hướng theo nhân ma trận thông thường. A @ (B @ C) cần bao nhiêu phép nhân?",
+    "o": [
+      "120",
+      "80",
+      "50",
+      "26"
+    ],
+    "a": 3,
+    "ex": "B @ C cần 2 × 5 × 1 = 10. Nhân A với kết quả cần 8 × 2 × 1 = 16."
+  },
+  {
+    "day": 10,
+    "topic": "pandas",
+    "d": 2,
+    "q": "s là Series có index [2,0,1], giá trị tương ứng [10,20,30]. Cặp (s.loc[0], s.iloc[0]) bằng gì?",
+    "o": [
+      "(10,20)",
+      "(10,10)",
+      "(20,10)",
+      "(20,20)"
+    ],
+    "a": 2,
+    "ex": "loc dùng nhãn 0 ở dòng thứ hai. iloc dùng vị trí 0 ở dòng đầu."
+  },
+  {
+    "day": 7,
+    "topic": "NumPy",
+    "d": 2,
+    "q": "Với x = np.array([2, 4, 6, 8]), thực hiện y = x[::2] rồi y[1] = 0. Giá trị x.tolist() là gì?",
+    "o": [
+      "[2, 4, 0, 8]",
+      "[2, 4, 6, 8]",
+      "[2, 0, 6, 8]",
+      "[0, 4, 0, 8]"
+    ],
+    "a": 0,
+    "ex": "Basic slicing của ndarray tạo view. Chỉ số 1 trong y trỏ vào vị trí 2 trong x."
+  },
+  {
+    "day": 14,
+    "topic": "Python",
+    "d": 3,
+    "q": "Viết rr(results, relevant) tính reciprocal rank của danh sách mã kết quả đã xếp hạng. relevant là tập mã đúng. Không tìm thấy trả 0.0.",
+    "hint": "Đánh số hạng từ 1 và dừng ở kết quả đúng đầu tiên.",
+    "ex": "Hai mã đúng ở hạng 2 và 4 vẫn chỉ cho 1/2. Danh sách rỗng đi thẳng đến giá trị mặc định.",
+    "criteria": [
+      "Dừng ở đúng hạng đầu",
+      "Trả 0 khi không có mã đúng"
+    ],
+    "code": "def rr(results, relevant):\n    for rank, item in enumerate(results, start=1):\n        if item in relevant:\n            return 1.0 / rank\n    return 0.0"
+  },
+  {
+    "day": 6,
+    "topic": "Python",
+    "d": 3,
+    "q": "Viết unique_words(text) tách theo khoảng trắng, chuyển chữ thường và bỏ các từ trùng, giữ thứ tự xuất hiện đầu. Giữ nguyên dấu câu. Chuỗi toàn khoảng trắng trả list rỗng.",
+    "hint": "Tách sau khi chuẩn hóa chữ hoa. Dùng cấu trúc giữ thứ tự.",
+    "ex": "dict.fromkeys giữ thứ tự khóa xuất hiện lần đầu trong Python hiện đại. split() không tham số bỏ khoảng trắng liên tiếp.",
+    "criteria": [
+      "Chuẩn hóa trước khi loại trùng",
+      "Giữ thứ tự và xử lý đầu vào rỗng"
+    ],
+    "code": "def unique_words(text):\n    return list(dict.fromkeys(text.lower().split()))"
+  },
+  {
+    "day": 7,
+    "topic": "NumPy",
+    "d": 3,
+    "q": "Viết unit_rows(x) chuẩn hóa L2 từng hàng của ma trận số thực bằng NumPy. Hàng toàn 0 giữ nguyên, không sinh NaN và không sửa x.",
+    "hint": "Giữ trục khi tính norm. Chọn giá trị ban đầu cho phép chia có điều kiện.",
+    "ex": "Norm có shape (n,1) để phát rộng theo cột. Với mẫu số 0, np.divide giữ nguyên giá trị ở out đã khởi tạo.",
+    "criteria": [
+      "Chuẩn hóa riêng từng hàng",
+      "Hàng 0 hợp lệ và không sửa đầu vào"
+    ],
+    "code": "import numpy as np\n\ndef unit_rows(x):\n    a = np.asarray(x, dtype=float)\n    n = np.linalg.norm(a, axis=1, keepdims=True)\n    return np.divide(a, n, out=np.zeros_like(a), where=n != 0)"
+  },
+  {
+    "day": 10,
+    "topic": "pandas",
+    "d": 3,
+    "q": "Viết latest(df) giữ một dòng mới nhất cho mỗi id. Cột ts là datetime, bỏ dòng thiếu ts hoặc id. Nếu trùng thời điểm lấy dòng sau trong dữ liệu ban đầu. Không sửa df.",
+    "hint": "Sắp xếp ổn định rồi giữ bản ghi cuối theo khóa.",
+    "ex": "Sắp xếp stable giữ thứ tự tương đối khi cùng thời điểm. drop_duplicates áp dụng cho id, không áp dụng cho cả hàng.",
+    "criteria": [
+      "Loại thiếu và chọn đúng thời điểm",
+      "Xử lý hòa đúng thứ tự, không sửa df"
+    ],
+    "code": "def latest(df):\n    return (df.dropna(subset=[\"id\", \"ts\"])\n              .sort_values(\"ts\", kind=\"stable\")\n              .drop_duplicates(\"id\", keep=\"last\"))"
+  }
+]

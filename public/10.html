@@ -1,0 +1,41 @@
+<p><strong>Ý chính.</strong> Một pipeline đáng tin cho phép biết dữ liệu đến từ đâu, đã trải qua những phép biến đổi nào, có đủ mới để sử dụng và có thể khôi phục ra sao. Đây là nền tảng để giải thích hành vi của các ứng dụng phía sau.</p><h3>10.1 · Vòng đời của một bản ghi</h3><p>Nguồn tạo sự kiện. Hệ thống thu nhận, ghi bản gốc, chuẩn hóa về schema chung, kiểm chất lượng, biến đổi và phát hành cho nơi sử dụng. Các bước có thể diễn ra theo lô hoặc liên tục. Với dữ liệu cảm biến, thời điểm thiết bị đo là event time. Thời điểm máy chủ nhận là ingestion time. Thời điểm chương trình xử lý là processing time. Ba thời điểm có thể lệch nhau do mất kết nối. <sup>PDF 51 · tr. 14</sup> <sup>PDF 53 · tr. 10</sup></p><p>Nếu tính số lần vượt ngưỡng theo giờ nhận thay vì giờ đo, một thiết bị vừa kết nối lại có thể tạo ra một đỉnh giả. Cần quy định dữ liệu đến muộn được chấp nhận bao lâu, khi nào một cửa sổ tạm đóng và cách cập nhật lại kết quả đã công bố. Watermark là mốc ước lượng tiến độ thời gian sự kiện, hỗ trợ quyết định khi nào có thể tính một cửa sổ với mức trễ chấp nhận được.</p><h3>10.2 · ETL, ELT, batch và streaming</h3><p><strong>ETL</strong> biến đổi trước khi nạp vào hệ đích. Phù hợp khi dữ liệu cần làm sạch hoặc loại bỏ trường nhạy cảm trước khi vào vùng dùng chung. <strong>ELT</strong> nạp vào vùng lưu được kiểm soát rồi thực hiện biến đổi trong hệ đích. Có lợi khi nhiều phân tích cần tái sử dụng nguồn gốc. Đây là quyết định về vị trí biến đổi. Batch và streaming là quyết định về nhịp xử lý.</p><p>Một hệ thống có thể xử lý sự kiện đo gần thời gian thực để cảnh báo và chạy lô hằng đêm để đối soát. Trước khi chọn streaming, ước lượng thiệt hại của dữ liệu chậm thêm một phút, một giờ hoặc một ngày. Độ trễ yêu cầu càng thấp, chi phí bảo đảm thứ tự, trạng thái và phục hồi thường càng cao.</p><h3>10.3 · Hàng đợi, áp lực ngược và xử lý lặp</h3><p>Hàng đợi tách tốc độ tạo việc khỏi tốc độ xử lý. Nếu mỗi giây có 120 sự kiện mới nhưng hệ thống chỉ xử lý 100, sau 10 phút tồn thêm khoảng 12.000 sự kiện. Tăng kích thước hàng đợi chỉ kéo dài thời gian trước khi đầy. Cần tăng năng lực xử lý, giảm lưu lượng đầu vào hoặc ưu tiên phần quan trọng. <sup>PDF 51 · tr. 24</sup></p><p>Backpressure là cơ chế báo ngược để bên tạo việc giảm tốc khi bên nhận không theo kịp. Với lỗi tạm thời, thử lại có giới hạn và khoảng nghỉ tăng dần. Với bản ghi luôn sai schema, chuyển sang khu vực cách ly hoặc dead-letter queue để xem xét. Phải có người phụ trách và cách đưa dữ liệu đã sửa trở lại luồng chính.</p><p>Trong hệ có thể phát lại, dùng khóa sự kiện ổn định để kết quả không bị nhân lên. Ví dụ một cảm biến gửi lại cùng số đo sau khi mất xác nhận. Ghi theo cặp mã thiết bị và ID sự kiện giúp phân biệt phát lại với hai lần đo thật có cùng giá trị. Khi tiến trình hỏng giữa ghi đích và lưu checkpoint, kiểm thử đường phục hồi để bảo đảm chạy lại vẫn cho kết quả tương đương.</p><h3>10.4 · Hợp đồng dữ liệu và sáu chiều chất lượng</h3><p>Hợp đồng ghi rõ ý nghĩa trường, kiểu, đơn vị, khóa, miền giá trị, quy tắc thiếu dữ liệu, thời gian cập nhật và người sở hữu. Đổi tên trường có thể làm chương trình dừng ngay. Đổi đơn vị từ giây sang mili giây nhưng giữ nguyên tên và kiểu còn nguy hiểm hơn vì hệ thống có thể tiếp tục chạy. <sup>PDF 51 · tr. 34</sup> <sup>PDF 53 · tr. 26</sup></p><div><table>
+<thead>
+<tr>
+<th>Chiều</th>
+<th>Phép kiểm cho dữ liệu cảm biến</th>
+<th>Giới hạn của phép kiểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completeness · đầy đủ</td>
+<td>Tỷ lệ thiết bị có dữ liệu trong cửa sổ</td>
+<td>Có mặt chưa chứng minh đủ mọi lần đo</td>
+</tr>
+<tr>
+<td>Accuracy · chính xác</td>
+<td>So với thiết bị chuẩn</td>
+<td>Cần nguồn chuẩn độc lập</td>
+</tr>
+<tr>
+<td>Consistency · nhất quán</td>
+<td>Đơn vị và múi giờ khớp giữa nguồn</td>
+<td>Hai nguồn có thể cùng sai</td>
+</tr>
+<tr>
+<td>Timeliness · kịp thời</td>
+<td>Phân vị độ trễ từ đo đến xuất bản</td>
+<td>Trung bình dễ che các thiết bị rất chậm</td>
+</tr>
+<tr>
+<td>Validity · hợp lệ</td>
+<td>Đúng kiểu và miền vật lý</td>
+<td>Giá trị trong miền vẫn có thể bị lệch</td>
+</tr>
+<tr>
+<td>Uniqueness · duy nhất</td>
+<td>Khóa sự kiện không trùng</td>
+<td>Cần định nghĩa đúng hạt dữ liệu</td>
+</tr>
+</tbody>
+</table></div><p>Quy định trước mức xử lý. Warn cho lỗi nhỏ có thể tiếp tục. Quarantine cô lập phần nghi ngờ. Halt dừng phát hành khi lỗi ảnh hưởng tính đúng của cả tập hoặc phá vỡ hợp đồng. Một cảnh báo cần chỉ rõ phạm vi, bản chạy, chủ sở hữu và cách khôi phục. <sup>PDF 53 · tr. 24</sup> <sup>PDF 53 · tr. 27</sup></p><h3>10.5 · Quan sát pipeline và truy nguyên</h3><p>Theo dõi năm góc nhìn gồm độ mới, khối lượng, phân phối, schema và quan hệ phụ thuộc. Số dòng đủ vẫn có thể che việc một nguồn biến mất còn nguồn khác phát trùng. Phân phối trung bình ổn vẫn có thể che một phân nhóm bị thiếu. Luôn chia theo các chiều có ý nghĩa như ngôn ngữ, loại tài liệu và khu vực. <sup>PDF 51 · tr. 44</sup></p><p>Lineage nối đầu ra trở lại nguồn, mã biến đổi và phiên bản. Với RAG, có thể đi từ câu trả lời đến đoạn dẫn, phiên bản index, lần chạy parser và trang gốc. Orchestrator quản lý phụ thuộc giữa các nhiệm vụ, điều kiện kích hoạt, lịch chạy lại và cảnh báo. Chỉ phát hành bản mới khi những bước bắt buộc đạt, đồng thời lưu phương án khôi phục hợp lệ. <sup>PDF 53 · tr. 29</sup> <sup>PDF 53 · tr. 36</sup></p><h3>10.6 · Sau PoC nên quyết định gì?</h3><p>PoC kiểm một khả năng cốt lõi trong điều kiện giới hạn. Pilot đưa nó vào một nhóm người dùng thật với quy tắc theo dõi. Production đòi hỏi vận hành bền vững. Khi đọc kết quả PoC, phân biệt tiêu chí bắt buộc với tiêu chí có thể cải thiện dần. Một bản thử có thể đạt về chất lượng trên văn bản tiếng Việt nhưng chưa đủ bằng chứng cho dữ liệu song ngữ. Quyết định hợp lý là ghi rõ phạm vi đã kiểm và thiết kế phép thử cho phần còn thiếu. <sup>PDF 52 · tr. 23</sup> <sup>PDF 55 · tr. 7</sup></p>

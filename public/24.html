@@ -1,0 +1,42 @@
+<p><strong>Ý chính.</strong> Một ứng dụng agent có nhiều đường giao tiếp. Giao diện cần cập nhật tiến độ, agent cần gọi công cụ, các dịch vụ cần giao việc cho nhau và ứng dụng cần quản lý truy cập model. Xác định đúng ranh giới sẽ giúp chọn đúng giao thức.</p><h3>24.1 · Bản đồ các kết nối</h3><div><table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Hai phía giao tiếp</th>
+<th>Đơn vị trao đổi</th>
+<th>Câu hỏi thiết kế</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MCP</td>
+<td>Ứng dụng agent và server năng lực</td>
+<td>Công cụ, tài nguyên, mẫu prompt</td>
+<td>Có thể đọc hoặc làm gì, với tham số nào?</td>
+</tr>
+<tr>
+<td>A2A</td>
+<td>Bên giao việc và agent từ xa</td>
+<td>Message, task, artifact</td>
+<td>Ai chịu trách nhiệm về kết quả và tiến độ?</td>
+</tr>
+<tr>
+<td>AG-UI</td>
+<td>Frontend và runtime agent</td>
+<td>Sự kiện, trạng thái và tương tác</td>
+<td>Người dùng đang nhìn thấy và điều khiển gì?</td>
+</tr>
+<tr>
+<td>MCP Apps</td>
+<td>Công cụ có giao diện và host</td>
+<td>Tài nguyên giao diện, dữ liệu và thông điệp</td>
+<td>Người dùng tương tác với kết quả ngay trong host ra sao?</td>
+</tr>
+<tr>
+<td>AI Gateway</td>
+<td>Ứng dụng và các dịch vụ model</td>
+<td>Yêu cầu suy luận, định tuyến, mức sử dụng</td>
+<td>Model nào được dùng, theo ngân sách và chính sách nào?</td>
+</tr>
+</tbody>
+</table></div><p>Nếu N ứng dụng tự tích hợp với M hệ công cụ, có thể phải duy trì N × M cặp kết nối. Khi cùng dùng một giao thức chung, công việc tích hợp có thể tiến gần N phía ứng dụng và M phía cung cấp. Mô hình đếm này giúp hiểu giá trị của chuẩn hóa. Hợp đồng dữ liệu, quyền và khác biệt nghiệp vụ vẫn cần được xử lý ở mỗi tích hợp. <sup>Bài 24 · tr. 3</sup> <sup>Bài 24 · tr. 9</sup></p><h3>24.2 · Một phiên MCP</h3><p>Host quản lý trải nghiệm người dùng và chính sách. Client trong host duy trì kết nối với một server. Server công bố năng lực. Khi bắt đầu, hai phía trao đổi phiên bản giao thức và khả năng hỗ trợ. Client có thể liệt kê công cụ, nhận schema rồi yêu cầu gọi công cụ phù hợp. Kết quả quay về để ứng dụng tiếp tục xử lý. <sup>Bài 24 · tr. 10</sup> <sup>Bài 24 · tr. 12</sup></p><p><strong>Tool</strong> là thao tác có tham số như tìm bài báo. <strong>Resource</strong> là nội dung có thể đọc như tài liệu đã chọn. <strong>Prompt</strong> là mẫu tương tác như khung so sánh hai nghiên cứu. Khi mô tả tool, khai báo điều kiện dùng, đơn vị, phạm vi và dạng lỗi. Tập kết quả rỗng phải phân biệt được với lỗi đọc nguồn.</p><p>Với stdio, client trao đổi qua luồng vào ra của tiến trình cục bộ. Với Streamable HTTP, dịch vụ có thể chạy từ xa và phục vụ nhiều client. Đường truyền từ xa cần xử lý danh tính, gián đoạn, thời hạn và giới hạn tài nguyên. Dùng ID tương quan để phân biệt gọi mới với nhận lại kết quả của thao tác đang diễn ra. <sup>Bài 24 · tr. 15</sup></p><h3>24.3 · AG-UI và trạng thái nhìn thấy trên màn hình</h3><p>Một tác vụ dài có thể sinh văn bản từng phần, gọi công cụ, tạm dừng chờ duyệt và tiếp tục sau khi người dùng sửa dữ liệu. Giao diện cần biết vòng đời của phiên chạy, đâu là thông điệp tạm và đâu là kết quả cuối. AG-UI mô hình hóa tương tác này bằng luồng sự kiện. <sup>Bài 24 · tr. 18</sup> <sup>Bài 24 · tr. 21</sup></p><p>Giả sử người dùng yêu cầu lập bảng so sánh ba bài báo. Frontend tạo một vùng kết quả, nhận thông báo đang lấy dữ liệu, cập nhật từng hàng và hiển thị nguồn đang thiếu. Khi người dùng thay một bài báo giữa chừng, phải phân biệt kết quả của lần chạy cũ với lần chạy mới. Gắn run ID, phiên bản state và thứ tự sự kiện để tránh ghi trộn.</p><p>Snapshot truyền trạng thái đầy đủ tại một thời điểm. Patch chỉ mô tả phần thay đổi. Patch nhẹ nhưng phụ thuộc phiên bản gốc. Nếu ứng dụng mất kết nối và thiếu một bản cập nhật, đồng bộ lại từ snapshot phù hợp rồi tiếp tục. Khi bấm hủy, giao diện cần phản ánh rõ yêu cầu đã được tiếp nhận và tác vụ thực sự đã dừng hay vẫn đang hoàn tất phần không thể ngắt.</p><h3>24.4 · MCP Apps và lựa chọn hình thức tương tác</h3><p>Một bảng lọc, biểu đồ chọn khoảng thời gian hoặc bản đồ có nhiều vùng khó thao tác chỉ bằng hội thoại. MCP Apps cho phép một công cụ liên kết kết quả với tài nguyên giao diện mà host tương thích có thể hiển thị. Mô hình xử lý phần mục tiêu và tổng hợp, giao diện đảm nhiệm thao tác chính xác như chọn hàng, xem chi tiết và chỉnh tham số. <sup>Bài 24 · tr. 25</sup> <sup>Bài 24 · tr. 27</sup></p><p>Tách ba loại dữ liệu. Phần dành cho model cần đủ để tiếp tục nhiệm vụ. Phần dành cho UI có thể gồm nhiều điểm dữ liệu để hiển thị. Phần nhạy cảm cần xử lý ở dịch vụ có quyền. Sau khi người dùng chọn một tập con, truyền lại ID và lựa chọn rõ ràng, kiểm lại quyền ở server. Chuẩn bị đầu ra văn bản có ý nghĩa cho host chỉ đọc được nội dung cơ bản. <sup>Bài 24 · tr. 28</sup></p><h3>24.5 · A2A và vòng đời công việc được ủy nhiệm</h3><p>Agent Card mô tả năng lực và cách tương tác. Một message có thể khởi tạo task kéo dài, sau đó bên nhận cập nhật trạng thái, yêu cầu bổ sung dữ liệu hoặc trả artifact. Task có thể được tiếp nhận, đang làm, chờ đầu vào, hoàn tất, thất bại, hủy hoặc từ chối. Nên định nghĩa rõ trạng thái nào kết thúc và trạng thái nào cho phép tiếp tục. <sup>Bài 24 · tr. 33</sup> <sup>Bài 24 · tr. 34</sup></p><p>Một agent nghiên cứu có thể giao nhiệm vụ phân tích thống kê cho một agent chuyên biệt qua A2A. Agent chuyên biệt đọc tập dữ liệu bằng công cụ MCP. Bên giao cần kết quả, giả định, nguồn, trạng thái và thời hạn. Cách agent chuyên biệt chia công việc nội bộ có thể thay đổi mà vẫn giữ hợp đồng bên ngoài. Đặt trần số nhánh, độ sâu ủy nhiệm và ngân sách dùng chung để tránh nhân số tác vụ ngoài dự tính. <sup>Bài 24 · tr. 36</sup></p><h3>24.6 · Gateway và truy vết một yêu cầu</h3><p>Gateway nhận tên model logic, kiểm danh tính ứng dụng, giới hạn tốc độ, ngân sách và quy tắc định tuyến rồi chuyển tới backend thích hợp. Lưu model thực, phiên bản, số token, thời gian, lý do fallback và chi phí. Khi hai model có khả năng tool calling hoặc độ dài context khác nhau, kiểm tính tương thích trước khi chuyển tuyến. <sup>Bài 24 · tr. 39</sup> <sup>Bài 24 · tr. 40</sup></p><p>Ví dụ một ứng dụng có giới hạn 10 giây. Một lần gọi chính tiêu 8 giây rồi lỗi. Nếu gateway tiếp tục gọi backend phụ với giới hạn mới 10 giây, người dùng có thể đã thoát. Truyền deadline chung xuống các tầng. Khi thời gian còn lại quá ngắn, trả trạng thái có thể tiếp tục thay vì tạo thêm một chuỗi retry.</p><p><strong>Bài tự vẽ.</strong> Từ thao tác “so sánh ba tài liệu”, vẽ luồng UI → runtime → gateway → model, nhánh MCP đọc nguồn và nhánh A2A giao phân tích. Gắn trace ID chung, task ID riêng, vị trí chờ người dùng và nơi giữ kết quả. Kiểm xem từ một ô sai trên màn hình có thể lần ngược về dữ liệu, model và bước tổng hợp hay không. <sup>Bài 24 · tr. 42</sup></p>

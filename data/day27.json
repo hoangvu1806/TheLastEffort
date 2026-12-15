@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Accessibility tree mô tả phần tử theo gì?",
+  "o": [
+   "Màu từng pixel",
+   "Danh sách gói mạng",
+   "Vai trò, tên, trạng thái",
+   "Mã máy của trình duyệt"
+  ],
+  "a": 2,
+  "d": 1,
+  "ex": "Thông tin ngữ nghĩa hỗ trợ tìm nút theo cách người dùng nhận biết."
+ },
+ {
+  "q": "Verifier sau một hành động kiểm tra gì?",
+  "o": [
+   "Độ dài prompt",
+   "Giá trị nhiệt độ",
+   "Tên của model",
+   "Hậu điều kiện"
+  ],
+  "a": 3,
+  "d": 1,
+  "ex": "Thao tác được gửi thành công chưa đảm bảo trạng thái đích."
+ },
+ {
+  "q": "Khi có API ổn định, được phép và đủ chức năng, vì sao ưu tiên nó?",
+  "o": [
+   "Hợp đồng ít phụ thuộc bố cục",
+   "Mô phỏng chuột chính xác hơn",
+   "Tự bỏ mọi bước kiểm quyền",
+   "Tăng số bước quan sát cần thiết"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "API tránh lỗi do dịch chuyển vị trí và thay đổi cách trình bày."
+ },
+ {
+  "q": "Biểu đồ canvas không có nhãn ngữ nghĩa. Nguồn quan sát nào bổ sung trực tiếp?",
+  "o": [
+   "Danh sách vai trò rỗng",
+   "Ảnh vùng biểu đồ",
+   "Tiêu đề tab trình duyệt",
+   "Số lượng node DOM"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Pixels chứa thông tin được vẽ nhưng không hiện trong cây ngữ nghĩa."
+ },
+ {
+  "q": "Sau khi lọc bảng, tại sao phải quan sát lại trước khi chọn dòng?",
+  "o": [
+   "Để giữ nguyên tọa độ cũ",
+   "Để xóa dữ liệu đã lọc",
+   "Thứ tự và phần tử có thể đã đổi",
+   "Vì thao tác lọc luôn thất bại"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Quan sát cũ có thể trỏ tới đối tượng khác sau khi trang render lại."
+ },
+ {
+  "q": "10 bước độc lập, mỗi bước thành công 98%. Xác suất hoàn thành cả chuỗi gần nhất?",
+  "o": [
+   "98%",
+   "90,4%",
+   "78%",
+   "81,7%"
+  ],
+  "a": 3,
+  "d": 3,
+  "ex": "0,98 mũ 10 xấp xỉ 0,817. Rút ngắn chuỗi giúp giảm lỗi tích lũy."
+ },
+ {
+  "q": "Sau khi bấm xác nhận, giao diện đứng yên do mạng chậm. Trước khi bấm lại nên làm gì?",
+  "o": [
+   "Tra cứu theo mã giao dịch",
+   "Bấm hai lần để bảo đảm có phản hồi",
+   "Chọn nút ở cùng tọa độ sau tải lại",
+   "Đánh dấu thất bại và tạo ca khác"
+  ],
+  "a": 0,
+  "d": 3,
+  "ex": "Kiểm tra hậu điều kiện tránh lặp tác động nếu lần đầu đã thành công."
+ }
+]

@@ -1,0 +1,537 @@
+{
+  "0": [
+    {
+      "day": 1,
+      "title": "Attention tăng theo bình phương",
+      "rule": "Viết hai trục của ma trận điểm là vị trí hỏi × vị trí được nhìn. Với causal mask, cộng từ 1 đến n nếu tính cả đường chéo.",
+      "quiz": "Tăng 128 lên 256 token, số ô ma trận đầy đủ tăng mấy lần?",
+      "answer": "Gấp 4. Riêng số hàng của Q chỉ gấp 2. Không suy từ số ô ra thời gian chạy toàn mô hình."
+    },
+    {
+      "day": 2,
+      "title": "Chọn baseline trước khi chọn model",
+      "rule": "Khoanh động từ người dùng cần hoàn thành. Tìm cách đơn giản nhất đang làm được việc đó và đo trên cùng tập ca.",
+      "quiz": "Mã hàng xác định duy nhất giá. So LLM với giá trung bình có công bằng?",
+      "answer": "So với tra bảng theo mã. Trung bình bỏ mất tín hiệu quyết định nên làm lợi ích của model trông lớn giả tạo."
+    },
+    {
+      "day": 3,
+      "title": "JSON hợp lệ vẫn có thể sai",
+      "rule": "Kiểm theo thứ tự cú pháp, kiểu và trường bắt buộc, rồi quan hệ nghiệp vụ. Tool call còn cần kết quả thực thi.",
+      "quiz": "Giá là số 100, giảm 120, quy định không được giảm quá giá. Lỗi tầng nào?",
+      "answer": "Hai số có thể đều hợp lệ riêng lẻ. So sánh chéo mới thấy vi phạm nghiệp vụ."
+    },
+    {
+      "day": 4,
+      "title": "Retry và xác suất thành công",
+      "rule": "Nếu chỉ cần một lần thành công, tính biến cố ngược là trượt tất cả. Nếu mọi bước phải đúng, nhân xác suất có điều kiện.",
+      "quiz": "Ba lần thử độc lập, mỗi lần trượt 0,2. Xác suất có ít nhất một lần đạt?",
+      "answer": "1 − 0,2³ = 99,2%. Không dùng phép lũy thừa khi cả ba lần cùng phụ thuộc một lỗi cố định."
+    },
+    {
+      "day": 5,
+      "title": "Precision, recall và Bayes",
+      "rule": "Đọc phần sau chữ “trong số”. Trong số được báo dương dùng TP + FP. Trong số dương thật dùng TP + FN. Đề cho tỷ lệ nền thì dựng bảng 1.000 hoặc 10.000 mẫu.",
+      "quiz": "100 ca dương thật, phát hiện 80, báo nhầm 20 trong 900 ca âm. Xác suất thật dương khi được báo?",
+      "answer": "80/(80+20) = 80%. Recall cũng tình cờ bằng 80% vì cả hai mẫu số đều là 100. Thay số báo nhầm sẽ tách hai đại lượng."
+    },
+    {
+      "day": 6,
+      "title": "Đếm chunk không đếm chồng",
+      "rule": "Đoạn đầu phủ L token. Mỗi đoạn tiếp theo chỉ thêm L − overlap. Với văn bản còn dư, chia phần dư cho bước trượt rồi làm tròn lên.",
+      "quiz": "900 token, cửa sổ 256, overlap 64, cho phép đoạn cuối ngắn. Cần mấy đoạn?",
+      "answer": "1 + ceil((900 − 256)/192) = 5. Nếu văn bản không rỗng và đã vừa một đoạn thì dừng ở 1."
+    },
+    {
+      "day": 7,
+      "title": "Cosine, dot và NumPy",
+      "rule": "Cosine bỏ độ dài của cả hai vector khác 0. Khi chuẩn hóa từng hàng của X(n,d), giữ chiều norm là (n,1) bằng axis=1, keepdims=True.",
+      "quiz": "q=(1,0), a=(4,3), b=(1,0). Ai dẫn đầu?",
+      "answer": "Dot chọn a vì 4 > 1. Cosine chọn b vì 1 > 4/5. Chỉ chuẩn hóa q chưa loại lợi thế độ dài của a."
+    },
+    {
+      "day": 8,
+      "title": "Khoanh điểm mất bằng chứng trong RAG",
+      "rule": "Lần theo nguồn gốc → top-k → sau rerank → prompt thật → câu trả lời. Dừng ở ranh giới đầu tiên làm mất chi tiết quyết định.",
+      "quiz": "Nguồn còn trong top 3 sau rerank nhưng câu ngoại lệ ở cuối bị cắt khi ghép prompt. Tăng k có giải quyết trực tiếp?",
+      "answer": "Cần sửa ngân sách và cách đóng gói để giữ ngoại lệ. Tăng số đoạn có thể còn làm chật cửa sổ hơn."
+    },
+    {
+      "day": 9,
+      "title": "Nhánh song song và đường găng",
+      "rule": "Vẽ mũi tên phụ thuộc. Ở điểm phải chờ đủ nhánh, lấy thời điểm hoàn thành muộn nhất. Riêng tổng chi phí vẫn cộng mọi nhánh đã chạy.",
+      "quiz": "Tách việc 1 giây, hai nhánh 4 và 7 giây, ghép 2 giây. Tổng độ trễ?",
+      "answer": "1 + max(4,7) + 2 = 10 giây nếu đủ tài nguyên. Tổng thời gian công việc là 14 giây."
+    },
+    {
+      "day": 10,
+      "title": "Hàng đợi và tốc độ ròng",
+      "rule": "Đổi mọi số về cùng đơn vị. Khi đang xử lý tồn, mỗi giây chỉ giải phóng được công suất trừ lượng đến mới.",
+      "quiz": "Tồn 900, đến 40/s, xử lý 55/s. Bao lâu hết tồn?",
+      "answer": "900/(55 − 40) = 60 giây. Nếu mẫu số không dương thì hàng không tự hết dưới tải này."
+    },
+    {
+      "day": 11,
+      "title": "Duyệt đúng hành động",
+      "rule": "Tìm ba thứ trong đề gồm người duyệt, đối tượng tác động và dữ liệu thực sự sắp gửi. Khi đối số quan trọng thay đổi, đối chiếu lại phạm vi đã duyệt.",
+      "quiz": "Nội dung giữ nguyên nhưng đổi người nhận sau khi duyệt, có dùng lại xác nhận không?",
+      "answer": "Cần duyệt lại vì người chịu tác động đã thay đổi. Chỉ so nội dung là thiếu."
+    },
+    {
+      "day": 12,
+      "title": "Readiness hay liveness?",
+      "rule": "Hỏi “có nên gửi yêu cầu tới đây?” cho readiness và “khởi động lại có giúp phục hồi?” cho liveness. Phân biệt thời gian khởi động ban đầu.",
+      "quiz": "Model nạp mất hai phút nhưng bị khởi động lại mỗi 30 giây. Vì sao thêm replica chưa đủ?",
+      "answer": "Mọi replica đều có thể mắc vòng lặp giống nhau. Cho phép đủ thời gian khởi động và chỉ nhận tải khi nạp xong."
+    },
+    {
+      "day": 13,
+      "title": "SLO và ngân sách lỗi",
+      "rule": "Đổi phần trăm thành số thập phân trước khi nhân. Với SLO theo lượt, lấy tổng lượt × (1 − SLO), sau đó trừ số lỗi đã dùng.",
+      "quiz": "SLO 99,95% trên 400.000 lượt, đã có 150 lỗi. Còn bao nhiêu?",
+      "answer": "Cho phép 200 lỗi, còn 50. Đừng lấy 0,05 nhân trực tiếp với 400.000."
+    },
+    {
+      "day": 14,
+      "title": "MRR khác Recall@k ở đâu?",
+      "rule": "MRR chỉ dùng nghịch đảo hạng đúng đầu tiên mỗi truy vấn, trượt tính 0. Recall@k cần biết toàn bộ số tài liệu liên quan.",
+      "quiz": "Một truy vấn có tài liệu đúng ở hạng 2 và 4, tổng cộng 5 tài liệu liên quan. RR và Recall@4?",
+      "answer": "RR = 1/2. Recall@4 = 2/5. Nếu chỉ có một truy vấn thì MRR bằng RR."
+    },
+    {
+      "day": 15,
+      "title": "Viết tự luận có thể tự kiểm",
+      "rule": "Chốt kết luận trước, ghi giả định và phép tính hoặc bằng chứng, cuối cùng nêu một trường hợp biên. Nếu đề hỏi hai ý, tách hai dòng để so lại.",
+      "quiz": "“Giảm lỗi 50%” từ 2/100 xuống 1/100. Thiếu thông tin gì khi báo cáo?",
+      "answer": "Ghi cả giảm tương đối 50% và giảm tuyệt đối 1 điểm phần trăm. Mẫu chỉ chênh một ca nên cần kiểm chứng thêm."
+    },
+    {
+      "day": 1,
+      "title": "Bayes bằng bảng tần số",
+      "rule": "Chọn quy mô để đếm được cả hai nhánh. Nhân từng tỷ lệ có điều kiện với đúng nhóm gốc, rồi chỉ giữ hàng thỏa quan sát.",
+      "quiz": "2% mẫu lỗi, phát hiện 90% lỗi, báo nhầm 1% mẫu tốt. Khi có cảnh báo, xác suất lỗi?",
+      "answer": "Trong 10.000 mẫu có 180 báo đúng và 98 báo nhầm. Kết quả là 180/278 ≈ 64,75%, khác 90%.",
+      "math": true,
+      "topics": [
+        "Bayes"
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Python slicing với bước âm",
+      "rule": "Viết chỉ số thật của start và stop rồi bước theo chiều của step. Dừng trước stop. Với list, lát cắt trả bản sao nông.",
+      "quiz": "a = [0,1,2,3,4,5]. a[-1:1:-2] cho gì?",
+      "answer": "Đi từ 5 về 3 rồi gặp mốc 1 bị loại. Kết quả [5,3]. Bỏ trống stop khi đảo toàn bộ danh sách.",
+      "math": true,
+      "topics": [
+        "Python"
+      ]
+    },
+    {
+      "day": 10,
+      "title": "pandas merge nhân số dòng",
+      "rule": "Inner join theo khóa duy nhất cần xét ở cả hai bảng. Với mỗi mã chung, nhân hai số lần xuất hiện rồi cộng qua các mã.",
+      "quiz": "Trái có A,A,B. Phải có A,B,B,B. Kết quả inner merge có mấy dòng?",
+      "answer": "A tạo 2 × 1, B tạo 1 × 3. Tổng 5 dòng. Đếm số mã chung chỉ ra 2.",
+      "math": true,
+      "topics": [
+        "pandas"
+      ]
+    },
+    {
+      "day": 1,
+      "title": "Nhân ma trận và broadcasting",
+      "rule": "Với @ trên ma trận 2D, đối chiếu hai chiều trong, giữ hai chiều ngoài. Với *, so từ phải qua trái, kích thước phải bằng nhau hoặc có một phía bằng 1.",
+      "quiz": "X(4,3), W(2,3). Cần điểm của mỗi dòng X với từng dòng W, chọn phép nào?",
+      "answer": "X @ W.T cho (4,2). X * W không phát rộng được do 4 khác 2.",
+      "math": true,
+      "topics": [
+        "Ma trận",
+        "NumPy"
+      ]
+    },
+    {
+      "day": 14,
+      "title": "Tự luận viết hàm metric",
+      "rule": "Ghi rõ đầu vào, công thức, quy ước khi mẫu số bằng 0 rồi mới viết hàm. Kiểm độ dài trước khi dùng zip vì zip dừng ở dãy ngắn hơn.",
+      "quiz": "y=[1,1,0], pred=[1,0,0]. Dùng mẫu số sum(pred) cho recall sẽ ra gì?",
+      "answer": "Cho 1/1 = 1, thực ra là precision. Recall đúng dùng sum(y) = 2 nên bằng 0,5.",
+      "math": true,
+      "topics": [
+        "Python"
+      ]
+    }
+  ],
+  "1": [
+    {
+      "day": 16,
+      "title": "Lợi thế sản phẩm hay lợi thế model?",
+      "rule": "Thử thay model bằng cùng một dịch vụ bán cho mọi đối thủ. Phần giá trị còn giữ được mới là ứng viên cho lợi thế bền.",
+      "quiz": "Đối thủ mua cùng API ngày mai. Điều gì khó sao chép hơn?",
+      "answer": "Dữ liệu phản hồi có quyền sử dụng và quy trình tích hợp sâu có thể tích lũy theo thời gian. Quyền gọi API phổ biến thì không."
+    },
+    {
+      "day": 17,
+      "title": "Đọc bằng chứng nhu cầu",
+      "rule": "Xếp lời hứa dùng thử sau hành vi có chi phí thực như bỏ thời gian, đổi quy trình, trả tiền. Kiểm tra ai mới là người quyết định mua.",
+      "quiz": "20 người khen, 2 người chịu cung cấp dữ liệu thử. Dùng số nào để dự báo sẵn sàng thử?",
+      "answer": "Hai người đã có cam kết hành vi. Chưa thể suy ra hai hợp đồng trả phí."
+    },
+    {
+      "day": 18,
+      "title": "Chọn nguyên mẫu rẻ nhất",
+      "rule": "Khoanh điều chưa biết. Luồng thao tác có thể thử bằng bản bấm được, mức tin tưởng đầu ra cần ví dụ kết quả cả đúng lẫn sai.",
+      "quiz": "Muốn biết người dùng có phát hiện bản tóm tắt sai, cần huấn luyện model trước không?",
+      "answer": "Có thể thử bằng bản tóm tắt chuẩn bị trước với lỗi đã biết, đo tỷ lệ phát hiện và sửa."
+    },
+    {
+      "day": 19,
+      "title": "Phỏng vấn không làm lộ đáp án",
+      "rule": "Chuyển câu “bạn có thích…” sang yêu cầu thực hiện một nhiệm vụ. Ghi bước vấp trước khi hướng dẫn.",
+      "quiz": "Người dùng hoàn thành sau khi được chỉ nút. Tính là tự hoàn thành?",
+      "answer": "Tách thành hoàn thành có trợ giúp. Gộp hai nhóm sẽ thổi phồng tính dễ dùng."
+    },
+    {
+      "day": 20,
+      "title": "Retention theo cohort",
+      "rule": "Cố định mẫu số là nhóm bắt đầu ở mốc gốc. Đọc kỹ quay lại đúng ngày hay từ ngày đó trở đi.",
+      "quiz": "100 người bắt đầu, 30 quay lại đúng ngày 7, thêm 10 người chỉ trở lại ngày 8. D7 chính xác?",
+      "answer": "30%. Nếu dùng từ ngày 7 trở đi và không có ai khác quay lại thì là 40%."
+    },
+    {
+      "day": 21,
+      "title": "Tiêu chí bắt buộc và điểm trung bình",
+      "rule": "Kiểm tra điều kiện loại trước khi so điểm có trọng số. Phân biệt lỗi nghiêm trọng với điểm phong cách.",
+      "quiz": "A đạt 95/100 nhưng vi phạm một điều kiện bắt buộc, B đạt 88 và qua mọi cổng. Ai đủ điều kiện?",
+      "answer": "B, nếu 88 đã qua ngưỡng điểm tối thiểu. Điểm cao không bù được cổng loại."
+    },
+    {
+      "day": 22,
+      "title": "Tác hại bị che bởi tỷ lệ chung",
+      "rule": "Tách theo nhóm chịu tác động và loại sai. So cùng mẫu số ở từng nhóm trước khi đọc trung bình.",
+      "quiz": "Cả hai nhóm đều đúng 95%, có suy ra tỷ lệ bỏ sót bằng nhau?",
+      "answer": "Không. Accuracy còn phụ thuộc số ca âm và FP. So FN trên toàn bộ dương thật từng nhóm."
+    },
+    {
+      "day": 23,
+      "title": "Tăng tự chủ theo bằng chứng",
+      "rule": "Sắp theo mức tác động từ gợi ý đến chờ duyệt rồi tự thực hiện trong phạm vi hẹp. Tìm điều kiện giảm quyền khi chỉ số xấu đi.",
+      "quiz": "Tỷ lệ chấp nhận gợi ý cao có đủ để tự gửi mọi đầu ra?",
+      "answer": "Cần kiểm lỗi quan trọng, khả năng sửa và ngưỡng dừng. Người dùng có thể đang sửa trước khi chấp nhận."
+    },
+    {
+      "day": 24,
+      "title": "Điểm hòa vốn",
+      "rule": "Lấy chi phí cố định chia phần tiết kiệm ròng mỗi ca. Trừ cả công kiểm tra và chi phí xử lý lại.",
+      "quiz": "Đầu tư 12 triệu, tiết kiệm 8.000 mỗi ca nhưng kiểm lại mất 2.000. Hòa vốn lúc nào?",
+      "answer": "12.000.000/6.000 = 2.000 ca. Nếu lợi ích ròng không dương thì tăng sản lượng không giúp hòa vốn."
+    },
+    {
+      "day": 25,
+      "title": "RACI dễ nhầm R và A",
+      "rule": "R trực tiếp thực hiện, A chịu trách nhiệm cuối về kết quả. C được hỏi ý kiến, I nhận thông tin.",
+      "quiz": "Nhóm phân tích chạy phép đo, trưởng sản phẩm ký quyết định ra mắt. Ai là A cho quyết định?",
+      "answer": "Trưởng sản phẩm. Xác định phạm vi công việc trước khi gán vai trò."
+    },
+    {
+      "day": 26,
+      "title": "ADKAR theo dấu hiệu",
+      "rule": "Biết vì sao nhưng chưa muốn là Desire. Muốn nhưng chưa biết cách là Knowledge. Biết cách mà chưa làm được là Ability.",
+      "quiz": "Đã học và từng dùng thành công nhưng một tháng sau quay lại cách cũ. Xem bước nào?",
+      "answer": "Reinforcement. Kiểm tra cơ chế củng cố, phản hồi và trở ngại trong quy trình."
+    },
+    {
+      "day": 27,
+      "title": "Tách tăng trưởng khỏi giữ chân",
+      "rule": "Viết lượng hoạt động mới bằng người còn lại cộng người mới và quay lại. Tăng tổng có thể che tỷ lệ rời bỏ cao.",
+      "quiz": "Đầu kỳ 100, còn 60 người cũ, thêm 70 người mới. Tăng trưởng và giữ chân?",
+      "answer": "Tổng tăng 30%, nhưng giữ chân nhóm ban đầu chỉ 60%. Không chia 60 cho 130."
+    },
+    {
+      "day": 28,
+      "title": "Người dùng khác người mua",
+      "rule": "Xác định ai dùng, ai có ngân sách và ai chặn được quyết định. Ghép từng vai trò với bằng chứng họ cần.",
+      "quiz": "Nhân viên thích sản phẩm nhưng người duyệt ngân sách hỏi tác động. Trình bày gì?",
+      "answer": "Đưa kết quả pilot so với baseline, quy ra lợi ích ròng sau chi phí và nêu giả định sản lượng."
+    }
+  ],
+  "2": [
+    {
+      "day": 16,
+      "title": "Pod chạy chưa chắc nhận được tải",
+      "rule": "Đọc trạng thái sẵn sàng trước số replica. Scheduling phụ thuộc tài nguyên yêu cầu trên từng node.",
+      "quiz": "Hai node còn 3 GB mỗi node, một pod yêu cầu 5 GB. Đủ chưa?",
+      "answer": "Không nếu pod phải nằm trọn trên một node. Tổng trống 6 GB dễ gây nhầm."
+    },
+    {
+      "day": 17,
+      "title": "Nhẩm bộ nhớ trọng số",
+      "rule": "Số tham số × số bit / 8 là byte cho trọng số. Phần còn lại còn phải chứa KV cache, activation và bộ nhớ tạm.",
+      "quiz": "7 tỷ tham số FP16 có vừa chắc chắn GPU 16 GB không?",
+      "answer": "Trọng số khoảng 14 GB thập phân. Chưa đủ dữ kiện để đảm bảo toàn bộ quá trình suy luận vừa."
+    },
+    {
+      "day": 18,
+      "title": "CDC và phát lại",
+      "rule": "Tách khóa thực thể với mã sự kiện. Hai cập nhật cùng thực thể có thể đều hợp lệ, còn phát lại cùng sự kiện chỉ nên có hiệu lực một lần.",
+      "quiz": "Khóa khách giống nhau nhưng phiên bản 8 đến trước 7. Ghi đè theo thứ tự đến ổn không?",
+      "answer": "Nếu bản ghi là trạng thái đầy đủ, giữ phiên bản mới hơn. Nếu là thay đổi tăng giảm thì cần xử lý đúng chuỗi."
+    },
+    {
+      "day": 19,
+      "title": "Snapshot để tái hiện",
+      "rule": "Chụp cả phiên bản dữ liệu, mã biến đổi và cấu hình. Đường dẫn bảng hiện tại chỉ là tên logic.",
+      "quiz": "Cùng SQL, cùng tên bảng, tháng sau ra kết quả khác. So gì trước?",
+      "answer": "Kiểm tra snapshot và thời điểm đọc. Phiên bản cũ còn phải được lưu để có thể chạy lại."
+    },
+    {
+      "day": 20,
+      "title": "Cổng công bố dữ liệu",
+      "rule": "Tách quyền ghi vùng thô và quyền phát hành cho bên dùng. Xác định điều kiện chặn và phiên bản dùng tạm.",
+      "quiz": "Lô mới đủ dòng nhưng thiếu cột bắt buộc. Có thay bảng phục vụ không?",
+      "answer": "Cách ly lô lỗi, giữ bản tốt gần nhất nếu còn phù hợp và báo độ trễ."
+    },
+    {
+      "day": 21,
+      "title": "Recall của ANN",
+      "rule": "Dùng láng giềng vét cạn làm chuẩn khi đo tổn thất xấp xỉ. Đánh giá đúng nghiệp vụ cần nhãn khác.",
+      "quiz": "Top 20 gần đúng trùng 16 mục với vét cạn, recall ANN là gì?",
+      "answer": "16/20 = 80%. Chưa kết luận được 80% tài liệu hữu ích."
+    },
+    {
+      "day": 22,
+      "title": "TTFT và tốc độ sinh",
+      "rule": "Thời gian đến token đầu đã gồm token đầu. Với tốc độ sau đó ổn định, cộng (n − 1)/r.",
+      "quiz": "TTFT 0,8 giây, 51 token, 25 token/giây. Bao lâu xong?",
+      "answer": "0,8 + 50/25 = 2,8 giây. Tăng batch có thể tăng thông lượng nhưng cũng tăng thời gian chờ."
+    },
+    {
+      "day": 23,
+      "title": "Runtime bền vững",
+      "rule": "Xác định nơi lưu tiến độ và nơi phát sinh tác động bên ngoài. Sau sự cố, đối soát theo mã thao tác trước khi chạy lại.",
+      "quiz": "Có checkpoint trước bước tạo phiếu, chưa có checkpoint sau. Phiếu đã tạo chưa?",
+      "answer": "Chưa thể biết. Tra biên nhận theo mã thao tác để phân biệt chưa chạy và đã chạy nhưng chưa lưu."
+    },
+    {
+      "day": 24,
+      "title": "Cô lập tài nguyên",
+      "rule": "Tách giới hạn từng tác vụ với tổng sức chứa. Kiểm cả thời gian chạy, CPU và bộ nhớ khi ước lượng số việc đồng thời.",
+      "quiz": "Mỗi việc có thể dùng 2 GB. Còn 7 GB cho tác vụ. Chạy đồng thời tối đa bao nhiêu nếu tính theo đỉnh?",
+      "answer": "Ba việc. Bốn việc có thể cần 8 GB dù trung bình thấp hơn."
+    },
+    {
+      "day": 25,
+      "title": "Burn rate của SLO",
+      "rule": "Chia tỷ lệ lỗi quan sát cho tỷ lệ lỗi được phép, dùng cùng đơn vị và loại chỉ báo.",
+      "quiz": "SLO 99,9%, cửa sổ vừa rồi lỗi 0,6%. Burn rate?",
+      "answer": "0,6% / 0,1% = 6 lần. Chưa thể kết luận đã hết ngân sách toàn kỳ nếu chưa biết lượng đã dùng."
+    },
+    {
+      "day": 26,
+      "title": "Khoanh phiên bản gây lỗi",
+      "rule": "Tách theo model, prompt, index và công cụ. So các tổ hợp trên cùng tập truy vấn để bớt nhiễu do lưu lượng.",
+      "quiz": "Chỉ nhóm dùng index mới giảm recall, model không đổi. Nên kiểm gì?",
+      "answer": "Phát lại cùng truy vấn trên hai index, đối chiếu phiên bản nguồn, embedding và bộ lọc trước bước sinh."
+    },
+    {
+      "day": 27,
+      "title": "FinOps cho agent",
+      "rule": "Tính tổng chi phí cả vòng, gồm nhánh thất bại và retry, chia cho số nhiệm vụ thực sự hoàn tất.",
+      "quiz": "Mỗi lượt gọi rẻ hơn 20% nhưng số gọi mỗi ca tăng 50%. Cùng tỷ lệ thành công, chi phí đổi thế nào?",
+      "answer": "0,8 × 1,5 = 1,2. Chi phí gọi mỗi ca tăng 20% nếu các khoản khác bỏ qua."
+    },
+    {
+      "day": 28,
+      "title": "Kiểm tra đầu cuối",
+      "rule": "Với chuỗi bắt buộc, tìm xác suất có điều kiện của từng bước. Không lấy trung bình tỷ lệ thành công.",
+      "quiz": "Ba tầng độc lập đều thành công 99%. Toàn chuỗi đạt 99% không?",
+      "answer": "0,99³ ≈ 97,03%. Cần đo cả hành trình để kiểm giả định độc lập."
+    }
+  ],
+  "3": [
+    {
+      "day": 16,
+      "title": "Chọn điều phối theo phần chưa biết",
+      "rule": "Nếu biết trước đồ thị phụ thuộc, lập lịch cố định. Nếu kết quả trung gian quyết định việc cần làm, dành quyền chọn bước cho bộ điều phối.",
+      "quiz": "Ba nguồn luôn phải đọc đủ, không phụ thuộc nhau. Có cần planner tự lập kế hoạch mỗi lượt?",
+      "answer": "Có thể đọc song song rồi tổng hợp. Planner chỉ đáng thêm khi thật sự có quyết định động."
+    },
+    {
+      "day": 17,
+      "title": "GraphRAG theo số bước quan hệ",
+      "rule": "Gạch chân thực thể và động từ nối chúng. Nếu cần lần theo nhiều cạnh, kiểm chứng nguồn cho từng cạnh.",
+      "quiz": "A thuộc nhóm B, B dùng dịch vụ C. Có thể nói A trực tiếp ký hợp đồng C?",
+      "answer": "Không. Đường đi cho thấy liên hệ gián tiếp, không chứng minh quan hệ ký kết."
+    },
+    {
+      "day": 18,
+      "title": "Bộ nhớ và tiến độ",
+      "rule": "Tách điều người dùng thích khỏi trạng thái việc đang chạy. Khi tiếp tục, cần biết bước đã xác nhận và bước còn chờ.",
+      "quiz": "Bản tóm tắt ghi “định đặt lịch”, có thể coi là đã đặt?",
+      "answer": "Chưa. Tìm biên nhận hoặc trạng thái công cụ trước khi đánh dấu hoàn tất."
+    },
+    {
+      "day": 19,
+      "title": "Chia tập quỹ đạo tổng hợp",
+      "rule": "Nhóm theo tác vụ gốc trước khi chia train/test. Nhiều bản diễn đạt của một mẫu vẫn có thể trùng đường giải.",
+      "quiz": "100 tác vụ, mỗi tác vụ sinh 5 biến thể. Chia ngẫu nhiên 500 dòng rủi ro gì?",
+      "answer": "Biến thể cùng gốc xuất hiện ở cả hai tập. Điểm cao có thể do nhớ kịch bản."
+    },
+    {
+      "day": 20,
+      "title": "pass@k và tính nhất quán",
+      "rule": "Đề hỏi đạt ít nhất một lần thì lấy bù của trượt hết. Đề hỏi lần nào cũng đạt thì nhân các xác suất đạt khi độc lập.",
+      "quiz": "Mỗi lần đạt 0,8 độc lập, chạy 3 lần. Hai tỷ lệ lần lượt bằng bao nhiêu?",
+      "answer": "1 − 0,2³ = 99,2% và 0,8³ = 51,2%. Tỷ lệ có một lời giải tốt không đảm bảo chọn đúng lời giải ấy."
+    },
+    {
+      "day": 21,
+      "title": "LoRA đếm tham số",
+      "rule": "Với W kích thước m × n, hai ma trận hạng r có tổng r(m+n) tham số. Đếm riêng từng lớp được gắn adapter.",
+      "quiz": "W là 1024 × 512, r=8. Bao nhiêu tham số thêm nếu bỏ bias?",
+      "answer": "8 × 1536 = 12.288. Không cộng ma trận nền đóng băng khi đề hỏi tham số được huấn luyện."
+    },
+    {
+      "day": 22,
+      "title": "Reward kiểm chứng được",
+      "rule": "Hỏi bộ chấm thật sự kiểm gì. Nếu chỉ đo định dạng, tối ưu reward có thể bỏ qua mục tiêu cuối.",
+      "quiz": "Reward tăng vì mọi câu đều trả JSON nhưng đáp án sai. Sửa gì trước?",
+      "answer": "Bổ sung kiểm tra giá trị hoặc trạng thái đích độc lập, giữ kiểm tra JSON như một điều kiện."
+    },
+    {
+      "day": 23,
+      "title": "Tự cải thiện cần đối chứng",
+      "rule": "Đóng băng phiên bản gốc và giữ tập đánh giá tách khỏi vòng sửa. Đếm cả ca mới hỏng.",
+      "quiz": "Bản vá sửa 9 ca, làm hỏng 7 ca trên 100 ca cùng trọng số. Tăng ròng bao nhiêu?",
+      "answer": "2 điểm phần trăm. Nếu 7 ca hỏng có lỗi bắt buộc phải tránh thì vẫn có thể phải bác bản vá."
+    },
+    {
+      "day": 24,
+      "title": "MCP, A2A và AG-UI",
+      "rule": "Nhìn hai đầu kết nối. Agent với công cụ là MCP, agent với agent là A2A, giao diện nhận tiến độ agent là AG-UI.",
+      "quiz": "Giao diện cần hiển thị sự kiện tiến độ khi agent đang gọi công cụ. Phân loại đoạn nào?",
+      "answer": "Đoạn từ agent đến giao diện thuộc AG-UI. Cùng hành trình có thể dùng MCP ở đoạn gọi công cụ."
+    },
+    {
+      "day": 25,
+      "title": "Đổi tọa độ ảnh",
+      "rule": "Ghi tỉ lệ và phần đệm trước khi nhân chia. Khi đi từ ảnh đã xử lý về ảnh gốc, bỏ padding trước rồi chia tỉ lệ.",
+      "quiz": "Ảnh thu nhỏ còn 50%, thêm 20 px ở trên. Điểm y=90 sau xử lý ứng với y gốc bao nhiêu?",
+      "answer": " (90 − 20)/0,5 = 140 px. Chia trước khi trừ sẽ sai đơn vị."
+    },
+    {
+      "day": 26,
+      "title": "Độ trễ hội thoại giọng nói",
+      "rule": "Vẽ mốc người dùng dừng nói đến âm thanh đầu tiên. Chỉ cộng các đoạn chờ nối tiếp, tránh cộng hai lần thời gian chạy chồng.",
+      "quiz": "Nhận dạng và sinh chữ chạy chồng 200 ms, lần lượt dài 500 và 400 ms. Tổng khoảng thời gian nếu không có khoảng trống?",
+      "answer": "500 + 400 − 200 = 700 ms. Nếu hỏi đến âm thanh đầu tiên phải tính thêm phần tổng hợp chưa chạy chồng."
+    },
+    {
+      "day": 27,
+      "title": "Browser agent và trạng thái trang",
+      "rule": "Phân biệt thao tác đã phát với kết quả giao diện được xác nhận. Sau chuyển trang cần quan sát lại trước quyết định kế tiếp.",
+      "quiz": "Click xong nhưng trang đang tải, chưa thấy xác nhận. Có nên click lần hai?",
+      "answer": "Chờ tín hiệu kết thúc và đọc lại trạng thái. Click lần hai có thể tạo thao tác trùng."
+    },
+    {
+      "day": 28,
+      "title": "Checker độc lập với actor",
+      "rule": "Viết điều kiện đạt thành một quan sát bên ngoài. Phân biệt lời giải thích của actor với hiện vật cuối.",
+      "quiz": "Agent báo đã xuất báo cáo đủ 12 tháng. Checker nên kiểm gì?",
+      "answer": "Đọc tệp thật, kiểm tập tháng có đủ 12 giá trị khác nhau, đúng năm và các trường bắt buộc. Chỉ đếm 12 hàng có thể bỏ sót tháng trùng."
+    }
+  ],
+  "4": [
+    {
+      "day": 16,
+      "title": "Dấu của gradient",
+      "rule": "Tính gradient trước, sau đó mới áp dụng w mới = w − ηg. Gạch chân dấu trừ khi g âm.",
+      "quiz": "w=2, g=−3, η=0,1. Trọng số mới?",
+      "answer": "2,3. Gradient âm khiến bước hạ gradient tăng trọng số."
+    },
+    {
+      "day": 17,
+      "title": "Kích thước đầu ra convolution",
+      "rule": "Với dilation 1, mỗi chiều là floor((n + 2p − k)/s) + 1. Padding tính cả hai phía.",
+      "quiz": "Ảnh 32 × 32, kernel 3, padding 1, stride 2. Kích thước không gian?",
+      "answer": "16 × 16. Một chiều là floor(31/2) + 1. Số kênh ra phụ thuộc số bộ lọc."
+    },
+    {
+      "day": 18,
+      "title": "IoU chỉ tính giao một lần",
+      "rule": "Tính giao trước. Hợp bằng tổng hai diện tích trừ giao. Với hai hộp rời nhau, giao bằng 0.",
+      "quiz": "Hai hộp diện tích 60 và 40, phần chung 20. IoU bằng bao nhiêu?",
+      "answer": "20/(60+40−20) = 0,25. Chia cho 100 sẽ đếm lặp phần giao."
+    },
+    {
+      "day": 19,
+      "title": "Tách video trước khi tách khung hình",
+      "rule": "Xác định đơn vị độc lập theo mục tiêu tổng quát hóa. Frame kề nhau dễ trùng cảnh dù mã ảnh khác.",
+      "quiz": "Muốn kiểm thử trên hành trình mới, có nên rút ngẫu nhiên từng frame?",
+      "answer": "Chia theo hành trình trước, sau đó mới lấy frame. Tránh để hai khung gần nhau của cùng cảnh lọt sang test."
+    },
+    {
+      "day": 20,
+      "title": "Đọc hai đường loss",
+      "rule": "Xem cả xu hướng và khoảng cách. Train tiếp tục giảm trong khi validation tăng kéo dài gợi ý quá khớp.",
+      "quiz": "Validation thấp nhất ở epoch 8, train thấp nhất ở 20. Chọn gì nếu tiêu chí là validation loss?",
+      "answer": "Chọn checkpoint 8 rồi đánh giá trên test độc lập. Không chọn epoch dựa trên test."
+    },
+    {
+      "day": 21,
+      "title": "Đồng bộ hay hiệu chuẩn?",
+      "rule": "Ước lượng sai lệch do thời gian bằng vận tốc tương đối × độ lệch thời gian. Nhớ đổi mili giây sang giây.",
+      "quiz": "Vật đi 12 m/s, hai cảm biến lệch 50 ms. Độ dịch chuyển trong khoảng đó?",
+      "answer": "12 × 0,05 = 0,6 m. Nếu sai lệch còn khi cảnh và cảm biến đứng yên, kiểm thêm phép đổi hệ tọa độ."
+    },
+    {
+      "day": 22,
+      "title": "Đếm ô lưới BEV",
+      "rule": "Chia chiều dài và chiều rộng cho cạnh ô rồi nhân. Giảm cạnh ô một nửa làm số ô 2D gấp bốn.",
+      "quiz": "Vùng 40 × 20 m, ô vuông cạnh 0,2 m. Có bao nhiêu ô?",
+      "answer": "200 × 100 = 20.000 ô. Chỉ nhân thêm trục cao khi đề dùng voxel 3D."
+    },
+    {
+      "day": 23,
+      "title": "Detector đúng, tracker vẫn sai",
+      "rule": "Tách câu hỏi “có thấy vật không?” khỏi “có giữ đúng danh tính không?”. Theo dõi ID trước và sau che khuất.",
+      "quiz": "Hai người đổi ID sau khi đi ngang nhau dù mỗi khung vẫn có đủ hai hộp. Lỗi nào nổi bật?",
+      "answer": "Lỗi liên kết danh tính. Đếm số hộp từng khung không phát hiện được việc đổi ID."
+    },
+    {
+      "day": 24,
+      "title": "ADE khác FDE",
+      "rule": "ADE lấy trung bình sai số khoảng cách theo thời gian. FDE chỉ lấy mốc cuối. Tính trên cùng quỹ đạo khi đề yêu cầu.",
+      "quiz": "Sai số ba mốc là 1, 5, 0 mét. ADE và FDE?",
+      "answer": "ADE = 2 m, FDE = 0 m. Đến đích đúng vẫn có thể lệch ở giữa."
+    },
+    {
+      "day": 25,
+      "title": "Co thời gian của quỹ đạo",
+      "rule": "Cùng đường p(t/T), rút thời gian theo hệ số k làm tốc độ nhân k, gia tốc nhân k², jerk nhân k³ tại cùng tiến độ.",
+      "quiz": "Thời lượng còn một nửa. Gia tốc và jerk khác 0 tăng bao nhiêu?",
+      "answer": "Gấp 4 và 8. Bán kính hình học không đổi do vẫn đi cùng đường."
+    },
+    {
+      "day": 26,
+      "title": "VLM và VLA nhìn từ đầu ra",
+      "rule": "Đọc kiểu đầu ra cuối cùng. Mô tả hoặc trả lời bằng chữ khác với sinh hành động cho chính sách điều khiển.",
+      "quiz": "Hệ thống mô tả đúng vị trí vật nhưng không đưa ra được hành động. Đã chứng minh năng lực thao tác chưa?",
+      "answer": "Chưa. Cần đánh giá chuỗi hành động và trạng thái đích, kể cả khi lệnh hành động được mã hóa thành token."
+    },
+    {
+      "day": 27,
+      "title": "Sim2Real và biến gây lệch",
+      "rule": "Tách chênh lệch hình ảnh khỏi động lực học. Đổi một nhóm yếu tố mỗi lần và giữ nguyên tác vụ.",
+      "quiz": "Nhận vật chính xác nhưng độ trượt khác mô phỏng. Ưu tiên khảo sát yếu tố nào?",
+      "answer": "Ma sát và đặc tính tiếp xúc. Chỉ đổi ánh sáng ít giúp giải thích sai khác chuyển động này."
+    },
+    {
+      "day": 28,
+      "title": "Vòng hở và vòng kín",
+      "rule": "Tìm xem hành động dự đoán có thay đổi quan sát tiếp theo không. Nếu dùng nguyên chuỗi ghi sẵn thì chưa kiểm được khả năng phục hồi.",
+      "quiz": "Action MAE giảm nhưng tỷ lệ hoàn tất nhiệm vụ trong mô phỏng giảm. Có mâu thuẫn không?",
+      "answer": "Không. Sai số nhỏ tích lũy có thể đưa hệ tới trạng thái chưa gặp. So thêm tỷ lệ hoàn tất và khả năng phục hồi trong vòng kín."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<p><strong>Ý chính.</strong> Embedding biến một đối tượng thành điểm trong không gian nhiều chiều. Ta dùng quan hệ hình học để tìm ứng viên có liên quan, rồi dùng metadata, quy tắc và nội dung nguồn để xác định ứng viên nào thực sự phù hợp.</p><h3>7.1 · Từ biểu diễn thưa đến biểu diễn dày</h3><p>Biểu diễn bag-of-words dành một chiều cho mỗi từ trong từ vựng. Trong một văn bản ngắn, phần lớn tọa độ bằng 0, nên gọi là vector thưa. TF-IDF nâng vai trò của từ thường xuất hiện trong văn bản đang xét nhưng ít gặp trên toàn kho. Cách này giữ tốt tên riêng, mã và thuật ngữ chuyên biệt, nhưng hai câu đồng nghĩa có thể rất ít từ chung. <sup>PDF 30 · tr. 29</sup></p><p>Vector dày thường có số chiều cố định với các giá trị được học. Một số mô hình học bằng cách đưa cặp câu hỏi và đoạn trả lời phù hợp lại gần, đồng thời tách khỏi ví dụ không liên quan. Ví dụ âm khó, như hai định nghĩa cùng lĩnh vực nhưng khác điều kiện, giúp phân biệt những trường hợp mà khớp chủ đề là chưa đủ.</p><p>Embedding của token trong mạng ngôn ngữ và embedding của cả tài liệu được tối ưu cho tìm kiếm có mục đích khác nhau. Với truy hồi bất đối xứng, truy vấn thường rất ngắn còn đoạn nguồn dài. Một số model có quy ước mã hóa riêng cho hai phía. Thực hiện đúng quy ước đó khi lập kho và khi tìm. <sup>PDF 33 · tr. 49</sup></p><h3>7.2 · Hình học của độ tương đồng</h3><pre><code>Tích vô hướng      a · b = Σ aᵢ bᵢ
+Độ dài             ‖a‖ = √(Σ aᵢ²)
+Cosine             cos(a,b) = (a · b) / (‖a‖ ‖b‖)
+Khoảng cách L2     d(a,b) = √(Σ (aᵢ − bᵢ)²)
+</code></pre><p>Cosine đo hướng của hai vector khác không. Tích vô hướng chịu ảnh hưởng của cả hướng và độ lớn. L2 đo khoảng cách. Khi cả hai vector có độ dài 1, khai triển bình phương hiệu cho d² = 2 − 2cos(a,b). Vì vậy thứ tự cosine giảm dần tương đương khoảng cách tăng dần trong trường hợp đã chuẩn hóa này. <sup>PDF 28 · tr. 24</sup> <sup>PDF 31 · tr. 31</sup></p><p>Cho truy vấn q = (1,0), A = (2,0), B = (10,1). Dot product cho A bằng 2 và B bằng 10. Cosine của A bằng 1, B xấp xỉ 0,995. Hai cách cho hai thứ tự khác nhau. Khi chuyển index, xác minh chiều ưu tiên của điểm và việc chuẩn hóa. Điểm 0,8 của hai model khác nhau không mặc nhiên có cùng ý nghĩa.</p><h3>7.3 · Vector index làm gì khi kho lớn?</h3><p>Tìm chính xác bằng cách so truy vấn với mọi vector. Với N vector d chiều, phép quét cần lượng tính toán tỷ lệ với N × d. Một triệu vector 768 chiều dạng float32 chiếm khoảng 3,072 GB theo hệ thập phân, trước khi tính ID, metadata, cấu trúc tìm kiếm và bản sao. Dung lượng tăng nhanh nếu chồng lặp nhiều hoặc giữ nhiều phiên bản. <sup>PDF 33 · tr. 54</sup></p><p>Tìm kiếm láng giềng gần đúng, viết tắt ANN, tiết kiệm bằng cách thu hẹp ứng viên. HNSW tổ chức các điểm thành đồ thị nhiều tầng, đi từ các bước định hướng thưa tới láng giềng chi tiết. IVF chia không gian thành cụm và tìm trong một số cụm gần truy vấn. Mở rộng vùng tìm thường giúp tăng recall kèm chi phí thời gian. Nén vector giảm bộ nhớ nhưng có thể thay đổi thứ tự ở những cặp điểm gần nhau.</p><p>Đánh giá ở hai tầng. So ANN với tìm chính xác trên <strong>cùng vector</strong> để đo phần mất do index. So kết quả với <strong>nhãn liên quan của con người</strong> để biết biểu diễn có giải được nhiệm vụ. ANN trả giống hệt phép quét vẫn có thể tìm sai nếu model embedding không phù hợp.</p><h3>7.4 · Lập chỉ mục và truy vấn là hai quy trình đối xứng một phần</h3><p>Khi lập kho, làm sạch, chia đoạn, gắn thuộc tính, mã hóa và lưu. Khi truy vấn, xác định phạm vi, mã hóa truy vấn, tìm ứng viên, xếp lại và lấy nội dung. Hai phía phải dùng cặp encoder tương thích. Số chiều giống nhau chỉ cho biết hai mảng có thể tính toán với nhau. Hệ tọa độ ngữ nghĩa có thể khác hẳn. <sup>PDF 33 · tr. 62</sup></p><p>Khi đổi model, tạo index mới, mã hóa lại corpus, so chất lượng theo nhóm truy vấn và đo độ trễ. Duy trì ánh xạ rõ giữa phiên bản encoder truy vấn và index phục vụ. Có thể chạy song song hai đường đọc, sau đó chuyển lưu lượng khi đủ bằng chứng. Với dịch vụ quản lý sẵn, kiểm khả năng lọc, cập nhật, xóa và quan sát. Với tự quản lý, tính cả công xây lại và phục hồi. <sup>PDF 28 · tr. 44</sup></p><h3>7.5 · Bộ nhớ làm việc, bộ nhớ dài hạn và kho tri thức</h3><div><table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Ví dụ</th>
+<th>Chính sách cập nhật</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bộ nhớ làm việc</td>
+<td>Câu hỏi đang xét, mục tiêu, kết quả tạm</td>
+<td>Gói gọn theo nhiệm vụ, bỏ dữ kiện đã lỗi thời</td>
+</tr>
+<tr>
+<td>Ký ức sự kiện</td>
+<td>Một lần thảo luận và quyết định đã đưa ra</td>
+<td>Lưu nguồn, thời gian và bối cảnh</td>
+</tr>
+<tr>
+<td>Tri thức ngữ nghĩa</td>
+<td>Định nghĩa, quan hệ, sở thích đã xác nhận</td>
+<td>Kiểm phiên bản, độ tin cậy và xung đột</td>
+</tr>
+<tr>
+<td>Kiến thức thủ tục</td>
+<td>Quy trình phân tích hoặc kỹ năng tái dùng</td>
+<td>Có người sở hữu, điều kiện kích hoạt và bộ kiểm</td>
+</tr>
+</tbody>
+</table></div><p>Một mô tả kỹ năng nên cho biết khi nào dùng, dữ liệu đầu vào, các bước, công cụ cần thiết và đầu ra mong đợi. Nạp mô tả ngắn trước rồi tải chi tiết khi cần giúp giảm ngữ cảnh thường trực. Với ghi chú dài hạn, cần cơ chế sửa, quên và thu hồi. <sup>PDF 32 · tr. 49</sup> <sup>PDF 34 · tr. 59</sup> <sup>PDF 32 · tr. 62</sup></p><p><strong>Tự kiểm.</strong> Khi người dùng đổi ngôn ngữ mặc định, chỉ ghi thêm một ký ức mới có thể khiến cả hai phiên bản được tìm lại. Hãy đánh dấu phiên bản đang hiệu lực và quy định cách xử lý khi dữ liệu mới mâu thuẫn dữ liệu cũ.</p>

@@ -1,0 +1,224 @@
+[
+  [
+    "1.1 · AI, machine learning, deep learning và generative AI",
+    "1.2 · Học như thế nào và sinh như thế nào?",
+    "1.3 · Token, embedding và vị trí",
+    "1.4 · Self-attention từ trực giác đến công thức",
+    "1.5 · Kiến trúc, giải mã và tài nguyên",
+    "1.6 · Cách đọc một bảng so sánh model"
+  ],
+  [
+    "2.1 · Từ triệu chứng tới câu hỏi nghiên cứu",
+    "2.2 · Double Diamond và hai lần phân kỳ, hội tụ",
+    "2.3 · Thu bằng chứng mà không dẫn dắt người trả lời",
+    "2.4 · Phân loại bài toán trước khi chọn giải pháp",
+    "2.5 · Viết problem card và thiết kế baseline",
+    "2.6 · Ra quyết định khi thông tin còn thiếu"
+  ],
+  [
+    "3.1 · Prompt như một đặc tả hành vi",
+    "3.2 · Zero-shot, few-shot và phân rã nhiệm vụ",
+    "3.3 · Context engineering là bài toán lựa chọn thông tin",
+    "3.4 · Structured output và ba tầng kiểm tra",
+    "3.5 · Tool calling là quá trình phối hợp",
+    "3.6 · Debug có phương pháp"
+  ],
+  [
+    "4.1 · Từ một lượt sinh đến một chuỗi quyết định",
+    "4.2 · ReAct hoạt động ra sao?",
+    "4.3 · Thiết kế trạng thái để tiếp tục được",
+    "4.4 · Điều kiện dừng là một phần của thuật toán",
+    "4.5 · Nhận biết ba lỗi điển hình từ trace",
+    "4.6 · Tính chi phí của tính tự chủ"
+  ],
+  [
+    "5.1 · Từ tính năng đến giá trị sử dụng",
+    "5.2 · Hiểu sai số qua ma trận nhầm lẫn",
+    "5.3 · Chọn mức tự chủ và thiết kế niềm tin",
+    "5.4 · Bốn trạng thái trải nghiệm cần có trong prototype",
+    "5.5 · Từ canvas đến MVP",
+    "5.6 · Đọc tín hiệu phản hồi"
+  ],
+  [
+    "6.1 · Ba loại thông tin và ba đường truy cập",
+    "6.2 · Ba tầng raw, clean và ready",
+    "6.3 · Đọc PDF là khôi phục cấu trúc",
+    "6.4 · Chunking theo đơn vị ý nghĩa",
+    "6.5 · Metadata và vòng đời nguồn",
+    "6.6 · Đánh giá trước khi tối ưu"
+  ],
+  [
+    "7.1 · Từ biểu diễn thưa đến biểu diễn dày",
+    "7.2 · Hình học của độ tương đồng",
+    "7.3 · Vector index làm gì khi kho lớn?",
+    "7.4 · Lập chỉ mục và truy vấn là hai quy trình đối xứng một phần",
+    "7.5 · Bộ nhớ làm việc, bộ nhớ dài hạn và kho tri thức"
+  ],
+  [
+    "8.1 · Hai tuyến xử lý và ba câu hỏi cần tách",
+    "8.2 · Trước truy hồi, hiểu câu hỏi cần bằng chứng gì",
+    "8.3 · Sparse, dense và hybrid search",
+    "8.4 · Retrieve rộng, rerank hẹp",
+    "8.5 · Đóng gói, sinh và kiểm chứng",
+    "8.6 · Chẩn đoán bằng cách thay từng thành phần"
+  ],
+  [
+    "9.1 · Năm mẫu workflow cơ bản",
+    "9.2 · Khi nào nên tách agent?",
+    "9.3 · Topology và quyền sở hữu trạng thái",
+    "9.4 · Thiết kế hợp đồng bàn giao",
+    "9.5 · MCP và A2A giải quyết hai ranh giới khác nhau",
+    "9.6 · Phân tích lỗi theo lớp"
+  ],
+  [
+    "10.1 · Vòng đời của một bản ghi",
+    "10.2 · ETL, ELT, batch và streaming",
+    "10.3 · Hàng đợi, áp lực ngược và xử lý lặp",
+    "10.4 · Hợp đồng dữ liệu và sáu chiều chất lượng",
+    "10.5 · Quan sát pipeline và truy nguyên",
+    "10.6 · Sau PoC nên quyết định gì?"
+  ],
+  [
+    "11.1 · Lập bản đồ rủi ro",
+    "11.2 · Nguồn chỉ dẫn và dữ liệu không cùng chức năng",
+    "11.3 · Phòng vệ theo nhiều lớp",
+    "11.4 · Human-in-the-loop và thiết kế phê duyệt",
+    "11.5 · Đánh giá guardrail như một thành phần sản phẩm"
+  ],
+  [
+    "12.1 · Đọc sơ đồ một dịch vụ",
+    "12.2 · Image, container và cấu hình",
+    "12.3 · Stateless, stateful và mở rộng tải",
+    "12.4 · Sức khỏe, phục hồi và triển khai dần",
+    "12.5 · AI-SDLC và kiểm chứng độc lập"
+  ],
+  [
+    "13.1 · Metrics, logs và traces bổ sung cho nhau",
+    "13.2 · Đọc một dashboard AI",
+    "13.3 · Tại sao phải đo phần đuôi phân phối?",
+    "13.4 · SLI, SLO, SLA và ngân sách lỗi",
+    "13.5 · Unit economics của sản phẩm AI",
+    "13.6 · Pilot, đối chứng và suy luận nhân quả"
+  ],
+  [
+    "14.1 · Xác định đối tượng đánh giá",
+    "14.2 · Xây dựng golden set",
+    "14.3 · Đo khả năng tìm đúng bằng chứng",
+    "14.4 · Đánh giá RAG và agent",
+    "14.5 · Chọn grader và hiệu chuẩn giám khảo",
+    "14.6 · Độ ổn định và so sánh thống kê",
+    "14.7 · Biến sự cố thành kiểm thử hồi quy"
+  ],
+  [
+    "15.1 · Bốn tầng năng lực của Phase 1",
+    "15.2 · Retrospective là một vòng học có bằng chứng",
+    "15.3 · Đọc công việc theo năng lực",
+    "15.4 · Cách trình bày một dự án để người khác đánh giá được",
+    "15.5 · Tự đánh giá trước Phase 2"
+  ],
+  [
+    "16.1 · Giới hạn của vòng ReAct",
+    "16.2 · Reflexion và giá trị của phản hồi",
+    "16.3 · Từ thử lại đến tìm kiếm nhiều nhánh",
+    "16.4 · Plan – Act – Verify",
+    "16.5 · Harness, middleware và ngân sách ngữ cảnh",
+    "16.6 · Điều phối và nguyên tắc chọn kiến trúc"
+  ],
+  [
+    "17.1 · Giới hạn của Flat RAG",
+    "17.2 · Nút, cạnh và ontology",
+    "17.3 · Từ văn bản đến đồ thị có thể kiểm chứng",
+    "17.4 · Truy vấn có cấu trúc và duyệt đồ thị",
+    "17.5 · Pipeline GraphRAG từ câu hỏi đến bằng chứng",
+    "17.6 · Đánh giá từng điểm mất thông tin"
+  ],
+  [
+    "18.1 · Vì sao agent quên?",
+    "18.2 · Phân biệt bốn loại bộ nhớ",
+    "18.3 · Khi nào giữ nguyên, khi nào tóm tắt?",
+    "18.4 · Vòng đời ghi, đọc, sửa và quên",
+    "18.5 · Identity, compiled knowledge base và vòng mục tiêu",
+    "18.6 · Đo trí nhớ bằng chuỗi phiên"
+  ],
+  [
+    "19.1 · Ai tạo ví dụ và ai quyết định đúng sai?",
+    "19.2 · Một trajectory cần chứa gì?",
+    "19.3 · Môi trường, action space và khoảng cách mô phỏng",
+    "19.4 · Verifier cần kiểm đích và bất biến",
+    "19.5 · Từ lượt sinh đến mẫu dùng được",
+    "19.6 · Chia tập và bàn giao"
+  ],
+  [
+    "20.1 · Đánh giá chính bộ đánh giá",
+    "20.2 · Bốn tầng cần được khóa phiên bản",
+    "20.3 · pass@k và pass^k",
+    "20.4 · Chi phí và thời gian cho một kết quả đạt",
+    "20.5 · Từ trace đến bảng phân loại lỗi",
+    "20.6 · Đóng băng baseline và chống tối ưu nhầm"
+  ],
+  [
+    "21.1 · Chẩn đoán trước khi train",
+    "21.2 · SFT thực sự tối ưu đại lượng nào?",
+    "21.3 · Vì sao LoRA tiết kiệm tài nguyên?",
+    "21.4 · Chat template và loss mask",
+    "21.5 · Đọc đường học và kiểm bản xuất",
+    "21.6 · Quyết định có đáng duy trì adapter"
+  ],
+  [
+    "22.1 · Ánh xạ bài toán ngôn ngữ sang RL",
+    "22.2 · Trực giác policy gradient và advantage",
+    "22.3 · PPO, tỷ số xác suất và KL",
+    "22.4 · GRPO qua một nhóm bốn câu trả lời",
+    "22.5 · DAPO thay đổi điều gì?",
+    "22.6 · RLVR và giới hạn của verifier",
+    "22.7 · Đọc log huấn luyện và quyết định giữ checkpoint"
+  ],
+  [
+    "23.1 · Cái gì thực sự được cập nhật?",
+    "23.2 · Vòng tối ưu với sáu quyết định",
+    "23.3 · Ví dụ tối ưu một quy trình phân trang",
+    "23.4 · DSPy, GEPA và biên Pareto",
+    "23.5 · Từ một ghi chú đến skill và harness",
+    "23.6 · Cổng chấp nhận và mốc C-M2"
+  ],
+  [
+    "24.1 · Bản đồ các kết nối",
+    "24.2 · Một phiên MCP",
+    "24.3 · AG-UI và trạng thái nhìn thấy trên màn hình",
+    "24.4 · MCP Apps và lựa chọn hình thức tương tác",
+    "24.5 · A2A và vòng đời công việc được ủy nhiệm",
+    "24.6 · Gateway và truy vết một yêu cầu"
+  ],
+  [
+    "25.1 · Ảnh đi vào mô hình thế nào?",
+    "25.2 · Độ phân giải, tiling và chiến lược đọc",
+    "25.3 · Grounding và phép đổi hệ tọa độ",
+    "25.4 · Khi nào cần vision agent nhiều lượt?",
+    "25.5 · IoU, nhiều hộp và Joint Pass",
+    "25.6 · Khi từ chối kết luận là hành vi đúng"
+  ],
+  [
+    "26.1 · Hai hướng kiến trúc",
+    "26.2 · Dữ liệu âm thanh và các họ ASR",
+    "26.3 · WER, CER và lỗi có ý nghĩa",
+    "26.4 · VAD, endpointing và quyền nói",
+    "26.5 · TTS, streaming và xử lý ngắt lời",
+    "26.6 · Lập ngân sách độ trễ và chi phí"
+  ],
+  [
+    "27.1 · Chọn mức tự động hóa theo cấu trúc công việc",
+    "27.2 · DOM, accessibility tree và pixel",
+    "27.3 · Quan sát tối thiểu nhưng đủ quyết định",
+    "27.4 · Một thao tác gồm năm bước",
+    "27.5 · Sai số tích lũy và kinh tế của số bước",
+    "27.6 · Chọn verifier và giới hạn quyền"
+  ],
+  [
+    "28.1 · Ba mốc của dự án",
+    "28.2 · Năm ranh giới và ba lời hứa",
+    "28.3 · Kiểm hợp đồng và lỗi cộng dồn",
+    "28.4 · Gán nhãn lỗi đầu tiên và ưu tiên sửa",
+    "28.5 · Đọc số liệu theo tác vụ và theo lượt",
+    "28.6 · Cổng phát hành và hồ sơ sẵn sàng"
+  ]
+]

@@ -1,0 +1,126 @@
+.special .wiki-full {
+  color: var(--purple);
+  background: #f5f4fe;
+  border-radius: 11px;
+  padding: 8px 12px;
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 500;
+}
+.reader summary {
+  cursor: pointer;
+  color: var(--purple);
+  font-weight: 500;
+}
+.reader details {
+  padding: 10px 16px;
+  background: #f7f7fc;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+.menu button:not(:disabled):hover {
+  background: var(--soft);
+}
+.essay textarea,
+.response,
+.essay details {
+  width: 100%;
+  display: block;
+  background: #f6f6fb;
+  padding: 18px;
+  border: 0;
+  border-radius: 16px;
+  font: inherit;
+  color: inherit;
+  line-height: 1.75;
+  resize: vertical;
+  margin-bottom: 6px;
+}
+.essay textarea:focus-visible {
+  outline: 2px solid #978de5;
+}
+.essay .code {
+  font:
+    14px/1.7 Consolas,
+    monospace;
+  tab-size: 4;
+}
+.essay pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  margin: 10px 0 0;
+}
+.essay pre.code {
+  background: white;
+  border-radius: 10px;
+  padding: 14px;
+}
+.essay details {
+  margin-top: 14px;
+  background: #f4f2ff;
+}
+.essay summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--purple);
+}
+.essay p {
+  margin-top: 12px;
+}
+.essay li {
+  margin: 6px 0;
+}
+.essay .row,
+.special {
+  flex-wrap: wrap;
+}
+.special {
+  margin: -10px 0 26px;
+}
+.special button {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--purple);
+  background: #f5f4fe;
+}
+.grid .essayline {
+  grid-column: 1/-1;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+.grid {
+  overflow-y: auto;
+  max-height: calc(100dvh - 238px);
+}
+.summary .essaystats {
+  padding: 18px;
+  background: #f6f6fc;
+  border-radius: 15px;
+  margin: 14px 0;
+}
+.essaystats p {
+  margin: 5px 0 12px;
+}
+.question h2 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px) {
+  .special {
+    gap: 6px;
+  }
+  .special button {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  .essay textarea {
+    font-size: 16px;
+  }
+  .grid {
+    max-height: 56dvh;
+  }
+  .session {
+    display: none;
+  }
+}

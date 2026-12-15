@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Giao thức nào kết nối ứng dụng AI tới tools và resources?",
+  "o": [
+   "A2A",
+   "MCP",
+   "AG-UI",
+   "CTC"
+  ],
+  "a": 1,
+  "d": 1,
+  "ex": "MCP chuẩn hóa cách host qua client làm việc với server cung cấp khả năng."
+ },
+ {
+  "q": "AG-UI tập trung vào kết nối nào?",
+  "o": [
+   "Hai bộ mã hóa vector",
+   "Database và kho lưu trữ",
+   "Agent và giao diện",
+   "Hai tầng của LoRA"
+  ],
+  "a": 2,
+  "d": 1,
+  "ex": "Luồng sự kiện biểu diễn tiến độ, thông điệp và trạng thái cho giao diện."
+ },
+ {
+  "q": "Khi nào A2A phù hợp hơn gọi hàm đơn?",
+  "o": [
+   "Cộng hai số đã biết",
+   "Đọc một khóa cấu hình",
+   "Kiểm kiểu một trường",
+   "Giao tác vụ có vòng đời riêng"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Agent nhận việc tự điều phối, báo trạng thái và trả sản phẩm."
+ },
+ {
+  "q": "MCP Apps bổ sung khả năng nào?",
+  "o": [
+   "Hiện UI tương tác trong host",
+   "Tự cấp quyền cho mọi server",
+   "Chia lại trọng số mô hình",
+   "Huấn luyện từ lịch sử thao tác"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Công cụ có thể cung cấp giao diện chuyên biệt để người dùng tương tác."
+ },
+ {
+  "q": "Đặt hạn mức chi phí chung cho nhiều nhà cung cấp ở đâu?",
+  "o": [
+   "Component hiển thị Markdown",
+   "AI Gateway",
+   "Bộ lưu trữ embedding",
+   "Template của một prompt"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Gateway là điểm chung để định tuyến, áp chính sách và đo usage."
+ },
+ {
+  "q": "UI nhận nhiều delta văn bản rồi sự kiện kết thúc. Ghép thế nào để tránh lẫn hai luồng đồng thời?",
+  "o": [
+   "Nối theo thời gian tới của mọi luồng",
+   "Chỉ giữ delta cuối của phiên",
+   "Nhóm theo mã lượt và mã thông điệp",
+   "Coi từng delta là một lượt mới"
+  ],
+  "a": 2,
+  "d": 3,
+  "ex": "Các mảnh phải gắn đúng thực thể và thứ tự trong luồng tương ứng."
+ },
+ {
+  "q": "Tác vụ ủy quyền đang chờ người dùng bổ sung dữ kiện. Client nên làm gì?",
+  "o": [
+   "Tạo tác vụ mới mỗi lần kiểm",
+   "Đánh dấu thành công khi đã nhận",
+   "Hủy vì chưa có kết quả cuối",
+   "Bổ sung vào tác vụ cũ"
+  ],
+  "a": 3,
+  "d": 3,
+  "ex": "Trạng thái chờ là một phần vòng đời. Giữ định danh giúp tiếp tục đúng công việc."
+ }
+]

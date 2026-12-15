@@ -1,0 +1,86 @@
+[
+ {
+  "q": "MRR dựa trên vị trí nào của mỗi truy vấn?",
+  "o": [
+   "Kết quả liên quan cuối cùng",
+   "Trung bình hạng mọi tài liệu",
+   "Số kết quả không trùng",
+   "Kết quả liên quan đầu tiên"
+  ],
+  "a": 3,
+  "d": 1,
+  "ex": "Lấy nghịch đảo thứ hạng phù hợp đầu tiên rồi tính trung bình, trượt tính 0."
+ },
+ {
+  "q": "Golden set cần gì để chấm nhất quán?",
+  "o": [
+   "Ca kiểm kèm tiêu chí đạt",
+   "Chỉ các câu trả lời dài nhất",
+   "Chỉ truy vấn do model tự tạo",
+   "Danh sách chi phí từng model"
+  ],
+  "a": 0,
+  "d": 1,
+  "ex": "Nhãn hoặc rubric định nghĩa thế nào là đạt trên ca kiểm."
+ },
+ {
+  "q": "Đổi thứ tự hai câu trả lời khi dùng LLM judge nhằm kiểm tra gì?",
+  "o": [
+   "Độ phủ tài liệu",
+   "Thiên lệch vị trí",
+   "Chi phí embedding",
+   "Thay đổi nhãn gốc"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Nếu kết quả đảo theo thứ tự hiển thị, phán xét có thể lệ thuộc vị trí."
+ },
+ {
+  "q": "Khi tài liệu liên quan có nhiều mức và vị trí cao quan trọng hơn, chọn gì?",
+  "o": [
+   "Hit rate",
+   "Accuracy",
+   "NDCG",
+   "Throughput"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "NDCG chiết khấu theo hạng và chuẩn hóa theo thứ tự lý tưởng."
+ },
+ {
+  "q": "Thay context truy hồi bằng đoạn chuẩn khiến trả lời đúng. Nghi ngờ nào tăng?",
+  "o": [
+   "Giới hạn tốc độ máy chủ",
+   "Định dạng giao diện",
+   "Sự cố lưu lịch sử",
+   "Khâu tìm hoặc chọn bằng chứng"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Giữ model cố định và thay bằng chứng giúp cô lập ảnh hưởng của retrieval."
+ },
+ {
+  "q": "Có 8 tài liệu liên quan. Top-5 chứa 3 tài liệu liên quan. Precision và recall lần lượt là gì?",
+  "o": [
+   "60% và 37,5%",
+   "37,5% và 60%",
+   "60% và 62,5%",
+   "100% và 37,5%"
+  ],
+  "a": 0,
+  "d": 3,
+  "ex": "Precision chia 3 cho 5 kết quả, recall chia 3 cho 8 tài liệu cần tìm."
+ },
+ {
+  "q": "Ba truy vấn có kết quả đúng đầu tiên ở hạng 1, 4 và vắng mặt. MRR gần bằng gì?",
+  "o": [
+   "0,625",
+   "0,417",
+   "0,667",
+   "0,250"
+  ],
+  "a": 1,
+  "d": 3,
+  "ex": "Trung bình của 1, 0,25 và 0 vẫn chia cho cả ba truy vấn."
+ }
+]

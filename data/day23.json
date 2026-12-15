@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Đối tượng GEPA có thể cải tiến trực tiếp là gì?",
+  "o": [
+   "Phần cứng suy luận",
+   "Dữ liệu kiểm tra cuối",
+   "Chỉ dẫn bằng văn bản",
+   "Quyền của người dùng"
+  ],
+  "a": 2,
+  "d": 1,
+  "ex": "Phản hồi từ trace có thể dùng để đề xuất biến thể chỉ dẫn."
+ },
+ {
+  "q": "Tập held-out cuối nên dùng khi nào?",
+  "o": [
+   "Để sửa prompt mỗi vòng",
+   "Để sinh ví dụ huấn luyện",
+   "Để loại từng ca khó",
+   "Sau khi chọn xong ứng viên"
+  ],
+  "a": 3,
+  "d": 1,
+  "ex": "Tách tập cuối khỏi tìm kiếm giúp ước lượng khả năng khái quát."
+ },
+ {
+  "q": "Tại sao lưu trace ca thất bại thay vì chỉ điểm tổng?",
+  "o": [
+   "Xác định bước cần chỉnh sửa",
+   "Đảm bảo ứng viên sau tốt hơn",
+   "Làm cho test độc lập hơn",
+   "Loại nhu cầu so baseline"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Điểm tổng báo sai bao nhiêu, trace cho biết điều kiện nào đã dẫn tới lỗi."
+ },
+ {
+  "q": "Khi nào một ghi chú đáng chuyển thành skill?",
+  "o": [
+   "Đúng trong một ví dụ thuận lợi",
+   "Tái diễn với điều kiện rõ",
+   "Có số token nhiều nhất",
+   "Được đề xuất gần đây nhất"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Skill cần đầu vào, cách thực hiện và tiêu chuẩn kiểm có thể tái dùng."
+ },
+ {
+  "q": "Vì sao tách đề xuất thay đổi và quyền phát hành?",
+  "o": [
+   "Để model tự duyệt nhanh hơn",
+   "Để bỏ qua dữ liệu đối chứng",
+   "Kiểm hồi quy trước khi dùng",
+   "Để tránh ghi lại phiên bản"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Ứng viên chỉ được nhận sau khi qua tiêu chí độc lập đã đặt."
+ },
+ {
+  "q": "Tối đa điểm, tối thiểu phí. A (90,5), B (88,6), C (92,8). Biên Pareto gồm ai?",
+  "o": [
+   "Chỉ C",
+   "B và C",
+   "Chỉ A",
+   "A và C"
+  ],
+  "a": 3,
+  "d": 3,
+  "ex": "A vừa tốt hơn vừa rẻ hơn B. C cao điểm hơn A nhưng tốn hơn."
+ },
+ {
+  "q": "Ứng viên tăng 6 điểm chung nhưng vi phạm điều kiện bắt buộc về xác nhận. Chọn gì?",
+  "o": [
+   "Giữ bản cũ và sửa lỗi trước",
+   "Phát hành vì điểm trung bình tăng",
+   "Loại ca xác nhận khỏi báo cáo",
+   "Đổi ngưỡng sau khi xem kết quả"
+  ],
+  "a": 0,
+  "d": 3,
+  "ex": "Điều kiện cứng không được bù bằng điểm trung bình tốt ở nhóm khác."
+ }
+]

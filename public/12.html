@@ -1,0 +1,39 @@
+<p><strong>Ý chính.</strong> Bản chạy trên máy cá nhân thể hiện một đường xử lý có thể hoạt động. Đưa vào vận hành đòi hỏi khả năng tái tạo môi trường, phục vụ nhiều yêu cầu, xử lý gián đoạn và biết chính xác tổ hợp phiên bản nào đang chạy.</p><h3>12.1 · Đọc sơ đồ một dịch vụ</h3><pre><code>Ứng dụng người dùng
+        ↓
+API gateway → xác thực, giới hạn lưu lượng, mã tương quan
+        ↓
+Dịch vụ điều phối ↔ kho trạng thái và cache
+        ├─ model, tìm kiếm, công cụ
+        └─ hàng đợi → worker → nơi ghi kết quả
+Mọi thành phần → metrics, logs, traces
+</code></pre><p>Gateway là nơi tiếp nhận yêu cầu và áp chính sách chung. Dịch vụ điều phối xử lý logic tác vụ. Worker nhận việc dài qua hàng đợi. Kho trạng thái giúp yêu cầu tiếp theo có thể đến một replica khác. Mã tương quan cho phép điều tra một thao tác đi qua nhiều thành phần. <sup>PDF 60 · tr. 34</sup> <sup>PDF 61 · tr. 26</sup></p><p>Với câu hỏi ngắn, giao tiếp đồng bộ dễ xây và dễ kiểm. Streaming cho phép hiển thị phần kết quả sớm, cần có cách báo khi luồng kết thúc bất thường. Với phân tích cả tập tài liệu, tác vụ bất đồng bộ phù hợp hơn. Trả mã công việc, cung cấp trạng thái chờ, đang xử lý, thành công, thất bại hoặc hủy và quy định thời gian giữ kết quả. <sup>PDF 61 · tr. 23</sup></p><h3>12.2 · Image, container và cấu hình</h3><p>Image là khuôn đóng gói mã cùng môi trường chạy và phụ thuộc. Container là một thực thể đang chạy từ image. Dockerfile mô tả cách tạo image. Compose giúp mô tả nhiều dịch vụ phối hợp trong một môi trường. Để tái tạo kết quả, cố định phiên bản quan trọng và tách cấu hình theo môi trường khỏi gói phát hành. <sup>PDF 61 · tr. 15</sup> <sup>PDF 60 · tr. 31</sup></p><p>Với AI, mã nguồn là một phần của cấu hình hành vi. Ghi thêm ID model, phiên bản prompt, schema tool, index, bộ lọc, cấu hình giải mã và cờ tính năng. Nếu chỉ rollback mã mà vẫn dùng index hoặc prompt mới, lỗi có thể còn nguyên. Dùng một bản ghi phát hành ánh xạ các thành phần đã được kiểm cùng nhau.</p><h3>12.3 · Stateless, stateful và mở rộng tải</h3><p>Stateless ở tầng web nghĩa là replica có thể xử lý yêu cầu dựa trên dữ liệu gửi đến và kho dùng chung. Toàn bộ ứng dụng vẫn có thể giữ phiên, tiến độ và lịch sử. Lưu các trạng thái cần bền vững ngoài bộ nhớ cục bộ của tiến trình. Dùng phiên bản hoặc phối hợp ghi để hai lượt đồng thời không làm mất cập nhật. <sup>PDF 72 · tr. 23</sup></p><p>Một ước lượng theo định luật Little cho hệ ổn định là số yêu cầu trung bình đang ở trong hệ bằng tốc độ đến nhân thời gian trung bình trong hệ. Nếu nhận 8 yêu cầu mỗi giây và thời gian trung bình 5 giây, có khoảng 40 yêu cầu đồng thời tính cả thời gian chờ. Đây là ước lượng trung bình. Khi lập công suất cần xét đỉnh tải, số token sinh, giới hạn nhà cung cấp và dung lượng bộ nhớ. <sup>PDF 61 · tr. 48</sup></p><p>Tăng số replica có thể làm tăng áp lực lên model phía sau. Nếu nút thắt là hạn mức gọi hoặc hàng đợi GPU, tăng số máy web sẽ ít tác dụng. Đo từng tầng trước khi mở rộng. Thiết kế hạn chờ từ ngoài vào trong và chừa thời gian để trả trạng thái hữu ích cho người dùng.</p><h3>12.4 · Sức khỏe, phục hồi và triển khai dần</h3><p><strong>Startup probe</strong> xác định tiến trình đã khởi động xong. <strong>Liveness probe</strong> phát hiện tiến trình bị kẹt cần khởi động lại. <strong>Readiness probe</strong> quyết định có nên nhận thêm lưu lượng. Khi một phụ thuộc chung bị gián đoạn, khởi động lại đồng loạt có thể tăng tải. Xác định phần dịch vụ nào còn phục vụ được và cho phép giảm chức năng nếu an toàn. <sup>PDF 61 · tr. 49</sup></p><p>Với retry, giới hạn số lần, tăng thời gian chờ và thêm độ lệch ngẫu nhiên để các client tránh gọi lại cùng lúc. Circuit breaker tạm ngừng gọi một phụ thuộc đang lỗi liên tục, sau đó thử lại có kiểm soát. Fallback có thể dùng tìm kiếm truyền thống thay cho sinh câu trả lời. Cần đo chất lượng của đường dự phòng và thông báo phạm vi kết quả.</p><div><table>
+<thead>
+<tr>
+<th>Chiến lược</th>
+<th>Cách học từ bản mới</th>
+<th>Điều cần chú ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shadow</td>
+<td>Chạy ứng viên song song, người dùng nhận kết quả bản đang dùng</td>
+<td>Cô lập hành động có tác động thật, tính thêm chi phí</td>
+</tr>
+<tr>
+<td>Canary</td>
+<td>Chuyển một phần nhỏ lưu lượng sang bản mới</td>
+<td>Đủ mẫu theo nhóm, tiêu chí dừng rõ</td>
+</tr>
+<tr>
+<td>Blue–green</td>
+<td>Giữ hai môi trường và chuyển hướng khi sẵn sàng</td>
+<td>Tương thích dữ liệu và chi phí nhân đôi tạm thời</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>Phục hồi tổ hợp phiên bản đã kiểm</td>
+<td>Tách việc khôi phục phần mềm khỏi đối soát thay đổi đã ghi</td>
+</tr>
+</tbody>
+</table></div><p>Một lần diễn tập nên kiểm thời gian phát hiện, thời gian ra quyết định và thời gian phục hồi. Ghi tên người chịu trách nhiệm. Một bản rollback chỉ tồn tại trong tài liệu chưa chứng minh được nó còn tương thích với dữ liệu hiện tại. <sup>PDF 61 · tr. 59</sup> <sup>PDF 72 · tr. 75</sup> <sup>PDF 72 · tr. 88</sup></p><h3>12.5 · AI-SDLC và kiểm chứng độc lập</h3><p>Khi dùng coding agent, tốc độ tạo mã có thể tăng nhanh hơn khả năng review. Chất lượng yêu cầu, test và giới hạn công cụ trở thành nút thắt. Một harness gồm môi trường chạy, mô tả công việc, tập công cụ, bộ kiểm, giới hạn và cách thu bằng chứng. Viết rõ điều kiện hoàn thành giúp agent biết phần nào cần tự kiểm trước khi bàn giao. <sup>PDF 59 · tr. 19</sup> <sup>PDF 59 · tr. 79</sup></p><p>Giả sử yêu cầu “khóa bài làm sau bảy ngày”. Hỏi mốc bắt đầu là ngày mở bài, ngày người học tham gia hay lần sửa cuối. Xác định múi giờ, thời điểm đúng ranh giới và cách xử lý người được gia hạn. Nếu cùng một diễn giải mơ hồ sinh ra cả mã lẫn test, chúng có thể khớp nhau và cùng sai.</p><p>Dùng bảng ví dụ do người hiểu nghiệp vụ xác nhận làm oracle độc lập. Nối từng yêu cầu với ca kiểm, phần mã và bằng chứng chạy. Đưa vào ca ngay trước, đúng lúc, ngay sau hạn và ca có ngoại lệ. Trong review, tìm yêu cầu chưa có kiểm thử và thay đổi nằm ngoài phạm vi. <sup>PDF 59 · tr. 34</sup> <sup>PDF 59 · tr. 37</sup></p><p><strong>Chốt bài.</strong> Khả năng sinh mã, khả năng chứng minh mã đúng và khả năng vận hành mã là ba năng lực riêng. Thiết kế quy trình để mỗi năng lực có bằng chứng tương ứng.</p>

@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Few-shot đưa gì vào ngữ cảnh?",
+  "o": [
+   "Một bộ trọng số mới",
+   "Một chỉ mục toàn văn",
+   "Một số cặp ví dụ mẫu",
+   "Một lịch cập nhật gradient"
+  ],
+  "a": 2,
+  "d": 1,
+  "ex": "Ví dụ minh họa ánh xạ mong muốn ngay trong lượt suy luận."
+ },
+ {
+  "q": "Ai thực sự thực thi hàm khi mô hình đề xuất tool call?",
+  "o": [
+   "Tokenizer",
+   "Kho embedding",
+   "Bộ lấy mẫu",
+   "Ứng dụng chủ"
+  ],
+  "a": 3,
+  "d": 1,
+  "ex": "Ứng dụng kiểm tham số và quyền, chạy hàm rồi chuyển kết quả về mô hình."
+ },
+ {
+  "q": "JSON hợp lệ nhưng trường số lượng là chuỗi thay vì số nguyên. Lỗi thuộc tầng nào?",
+  "o": [
+   "Schema",
+   "Cú pháp JSON",
+   "Phân tách token",
+   "Truy hồi nguồn"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Chuỗi là giá trị JSON hợp pháp nhưng sai kiểu trong hợp đồng."
+ },
+ {
+  "q": "Nguồn thiếu ngày bắt đầu. Prompt trích xuất nên quy định gì?",
+  "o": [
+   "Điền ngày tạo yêu cầu",
+   "Dùng null khi thiếu căn cứ",
+   "Sao chép từ ví dụ gần nhất",
+   "Chọn ngày có xác suất cao"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Quy ước thiếu dữ liệu tránh biến phỏng đoán thành dữ kiện."
+ },
+ {
+  "q": "Prompt đúng nhưng lịch sử cũ lấn át quy định mới. Nên thay đổi gì?",
+  "o": [
+   "Giảm nhiệt độ xuống gần 0",
+   "Nhân đôi số ví dụ định dạng",
+   "Chọn ngữ cảnh theo hiệu lực",
+   "Tăng giới hạn đầu ra"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Context engineering quyết định thông tin nào được đưa vào mỗi lượt."
+ },
+ {
+  "q": "Bộ trích xuất nhầm giữa hai nhãn sát nghĩa dù đạt 100% schema. Thử nghiệm nào phân biệt tác dụng của ví dụ biên?",
+  "o": [
+   "Đổi model và nhãn cùng lúc",
+   "Chấm lại chính các ví dụ mẫu",
+   "Chỉ đo tỷ lệ parse sau thay đổi",
+   "Đổi ví dụ, giữ tập kiểm và model"
+  ],
+  "a": 3,
+  "d": 3,
+  "ex": "Cố định biến khác và chấm đúng nhãn trên ca chưa dùng trong prompt."
+ },
+ {
+  "q": "Tool nhận khoảng ngày đúng ISO nhưng kết thúc trước bắt đầu. Cần chặn tại đâu?",
+  "o": [
+   "Kiểm tra chéo trước gọi",
+   "Bộ parse từng chuỗi ngày độc lập",
+   "Bước tóm tắt sau khi ghi dữ liệu",
+   "Bộ chọn tool theo mô tả"
+  ],
+  "a": 0,
+  "d": 3,
+  "ex": "Hai trường có thể hợp lệ riêng lẻ nhưng vi phạm ràng buộc nghiệp vụ khi kết hợp."
+ }
+]

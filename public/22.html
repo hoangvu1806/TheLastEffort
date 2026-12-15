@@ -1,0 +1,77 @@
+<p><strong>Ý chính.</strong> SFT học cách mô phỏng hành động được cung cấp. Học tăng cường, hay RL, dùng kết quả của những lần thử để điều chỉnh xác suất hành động. RLVR mô tả cách lấy phần thưởng từ một phép kiểm có thể thực hiện lại. PPO, GRPO và các biến thể mô tả cách dùng tín hiệu đó để cập nhật policy.</p><h3>22.1 · Ánh xạ bài toán ngôn ngữ sang RL</h3><div><table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Khi sinh văn bản</th>
+<th>Khi điều khiển agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>State</td>
+<td>Đề bài và tiền tố đã sinh</td>
+<td>Trạng thái môi trường, lịch sử và dữ kiện hiện có</td>
+</tr>
+<tr>
+<td>Observation</td>
+<td>Chuỗi token model đang đọc</td>
+<td>Phần môi trường được phép quan sát</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>Chọn token kế tiếp</td>
+<td>Đề nghị một thao tác, hỏi lại hoặc kết thúc</td>
+</tr>
+<tr>
+<td>Policy πθ</td>
+<td>Phân phối token theo tiền tố</td>
+<td>Phân phối hành động theo quan sát</td>
+</tr>
+<tr>
+<td>Rollout</td>
+<td>Một chuỗi sinh đến điểm dừng</td>
+<td>Một lần tương tác từ đầu đến cuối</td>
+</tr>
+<tr>
+<td>Reward</td>
+<td>Điểm định dạng, đáp án hoặc bộ chấm</td>
+<td>Điểm hoàn tất và mức tuân thủ ràng buộc</td>
+</tr>
+</tbody>
+</table></div><p>Return tại bước t là tổng phần thưởng tương lai có chiết khấu, Gₜ = rₜ + γrₜ₊₁ + γ²rₜ₊₂ + … . Khi γ nhỏ, kết quả gần có trọng số cao hơn. Với bài toán chỉ có điểm cuối, cùng một phần thưởng có thể ảnh hưởng rất nhiều token. Khó khăn là xác định hành động nào thực sự đóng góp vào thành công, thường gọi là bài toán gán công trạng. <sup>Bài 22 · tr. 15</sup> <sup>Bài 22 · tr. 21</sup></p><h3>22.2 · Trực giác policy gradient và advantage</h3><p>Ý tưởng REINFORCE là tăng log xác suất của hành động đã lấy mẫu theo mức kết quả quan sát được. Dạng cơ bản của ước lượng gradient chứa Gₜ × ∇ log πθ(aₜ|sₜ). Khi phần thưởng dao động lớn, cùng một hành động có thể nhận tín hiệu rất khác tùy các bước sau. Trừ một baseline phụ thuộc trạng thái giúp giảm phương sai nếu được thiết kế phù hợp. <sup>Bài 22 · tr. 27</sup> <sup>Bài 22 · tr. 33</sup></p><p>Giả sử một mô hình chọn giữa hai đáp án và xác suất chọn A là sigmoid(z). Ban đầu z = 0 nên p(A) = 0,5. Lấy mẫu A, đạt thưởng 1, dùng tốc độ học bằng 1 và baseline bằng 0. Đạo hàm log p(A) theo z bằng 1 − p(A) = 0,5. Sau bước tăng mục tiêu, z thành 0,5 và xác suất A khoảng 0,622. Ví dụ một tham số này cho thấy phần thưởng làm thay đổi phân phối lựa chọn như thế nào.</p><p><strong>Value</strong> V(s) ước lượng kết quả kỳ vọng khi bắt đầu từ trạng thái s. <strong>Action value</strong> Q(s,a) xét thêm hành động đầu a. <strong>Advantage</strong> A(s,a) = Q(s,a) − V(s) cho biết chọn a tốt hơn hay kém hơn mức thông thường tại s. Một điểm 0,7 có thể là kết quả tốt trong câu khó nhưng thấp trong câu dễ. Baseline quyết định ý nghĩa tương đối đó.</p><h3>22.3 · PPO, tỷ số xác suất và KL</h3><p>Trong RLHF kiểu PPO được trình bày trong bài, actor sinh câu trả lời, reward model chấm, critic dự báo giá trị và reference là mốc hành vi được giữ cố định. Ngoài ra còn có policy cũ đã sinh batch hiện tại. Policy cũ và reference có hai vai trò khác nhau. Một bên giúp đo độ lớn bước cập nhật gần nhất. Bên kia giúp theo dõi độ lệch tích lũy khỏi mốc ban đầu. <sup>Bài 22 · tr. 39</sup> <sup>Bài 22 · tr. 45</sup></p><pre><code>ρ = π_mới(a|s) / π_cũ(a|s)
+L_clip = min(ρA, clip(ρ, 1−ε, 1+ε) × A)
+</code></pre><p>Khi A = 1, ε = 0,2 và tỷ số tăng tới 1,35, số hạng được giữ ở 1,2. Tăng thêm xác suất của hành động tốt đã được tăng mạnh không còn thêm lợi ích ở số hạng đó. Khi A = −1 và ρ = 0,6, hai giá trị là −0,6 và −0,8. Phép min chọn −0,8. Cách tính này hạn chế động cơ giảm quá xa đối với hành động bất lợi. Clipping tác động lên mục tiêu tối ưu, không bảo đảm mọi xác suất luôn nằm trong khoảng cắt.</p><p>Độ phân kỳ KL tại một trạng thái tính bằng tổng p(a) ln[p(a)/q(a)] theo các hành động, với p là policy đang xét và q là tham chiếu. Nếu p = (0,6, 0,4), q = (0,5, 0,5), KL xấp xỉ 0,0201 nat. Hệ số phạt quá mạnh có thể kìm cải thiện. Quá yếu có thể để policy lệch xa hành vi cần giữ. Cần đọc KL cùng điểm kiểm độc lập. <sup>Bài 22 · tr. 45</sup></p><h3>22.4 · GRPO qua một nhóm bốn câu trả lời</h3><p>GRPO lấy G câu trả lời cho cùng prompt, chấm từng câu rồi so mỗi điểm với phân bố trong nhóm. Cách làm này thay critic học riêng bằng mốc so sánh nội nhóm trong cấu hình điển hình. Đổi lại, cần sinh nhiều mẫu cho một câu hỏi. <sup>Bài 22 · tr. 51</sup> <sup>Bài 22 · tr. 57</sup></p><pre><code>Điểm nhóm                    1       0       0       1
+Trung bình                   0,5
+Độ lệch chuẩn chia G         0,5
+Advantage                    +1      −1      −1      +1
+</code></pre><p>Công thức minh họa là Aᵢ = (rᵢ − trung bình nhóm)/(σ + ε), với ε nhỏ để ổn định số học. Dùng độ lệch chuẩn mẫu chia G−1 cho σ xấp xỉ 0,577 và độ lớn advantage xấp xỉ 0,866. Khi tái lập kết quả, ghi rõ quy ước chuẩn hóa. Với thưởng cuối chuỗi, mỗi token của cùng câu trả lời có thể nhận chung một advantage. <sup>Bài 22 · tr. 52</sup> <sup>Bài 22 · tr. 53</sup></p><p>Nếu mọi câu đều đúng hoặc mọi câu đều sai, nhóm không có tương phản về thưởng. Khi nhiều nhóm rơi vào trạng thái này, kiểm ba nguyên nhân. Đề quá dễ hoặc quá khó, model sinh thiếu đa dạng, hoặc bộ chấm trả cùng giá trị vì lỗi. Thử trực tiếp một đáp án đúng và một đáp án sai đã biết trước khi tăng tài nguyên sinh.</p><h3>22.5 · DAPO thay đổi điều gì?</h3><div><table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Cơ chế</th>
+<th>Tác động cần theo dõi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clip-Higher</td>
+<td>Cho biên trên và dưới khác nhau</td>
+<td>Duy trì tín hiệu tăng xác suất với một số token có xác suất cũ thấp</td>
+</tr>
+<tr>
+<td>Dynamic sampling</td>
+<td>Bổ sung nhóm có khác biệt phần thưởng</td>
+<td>Tăng tỷ lệ batch có tín hiệu, tốn thêm rollout</td>
+</tr>
+<tr>
+<td>Tổng hợp theo token</td>
+<td>Dùng tổng số token hợp lệ làm mẫu số</td>
+<td>Chuỗi dài có ảnh hưởng lớn hơn</td>
+</tr>
+<tr>
+<td>Xử lý quá độ dài</td>
+<td>Điều chỉnh cách chấm chuỗi chạm trần và phạt mềm gần giới hạn</td>
+<td>Giảm lẫn lộn giữa trả lời sai và bị cắt</td>
+</tr>
+</tbody>
+</table></div><p>Ví dụ hai câu có 2 và 6 token với giá trị trung bình lần lượt +1 và −0,5. Trung bình đều theo câu là (+1 − 0,5)/2 = 0,25. Trung bình theo token là (2 × 1 + 6 × −0,5)/8 = −0,125. Chỉ thay cách lấy trung bình đã làm đổi dấu mục tiêu mẫu. Khi so kết quả, ghi lại cả quy tắc che token đệm và chuỗi bị cắt. <sup>Bài 22 · tr. 60</sup> <sup>Bài 22 · tr. 61</sup> <sup>Bài 22 · tr. 62</sup> <sup>Bài 22 · tr. 63</sup></p><h3>22.6 · RLVR và giới hạn của verifier</h3><p>RLVR dùng tín hiệu có thể kiểm tra như kết quả phép tính, bộ unit test hoặc trạng thái đạt trong môi trường. Một hàm cộng chỉ được kiểm bằng 7 + 5 có thể được thay bằng hàm luôn trả 12 mà vẫn đạt. Bổ sung số âm, số 0, tính giao hoán và bộ kiểm giữ kín giúp phân biệt học quy luật với khớp ví dụ. <sup>Bài 22 · tr. 69</sup> <sup>Bài 22 · tr. 72</sup></p><p>Khi thưởng kết hợp nhiều tiêu chí, thử đọc các ca có điểm cao nhất. Nếu điểm định dạng lấn át điều kiện đúng, model có thể tạo câu rất đẹp nhưng sai. Với điều kiện bắt buộc, có thể dùng cổng chặn trước rồi mới tính điểm chất lượng. RLVR có thể kết hợp với các thuật toán cập nhật khác nhau. <sup>Bài 22 · tr. 75</sup></p><h3>22.7 · Đọc log huấn luyện và quyết định giữ checkpoint</h3><p>Theo dõi đồng thời reward, tỷ lệ nhóm đồng điểm, entropy, độ dài câu trả lời, tỷ lệ bị cắt và KL. Reward tăng trong khi dev đứng yên gợi ý khoảng cách giữa bộ thưởng và mục tiêu. Entropy giảm mạnh cùng mẫu lặp gợi ý suy giảm đa dạng. Độ dài tăng nhanh đòi hỏi kiểm xem kết quả tốt lên nhờ thêm tính toán hay chỉ nhờ cách chấm. <sup>Bài 22 · tr. 87</sup></p><p>So Base, SFT và RL trên cùng prompt giữ ngoài, cùng cách lấy mẫu và verifier đã khóa. Báo pass@1, pass@k, độ dài, chi phí và nhóm hồi quy. Khi pass@k tăng nhưng pass@1 đứng yên, hãy kiểm khả năng chọn đáp án và số lần sinh mà sản phẩm thực tế có thể chi trả. <sup>Bài 22 · tr. 93</sup> <sup>Bài 22 · tr. 95</sup></p>

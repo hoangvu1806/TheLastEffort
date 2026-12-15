@@ -1,0 +1,48 @@
+<p><strong>Ý chính.</strong> Câu hỏi kiến trúc đầu tiên là công việc được chia thế nào, ai giữ trạng thái và ai có quyền quyết định. Số agent chỉ có ý nghĩa khi gắn với một cách phân chia cụ thể và một lợi ích đo được.</p><h3>9.1 · Năm mẫu workflow cơ bản</h3><div><table>
+<thead>
+<tr>
+<th>Mẫu</th>
+<th>Cách tổ chức</th>
+<th>Ví dụ</th>
+<th>Điểm dễ hỏng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt chaining</td>
+<td>Đầu ra bước trước đi qua phép kiểm rồi sang bước sau</td>
+<td>Trích ý, lập dàn bài, viết, biên tập</td>
+<td>Sai sớm lan dọc chuỗi</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td>Phân loại rồi chuyển đến nhánh chuyên biệt</td>
+<td>Câu hỏi công thức và câu hỏi lịch học</td>
+<td>Chọn nhầm nhánh, thiếu đường dự phòng</td>
+</tr>
+<tr>
+<td>Parallelization</td>
+<td>Chạy nhiều phần độc lập rồi tổng hợp</td>
+<td>Đọc nhiều bài báo theo cùng rubric</td>
+<td>Kết quả trùng hoặc mâu thuẫn</td>
+</tr>
+<tr>
+<td>Orchestrator–workers</td>
+<td>Bộ điều phối chia việc theo yêu cầu hiện tại</td>
+<td>Phân tích một dự án có cấu trúc chưa biết</td>
+<td>Chia sai phạm vi, nhiều worker làm cùng việc</td>
+</tr>
+<tr>
+<td>Evaluator–optimizer</td>
+<td>Sinh, đánh giá, chỉnh sửa theo phản hồi</td>
+<td>Sửa bản dịch theo danh sách thuật ngữ</td>
+<td>Lặp vô hạn hoặc tối ưu theo lỗi của giám khảo</td>
+</tr>
+</tbody>
+</table></div><p>Ba mẫu đầu có thể viết bằng luồng điều khiển tương đối cố định. Hai mẫu sau cần xác định rõ điều gì được quyết định ở thời điểm chạy. Với vòng tạo và sửa, chỉ nên lặp khi phản hồi có thể chuyển thành hành động cụ thể. Nếu giám khảo chỉ nói “cần hay hơn”, tín hiệu cải thiện quá yếu. <sup>PDF 38 · tr. 10</sup> <sup>PDF 38 · tr. 23</sup></p><h3>9.2 · Khi nào nên tách agent?</h3><p>Một agent mang quá nhiều công cụ có thể khó chọn đúng. Một ngữ cảnh chứa mọi tài liệu có thể khiến các nhiệm vụ phụ làm nhiễu nhau. Các nhóm việc có thể đòi hỏi kiến thức, quyền đọc hoặc chu kỳ thực thi khác nhau. Tách vai giúp khoanh vùng thông tin và quyền, nhưng làm phát sinh chi phí chuyển giao, ghép kết quả và phục hồi. <sup>PDF 49 · tr. 10</sup> <sup>PDF 43 · tr. 16</sup></p><p>Hãy xét một hệ thống tổng quan tài liệu khoa học. Một thành phần tìm nghiên cứu, một thành phần đọc phương pháp, một thành phần đánh giá hạn chế. Nếu mọi bài đều đi qua ba bước cố định, có thể dùng workflow. Nếu một bài dẫn đến nhu cầu bổ sung một nghiên cứu đối chứng hoặc phải đổi cách phân tích theo thiết kế thực nghiệm, bộ điều phối có thể tạo tác vụ động.</p><p>Với n tác vụ cùng thời gian t, chạy tuần tự mất xấp xỉ n × t. Khi chạy song song đủ tài nguyên, thời gian lý tưởng gần t cộng thời gian phân công và tổng hợp. Chi phí tính toán vẫn là tổng trên mọi nhánh. Trong thực tế, giới hạn tốc độ, một nhánh chậm và việc phải đợi đủ kết quả có thể làm lợi ích giảm mạnh.</p><h3>9.3 · Topology và quyền sở hữu trạng thái</h3><p><strong>Supervisor–worker</strong> có một nơi phân công và tổng hợp. Ưu điểm là nhất quán mục tiêu và dễ tìm điểm ra quyết định. Supervisor có thể trở thành nút thắt hoặc làm mất chi tiết khi tóm tắt nhiều lần. <strong>Handoff</strong> chuyển quyền xử lý sang vai khác. Mỗi lần chuyển cần quy định bên nào đang chịu trách nhiệm và điều kiện trả lại. <strong>Đồ thị trạng thái</strong> mô tả node làm việc, cạnh chuyển tiếp và các điều kiện lặp. Nó hữu ích khi cần khôi phục, tạm dừng hoặc kiểm tra từng nhánh. <sup>PDF 49 · tr. 23</sup> <sup>PDF 49 · tr. 49</sup></p><p>Một state dùng chung nên có mục tiêu, phiên bản, bằng chứng đã xác minh, việc đang chờ, kết quả từng nhánh, lỗi và ngân sách. Với hai worker cập nhật đồng thời, tránh ghi đè toàn bộ state bằng bản sao cũ. Cho mỗi worker ghi vào phần của mình, sau đó dùng quy tắc hợp nhất. Khi hai nguồn trái nhau, lưu cả hai cùng xuất xứ thay vì giữ kết quả đến cuối cùng. <sup>PDF 48 · tr. 29</sup></p><h3>9.4 · Thiết kế hợp đồng bàn giao</h3><pre><code>Mục tiêu         So sánh cách đo chất lượng trong hai nghiên cứu.
+Đầu vào          Hai tài liệu đã chọn và câu hỏi nghiên cứu.
+Phạm vi          Chỉ đọc phương pháp, dữ liệu và bảng kết quả.
+Kết quả          Tên metric, định nghĩa, mẫu số, tập đánh giá, vị trí dẫn.
+Hoàn thành       Mỗi ô có bằng chứng hoặc ghi rõ chưa được công bố.
+Khi gặp xung đột Giữ nguyên hai định nghĩa và báo chưa thể so trực tiếp.
+</code></pre><p>Thông điệp cần đủ ngữ cảnh để bên nhận làm đúng nhưng không cần sao chép toàn bộ lịch sử. Tách phần mô tả mục tiêu, dữ liệu làm căn cứ và kết quả đầu ra. Gắn mã tác vụ, phiên bản đầu vào và hạn chờ để nhận biết kết quả đến muộn. Khi một nhánh thất bại, quy tắc tổng hợp phải xác định có thể trả kết quả một phần hay phải chờ đủ. <sup>PDF 39 · tr. 54</sup> <sup>PDF 44 · tr. 36</sup></p><h3>9.5 · MCP và A2A giải quyết hai ranh giới khác nhau</h3><p>Trong mô hình MCP, ứng dụng chủ quản lý kết nối thông qua client tới các server cung cấp năng lực. <strong>Tool</strong> là thao tác có thể gọi với tham số. <strong>Resource</strong> cung cấp nội dung có thể đọc. <strong>Prompt</strong> là mẫu tương tác có thể dùng lại. Ví dụ một hệ thống học tập có thể cung cấp tài liệu qua resource, phép tìm kiếm qua tool và mẫu so sánh hai bài qua prompt. <sup>PDF 47 · tr. 20</sup> <sup>PDF 32 · tr. 36</sup></p><p>Trong A2A, bên giao việc tương tác với một agent có khả năng và vòng đời tác vụ riêng. Agent Card mô tả năng lực để bên khác khám phá. Message chứa trao đổi. Task có trạng thái tiến triển, chờ thêm dữ liệu hoặc hoàn thành. Artifact là kết quả có thể chuyển tiếp như bảng tổng hợp. Bên gọi không cần phụ thuộc cấu trúc suy luận nội bộ của bên nhận. <sup>PDF 43 · tr. 45</sup> <sup>PDF 49 · tr. 49</sup></p><p>Cả hai cách kết nối đều cần xác thực, giới hạn quyền, xử lý lỗi và theo dõi phiên bản hợp đồng. Một công cụ xuất hiện trong danh sách khả dụng chỉ mô tả khả năng kỹ thuật. Quyết định cho phép còn phụ thuộc người dùng, tài nguyên và hành động ở lượt đó.</p><h3>9.6 · Phân tích lỗi theo lớp</h3><p>Khi điều tra, ghi sự kiện nhìn thấy trước khi đặt tên nguyên nhân. “Bảng tổng hợp thiếu một nghiên cứu” là triệu chứng. Nếu truy vấn không trả bài đó, xem retrieval. Nếu worker nhận đủ nhưng báo sai, xem model và prompt. Nếu kết quả worker đúng mà bước ghép làm mất, xem điều phối. Nếu bài bị loại do thiếu quyền, kiểm tra chính sách và cách báo phạm vi. <sup>PDF 45 · tr. 23</sup></p><p>So hệ nhiều agent với baseline trên cùng dữ liệu, công cụ và giới hạn. Ghi tỷ lệ hoàn tất, độ chính xác ở từng nhánh, số bước thừa, lỗi bàn giao, chi phí và độ trễ. Thử bỏ từng thành phần rồi đo lại. Một worker có giá trị khi đóng góp của nó tồn tại trên những ca chưa dùng để thiết kế hệ thống.</p>

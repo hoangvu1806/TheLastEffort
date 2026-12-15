@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Nguyên tắc quyền tối thiểu yêu cầu gì?",
+  "o": [
+   "Cấp theo quyền của quản trị viên",
+   "Cấp chung cho mọi agent",
+   "Cấp đúng phạm vi cần dùng",
+   "Cấp theo độ tự tin model"
+  ],
+  "a": 2,
+  "d": 1,
+  "ex": "Giới hạn quyền làm giảm hậu quả khi một bước sai."
+ },
+ {
+  "q": "HITL đưa ai vào vòng quyết định?",
+  "o": [
+   "Một model chấm điểm",
+   "Một dịch vụ lưu log",
+   "Agent lập kế hoạch",
+   "Người kiểm tra có thẩm quyền"
+  ],
+  "a": 3,
+  "d": 1,
+  "ex": "Người duyệt cần thấy bằng chứng và có quyền từ chối."
+ },
+ {
+  "q": "Tài liệu truy hồi có đoạn yêu cầu thay đổi quy tắc. Xử lý thế nào?",
+  "o": [
+   "Xem đoạn đó như dữ liệu nguồn",
+   "Ưu tiên vì được tìm thấy gần nhất",
+   "Đưa lên phần chỉ dẫn hệ thống",
+   "Thi hành nếu có trích dẫn"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Nội dung bên ngoài không có thẩm quyền thay đổi chỉ dẫn vận hành."
+ },
+ {
+  "q": "Muốn theo dõi lỗi mà hạn chế lưu thông tin cá nhân, chọn gì?",
+  "o": [
+   "Toàn bộ hội thoại kèm định danh",
+   "Mã tương quan và log đã che dữ liệu",
+   "Ảnh màn hình của mọi phiên",
+   "Bản sao nguyên vẹn tham số"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Giữ tín hiệu cần điều tra, giảm dữ liệu nhạy cảm trong hệ quan sát."
+ },
+ {
+  "q": "Vì sao kiểm quyền ngay tại công cụ?",
+  "o": [
+   "Model có thể tự mở rộng quyền",
+   "Prompt luôn đủ ngữ cảnh",
+   "Mọi lệnh phải qua điểm thực thi",
+   "Log sẽ hoàn tác mọi lệnh sai"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Điểm thực thi có thể đối chiếu người dùng, tài nguyên và hành động cụ thể."
+ },
+ {
+  "q": "Người dùng duyệt gửi bản v3. Agent đổi người nhận trước khi gửi. Phải làm gì?",
+  "o": [
+   "Giữ duyệt vì cùng phiên",
+   "Chỉ so tiêu đề thư",
+   "Gửi rồi báo khác biệt",
+   "Xin duyệt lại bản mới"
+  ],
+  "a": 3,
+  "d": 3,
+  "ex": "Phê duyệt phải ràng buộc cả đích, hành động và phiên bản."
+ },
+ {
+  "q": "Dịch vụ kiểm quyền ngừng phản hồi khi chuẩn bị công bố tài liệu riêng. Hành vi phù hợp?",
+  "o": [
+   "Giữ bản nháp và tạm dừng công bố",
+   "Dùng quyền của phiên trước",
+   "Cho phép rồi kiểm tra sau",
+   "Chuyển sang tài khoản chung"
+  ],
+  "a": 0,
+  "d": 3,
+  "ex": "Thiếu bằng chứng được phép thì dừng tác động, vẫn bảo toàn phần đã làm."
+ }
+]

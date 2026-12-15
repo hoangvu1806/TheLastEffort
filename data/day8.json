@@ -1,0 +1,86 @@
+[
+ {
+  "q": "BM25 dựa chủ yếu vào tín hiệu nào?",
+  "o": [
+   "Khoảng cách vector ảnh",
+   "Từ khớp và độ hiếm",
+   "Thứ tự xuất bản",
+   "Xác suất token trả lời"
+  ],
+  "a": 1,
+  "d": 1,
+  "ex": "Điểm còn xét độ dài tài liệu và mức bão hòa tần suất từ."
+ },
+ {
+  "q": "Reranker nhận đầu vào trực tiếp nào?",
+  "o": [
+   "Trọng số huấn luyện gốc",
+   "Các câu trả lời đã duyệt",
+   "Truy vấn và các ứng viên",
+   "Lịch sử chi phí API"
+  ],
+  "a": 2,
+  "d": 1,
+  "ex": "Mô hình chấm lại mức liên quan từng ứng viên với truy vấn."
+ },
+ {
+  "q": "Mã linh kiện hiếm hay bị dense search bỏ qua. Bổ sung gì?",
+  "o": [
+   "Tóm tắt bỏ chuỗi ký hiệu",
+   "Tăng nhiệt độ sinh",
+   "Dịch mã thành từ phổ thông",
+   "Nhánh tìm từ khóa chính xác"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Sparse giữ tín hiệu ký tự đặc thù, bổ sung cho tương đồng ngữ nghĩa."
+ },
+ {
+  "q": "Văn bản giả định của HyDE dùng vào đâu?",
+  "o": [
+   "Tạo biểu diễn cho truy hồi",
+   "Làm nguồn trích dẫn cuối",
+   "Thay nhãn chuẩn của bài test",
+   "Ghi đè tài liệu gốc"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Tài liệu giả định giúp tìm nguồn thật nhưng có thể chứa thông tin bịa."
+ },
+ {
+  "q": "Câu trả lời đúng ngoài đời nhưng không có căn cứ trong context. Tiêu chí nào bị ảnh hưởng?",
+  "o": [
+   "Độ trễ truy hồi",
+   "Faithfulness",
+   "Độ phủ từ vựng",
+   "Tỷ lệ parse JSON"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Tính trung thành đòi hỏi mệnh đề được hỗ trợ bởi ngữ cảnh cung cấp."
+ },
+ {
+  "q": "RRF với hằng số 60. A đứng thứ 2 ở hai danh sách, B hạng 1 ở một và vắng ở danh sách kia. Ai thắng?",
+  "o": [
+   "B vì hạng cao nhất là 1",
+   "A vì 1/4 > 1/60",
+   "A vì 2/62 > 1/61",
+   "B vì 1/61 > 1/62"
+  ],
+  "a": 2,
+  "d": 3,
+  "ex": "RRF cộng nghịch đảo hạng đã dịch trên mọi danh sách có mặt."
+ },
+ {
+  "q": "Đoạn đúng ở top-30, đứng thứ hai sau rerank nhưng vắng trong prompt. Kiểm tra bước nào?",
+  "o": [
+   "Mã hóa tài liệu nguồn",
+   "Huấn luyện lại reranker",
+   "Phân đoạn truy vấn gốc",
+   "Đóng gói và cắt context"
+  ],
+  "a": 3,
+  "d": 3,
+  "ex": "Dấu vết chứng minh đoạn đã qua hai bước tìm và xếp hạng. Nó mất khi lắp prompt."
+ }
+]

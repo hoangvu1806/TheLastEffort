@@ -1,0 +1,69 @@
+<p><strong>Ý chính.</strong> Điểm benchmark là kết quả của một thí nghiệm có điều kiện. Mọi so sánh cần chỉ rõ thứ gì được thay đổi, thứ gì được giữ cố định, đơn vị quan sát và cơ chế quyết định đạt hay trượt.</p><h3>20.1 · Đánh giá chính bộ đánh giá</h3><p>Ở bài hỏi đáp tĩnh, thường có một đầu vào và đáp án tham chiếu. Agent tương tác làm thay đổi môi trường. Hành động ở bước đầu tạo ra quan sát cho bước sau, vì vậy một sai lệch nhỏ có thể dẫn tới hai chuỗi trải nghiệm rất khác nhau. Đáp án cuối giống nhau cũng chưa chứng minh quá trình thực hiện tương đương. <sup>Bài 20 · tr. 9</sup></p><p><strong>Validity</strong> hỏi phép đo có phản ánh đúng năng lực quan tâm. <strong>Reliability</strong> hỏi kết quả có ổn định khi lặp dưới điều kiện tương tự. Một benchmark có thể ổn định nhưng chỉ đo khả năng tuân thủ một định dạng hẹp. Một benchmark hữu ích về nội dung lại có thể nhiều nhiễu vì người dùng mô phỏng diễn giải đề thiếu nhất quán.</p><p>Trước khi tin điểm, tự giải một số đề. Ghi dữ liệu có sẵn, kết quả mong đợi, điều cần làm rõ và những lời giải khác được chấp nhận. Nếu hai người hiểu khác nhau, làm rõ đặc tả hoặc cho phép agent hỏi lại. Đo cả trường hợp đề đã thỏa ngay từ trạng thái ban đầu. Một agent không làm gì vẫn có thể đạt đúng ở loại ca này. <sup>Bài 20 · tr. 15</sup> <sup>Bài 20 · tr. 21</sup></p><h3>20.2 · Bốn tầng cần được khóa phiên bản</h3><div><table>
+<thead>
+<tr>
+<th>Tầng</th>
+<th>Thành phần</th>
+<th>Thay đổi có thể làm lệch điểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Benchmark snapshot</td>
+<td>ID tác vụ, dữ liệu ban đầu, môi trường và checker</td>
+<td>Thêm ca khó, sửa nhãn, thay trạng thái gốc</td>
+</tr>
+<tr>
+<td>Harness</td>
+<td>Prompt, parser, tool, retry, giới hạn lượt</td>
+<td>Bản mới có thêm cơ hội tự sửa</td>
+</tr>
+<tr>
+<td>User simulator</td>
+<td>Kịch bản, model, quy tắc cung cấp dữ kiện</td>
+<td>Tự gợi ý đáp án hoặc kết thúc sớm</td>
+</tr>
+<tr>
+<td>Target model</td>
+<td>Trọng số, phiên bản phục vụ, tham số sinh</td>
+<td>Khác mô hình hoặc cách lấy mẫu</td>
+</tr>
+</tbody>
+</table></div><p>Một simulator đáng tin cần biết những dữ kiện nào có thể cung cấp và khi nào được tiết lộ. Nếu nó tự bổ sung thông tin ngoài kịch bản, agent có thể được thưởng nhờ một gợi ý ngẫu nhiên. Kết nối lựa chọn phản hồi với trạng thái hợp lệ của môi trường giúp giảm độ tùy tiện. <sup>Bài 20 · tr. 39</sup> <sup>Bài 20 · tr. 46</sup></p><p>Để quy nguyên nhân, chạy cấu hình hiện tại rồi lần lượt thay harness, simulator và model bằng phiên bản tham chiếu. Ví dụ điểm đi từ 60 lên 68, 70 rồi 74 phần trăm. Mức chênh lần lượt là 8, 2 và 4 điểm phần trăm <strong>theo thứ tự thay đó</strong>. Nếu một model chỉ hoạt động tốt với một template, có tương tác giữa hai yếu tố. Thử cả bốn tổ hợp model × template trước khi quy toàn bộ chênh lệch cho một tầng. <sup>Bài 20 · tr. 57</sup></p><h3>20.3 · pass@k và pass^k</h3><p><strong>pass@k</strong> hỏi có ít nhất một lần đạt trong k lần thử hay không. <strong>pass^k</strong> hỏi cả k lần có đạt hay không. Khi mỗi lần độc lập và có cùng xác suất p trên một tác vụ, hai xác suất lần lượt là 1 − (1−p)^k và p^k. Với p = 0,8 và k = 3, chúng bằng 99,2% và 51,2%. Một hệ có thể thường xuyên tìm ra đáp án trong nhiều lần thử nhưng vẫn thiếu ổn định khi giao cho nhiều người dùng.</p><p>Khi có n lượt đã quan sát với c lượt đạt, lấy các tổ hợp k lượt phân biệt từ mẫu đó. Gọi C(n,k) là số tổ hợp, quy ước bằng 0 nếu k &gt; n. <sup>Bài 20 · tr. 68</sup></p><pre><code>ước lượng pass@k = 1 − C(n−c, k) / C(n, k)
+ước lượng pass^k =     C(c, k) / C(n, k)
+Điều kiện              1 ≤ k ≤ n
+</code></pre><p>Với n = 5, c = 4 và k = 2, có 10 cặp, 6 cặp đều đạt và không có cặp nào đều trượt. Ước lượng pass^2 = 60%, pass@2 = 100%. Với k = 4, chỉ một trong năm tổ hợp toàn đạt, nên pass^4 = 20%. Đừng thay thẳng 4/5 vào lũy thừa rồi kỳ vọng ra cùng kết quả với cách đếm hữu hạn. Hai phép tính trả lời hai câu hỏi ước lượng khác nhau. <sup>Bài 20 · tr. 69</sup></p><p>Tính theo từng tác vụ rồi lấy trung bình nếu muốn mỗi tác vụ có trọng số ngang nhau. Khi số lượt mỗi tác vụ khác nhau, gộp mọi lượt sẽ đặt trọng số lớn hơn cho tác vụ chạy nhiều. pass@k còn giả định có cách nhận ra ứng viên đạt. Khi triển khai, đo thêm khả năng bộ chọn thực tế tìm đúng ứng viên ấy.</p><h3>20.4 · Chi phí và thời gian cho một kết quả đạt</h3><p>Giả sử A chạy 100 lượt, tốn 8 đơn vị chi phí, đạt 64. B chạy cùng 100 lượt, tốn 10, đạt 90. Chi phí mỗi lượt của A thấp hơn, nhưng chi phí mỗi lượt đạt của A là 0,125 so với 0,111 của B. Cần chỉ rõ mẫu số là lượt đạt, tác vụ riêng biệt đã giải được hay tác vụ đạt ổn định cả k lần. <sup>Bài 20 · tr. 75</sup></p><p>Đo độ trễ từ lúc bắt đầu đến khi kết quả được kiểm. Với nhiều lần thử tuần tự, cộng cả thời gian của lần hỏng. Với chạy song song, ghi độ trễ người dùng thực chịu và tổng tài nguyên của mọi nhánh. Báo p50, p95 và tỷ lệ hết thời gian. Nếu bỏ tất cả lượt timeout, p95 của phần còn lại có thể tạo cảm giác hệ thống nhanh hơn thực tế.</p><h3>20.5 · Từ trace đến bảng phân loại lỗi</h3><p>Kiểm độ hợp lệ của đề, bộ chấm và hạ tầng trước. Sau đó tìm <strong>bước đầu tiên</strong> mà hành vi không còn phù hợp với thông tin sẵn có. Nếu agent thiếu tham số vì simulator không bao giờ cung cấp dữ liệu đáng lẽ phải có, sửa prompt có thể chỉ che lỗi simulator. Nếu công cụ báo lỗi mạng, ghi rõ khả năng agent có thể phục hồi và tách nguyên nhân gốc khỏi phản ứng của agent. <sup>Bài 20 · tr. 99</sup> <sup>Bài 20 · tr. 100</sup></p><div><table>
+<thead>
+<tr>
+<th>Lớp lỗi</th>
+<th>Bằng chứng phân biệt</th>
+<th>Thử nghiệm tiếp theo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quy tắc hoặc suy luận</td>
+<td>Đã có dữ kiện đúng nhưng chọn sai</td>
+<td>Cố định quan sát và kiểm quyết định</td>
+</tr>
+<tr>
+<td>Hợp đồng công cụ</td>
+<td>Ý định đúng, tham số sai kiểu hoặc sai nghĩa</td>
+<td>Kiểm schema với ví dụ biên</td>
+</tr>
+<tr>
+<td>Điều phối</td>
+<td>Bỏ bước, lặp, đánh mất trạng thái</td>
+<td>Phát lại từng chuyển tiếp</td>
+</tr>
+<tr>
+<td>Simulator hoặc đề</td>
+<td>Thông tin mâu thuẫn, mục tiêu bất khả thi</td>
+<td>Người kiểm và kịch bản xác định</td>
+</tr>
+<tr>
+<td>Hạ tầng</td>
+<td>Timeout, quá tải, dịch vụ gián đoạn</td>
+<td>Đối chiếu log phụ thuộc và run đối chứng</td>
+</tr>
+</tbody>
+</table></div><h3>20.6 · Đóng băng baseline và chống tối ưu nhầm</h3><p>Manifest là bản kê đủ để người khác dựng lại điều kiện đo. Ghi ID và phiên bản tác vụ, snapshot dữ liệu, bộ chấm, prompt, danh sách tool, model, tham số sinh, simulator, số lần chạy, seed, ngân sách và quy tắc xử lý run lỗi. Lưu trace theo ID tương ứng để tính lại metric khi phát hiện lỗi ở báo cáo. <sup>Bài 20 · tr. 105</sup> <sup>Bài 20 · tr. 106</sup></p><p>Tách tập phát triển, tập chọn ứng viên và tập kiểm cuối. Xem đi xem lại điểm kiểm cuối để sửa prompt dần biến tập đó thành tập phát triển. Đây là một dạng Goodhart trong thực hành. Tổ chức một lần kiểm độc lập sau khi đã khóa ứng viên. Sản phẩm học tập của mốc <strong>C-M1</strong> là một baseline có thể kiểm lại cùng các giới hạn đã biết. <sup>Bài 20 · tr. 87</sup> <sup>Bài 28 · tr. 4</sup></p>

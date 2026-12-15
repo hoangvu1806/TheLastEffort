@@ -1,0 +1,124 @@
+nav button {
+  white-space: nowrap;
+}
+@media (min-width: 741px) and (max-width: 960px) {
+  nav {
+    gap: 16px;
+    position: static;
+    transform: none;
+  }
+  nav button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  nav button {
+    font-size: 12px;
+  }
+  .tips .switch button {
+    padding: 8px;
+  }
+}
+.tips {
+  max-width: 920px;
+  margin: 12px auto;
+  overflow-anchor: none;
+}
+.pace {
+  display: flex;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+  color: #65657c;
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+.pace b,
+.tip h2 span,
+.try b,
+.try summary {
+  color: var(--purple);
+}
+.tipcount {
+  color: #65657c;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.tip h2 button {
+  display: grid;
+  grid-template-columns: 115px 1fr auto;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  gap: 12px;
+  padding: 18px 0;
+  font: inherit;
+  letter-spacing: inherit;
+  font-size: 21px;
+}
+.tip h2 span,
+.try b {
+  font:
+    500 14px/1.5 "Be Vietnam Pro",
+    sans-serif;
+  letter-spacing: 0;
+}
+.tip [aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.tipbody {
+  margin: 0 30px 18px 127px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.try {
+  background: #f6f6fa;
+  border-radius: 18px;
+  padding: 18px 22px;
+  margin: 16px 0;
+}
+.try p {
+  margin-top: 5px;
+}
+.try summary {
+  cursor: pointer;
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+.try details[open] p {
+  color: var(--green);
+}
+.tipbody .row {
+  flex-wrap: wrap;
+}
+@media (max-width: 740px) {
+  .tip h2 button {
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+    font-size: 19px;
+    padding: 14px 0;
+  }
+  .tip h2 span {
+    grid-column: 1/-1;
+    font-size: 13px;
+  }
+  .tipbody {
+    margin: 0 0 16px;
+    font-size: 14px;
+  }
+  .try {
+    padding: 14px 16px;
+  }
+  .pace {
+    font-size: 12px;
+    gap: 4px 10px;
+  }
+  .pace b:first-child {
+    margin-left: 0;
+  }
+  .tipbody button {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}

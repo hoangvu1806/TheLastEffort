@@ -1,0 +1,549 @@
+[
+  {
+    "q": "Một trợ lý tra quy chế trả lời theo bản tháng 5 dù bản tháng 6 đã có trong kho gốc. Tìm trực tiếp bằng tiêu đề trong chỉ mục cũng chỉ thấy bản tháng 5. Nên kiểm tra gì trước?",
+    "o": [
+      "Trọng số của nhánh từ khóa trong truy hồi lai",
+      "Số tài liệu được đưa vào bước xếp hạng lại",
+      "Lần đồng bộ cuối và phiên bản đã lập chỉ mục",
+      "Cách prompt yêu cầu ưu tiên bản có ngày mới nhất"
+    ],
+    "a": 2,
+    "d": 2,
+    "ex": "Bản mới chưa xuất hiện ngay cả khi tra trực tiếp. Cần lần theo đường từ kho gốc tới chỉ mục trước khi điều chỉnh cách xếp hạng.",
+    "day": 8,
+    "days": [
+      8,
+      10
+    ]
+  },
+  {
+    "q": "Nhóm hỗ trợ giảm thời gian sinh nháp từ 12 xuống 4 giây. Người duyệt lại mất thêm thời gian sửa câu thiếu căn cứ. Chỉ số nào trả lời trực tiếp nhất liệu khách hàng có được phục vụ nhanh hơn mà vẫn đạt chuẩn?",
+    "o": [
+      "Thời gian từ nhận yêu cầu tới phản hồi đạt chuẩn trên cùng nhóm ca",
+      "Độ trễ p95 của bước sinh nháp trên toàn bộ yêu cầu đã nhận",
+      "Số bản nháp được duyệt ngay lần đầu trong mỗi giờ làm việc",
+      "Thời gian sửa trung bình trong các ca đã phải sửa bản nháp"
+    ],
+    "a": 0,
+    "d": 2,
+    "ex": "Đo toàn luồng với cùng tiêu chí đạt và nhóm ca tương đương. Tỷ lệ duyệt lần đầu có ích để chẩn đoán nhưng không đo thời gian chờ của khách.",
+    "day": 5,
+    "days": [
+      5,
+      13
+    ]
+  },
+  {
+    "q": "Sau khi tăng overlap, top-5 thường gồm năm đoạn gần giống nhau từ một trang. Người dùng cần đối chiếu hai điều khoản ở hai trang khác nhau. Hit@5 vẫn cao. Nên theo dõi thêm gì?",
+    "o": [
+      "Tỷ lệ truy vấn có ít nhất một đoạn đúng trong top-5",
+      "Tỷ lệ truy vấn tìm đủ cả hai điều khoản trong top-5",
+      "Hạng trung bình của đoạn liên quan đầu tiên được tìm thấy",
+      "Điểm tương đồng trung bình của năm đoạn được trả về"
+    ],
+    "a": 1,
+    "d": 2,
+    "ex": "Hit@5 chỉ cần một lần trúng. Ngay cả hạng đầu hoàn hảo vẫn có thể thiếu điều khoản còn lại.",
+    "day": 6,
+    "days": [
+      6,
+      14
+    ]
+  },
+  {
+    "q": "Ứng dụng cho phép tra lịch phòng họp. Model tạo đúng JSON và đúng mã phòng, nhưng người gọi không thuộc nhóm được xem lịch. Nơi nào phải đưa ra quyết định cuối trước khi trả dữ liệu?",
+    "o": [
+      "Bộ kiểm schema đối chiếu mã phòng với danh mục có thật",
+      "Bộ phân loại ý định đối chiếu yêu cầu với mô tả công cụ",
+      "Model đối chiếu chức danh tự khai với hướng dẫn trong prompt",
+      "Dịch vụ đọc lịch đối chiếu danh tính với quyền trên phòng"
+    ],
+    "a": 3,
+    "d": 2,
+    "ex": "Mã có thật và ý định đúng chưa chứng minh quyền. Dịch vụ cần danh tính đã xác thực và chính sách trên chính tài nguyên đó.",
+    "day": 3,
+    "days": [
+      3,
+      11
+    ]
+  },
+  {
+    "q": "Sau khi thay embedding và lập lại toàn bộ index, ANN vẫn khớp 99% với tìm kiếm chính xác trong không gian mới. Nhóm nghiệp vụ báo tài liệu trả về kém phù hợp hơn. Phép thử nào phân biệt được vấn đề?",
+    "o": [
+      "So kết quả exact của hai model trên cùng truy vấn có nhãn",
+      "Tăng số cụm ANN duyệt cho đến khi khớp 100% với exact mới",
+      "So thời gian truy vấn trung bình giữa hai phiên bản index",
+      "Đếm số vector đưa vào chỉ mục của mỗi model sau chuyển đổi"
+    ],
+    "a": 0,
+    "d": 2,
+    "ex": "ANN bám sát exact chỉ chứng minh chất lượng xấp xỉ. So exact với nhãn nghiệp vụ mới đo được thay đổi về biểu diễn.",
+    "day": 7,
+    "days": [
+      7,
+      14
+    ]
+  },
+  {
+    "q": "Một bộ điều phối giao hai nhánh độc lập lấy dữ liệu. Một nhánh trả kết quả, nhánh kia hết thời gian. Báo cáo chỉ hợp lệ khi có đủ hai nguồn còn hiệu lực. Hành vi nào vừa tiết kiệm lượt gọi vừa giữ đúng hợp đồng?",
+    "o": [
+      "Chạy lại cả hai nhánh sau mỗi lần một nhánh không trả kết quả",
+      "Tổng hợp ngay nguồn đã có và hạ điểm tự tin của báo cáo",
+      "Giữ kết quả còn hạn, thử lại nhánh thiếu trong ngân sách rồi kiểm cả hai",
+      "Cho nhánh thành công điền phần thiếu dựa vào kết quả trước"
+    ],
+    "a": 2,
+    "d": 2,
+    "ex": "Chỉ thử lại phần thiếu và kiểm hiệu lực khi hợp nhất. Hạ độ tự tin không đáp ứng điều kiện bắt buộc đủ nguồn.",
+    "day": 9,
+    "days": [
+      9,
+      4
+    ]
+  },
+  {
+    "q": "Bản mới chỉ nhận bản sao lưu lượng, bị chặn mọi thao tác ghi và chưa trả kết quả cho người dùng. Độ trễ ghi nhận tốt hơn 20%. Điều nào có thể kết luận?",
+    "o": [
+      "Thời gian chờ thực tế của người dùng đã giảm 20%",
+      "Đã xác nhận thao tác ghi của bản mới nhanh hơn 20%",
+      "Nhóm người dùng canary đã nhận phản hồi sớm hơn",
+      "Nhánh thử nhanh hơn trong cấu hình sao lưu hiện tại"
+    ],
+    "a": 3,
+    "d": 2,
+    "ex": "Đây là shadow test. Người dùng vẫn nhận kết quả bản cũ và đường ghi chưa được đo.",
+    "day": 12,
+    "days": [
+      12,
+      13
+    ]
+  },
+  {
+    "q": "Một nhóm muốn tự động hóa phân loại vì “phải đọc quá nhiều”. Quan sát cho thấy phần lớn thời gian dùng để xin thêm thông tin còn thiếu. Thử nghiệm nhỏ nào kiểm chứng trực tiếp giả thuyết điểm nghẽn này?",
+    "o": [
+      "Thử bộ phân loại mới và đo F1 trên hồ sơ đầy đủ",
+      "Thử biểu mẫu nhắc điền và đo số lượt phải hỏi lại",
+      "Thử tóm tắt ngắn hơn rồi đo số từ mỗi lượt đọc",
+      "Thử tăng số nhãn và đo mức đồng thuận giữa người gán"
+    ],
+    "a": 1,
+    "d": 2,
+    "ex": "Giả thuyết liên quan đến thiếu đầu vào. Thay đổi biểu mẫu rồi so với quy trình hiện tại tác động đúng nguyên nhân cần kiểm.",
+    "day": 2,
+    "days": [
+      2,
+      5
+    ]
+  },
+  {
+    "q": "Trên cùng 1.000 ca, có 100 ca thật sự cần xem xét. A phát hiện 90 ca đúng với tổng 150 cảnh báo. B phát hiện 80 ca đúng với tổng 100 cảnh báo. Mỗi cảnh báo đều tốn 2 điểm công duyệt, mỗi ca bị bỏ sót tốn thêm 8 điểm. Chọn phương án có tổng chi phí thấp nhất.",
+    "o": [
+      "A, thấp hơn 80 điểm",
+      "B, thấp hơn 60 điểm",
+      "A, thấp hơn 20 điểm",
+      "B, thấp hơn 20 điểm"
+    ],
+    "a": 3,
+    "d": 3,
+    "ex": "A mất 150 × 2 + 10 × 8 = 380. B mất 100 × 2 + 20 × 8 = 360. Chi phí duyệt tính trên mọi cảnh báo, kể cả cảnh báo đúng.",
+    "day": 5,
+    "days": [
+      5,
+      13
+    ]
+  },
+  {
+    "q": "Một yêu cầu có cửa sổ 8.192 token. Chỉ dẫn và câu hỏi cần 1.200, lịch sử 1.000, phải dành 1.500 cho câu trả lời. Mỗi đoạn truy hồi có 700 token nội dung và 60 token nhãn nguồn. Các đoạn đã tính cả phần chồng lấn và được gửi nguyên vẹn. Có thể đưa tối đa mấy đoạn?",
+    "o": [
+      "6 đoạn",
+      "7 đoạn",
+      "5 đoạn",
+      "8 đoạn"
+    ],
+    "a": 2,
+    "d": 3,
+    "ex": "Còn 4.492 token. Sáu đoạn cần 4.560, vượt 68 token. Bỏ quên nhãn nguồn sẽ khiến ta chọn sáu.",
+    "day": 1,
+    "days": [
+      1,
+      8
+    ]
+  },
+  {
+    "q": "Hai truy vấn có lần lượt 2 và 8 tài liệu liên quan trong kho. Trong top-5 riêng của từng truy vấn, hệ thống tìm đúng lần lượt 2 và 4 tài liệu. Báo cáo yêu cầu mỗi truy vấn có trọng số bằng nhau. Recall@5 trung bình là bao nhiêu?",
+    "o": [
+      "60%",
+      "75%",
+      "80%",
+      "100%"
+    ],
+    "a": 1,
+    "d": 3,
+    "ex": "Lấy trung bình của 2/2 và 4/8 được 75%. Gộp 6/10 cho 60% nhưng khi đó truy vấn nhiều tài liệu có trọng số lớn hơn.",
+    "day": 14,
+    "days": [
+      14,
+      8
+    ]
+  },
+  {
+    "q": "Một luồng cần 0,5 giây định tuyến, sau đó chạy song song truy hồi 1,8 giây và kiểm quyền 1,2 giây. Chỉ khi cả hai xong mới sinh câu trả lời trong 2 giây. Nếu giảm thời gian truy hồi xuống 0,6 giây, độ trễ toàn luồng giảm bao nhiêu khi các bước khác giữ nguyên?",
+    "o": [
+      "0,6 giây",
+      "1,2 giây",
+      "1,8 giây",
+      "0 giây"
+    ],
+    "a": 0,
+    "d": 3,
+    "ex": "Luồng cũ mất 4,3 giây. Luồng mới phải chờ kiểm quyền nên mất 3,7 giây. Đường găng đã chuyển nhánh.",
+    "day": 13,
+    "days": [
+      13,
+      9
+    ]
+  },
+  {
+    "q": "Một worker đã ghi thành công kết quả nhưng ngắt kết nối trước khi xác nhận với hàng đợi. Cùng sự kiện được chuyển sang worker khác. Hệ thống cần vừa tránh ghi hai lần vừa không bỏ mất ca nếu lần ghi đầu thật sự thất bại. Thiết kế nào đáp ứng cả hai?",
+    "o": [
+      "Xác nhận ngay lúc nhận rồi mới ghi kết quả với mã duy nhất của sự kiện",
+      "Lưu mã đã nhận ở bộ nhớ riêng của mỗi worker rồi mới ghi kết quả",
+      "Ghi kết quả và mã sự kiện duy nhất trong cùng giao dịch, sau đó xác nhận",
+      "Dùng mã mới cho mỗi lượt giao lại và xác nhận sau khi ghi thành công"
+    ],
+    "a": 2,
+    "d": 3,
+    "ex": "Gắn kết quả với mã sự kiện trong cùng giao dịch làm lần phát lại có thể nhận biết lần ghi trước. Xác nhận sớm có thể mất ca, còn bộ nhớ riêng không theo sự kiện sang worker khác.",
+    "day": 10,
+    "days": [
+      10,
+      4
+    ]
+  },
+  {
+    "q": "Một hệ thống dùng hai nhánh BM25 và vector. Sau khi chuyển sang model embedding mới, chỉ các tài liệu mới nạp còn xuất hiện hợp lý ở nhánh vector. BM25 vẫn tìm được cả tài liệu cũ lẫn mới. Hai model cùng số chiều. Muốn kiểm tra giả thuyết không gian biểu diễn bị trộn, nên làm gì?",
+    "o": [
+      "Tăng trọng số BM25 trong kết quả hợp nhất rồi so điểm trả lời chung",
+      "Mã hóa lại một tập cũ bằng model mới rồi so thứ hạng trên cùng truy vấn mới",
+      "Tăng số ứng viên ANN trên chỉ mục trộn rồi kiểm thời gian phản hồi",
+      "Đổi kích thước đoạn của tài liệu cũ rồi chạy cả hai nhánh truy hồi"
+    ],
+    "a": 1,
+    "d": 3,
+    "ex": "Mã hóa lại cùng nội dung cô lập yếu tố không gian vector. Đổi chunk làm thay đổi thêm dữ liệu, còn tăng BM25 có thể che lỗi.",
+    "day": 6,
+    "days": [
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "q": "Một người duyệt bản nháp thư gửi cho nhóm A. Sau đó công cụ tra danh bạ trả về danh sách nhóm A đã thêm hai người. Chính sách yêu cầu duyệt chính xác từng địa chỉ nhận. Tên nhóm và nội dung thư đều không đổi. Hệ thống nên làm gì?",
+    "o": [
+      "So danh sách thực với bản đã duyệt, xin duyệt lại nếu khác và gửi đúng snapshot",
+      "Giữ phê duyệt cũ vì tên nhóm và nội dung đều trùng, tra lại nhóm lúc gửi",
+      "Dùng lại phê duyệt nếu hai địa chỉ mới đều có trong danh bạ chính thức",
+      "Kiểm chữ ký nội dung thư rồi cho phép dịch vụ tự phân giải nhóm khi gửi"
+    ],
+    "a": 0,
+    "d": 3,
+    "ex": "Phê duyệt gắn với tập địa chỉ thực. Ngay cả sau khi duyệt lại cũng phải tránh phân giải nhóm lần nữa làm thay đổi đích.",
+    "day": 11,
+    "days": [
+      11,
+      3,
+      4
+    ]
+  },
+  {
+    "q": "Dịch vụ nhận đều 20 tác vụ người dùng mỗi giây. Một phần tư số tác vụ cần đúng một lần thử lại, phần còn lại thành công ngay. Mỗi lần gọi ở trong hệ xử lý trung bình 0,4 giây, kể cả chờ. Ở trạng thái ổn định, trung bình có bao nhiêu lần gọi đang nằm trong hệ xử lý?",
+    "o": [
+      "8",
+      "12,5",
+      "15",
+      "10"
+    ],
+    "a": 3,
+    "d": 3,
+    "ex": "Mỗi giây có 20 lượt đầu và 5 lượt thử lại. Theo Little, 25 × 0,4 = 10. Dùng 20 sẽ đếm tác vụ thay vì lượt gọi.",
+    "day": 12,
+    "days": [
+      12,
+      13
+    ]
+  },
+  {
+    "q": "Một bộ kiểm chấp nhận mọi ca có trạng thái cuối đúng. Khi chạy thử với agent không thực hiện hành động nào, 18% ca vẫn đạt dù tất cả nhiệm vụ đều yêu cầu thay đổi dữ liệu. Nên xử lý thế nào trước khi so hai model?",
+    "o": [
+      "Trừ cố định 18 điểm phần trăm khỏi kết quả của từng model",
+      "Giữ nguyên bộ kiểm và tăng số lần chạy mỗi ca để giảm phương sai",
+      "Rà trạng thái khởi tạo và điều kiện thay đổi ở các ca no-op đạt",
+      "Chỉ giữ các ca có trace dài hơn một hành động khi tính điểm"
+    ],
+    "a": 2,
+    "d": 2,
+    "ex": "Cần xác định đích đã thỏa từ đầu hay bộ kiểm bỏ sót điều kiện. Hai model có thể hưởng lợi khác nhau nên không thể trừ đều 18 điểm.",
+    "day": 19,
+    "days": [
+      19,
+      20
+    ]
+  },
+  {
+    "q": "Một hệ thống nhớ rằng “Minh thuộc phòng Kế hoạch”. Sau khi nhập thêm hồ sơ của một Minh khác, cả hai người đều được gắn với các dự án của nhau. Trích dẫn nguồn từng hồ sơ vẫn đúng. Phải sửa ở đâu trước?",
+    "o": [
+      "Khóa định danh thực thể và các liên kết sinh từ lần gộp sai",
+      "Số cạnh tối đa được phép duyệt khi mở rộng từ tên Minh",
+      "Thời gian lưu toàn bộ ký ức của hai người trong phiên hiện tại",
+      "Trọng số ưu tiên hồ sơ được cập nhật gần nhất khi truy vấn"
+    ],
+    "a": 0,
+    "d": 2,
+    "ex": "Nguồn đúng vẫn có thể nối sai người. Giảm độ sâu hay ưu tiên hồ sơ mới chỉ thay đổi cách đọc đồ thị đã sai.",
+    "day": 18,
+    "days": [
+      18,
+      17
+    ]
+  },
+  {
+    "q": "Một tập huấn luyện có hàng trăm cách diễn đạt từ mỗi mẫu quy trình gốc. Sau SFT, điểm validation rất cao nhưng giảm mạnh trên quy trình mới. Nhóm muốn biết kết quả cũ có bị rò rỉ cấu trúc hay không. Thử nghiệm nào phù hợp nhất?",
+    "o": [
+      "Xáo từng câu độc lập rồi huấn luyện thêm một lần cùng cấu hình",
+      "Chia lại theo quy trình gốc rồi huấn luyện và đánh giá lại",
+      "Giữ tập chia cũ và loại các câu trùng hệt từng ký tự",
+      "Giữ tập chia cũ nhưng chỉ tính loss trên token của assistant"
+    ],
+    "a": 1,
+    "d": 2,
+    "ex": "Câu khác chữ vẫn có thể cùng một cấu trúc. Chia theo họ trước khi huấn luyện mới giữ được họ chưa thấy để kiểm tra.",
+    "day": 21,
+    "days": [
+      21,
+      19
+    ]
+  },
+  {
+    "q": "Agent học bằng phần thưởng tự động. Điểm tăng từ 62% lên 94%, nhưng khi đọc lại dữ liệu đích, nhiều ca chỉ có thông báo thành công mà không lưu được thay đổi. Bước nào nên làm trước vòng tối ưu tiếp theo?",
+    "o": [
+      "Tăng phạt KL để đầu ra gần hơn với phiên bản trước khi tối ưu",
+      "Tăng số mẫu mỗi nhóm để ước lượng ưu thế tương đối ổn định hơn",
+      "Thêm ví dụ thông báo đúng định dạng vào tập huấn luyện có giám sát",
+      "Thay tín hiệu chấm bằng kiểm tra trạng thái đích và chạy lại các ca sai"
+    ],
+    "a": 3,
+    "d": 2,
+    "ex": "Bộ kiểm đang thưởng một dấu hiệu bề mặt. Giảm độ trôi hoặc tăng số mẫu không sửa được mục tiêu sai.",
+    "day": 22,
+    "days": [
+      22,
+      20
+    ]
+  },
+  {
+    "q": "Một agent ủy nhiệm tác vụ lập báo cáo kéo dài vài phút. Kết nối giao diện bị mất sau khi bên nhận đã trả mã tác vụ. Khi mở lại màn hình, làm thế nào để tiếp tục theo dõi mà hạn chế tạo báo cáo trùng?",
+    "o": [
+      "Truy vấn trạng thái theo mã tác vụ cũ rồi nối lại luồng cập nhật",
+      "Tạo yêu cầu mới với cùng nội dung và thay mã tác vụ trên giao diện",
+      "Đọc thông điệp cuối từ giao diện rồi xem đó là kết quả đã xác minh",
+      "Gọi lại toàn bộ công cụ bằng một phiên mới nếu chưa thấy tệp trả về"
+    ],
+    "a": 0,
+    "d": 2,
+    "ex": "Mất luồng hiển thị không xác nhận tác vụ nền đã dừng. Mã tác vụ cho phép khôi phục quan sát trước khi quyết định có cần thử lại.",
+    "day": 24,
+    "days": [
+      24,
+      16
+    ]
+  },
+  {
+    "q": "Hai phiên bản trợ lý thoại có WER tổng thể lần lượt là 8% và 6%. Tuy nhiên bản sau hay nhầm số phòng trong các yêu cầu đặt lịch. Mục tiêu phát hành là giảm số lịch tạo sai. Nên căn cứ thêm vào phép đo nào?",
+    "o": [
+      "WER trung bình trên tập rộng hơn có nhiều câu trò chuyện chung",
+      "Thời gian nhận dạng riêng các đoạn có chứa số phòng",
+      "Tỷ lệ đúng số phòng và đúng lịch đã ghi trên cùng bộ yêu cầu",
+      "Độ dài trung bình bản ghi âm của các ca model nhận sai"
+    ],
+    "a": 2,
+    "d": 2,
+    "ex": "Một từ sai ở trường trọng yếu có thể phá cả nhiệm vụ. Cần đối chiếu trường đó và kết quả thực thi trên cùng ca.",
+    "day": 26,
+    "days": [
+      26,
+      28
+    ]
+  },
+  {
+    "q": "Agent nhìn thấy nút xác nhận trong ảnh chụp, nhưng trong lúc suy luận trang đã sắp xếp lại danh sách. Cây truy cập cung cấp tên nút và mã bản ghi. Trước khi bấm, bước nào giảm nguy cơ thao tác sai đối tượng nhất?",
+    "o": [
+      "Định vị lại nút gần nhất với tọa độ cũ trên ảnh toàn trang",
+      "Tăng độ phân giải ảnh cũ rồi dự đoán lại tâm của nút",
+      "Dùng nút cùng tên ở cùng số thứ tự hàng sau khi sắp xếp",
+      "Tìm lại đúng bản ghi và nút trong cây hiện tại rồi kiểm trạng thái"
+    ],
+    "a": 3,
+    "d": 2,
+    "ex": "Tên nút có thể lặp, còn vị trí và thứ tự hàng đã thay đổi. Cần neo hành động vào định danh bản ghi trên trạng thái mới.",
+    "day": 25,
+    "days": [
+      25,
+      27
+    ]
+  },
+  {
+    "q": "Một nhóm đã chọn prompt tốt nhất sau 40 lần xem điểm trên cùng tập ca, đồng thời sửa prompt theo từng lỗi của tập này. Muốn ước lượng hiệu quả của phiên bản vừa chọn, nên báo cáo kết quả nào?",
+    "o": [
+      "Lấy trung bình ba lần chạy mới trên tập dùng để chọn prompt",
+      "So với bản gốc trên tập độc lập sau khi khóa prompt và tiêu chí",
+      "Chọn điểm cao nhất trong 40 vòng nếu cùng một model chấm",
+      "Đổi thứ tự các ca đã dùng rồi đo lại phiên bản đứng đầu"
+    ],
+    "a": 1,
+    "d": 2,
+    "ex": "Chạy lại giảm nhiễu lấy mẫu nhưng không xóa ảnh hưởng của việc đã tối ưu theo các ca đó. Cần một tập chưa dùng để lựa chọn.",
+    "day": 23,
+    "days": [
+      23,
+      28
+    ]
+  },
+  {
+    "q": "Có 10 nhiệm vụ, mỗi nhiệm vụ chạy đúng ba lần. Bốn nhiệm vụ đạt cả ba lần, ba nhiệm vụ đạt hai lần, hai nhiệm vụ đạt một lần và một nhiệm vụ trượt cả ba. Nếu mỗi nhiệm vụ có trọng số như nhau, tỷ lệ đạt ít nhất một lần và đạt cả ba lần lần lượt là bao nhiêu?",
+    "o": [
+      "66,7% và 40%",
+      "90% và 66,7%",
+      "70% và 40%",
+      "90% và 40%"
+    ],
+    "a": 3,
+    "d": 3,
+    "ex": "Chín nhiệm vụ đạt ít nhất một lần, bốn đạt cả ba. 20/30 là tỷ lệ theo lượt, còn 70% là tỷ lệ đạt ít nhất hai lần.",
+    "day": 20,
+    "days": [
+      20,
+      28
+    ]
+  },
+  {
+    "q": "Một hệ thống nhận 200 ảnh và từ chối xử lý 40 ảnh. Trong số ảnh đã xử lý, có 140 ảnh đúng nhãn, 130 ảnh đúng vị trí và 10 ảnh sai cả hai. Nếu từ chối được tính là không đạt, tỷ lệ đúng đồng thời nhãn và vị trí trên toàn bộ yêu cầu là bao nhiêu?",
+    "o": [
+      "75%",
+      "65%",
+      "60%",
+      "55%"
+    ],
+    "a": 2,
+    "d": 3,
+    "ex": "Trong 160 ảnh đã xử lý, 150 đúng ít nhất một điều kiện. Giao là 140 + 130 − 150 = 120. Chia 200 được 60%, còn 75% chỉ xét ảnh được xử lý.",
+    "day": 25,
+    "days": [
+      25,
+      28
+    ]
+  },
+  {
+    "q": "Một trợ lý thoại đợi 450 ms sau khi người dùng nói xong mới chốt lượt. Ngay khi chốt, hệ thống khởi chạy song song hai nhánh mất 300 ms và 500 ms. Phải có đủ cả hai kết quả mới mất thêm 220 ms để sinh đoạn chữ đầu và 180 ms để phát âm đầu. Độ trễ từ lúc người dùng dừng nói là bao nhiêu?",
+    "o": [
+      "1.650 ms",
+      "1.350 ms",
+      "900 ms",
+      "1.170 ms"
+    ],
+    "a": 1,
+    "d": 3,
+    "ex": "Cộng 450 + max(300,500) + 220 + 180. Mốc bắt đầu là lúc ngừng nói, không phải khi hệ thống chốt lượt.",
+    "day": 26,
+    "days": [
+      26,
+      16
+    ]
+  },
+  {
+    "q": "Hai cách thực hiện cùng một nhiệm vụ đều dừng ngay khi có bước lỗi. A có 6 bước, mỗi bước đúng 97%. B có 3 bước, mỗi bước đúng 95%. Giả sử các bước độc lập và không thử lại. Nhận định nào sát nhất về xác suất hoàn thành của B so với A?",
+    "o": [
+      "Cao hơn khoảng 2,4 điểm phần trăm",
+      "Thấp hơn khoảng 2 điểm phần trăm",
+      "Cao hơn khoảng 3,0 điểm phần trăm",
+      "Thấp hơn khoảng 5,7 điểm phần trăm"
+    ],
+    "a": 0,
+    "d": 3,
+    "ex": "A đạt 0,97⁶ ≈ 83,30%, B đạt 0,95³ ≈ 85,74%. Hiệu tuyệt đối là 2,44 điểm phần trăm. So xác suất từng bước sẽ đảo kết luận.",
+    "day": 27,
+    "days": [
+      27,
+      20
+    ]
+  },
+  {
+    "q": "Khi chạy từng lượt với lịch sử đầy đủ, adapter sinh đúng lệnh. Trong phiên dài, ngay sau lần nén lịch sử đầu tiên, agent lại gọi thao tác đã hoàn thành. Muốn kiểm tra riêng tác động của nén trước khi huấn luyện lại, nên so hai lượt chạy nào?",
+    "o": [
+      "Model gốc dùng lịch sử đầy đủ và adapter dùng bản nén trong hai phiên mới",
+      "Cùng adapter, một dùng bản nén và một dùng bản nén kèm bộ chặn lệnh trùng",
+      "Cùng checkpoint từ cùng trạng thái, một dùng lịch sử đầy đủ và một dùng bản nén",
+      "Hai checkpoint khác nhau dùng chung bản nén trên một nhóm ca ngắn"
+    ],
+    "a": 2,
+    "d": 3,
+    "ex": "Chỉ thay biểu diễn lịch sử và giữ nguyên trạng thái môi trường. Thêm bộ chặn đo tác dụng của biện pháp khắc phục, chưa cô lập nguyên nhân.",
+    "day": 21,
+    "days": [
+      21,
+      16
+    ]
+  },
+  {
+    "q": "Trong một batch, bốn prompt có các nhóm thưởng nhị phân lần lượt là (1,1,1,1), (0,0,0,0), (1,0,1,0) và (0,1,0,0). Chỉ xét tín hiệu từ thưởng trừ trung bình trong từng nhóm, bỏ qua KL và các hạng khác. Bao nhiêu mẫu có ưu thế khác 0?",
+    "o": [
+      "4",
+      "8",
+      "3",
+      "7"
+    ],
+    "a": 1,
+    "d": 3,
+    "ex": "Hai nhóm đồng nhất có hiệu bằng 0. Ở hai nhóm hỗn hợp, cả mẫu thắng và mẫu thua đều khác trung bình nhóm. Đếm riêng các mẫu thắng sẽ bỏ mất tín hiệu âm.",
+    "day": 22,
+    "days": [
+      22,
+      19
+    ]
+  },
+  {
+    "q": "Đánh giá hai phiên bản trên cùng 120 nhiệm vụ. Bản cũ đạt 90, bản mới đạt 96. Có 12 nhiệm vụ bản cũ trượt nhưng bản mới đạt. Để kiểm định McNemar theo cặp, cần dùng hai số lượng nào theo thứ tự cải thiện rồi hồi quy?",
+    "o": [
+      "12 và 6",
+      "12 và 18",
+      "6 và 0",
+      "96 và 90"
+    ],
+    "a": 0,
+    "d": 3,
+    "ex": "Tăng ròng 6 = số cải thiện − số hồi quy. Với 12 ca cải thiện phải có 6 ca hồi quy. Hai tổng biên 96 và 90 không phải hai nhóm bất đồng.",
+    "day": 23,
+    "days": [
+      23,
+      20,
+      28
+    ]
+  },
+  {
+    "q": "Ảnh chụp có mật độ 2 pixel ảnh trên mỗi pixel CSS. Agent cắt vùng có góc trái trên ở (400,200) theo pixel ảnh, sau đó thu nhỏ vùng còn một nửa mỗi chiều. Nút nằm ở (90,60) trên ảnh đã thu nhỏ. Không có đệm hay cuộn trang. Tọa độ CSS cần dùng là bao nhiêu?",
+    "o": [
+      "(245,130)",
+      "(580,320)",
+      "(490,260)",
+      "(290,160)"
+    ],
+    "a": 3,
+    "d": 3,
+    "ex": "Đảo phép thu nhỏ trước để được (180,120). Cộng gốc vùng được (580,320) pixel ảnh rồi chia 2 để về CSS. Chia đôi tọa độ cục bộ ngay từ đầu sẽ sai hệ quy chiếu.",
+    "day": 25,
+    "days": [
+      25,
+      27
+    ]
+  }
+]

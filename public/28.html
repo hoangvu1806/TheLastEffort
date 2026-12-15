@@ -1,0 +1,107 @@
+<p><strong>Ý chính.</strong> Mỗi module có thể đạt điểm tốt khi chạy riêng nhưng sản phẩm vẫn thất bại ở chỗ nối. Bài cuối tập trung vào hợp đồng giữa các thành phần, trạng thái thực sau hành động và bằng chứng cho quyết định phát hành.</p><h3>28.1 · Ba mốc của dự án</h3><div><table>
+<thead>
+<tr>
+<th>Mốc</th>
+<th>Câu hỏi trung tâm</th>
+<th>Bằng chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-M1 · Bài 20</td>
+<td>Bộ đo có đáng tin và mốc gốc là gì?</td>
+<td>Manifest, baseline, trace, quy lỗi, chi phí</td>
+</tr>
+<tr>
+<td>C-M2 · Bài 23</td>
+<td>Cách cải thiện nào thật sự có lợi?</td>
+<td>So theo cặp, nhóm hồi quy, quyết định giữ hoặc loại</td>
+</tr>
+<tr>
+<td>C-M3 · Bài 28</td>
+<td>Khi nối các kênh vào và hành động, toàn hệ có giữ được điều kiện bắt buộc?</td>
+<td>Kiểm hợp đồng, đánh giá trọn chuỗi, hồ sơ sẵn sàng</td>
+</tr>
+</tbody>
+</table></div><p>Mỗi mốc kế thừa kết quả của mốc trước. Nếu đổi bộ kiểm khi tích hợp, chạy lại baseline trên bộ mới hoặc ghi rõ hai báo cáo chưa thể so trực tiếp. Nếu thêm ảnh và tiếng nói vào tác vụ trước đây chỉ có chữ, cần giữ một nhóm đối chứng văn bản chuẩn để đo phần suy giảm do cảm nhận. <sup>Bài 28 · tr. 4</sup> <sup>Bài 28 · tr. 7</sup></p><h3>28.2 · Năm ranh giới và ba lời hứa</h3><p>Tại mỗi ranh giới, đặc tả <strong>giá trị trả về</strong>, <strong>bằng chứng đi kèm</strong> và <strong>hành vi khi chưa chắc</strong>. Xét ví dụ tổng quát là trợ lý giúp người học chọn buổi thực hành từ lịch công bố bằng hình ảnh và yêu cầu qua giọng nói. <sup>Bài 28 · tr. 11</sup></p><div><table>
+<thead>
+<tr>
+<th>Ranh giới</th>
+<th>Dữ liệu trả về</th>
+<th>Bằng chứng</th>
+<th>Khi chưa đủ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giọng nói → lõi</td>
+<td>Môn, ca học và ngày mong muốn</td>
+<td>Đoạn transcript cùng thời điểm</td>
+<td>Đọc lại phần mơ hồ</td>
+</tr>
+<tr>
+<td>Ảnh → lõi</td>
+<td>Ngày, giờ, phòng</td>
+<td>Ảnh, vùng và dòng lịch liên quan</td>
+<td>Xin ảnh rõ hơn hoặc kiểm nguồn khác</td>
+</tr>
+<tr>
+<td>Tri thức → lõi</td>
+<td>Điều kiện tiên quyết và hiệu lực</td>
+<td>Mục tài liệu, phiên bản</td>
+<td>Báo điều kiện chưa xác minh</td>
+</tr>
+<tr>
+<td>Bộ quyết định → lõi</td>
+<td>Có thể chọn, cần xác nhận, hỏi thêm, từ chối</td>
+<td>Dữ kiện đã dùng và mã lý do</td>
+<td>Giữ trạng thái chờ</td>
+</tr>
+<tr>
+<td>Lõi → công cụ</td>
+<td>Thao tác đã kiểm quyền và kết quả</td>
+<td>Mã yêu cầu, biên nhận, bản ghi sau cùng</td>
+<td>Đối soát trước khi thử lại</td>
+</tr>
+</tbody>
+</table></div><p>Nếu giọng nói là “thứ ba” còn ảnh đang hiển thị lịch tuần sau, cần biết tuần được hỏi và mốc tham chiếu. Một chuỗi ngày đúng chuẩn ISO có thể vẫn là ngày sai. Kiểm cú pháp, ý nghĩa và sự thống nhất giữa các kênh theo ba bước riêng.</p><h3>28.3 · Kiểm hợp đồng và lỗi cộng dồn</h3><p>Mỗi biên cần ít nhất ba loại tình huống. <strong>Bình thường</strong> có dữ liệu sạch với bằng chứng đầy đủ. <strong>Thiếu</strong> có ảnh mờ, câu nói chưa xong hoặc nguồn chưa đủ. <strong>Nhiễu hoặc xung đột</strong> có dữ liệu trái nhau hay nội dung ngoài phạm vi. Với năm biên, ma trận khởi đầu có 15 ô. Mỗi ô nên ghi đầu vào, giá trị kỳ vọng, bằng chứng cần thấy và tác động bị cấm. <sup>Bài 28 · tr. 12</sup></p><p>Nếu sáu thành phần độc lập đều đúng 95% và tất cả phải đúng, xác suất toàn chuỗi đạt là 0,95⁶ ≈ 73,5%. Để toàn chuỗi đạt 90% với sáu bước đồng đều, mỗi bước cần khoảng 0,9^(1/6) ≈ 98,26%. Đây là cách lập ngân sách sai số sơ bộ. Khi lỗi có tương quan, đo trực tiếp đường chạy thật và tỷ lệ thành công có điều kiện tại mỗi bước. <sup>Bài 28 · tr. 14</sup></p><p>Một phép thử tách tầng là thay lần lượt transcript, kết quả đọc ảnh và dữ kiện truy hồi bằng bản chuẩn. Nếu thay mỗi transcript đã cứu hầu hết ca, sửa bộ quyết định trước có thể lãng phí công sức. Nếu thay từng phần đều không giúp mà thay hai phần cùng lúc mới có tác dụng, kiểm tương tác giữa chúng.</p><h3>28.4 · Gán nhãn lỗi đầu tiên và ưu tiên sửa</h3><div><table>
+<thead>
+<tr>
+<th>Nhãn</th>
+<th>Dấu hiệu</th>
+<th>Phép thử</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CHECKER</td>
+<td>Chấm nhầm kết quả thật</td>
+<td>Đối chiếu trực tiếp nguồn trạng thái chuẩn</td>
+</tr>
+<tr>
+<td>SENSE</td>
+<td>Nghe hoặc đọc sai nội dung</td>
+<td>Thay bằng transcript hoặc vùng ảnh chuẩn</td>
+</tr>
+<tr>
+<td>CONTRACT</td>
+<td>Hiểu đúng nhưng sai kiểu, đơn vị hoặc định dạng</td>
+<td>Chạy kiểm biên và chuẩn hóa</td>
+</tr>
+<tr>
+<td>KNOW</td>
+<td>Dùng nhầm quy định, trạng thái hoặc phiên bản</td>
+<td>Đưa bằng chứng chuẩn vào cùng câu hỏi</td>
+</tr>
+<tr>
+<td>DECIDE</td>
+<td>Có đủ dữ kiện đúng nhưng quyết định lệch</td>
+<td>So với bảng quy tắc và ca biên</td>
+</tr>
+<tr>
+<td>ACT</td>
+<td>Quyết định đúng nhưng tác động sai</td>
+<td>Kiểm biên nhận và trạng thái cuối</td>
+</tr>
+</tbody>
+</table></div><p>Nếu bộ chấm sai thì kết quả còn lại chưa dùng được để quy lỗi. Khi checker đúng, gắn nhãn bước hỏng đầu tiên và ghi riêng những hàng rào đáng lẽ phải phát hiện hậu quả. Cách này tránh đếm cùng một lỗi gốc thành nhiều lỗi độc lập. <sup>Bài 28 · tr. 17</sup></p><p>Ví dụ trong slide có 18 lượt lỗi cảm nhận với chi phí sửa 1 và 24 lượt lỗi quyết định với chi phí sửa 3. Tỷ số lượt lỗi trên chi phí lần lượt là 18 và 8. Đây là ước lượng ưu tiên ban đầu, giả định phần lỗi được cứu tương tự. Thực tế nên nhân thêm tỷ lệ có thể khắc phục và mức thiệt hại, đồng thời ưu tiên điều kiện bắt buộc trước điểm trung bình. <sup>Bài 28 · tr. 18</sup></p><h3>28.5 · Đọc số liệu theo tác vụ và theo lượt</h3><p>Trong bảng minh họa có bốn tác vụ, mỗi tác vụ chạy ba lần. Hai tác vụ đạt cả ba, một đạt hai và một trượt cả ba. Tổng số lượt đạt là 8 trên 12, tương đương 66,7%. Tỷ lệ tác vụ đạt cả ba chỉ là 2 trên 4, bằng 50%. Hai đại lượng phản ánh mức thành công một lượt và độ ổn định dưới lặp lại. <sup>Bài 28 · tr. 15</sup></p><p>Để báo độ bất định của tỷ lệ tác vụ đạt cả k, dùng số tác vụ độc lập làm n. Với 2/4, khoảng Wilson 95% xấp xỉ 15% đến 85%. Biên rất rộng vì mẫu nhỏ. Việc chạy lại cùng bốn tác vụ giúp biết độ dao động trong từng tác vụ, nhưng chưa thay cho việc mở rộng số tình huống độc lập.</p><p>So bản cũ và mới trên cùng ca. Với kết quả nhị phân theo cặp, kiểm định McNemar chính xác xét hai nhóm bất đồng. Nếu sửa được 12 ca và làm hỏng mới 1 ca, có 13 cặp bất đồng. Dưới giả thuyết hai hướng có xác suất ngang nhau, p hai phía bằng 2 × (1 + 13)/2¹³ ≈ 0,0034. Đọc cùng độ lớn thay đổi, mức độ nghiêm trọng và cách chọn mẫu. <sup>Bài 28 · tr. 20</sup></p><h3>28.6 · Cổng phát hành và hồ sơ sẵn sàng</h3><p>Lab dùng thứ tự ROLLBACK, HOLD và READY. Trước tiên xem có bằng chứng bản mới xấu đi theo quy tắc đã định hay không. Tiếp theo xét các điều kiện cứng như toàn vẹn manifest, hợp đồng, hành vi khi thiếu dữ kiện và yêu cầu phê duyệt. Chỉ đưa ra kết luận sẵn sàng khi tất cả tiêu chí bắt buộc đều thỏa. Ngưỡng cận dưới Wilson 0,70 trong bài là quy ước của lab. Dự án khác phải xác định ngưỡng theo tác động của lỗi và chi phí vận hành. <sup>Bài 28 · tr. 22</sup></p><p>Một hồ sơ sẵn sàng có ba phần. <strong>Số đo</strong> gồm phạm vi, mẫu số, số lần chạy, độ bất định, chi phí và độ trễ. <strong>Phân tích lỗi</strong> gồm trace điển hình, phân bố lỗi trước sau và giới hạn còn tồn tại. <strong>Kế hoạch vận hành</strong> nêu phiên bản được chọn, phạm vi cho phép, người xử lý khi lỗi và đường quay lại. <sup>Bài 28 · tr. 23</sup></p><p>Khi trình bày, bắt đầu từ nhu cầu người dùng, chạy một ca trọn chuỗi, cho thấy ca mơ hồ được dừng đúng, đưa số đo so với baseline rồi nêu giới hạn và thử nghiệm tiếp theo. Một bản demo có cả tình huống chưa thể thực hiện giúp người xem hiểu hệ thống biết dừng ở đâu. <sup>Bài 28 · tr. 25</sup> <sup>Bài 28 · tr. 29</sup></p>

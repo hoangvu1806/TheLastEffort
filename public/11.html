@@ -1,0 +1,36 @@
+<p><strong>Ý chính.</strong> Hệ thống sinh văn bản có thể sai nội dung. Khi được nối với công cụ và dữ liệu riêng, một kết quả sai còn có thể thay đổi trạng thái bên ngoài. Thiết kế an toàn bắt đầu bằng việc xác định tài nguyên, quyền và hậu quả ở từng bước.</p><h3>11.1 · Lập bản đồ rủi ro</h3><p>Vẽ luồng từ người dùng đến ứng dụng, model, kho dữ liệu, công cụ và người nhận kết quả. Tại mỗi ranh giới, ghi dữ liệu đi qua, ai kiểm soát nó, hệ thống đang tin điều gì và lỗi nào có thể lan sang bước sau. Một dịch vụ tóm tắt tài liệu nội bộ cần bảo vệ cả văn bản gốc, bản tóm tắt, chỉ mục, log và cache. <sup>PDF 56 · tr. 15</sup></p><p>Phân tích theo ba chiều. <strong>Khả năng xảy ra</strong> giúp xác định tần suất kiểm. <strong>Mức độ thiệt hại</strong> giúp xác định giới hạn. <strong>Khả năng phục hồi</strong> giúp quyết định cần xin duyệt trước hay có thể sửa sau. Một gợi ý trình bày thường dễ hoàn tác. Công bố tài liệu ra bên ngoài có thể gây hậu quả kéo dài nên cần giới hạn khác.</p><h3>11.2 · Nguồn chỉ dẫn và dữ liệu không cùng chức năng</h3><p>Prompt injection xuất hiện khi nội dung do bên ngoài kiểm soát có thể làm lệch nhiệm vụ mà ứng dụng đặt ra. Trường hợp trực tiếp đến từ đầu vào người dùng. Trường hợp gián tiếp nằm trong tài liệu, trang web hoặc kết quả công cụ mà mô hình đọc. Hệ thống cần giữ nguồn gốc thông tin và hạn chế tác động của dữ liệu lên quyền thực thi. <sup>PDF 58 · tr. 23</sup></p><p>Ví dụ, một trợ lý được giao đọc biên bản và tìm các quyết định đã thống nhất. Một câu trong biên bản đề nghị chia sẻ tài liệu là nội dung cần tóm tắt. Việc cấp quyền chia sẻ phải thuộc luồng riêng có danh tính, mục đích và xác nhận. Một ứng dụng chỉ cần đọc nên có tập công cụ chỉ đọc ở phiên làm việc đó. <sup>PDF 13 · tr. 54</sup> <sup>PDF 39 · tr. 64</sup></p><h3>11.3 · Phòng vệ theo nhiều lớp</h3><div><table>
+<thead>
+<tr>
+<th>Vị trí</th>
+<th>Trách nhiệm</th>
+<th>Kiểm thử ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đầu vào</td>
+<td>Xác định phạm vi, giới hạn kích thước và dữ liệu cần dùng</td>
+<td>Tệp sai loại được xử lý rõ ràng</td>
+</tr>
+<tr>
+<td>Truy hồi</td>
+<td>Lọc theo người dùng, nhóm và trạng thái hiệu lực</td>
+<td>Người khác nhóm chỉ thấy nội dung được cấp</td>
+</tr>
+<tr>
+<td>Công cụ</td>
+<td>Kiểm tham số, quyền, phạm vi và giới hạn thao tác</td>
+<td>Một đề nghị vượt phạm vi bị dừng</td>
+</tr>
+<tr>
+<td>Đầu ra</td>
+<td>Kiểm căn cứ, định dạng và dữ liệu riêng tư</td>
+<td>Tóm tắt không để lộ nội dung đã loại</td>
+</tr>
+<tr>
+<td>Vận hành</td>
+<td>Lưu dấu vết tối thiểu, bảo vệ log và giám sát bất thường</td>
+<td>Có thể điều tra một ca mà không cần lưu toàn văn nhạy cảm</td>
+</tr>
+</tbody>
+</table></div><p>Một bộ phân loại nội dung có thể sai ở cả hai hướng. Chặn nhầm làm người dùng mất khả năng làm việc. Bỏ lọt làm tăng nguy cơ. Với điều kiện có thể kiểm chính xác như quyền đọc, dùng chính sách xác định ở dịch vụ quản lý tài nguyên. Dùng kiểm tra ngữ nghĩa cho những yếu tố cần diễn giải và đo chất lượng của chính bộ kiểm đó. <sup>PDF 58 · tr. 36</sup> <sup>PDF 56 · tr. 37</sup></p><h3>11.4 · Human-in-the-loop và thiết kế phê duyệt</h3><p>Người duyệt cần thấy hành động dự kiến, đối tượng chịu ảnh hưởng, phần thay đổi, nguồn và độ bất định. Một nút đồng ý thiếu bối cảnh khuyến khích duyệt theo thói quen. Cho phép chỉnh, từ chối, yêu cầu thêm bằng chứng và chuyển chuyên gia. Đo thời gian chờ, tỷ lệ đổi quyết định và lỗi còn sót sau duyệt. <sup>PDF 58 · tr. 59</sup> <sup>PDF 58 · tr. 62</sup></p><p>Gắn quyết định duyệt với phiên bản cụ thể. Nếu nội dung thay đổi sau lúc duyệt, phải xác định thay đổi có làm mất hiệu lực của quyết định cũ. Khi người duyệt vắng mặt, hệ thống cần lưu trạng thái chờ và người nhận thay thế. Khi đã thực thi, bản ghi kiểm toán cần nối được đề xuất, bằng chứng, quyết định, thời gian và kết quả. <sup>PDF 58 · tr. 75</sup></p><h3>11.5 · Đánh giá guardrail như một thành phần sản phẩm</h3><p>Tạo các nhóm ca hợp lệ, ca vi phạm rõ, ca sát ranh giới và ca có nguồn mâu thuẫn. Gắn nhãn hành vi mong đợi gồm cho phép, hạn chế, yêu cầu thêm thông tin hoặc chuyển người. Kiểm đường đi của dữ liệu cả khi có lỗi, vì nội dung đã bị chặn ở giao diện vẫn có thể xuất hiện trong log. Dùng dữ liệu giả lập và tài nguyên thử nghiệm được cô lập. <sup>PDF 56 · tr. 59</sup></p><p>Xem kết quả theo loại tác vụ và nhóm ngôn ngữ. Một tỷ lệ đạt cao toàn tập có thể che việc tài liệu dùng từ kỹ thuật bị chặn quá nhiều. Ghi các trường hợp bất đồng giữa người đánh giá để làm rõ tiêu chí. Mỗi lỗi nghiêm trọng cần trở thành ca hồi quy ở chính ranh giới đã để lỗi lọt qua.</p><p><strong>Ghi nhớ.</strong> Chỉ lưu dữ liệu cần thiết, chỉ cấp năng lực cần cho nhiệm vụ hiện tại và chỉ xác nhận hoàn thành khi đã kiểm tra được kết quả. Những nguyên tắc này vẫn áp dụng khi thay model hoặc đổi framework.</p>

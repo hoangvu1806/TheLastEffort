@@ -1,0 +1,66 @@
+<p><strong>Ý chính.</strong> Một agent hoạt động nhờ sự phối hợp giữa mô hình đề xuất, chương trình điều khiển, công cụ, bộ nhớ và bộ kiểm. Trước khi thêm một thành phần, hãy chỉ ra loại lỗi mà thành phần ấy phải giảm và cách đo lợi ích.</p><h3>16.1 · Giới hạn của vòng ReAct</h3><p>Một vòng ReAct luân phiên giữa lựa chọn hành động, nhận quan sát và cập nhật cách tiếp cận. Có thể hình dung tại thời điểm t, mô hình nhận một phần trạng thái sₜ, đề nghị hành động aₜ và môi trường trả quan sát oₜ₊₁. Bộ điều phối quyết định có thực thi đề nghị, cập nhật trạng thái ra sao và khi nào kết thúc.</p><p>Cơ chế này phù hợp khi bước tiếp theo phụ thuộc kết quả vừa đọc. Khó khăn xuất hiện khi nhiệm vụ có nhiều phụ thuộc, nhiều đường thử hoặc mục tiêu con cách nhau hàng chục lượt. Mô hình có thể tìm được một nguồn, tiếp tục đi theo nguồn ấy rồi quên yêu cầu ban đầu là so sánh hai cách giải thích độc lập. Đây là lỗi quản lý tiến độ dù từng lượt tìm kiếm đều hợp lý. <sup>Bài 16 · tr. 3</sup> <sup>Bài 16 · tr. 9</sup></p><p>Một cách phân tích là tách bốn câu hỏi. Agent có hiểu đúng đích không? Có hành động thích hợp trong danh sách công cụ không? Nó có nhìn thấy đủ bằng chứng ở lượt này không? Có ai kiểm kết quả thật trước khi nó báo hoàn tất không? Bốn câu hỏi tương ứng với bốn chỗ sửa khác nhau.</p><h3>16.2 · Reflexion và giá trị của phản hồi</h3><p>Reflexion dùng kết quả của lần thử trước để thay đổi lần thử sau. Actor tạo quỹ đạo. Evaluator đối chiếu kết quả với tiêu chí. Thành phần phản tỉnh chuyển sai lệch thành một ghi chú cụ thể cho lần kế tiếp. Trong một triển khai dựa trên văn bản, phần được cập nhật là ngữ cảnh hoặc bộ nhớ. Việc ghi một bài học chưa làm thay đổi trọng số mô hình. <sup>Bài 16 · tr. 12</sup></p><p>Giả sử agent so sánh hai nghiên cứu nhưng kết luận sai vì một bên báo trung bình, bên còn lại báo trung vị. Ghi chú “cần đọc kỹ hơn” không cho biết lần sau phải làm gì. Một ghi chú hữu ích gồm <strong>điều kiện kích hoạt</strong>, <strong>lỗi có bằng chứng</strong> và <strong>chiến lược thay thế</strong>. Khi hai bảng cùng ghi “thời gian xử lý”, hãy trích tên thống kê, đơn vị và quần thể trước khi tính chênh lệch. Nếu dùng hai thống kê khác nhau, báo giới hạn so sánh.</p><p>Chất lượng của vòng sửa phụ thuộc chất lượng evaluator. Actor và critic dùng cùng mô hình, cùng prompt nền và cùng nguồn thiếu có thể cùng đồng ý với kết luận sai. Với phép tính, ưu tiên kiểm bằng chương trình. Với lập luận, yêu cầu người chấm chỉ ra mệnh đề nào thiếu bằng chứng. Giới hạn số vòng và dừng khi phản hồi lặp lại mà chiến lược không đổi. <sup>Bài 16 · tr. 15</sup> <sup>Bài 16 · tr. 17</sup></p><h3>16.3 · Từ thử lại đến tìm kiếm nhiều nhánh</h3><div><table>
+<thead>
+<tr>
+<th>Cơ chế</th>
+<th>Thông tin được giữ</th>
+<th>Phù hợp khi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thử lại độc lập</td>
+<td>Kết quả của từng lần thử</td>
+<td>Có bộ chấm rẻ và nhiều đáp án ứng viên</td>
+</tr>
+<tr>
+<td>Phản tỉnh</td>
+<td>Lỗi và bài học từ lần trước</td>
+<td>Có phản hồi giúp đổi chiến lược</td>
+</tr>
+<tr>
+<td>Tìm kiếm dạng cây</td>
+<td>Các trạng thái trung gian và nhánh thay thế</td>
+<td>Có thể quay lại điểm lựa chọn</td>
+</tr>
+<tr>
+<td>Tích lũy kỹ năng</td>
+<td>Quy trình đã kiểm và phạm vi dùng</td>
+<td>Một dạng công việc xuất hiện nhiều lần</td>
+</tr>
+</tbody>
+</table></div><p>Trong tìm kiếm dạng cây, một nút là trạng thái có thể tiếp tục. Mở rộng tạo hành động ứng viên. Đánh giá ước lượng nhánh nào hứa hẹn, sau đó phân bổ thêm lượt thử. Tìm theo chiều rộng bao phủ nhiều phương án gần gốc nhưng tốn bộ nhớ. Đi sâu ưu tiên hoàn thành một đường nhưng có thể sa vào ngõ cụt. Monte Carlo Tree Search cân bằng nhánh đã cho kết quả tốt với nhánh còn ít được thử và truyền kết quả về tổ tiên. <sup>Bài 16 · tr. 24</sup></p><p><strong>Outcome reward model</strong> đánh giá kết quả cuối. <strong>Process reward model</strong> đánh giá bước trung gian. Điểm quá trình hữu ích khi cần quyết định bỏ nhánh sớm. Nếu người chấm bước chỉ thích một kiểu trình bày, nó có thể loại một lời giải khác vẫn đúng. Kiểm trên các quỹ đạo khác đường đi nhưng đến cùng trạng thái đích. <sup>Bài 16 · tr. 21</sup></p><p>Tìm kiếm nhiều nhánh cần môi trường có thể sao chép, mô phỏng hoặc hoàn tác. Trên tài nguyên dùng chung, một nhánh thử có thể đã thay đổi dữ liệu của nhánh khác. Khi ấy phải tách giai đoạn mô phỏng phương án khỏi bước cam kết thay đổi.</p><h3>16.4 · Plan – Act – Verify</h3><p>Plan ghi mục tiêu con, phụ thuộc và điều kiện hoàn thành. Act thực hiện một bước cụ thể. Verify đọc bằng chứng độc lập rồi quyết định hoàn tất, sửa cục bộ, lập lại kế hoạch hoặc chuyển người. Ba pha giúp tách lỗi chọn sai đích, lỗi thực thi và lỗi đánh giá kết quả. <sup>Bài 16 · tr. 35</sup></p><p>Ví dụ xây bảng tổng quan tài liệu. Kế hoạch yêu cầu mỗi nghiên cứu có cỡ mẫu, cách đo và giới hạn. Công cụ đọc được toàn bộ PDF nhưng một bài thiếu cỡ mẫu. Verify cần phân biệt nguồn thực sự không công bố với parser bỏ qua bảng. Trường hợp đầu ghi “không công bố”. Trường hợp sau quay lại bước trích xuất. Cùng là ô trống nhưng hành động thích hợp khác nhau.</p><p>Với nhiệm vụ dài, lưu kế hoạch có phiên bản ngoài lịch sử hội thoại. Mỗi mục có ID, trạng thái, nguồn và điều kiện mở lại. Một kế hoạch chỉ tồn tại trong bản tóm tắt dễ trôi nghĩa qua nhiều lần viết lại. Kế hoạch bền vững còn cho phép xem chính xác mục nào đổi và ai xác nhận. <sup>Bài 16 · tr. 37</sup></p><h3>16.5 · Harness, middleware và ngân sách ngữ cảnh</h3><p>Harness là môi trường thực thi bao quanh mô hình. Nó quyết định model nhìn thấy gì, gọi được công cụ nào, cách lỗi được trả lại và phép kiểm nào bắt buộc. Middleware can thiệp quanh những điểm cụ thể trong chu kỳ chạy. <sup>Bài 16 · tr. 39</sup> <sup>Bài 16 · tr. 45</sup></p><div><table>
+<thead>
+<tr>
+<th>Điểm can thiệp</th>
+<th>Việc nên đặt ở đó</th>
+<th>Dấu vết cần có</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trước phiên</td>
+<td>Khởi tạo quyền, mục tiêu và ngân sách</td>
+<td>Phiên bản cấu hình</td>
+</tr>
+<tr>
+<td>Trước gọi model</td>
+<td>Chọn tài liệu, rút gọn lịch sử</td>
+<td>Số token theo nguồn</td>
+</tr>
+<tr>
+<td>Sau gọi model</td>
+<td>Kiểm cấu trúc đề xuất</td>
+<td>Mã lỗi định dạng hoặc lý do chuyển bước</td>
+</tr>
+<tr>
+<td>Quanh công cụ</td>
+<td>Kiểm tham số, quyền, thời hạn, tác động lặp</td>
+<td>Mã thao tác và kết quả đã lọc</td>
+</tr>
+<tr>
+<td>Kết thúc</td>
+<td>Đối chiếu trạng thái, tổng hợp chi phí</td>
+<td>Lý do dừng và bằng chứng</td>
+</tr>
+</tbody>
+</table></div><p><strong>Compaction</strong> viết lại lịch sử thành bản ngắn hơn. Nó giữ được ý chính dài hạn nhưng có thể làm mất con số hoặc ngoại lệ. <strong>Eviction</strong> loại mục theo quy tắc, chẳng hạn thay kết quả dài bằng đường dẫn có thể đọc lại. Nên giữ nguyên ràng buộc cứng, mốc tiến độ và định danh nguồn. Kết hợp hai cơ chế bằng cách đưa dữ liệu thô ra ngoài trước, rồi chỉ tóm tắt phần hội thoại còn cần cho suy luận. <sup>Bài 16 · tr. 51</sup></p><h3>16.6 · Điều phối và nguyên tắc chọn kiến trúc</h3><p>Tách worker khi nhiệm vụ có thể chia độc lập, đòi hỏi ngữ cảnh riêng hoặc cần biên quyền khác nhau. Bộ điều phối giao mục tiêu, đầu vào và dạng bằng chứng phải trả. Trước khi ghép, đối chiếu phiên bản, thời điểm và định nghĩa. Nếu hai nhánh cùng đọc một nguồn sai, số lượng worker tăng chưa tạo ra bằng chứng độc lập. <sup>Bài 16 · tr. 55</sup></p><p>Bắt đầu bằng một agent có công cụ rõ. Nếu thường báo hoàn thành sớm, thêm verifier. Nếu lặp cách sai cũ, thử phản hồi có cấu trúc. Nếu bỏ sót các phương án có thể quay lại, thử tìm kiếm. Nếu các nhánh tranh chấp ngữ cảnh, thử tách worker. Mỗi lần chỉ thay một yếu tố và đo số tác vụ được cứu, ca mới bị hỏng, số lượt gọi và chi phí. <sup>Bài 16 · tr. 69</sup></p><p><strong>Tự kiểm.</strong> Nếu agent trích đúng tên một nghiên cứu nhưng gán sai kết quả cho nghiên cứu ấy, kiểm sự tồn tại của URL sẽ bỏ lọt lỗi. Cần một phép kiểm nối từng khẳng định với đúng đoạn nguồn và đúng đối tượng nghiên cứu. <sup>Bài 16 · tr. 63</sup></p>

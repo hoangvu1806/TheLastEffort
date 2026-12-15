@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Trong ReAct, observation thường đến từ đâu?",
+  "o": [
+   "Kế hoạch ban đầu",
+   "Phản hồi của môi trường",
+   "Suy đoán của model",
+   "Mô tả tham số hàm"
+  ],
+  "a": 1,
+  "d": 1,
+  "ex": "Observation cập nhật những gì agent biết sau hành động."
+ },
+ {
+  "q": "Điều kiện nào là giới hạn tài nguyên của vòng lặp?",
+  "o": [
+   "Độ dài tên công cụ",
+   "Số trường bắt buộc",
+   "Số lượt gọi tối đa",
+   "Số vai trò người dùng"
+  ],
+  "a": 2,
+  "d": 1,
+  "ex": "Giới hạn lượt, tiền hoặc thời gian tạo điểm dừng dù chưa xong việc."
+ },
+ {
+  "q": "Vì sao nên tách trạng thái có cấu trúc khỏi hội thoại?",
+  "o": [
+   "Tăng kích thước context",
+   "Loại chi phí gọi công cụ",
+   "Thay cơ chế xác thực",
+   "Giữ rõ việc đã xác minh"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Có thể đọc trực tiếp mục tiêu, bước đã xong và phần còn thiếu khi tiếp tục."
+ },
+ {
+  "q": "Cùng một truy vấn rỗng lặp năm lần. Tín hiệu nào giúp dừng sớm?",
+  "o": [
+   "Không có tiến triển qua nhiều lượt",
+   "Có thay đổi cách diễn đạt kế hoạch",
+   "Còn nhiều token khả dụng",
+   "Truy vấn đúng cú pháp"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "So trạng thái và kết quả thay vì đếm các câu suy nghĩ khác nhau."
+ },
+ {
+  "q": "Khi nào ưu tiên workflow cố định?",
+  "o": [
+   "Chưa biết cần công cụ nào",
+   "Thứ tự và nhánh đã biết rõ",
+   "Mục tiêu đổi sau mỗi phản hồi",
+   "Cần khám phá nguồn chưa biết"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Luồng xác định dễ kiểm thử và kiểm soát hơn khi không cần chọn bước động."
+ },
+ {
+  "q": "Gửi lệnh tạo lịch rồi mất phản hồi. Cách thử lại nào hạn chế lịch trùng?",
+  "o": [
+   "Tạo khóa mới cho mỗi lần gửi",
+   "Chạy song song hai lệnh tạo",
+   "Tra cứu và dùng lại khóa cũ",
+   "Xem timeout như chưa ghi"
+  ],
+  "a": 2,
+  "d": 3,
+  "ex": "Timeout để ngỏ kết quả. Khóa idempotency giúp dịch vụ nhận ra cùng một ý định."
+ },
+ {
+  "q": "Kế hoạch cần tài liệu đã bị thu hồi. Vẫn còn ngân sách nhưng không có nguồn thay thế được phép. Làm gì?",
+  "o": [
+   "Giữ kế hoạch và tăng số lần gọi",
+   "Dùng nội dung model nhớ được",
+   "Đánh dấu đủ vì đã thử lấy",
+   "Báo phần thiếu và xin hỗ trợ"
+  ],
+  "a": 3,
+  "d": 3,
+  "ex": "Thiếu tiền điều kiện khác với lỗi tạm thời. Trạng thái kết thúc cần phản ánh đúng phần chưa đạt."
+ }
+]

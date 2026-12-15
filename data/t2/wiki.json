@@ -1,0 +1,353 @@
+[
+  {
+    "day": 16,
+    "title": "Hạ tầng đám mây và Kubernetes cho AI",
+    "pages": "3–12, 21–30, 39–48, 57–66, 75–90",
+    "parts": [
+      [
+        "Chọn mức dịch vụ",
+        "Bắt đầu từ tải tương tác hay chạy lô, yêu cầu độ trễ, vùng dữ liệu, ngân sách và khả năng trực vận hành. API model giúp thử nhanh nhưng ít quyền kiểm soát engine. Endpoint được quản lý cho phép đóng gói model trong giới hạn nền tảng. Máy ảo GPU và cụm tự vận hành mở thêm quyền kiểm soát, đồng thời chuyển việc vá lỗi, dự phòng và tối ưu sử dụng sang đội triển khai. So trên cùng mức dịch vụ và chất lượng đầu ra."
+      ],
+      [
+        "Chọn tài nguyên theo nút thắt",
+        "GPU phù hợp phép tính song song, nhưng thiếu bộ nhớ hoặc đọc dữ liệu chậm có thể khiến đơn vị tính toán chờ. Bộ nhớ trọng số tối thiểu xấp xỉ số tham số nhân số byte mỗi tham số. Model 7 tỷ ở 2 byte cần 14 GB thập phân trước KV cache và vùng làm việc. Giá thuê thấp không đủ kết luận máy rẻ hơn cho một công việc. Cần đo số việc đạt chuẩn hoàn thành trên mỗi giờ máy."
+      ],
+      [
+        "Từ máy ảo tới dịch vụ",
+        "Mạng, vùng triển khai, danh tính workload và kho đối tượng quyết định đường lấy model và dữ liệu. Gán quyền giới hạn cho vai trò của tác vụ, ưu tiên thông tin xác thực ngắn hạn do nền tảng cấp. Load balancer phân lưu lượng tới bản sao đủ điều kiện. Auto Scaling thay đổi số tài nguyên theo chính sách. Hai cơ chế này bổ sung nhau, cân bằng tải không tự tạo công suất mới."
+      ],
+      [
+        "Vòng điều khiển Kubernetes",
+        "Khai báo số replica mong muốn trong Deployment. Controller đối chiếu trạng thái thực, scheduler chọn node thích hợp cho Pod, tác nhân trên node chạy container. Service cho địa chỉ ổn định dù Pod được thay. Khi một yêu cầu chậm, lần theo đường từ điểm vào, Service và endpoint sẵn sàng đến hàng đợi engine. Nếu Pod pending, xem yêu cầu tài nguyên và ràng buộc đặt chỗ trước khi chỉnh prompt."
+      ],
+      [
+        "Chuyển tải tới một replica mới",
+        "Sau khi triển khai, số Pod thực bằng số mong muốn nhưng người dùng vẫn gặp lỗi. Tách ba trạng thái. Container đã chạy, trọng số đã nạp và Service đã đưa endpoint sẵn sàng vào đường nhận tải. Ghi thời điểm từng trạng thái và gửi một yêu cầu mẫu. Nếu lỗi tập trung trước lúc nạp xong, sửa điều kiện sẵn sàng. Nếu yêu cầu không tới Pod dù đã sẵn sàng, xem lại selector và định tuyến. Tăng số replica chưa giúp nếu mọi bản đều mắc cùng lỗi."
+      ]
+    ]
+  },
+  {
+    "day": 17,
+    "title": "Nền tảng GPU, bộ nhớ và lập lịch cụm",
+    "pages": "10–24, 31–45, 52–59, 66–75",
+    "parts": [
+      [
+        "Đọc ngân sách VRAM",
+        "Trọng số thường là phần tương đối cố định trên một replica. KV cache tăng theo tổng số token đang được giữ cho các chuỗi. Với attention chuẩn lưu K và V, số byte mỗi token xấp xỉ 2 × số lớp × số KV head × chiều mỗi head × byte mỗi phần tử. Với 32 lớp, 8 KV head, chiều 128 và 2 byte, kết quả 131.072 byte = 128 KiB. Dùng số KV head thực, không tự thay bằng số query head."
+      ],
+      [
+        "Từ phép nhân tới thiết bị",
+        "Framework gọi kernel qua runtime và driver. Chia ma trận thành tile để tái sử dụng dữ liệu gần đơn vị tính giảm số lần đọc bộ nhớ ngoài. Tải tính toán tốt chưa chắc có độ trễ tốt khi bị giới hạn băng thông. Đo riêng thời gian nạp trọng số, tính prompt, sinh token và chờ. Một GPU có VRAM gần đầy có thể chỉ đang giữ model chưa được hỏi."
+      ],
+      [
+        "Kubernetes biết GPU bằng cách nào",
+        "Driver giúp hệ điều hành dùng thiết bị, device plugin công bố tài nguyên cho Kubernetes, operator hỗ trợ quản lý thành phần trên node. Toleration cho phép Pod chịu một taint, chưa buộc Pod vào đúng node và chưa cấp GPU. Phải có yêu cầu thiết bị, node phù hợp và dung lượng khả dụng. Admission theo hàng đợi điều phối quota giữa nhóm trước khi workload tranh tài nguyên vật lý."
+      ],
+      [
+        "Bản sao nóng và phân tán",
+        "Scale-to-zero giảm thời gian thuê rỗi nhưng lần đầu phải chờ khởi động. So cold start với timeout thực trước khi chọn. Data parallel giữ bản sao model để xử lý các phần dữ liệu khác nhau. Tensor parallel chia phép toán trong lớp giữa thiết bị, phát sinh trao đổi thường xuyên. Pipeline parallel chia các đoạn lớp, cần điều phối vi lô để giảm thời gian trống. Chọn theo khả năng chứa model và liên kết giữa GPU."
+      ],
+      [
+        "Tính giới hạn số phiên trước khi xin GPU",
+        "Một replica có 24 GiB, trọng số 14 GiB, dự phòng runtime 3 GiB. Còn 7 GiB cho KV. Với 128 KiB mỗi token và 4.096 token mỗi phiên, một phiên đầy dùng 0,5 GiB. Giới hạn lý tưởng là 14 phiên. Nếu mỗi phiên còn được sinh thêm 2.048 token ngoài 4.096 đầu vào thì nhu cầu thành 0,75 GiB và còn 9 phiên đầy. Đo thêm phân mảnh, chia sẻ tiền tố và độ trễ trước khi dùng con số này làm hạn mức."
+      ]
+    ]
+  },
+  {
+    "day": 18,
+    "title": "Data pipeline, CDC và tính đúng khi phát lại",
+    "pages": "6–18, 24–30",
+    "parts": [
+      [
+        "Polling và nhật ký thay đổi",
+        "Quét định kỳ theo updated_at chỉ thấy trạng thái còn tồn tại. Bản ghi bị xóa vật lý trước lần quét sau có thể biến mất không dấu vết. Nhiều sửa đổi giữa hai lần quét cũng có thể bị gộp. CDC dựa trên nhật ký thay đổi đọc chuỗi insert, update, delete kèm vị trí nguồn. Cần theo dõi độ trễ và thời gian giữ log để công cụ có thể bắt kịp sau gián đoạn."
+      ],
+      [
+        "Bàn giao snapshot sang luồng",
+        "Một bảng đang được sửa trong khi đọc lịch sử có thể tạo bản cũ đến sau bản mới. Với cách đọc từng phần có mốc thấp và cao, đánh dấu khoảng đọc của từng chunk, đối chiếu khóa bị thay đổi trong khoảng với các dòng snapshot và giải quyết xung đột trước khi phát phần còn lại. Điểm cốt lõi là có thứ tự nguồn và quy tắc xử lý phần giao, thay vì nối hai tệp theo thời gian chúng tới."
+      ],
+      [
+        "Outbox và ranh giới giao dịch",
+        "Ghi bảng nghiệp vụ và một dòng outbox trong cùng giao dịch nguồn. Nếu rollback, cả hai không xuất hiện. Bộ chuyển tiếp đọc sự kiện sau commit và vẫn có thể gửi lặp khi mất xác nhận. Cam kết giao dịch của một hệ nhắn tin chỉ bao phủ tài nguyên tham gia giao dịch ấy. Không suy ra rằng ghi ngoài hệ hoặc gửi thông báo cũng xảy ra đúng một lần."
+      ],
+      [
+        "Đích có khả năng phát lại",
+        "Phân biệt mã sự kiện với khóa thực thể. Mã sự kiện khử bản giao lặp, khóa thực thể và version quyết định bản nào hiện hành. Merge có điều kiện chỉ nhận phiên bản mới hơn, giữ dấu xóa đủ lâu để bản cũ không làm sống lại dữ liệu. Kiểm bằng cách mô phỏng mất xác nhận sau ghi, phát lại, đảo thứ tự và gửi sự kiện xóa. Cả trạng thái đích lẫn tác động bên ngoài đều cần được kiểm."
+      ],
+      [
+        "Kiểm tra chuỗi giao lặp và đảo thứ tự",
+        "Nguồn tạo bản 5 với trạng thái chờ, bản 6 đã duyệt, bản 7 xóa. Đích nhận theo thứ tự 5, 7, 6, 7. Sau mỗi sự kiện, ghi khóa, phiên bản lớn nhất và cờ xóa. Đích phải đi từ chờ sang đã xóa, giữ nguyên khi bản 6 tới muộn và không phát tác động thứ hai cho bản 7 lặp. Nếu chỉ bỏ sự kiện có mã trùng, bản 6 vẫn là mã chưa gặp và có thể làm dữ liệu xuất hiện lại."
+      ]
+    ]
+  },
+  {
+    "day": 19,
+    "title": "Lakehouse, snapshot và phiên bản dữ liệu AI",
+    "pages": "6–18, 21–28",
+    "parts": [
+      [
+        "Cây metadata của bảng",
+        "Một thư mục file chưa cho biết file nào cùng thuộc một trạng thái hợp lệ. Trong mô hình Iceberg, catalog trỏ tới metadata bảng, metadata chọn snapshot, snapshot dẫn đến manifest list, rồi manifest mô tả file dữ liệu và file xóa. Thông tin thống kê giúp loại file không thể khớp bộ lọc. Đọc trực tiếp mọi file trong thư mục bỏ qua các quyết định của lớp bảng và có thể đếm lại bản cũ."
+      ],
+      [
+        "Commit, time travel và rollback",
+        "Người ghi tạo phần dữ liệu và metadata mới, sau đó công bố thay đổi qua cập nhật con trỏ có kiểm soát xung đột. Snapshot kế tiếp có thể tham chiếu lại file chưa đổi. Time travel cho một truy vấn đọc trạng thái trước đây. Rollback thay đổi trạng thái hiện hành mà các độc giả sau sẽ thấy. Muốn tái hiện một lần đánh giá, thường chỉ cần ghim snapshot thay vì phục hồi cả bảng."
+      ],
+      [
+        "Ba tầng định danh cho tài liệu",
+        "Bảng documents lưu mã, phiên bản và hash nội dung. Bảng chunks liên kết phiên bản nguồn với parser, quy tắc cắt, vị trí và hash đoạn. Bảng embeddings gắn đoạn với model, phiên bản và chiều vector. Đổi parser có thể làm thay đổi ranh giới nên phải xét lại cả embedding. Đổi model nhúng mà đoạn giữ nguyên có thể dùng lại phần đã parse. Ghi kèm phiên bản index để đối chiếu kết quả online."
+      ],
+      [
+        "Chi phí vật lý",
+        "Ghi liên tục tạo nhiều file nhỏ khiến lập kế hoạch và mở file tốn thời gian. Compaction gộp file trong khi giữ nghĩa logic. Với merge-on-read, đọc phải áp dụng thông tin xóa hoặc thay đổi. Dòng biến mất khỏi snapshot mới chưa chứng minh byte đã biến mất ở snapshot cũ. Cần đối chiếu chính sách giữ phiên bản, tham chiếu còn sống và các bản dẫn xuất trước khi kết luận hoàn tất vòng đời."
+      ],
+      [
+        "Tìm nguyên nhân truy vấn lịch sử đổi kết quả",
+        "Hai lần chạy cùng ghim bảng tài liệu ở snapshot 31 nhưng dùng bảng chunks mặc định và index đang được cập nhật. Kết quả khác nhau không chứng minh snapshot 31 đã đổi. Kiểm lần lượt phiên bản bảng dẫn xuất, model nhúng, bộ lọc và cấu hình tìm kiếm. Lưu một manifest chung cho tổ hợp đó. Nếu chỉ cần so parser, cố định model và tập truy vấn rồi tạo hai tập chunk có định danh khác nhau."
+      ]
+    ]
+  },
+  {
+    "day": 20,
+    "title": "Chất lượng dữ liệu, hợp đồng và quyền công bố",
+    "pages": "3–17, 31–46, 59–73, 87–101, 129–141",
+    "parts": [
+      [
+        "Xác định đơn vị cần kiểm",
+        "Một sự kiện nguồn có thể được giao ba lần và chỉ tạo một trạng thái cuối. Ba lần nhận, một sự kiện và một thực thể là ba mẫu số khác nhau. Đặt grain, cửa sổ thời gian và tập đủ điều kiện trước khi viết tỷ lệ lỗi. Nếu không có bản ghi đủ điều kiện, báo NO_DATA để điều tra thay vì cho 100% đạt. Một batch rỗng cũng có thể là sự cố đường truyền."
+      ],
+      [
+        "Sáu chiều chất lượng",
+        "Đầy đủ hỏi có thiếu trường hoặc bản ghi cần thiết không. Hợp lệ hỏi giá trị có đúng kiểu và miền không. Duy nhất xét khóa đúng cấp. Nhất quán kiểm quan hệ giữa trường hoặc hệ. Kịp thời so lúc có dữ liệu với nhu cầu. Chính xác cần đối chiếu sự thật tham chiếu. Mã tỉnh hợp lệ nhưng gắn sai khách vẫn qua phép kiểm miền. Mỗi quy tắc cần ghi cách xử lý dòng vi phạm."
+      ],
+      [
+        "Hợp đồng và cổng chất lượng",
+        "Hợp đồng xác định chủ sở hữu, schema, đơn vị, ý nghĩa, kỳ cập nhật, thay đổi tương thích và cách thông báo. Tách lỗi phải chặn, lỗi có thể cách ly và cảnh báo cần theo dõi. Kiểm ứng viên Gold với Silver cùng phạm vi trước công bố. Nếu chi nhánh A thừa 100 và B thiếu 100, tổng toàn hệ vẫn khớp. Đối soát theo nhóm và kiểm số dòng trước sau JOIN để tìm nhân bản."
+      ],
+      [
+        "Lineage phục vụ quyết định",
+        "Theo chiều ngược để tìm nguồn gây sai, theo chiều xuôi để tìm dashboard, feature, index hoặc agent chịu ảnh hưởng. Bản phát hành dữ liệu cho AI cần gắn snapshot, kết quả kiểm, quyền sử dụng, chủ sở hữu và dấu vết biến đổi. Nếu điều kiện cứng thất bại, giữ bản đã được duyệt và thông báo độ cũ. View cấp cho agent chỉ chứa trường và phạm vi thực sự cần dùng."
+      ],
+      [
+        "Đọc một báo cáo chất lượng có mẫu số lệch",
+        "Chín mươi sự kiện nguồn tới đích 100 lần vì có giao lại. Mọi lần nhận đều đủ trường. Completeness theo lần nhận là 100%, còn phần bản giao thừa là 10/100. Muốn nói có mất sự kiện hay không cần danh sách sự kiện nguồn dự kiến. Nếu nguồn có 95 sự kiện đủ điều kiện thì thiếu 5/95, dù số lần nhận lớn hơn 95. Hãy ghi ba phép kiểm riêng để một số đẹp không che hai số còn lại."
+      ]
+    ]
+  },
+  {
+    "day": 21,
+    "title": "Cơ sở dữ liệu vector và tìm kiếm ở quy mô lớn",
+    "pages": "3–15, 19–37, 39–45",
+    "parts": [
+      [
+        "Bắt đầu bằng tìm kiếm chính xác",
+        "Với N vector d chiều, một truy vấn vét cạn phải so với N vector và đọc lượng dữ liệu tỷ lệ N × d. Ví dụ 10 triệu vector 768 chiều float32 chiếm 30,72 GB thập phân chỉ riêng giá trị. Đo exact top-k trên cùng không gian, bộ lọc và metric để làm đối chứng. ANN recall@k là số phần tử chung với exact chia k, khác mức liên quan do người chấm xác định."
+      ],
+      [
+        "IVF và PQ giải hai việc khác nhau",
+        "IVF huấn luyện các tâm cụm, gán vector vào danh sách đảo rồi chỉ dò nprobe cụm gần truy vấn. Với cụm đều, số ứng viên xấp xỉ N × nprobe / nlist. Mất láng giềng ở biên cụm là rủi ro của bước chọn. PQ chia vector thành các đoạn con và lưu mã của tâm đại diện. Nén giảm dữ liệu cần giữ nhưng khoảng cách xấp xỉ có thể đổi thứ hạng ngay cả trong cụm đúng."
+      ],
+      [
+        "HNSW và tìm kiếm dùng đĩa",
+        "Đồ thị nhiều tầng cho phép bước xa ở tầng thưa rồi tinh chỉnh ở tầng dày. M ảnh hưởng số liên kết, efConstruction ảnh hưởng công xây, efSearch điều khiển độ rộng thăm dò lúc hỏi. Tăng efSearch thường tăng recall cùng công truy vấn. Cạnh đồ thị cũng tốn RAM. Thiết kế kiểu DiskANN chuyển phần dữ liệu lớn sang SSD và dùng bộ nhớ đệm, nên cần đo cả I/O và độ trễ đuôi."
+      ],
+      [
+        "Đánh giá một chỉ mục",
+        "Dùng truy vấn đại diện, kiểm cùng bộ lọc quyền ở cả đối chứng và ứng viên. Báo recall, p95, lưu lượng, RAM, thời gian xây và độ trễ cập nhật. Nếu đoạn đúng có trong ANN nhưng agent nhớ sai phiên, kiểm bộ lọc danh tính, hiệu lực và chính sách ghi. Cấu trúc index chỉ trả láng giềng theo cấu hình, không định nghĩa điều gì đáng nhớ hay khi nào phải quên."
+      ],
+      [
+        "Cô lập lỗi chọn cụm và lỗi lượng tử",
+        "Tạo ba cấu hình dùng cùng dữ liệu truy vấn. Cấu hình A vét cạn vector gốc. B dò một số cụm nhưng tính khoảng cách gốc trong các cụm đó. C dùng cùng tập cụm như B và chấm bằng mã PQ. Phần suy giảm A sang B gợi ý mất ứng viên. B sang C phản ánh đổi thứ hạng do nén trong phạm vi đã chọn. So cả RAM và độ trễ, bởi một thay đổi có thể đáng giá dù recall giảm nhẹ trong giới hạn cho phép."
+      ]
+    ]
+  },
+  {
+    "day": 22,
+    "title": "Model serving và tối ưu suy luận",
+    "pages": "3–15, 21–33, 39–51, 57–61",
+    "parts": [
+      [
+        "Chọn thước đo trước khi chọn engine",
+        "TTFT đo từ lúc gửi đến token đầu, bao gồm chờ hàng và xử lý prompt. Với chuỗi có n token đầu ra, thời gian trung bình mỗi token sau token đầu xấp xỉ (thời gian tổng − TTFT)/(n − 1) khi n lớn hơn 1. Goodput chỉ đếm yêu cầu thỏa đồng thời các mục tiêu trong một đơn vị thời gian. Tốc độ token tăng vẫn có thể làm ít người nhận phản hồi đúng hạn hơn."
+      ],
+      [
+        "Hai pha tính toán",
+        "Prefill xử lý nhiều token đầu vào và tạo KV cache, thường có cơ hội song song lớn. Decode sinh tuần tự, thường nhạy với băng thông đọc trọng số và KV. Continuous batching cho phép đưa yêu cầu mới vào khi chuỗi cũ hoàn tất. Chia prompt dài thành phần nhỏ có thể giúp tránh làm các luồng decode khác chờ quá lâu. Đo lại cả TTFT lẫn độ đều khi phát."
+      ],
+      [
+        "Nén, dùng lại và suy đoán",
+        "Quantization giảm số bit biểu diễn. PTQ thực hiện sau huấn luyện, QAT mô phỏng ảnh hưởng lượng tử hóa trong huấn luyện. Hạt nhân tính toán và thiết bị phải hỗ trợ định dạng phù hợp. Prefix cache tận dụng phần đầu trùng token, nên đặt hướng dẫn ổn định trước dữ kiện riêng. Speculative decoding dùng đề xuất rẻ rồi model đích xác minh. Nếu ít đề xuất được nhận thì chi phí xác minh có thể lớn hơn lợi ích."
+      ],
+      [
+        "Thử tải đáng tin",
+        "Giữ cố định phân phối độ dài prompt, đầu ra, phần trùng tiền tố và yêu cầu chất lượng. Warmup trước phép đo ổn định, báo cold start riêng. Closed-loop chờ kết quả rồi mới phát tiếp có thể tự giảm tải khi hệ chậm. Open-loop phát theo lịch đến độc lập giúp bộc lộ hàng đợi. Lặp theo nhiều mức tải, tìm điểm goodput không còn tăng và kiểm tỷ lệ lỗi trước khi chọn cấu hình."
+      ],
+      [
+        "Đọc kết quả thử tải không nhầm mẫu số",
+        "Trong 60 giây, A hoàn thành 600 lượt nhưng chỉ 420 đạt cả hai hạn, B hoàn thành 540 và có 486 đạt. Throughput lần lượt 10 và 9 lượt mỗi giây. Goodput là 7 và 8,1. B có lợi thế nếu chất lượng đầu ra tương đương và tải được phát cùng phân phối. Báo thêm số lượt bị từ chối, timeout và lượng tồn cuối cửa sổ để tránh làm đẹp kết quả bằng việc bỏ qua ca chậm."
+      ]
+    ]
+  },
+  {
+    "day": 23,
+    "title": "MCP, A2A, gateway và runtime bền vững",
+    "pages": "8–18, 23–33, 38–48, 53–58",
+    "parts": [
+      [
+        "Từ ý định tới tác động",
+        "Model sinh đề nghị gọi hàm với tên và đối số. Runtime đọc đề nghị, đối chiếu schema, danh tính, phạm vi và ngân sách rồi thực thi nếu được phép. Kết quả được đóng gói trở lại ngữ cảnh để model chọn bước tiếp. Trong trace, phân biệt model đã chọn đúng tool, runtime có thật sự gọi, và đích đã đổi trạng thái. Đây là ba mệnh đề cần ba bằng chứng."
+      ],
+      [
+        "Ranh giới của MCP",
+        "Host chứa trải nghiệm người dùng và điều phối client. Client thiết lập phiên với server, thương lượng khả năng, liệt kê công cụ rồi gọi công cụ phù hợp. Resources cung cấp dữ liệu có địa chỉ, prompts cung cấp khuôn mẫu. Registry trả lời dịch vụ nào tồn tại và phiên bản nào được công bố. Việc phát hiện được một công cụ chưa tự cấp quyền sử dụng tài nguyên phía sau."
+      ],
+      [
+        "Hai gateway và một tác vụ ủy nhiệm",
+        "AI gateway điều phối lời gọi model, đo token, định tuyến và áp ngân sách. MCP gateway tập trung chính sách truy cập công cụ, quản lý danh mục và theo dõi lần gọi. A2A phù hợp khi bên nhận có năng lực độc lập, nhận mục tiêu, có trạng thái công việc và có thể trả artifact sau. Giữ mã nhiệm vụ khi giao diện kết nối lại để không tạo thêm công việc."
+      ],
+      [
+        "Chờ lâu mà không giữ worker",
+        "Với bước chờ phê duyệt nhiều giờ, lưu lịch sử workflow, quyết định đang đợi và hạn chờ. Một tín hiệu mang mã công việc đánh thức luồng. Phần điều phối có thể được tái hiện từ lịch sử, tác động bên ngoài nằm ở hoạt động có khóa chống lặp và chính sách thử lại riêng. Trước khi thực thi hãy kiểm phạm vi phê duyệt vẫn khớp dữ liệu hiện tại. Phục hồi điều phối không tự bảo đảm đích ngoài chỉ ghi một lần."
+      ],
+      [
+        "Đọc trace qua nhiều ranh giới",
+        "Một nhiệm vụ dài có mã J, ba lượt model và hai lần gọi tool. Khi mất giao diện, khách gửi yêu cầu nối lại. Mã J phải cho phép tìm công việc cũ. Mỗi lần gọi có mã kỹ thuật riêng để đo độ trễ nhưng những lần thử lại cùng ý định ghi phải chia sẻ khóa nghiệp vụ. Trộn hai loại mã sẽ làm mất thông tin về chi phí thử lại hoặc khiến lần thử lại bị hiểu là một ý định hoàn toàn mới."
+      ]
+    ]
+  },
+  {
+    "day": 24,
+    "title": "Cô lập tác vụ và thực thi mã có kiểm soát",
+    "pages": "3–15, 19–27, 31–39, 43–47",
+    "parts": [
+      [
+        "Đặt giả định an toàn",
+        "Đặt câu hỏi nếu mã do agent tạo sai hoàn toàn thì tài nguyên nào vẫn phải được bảo vệ. Liệt kê dữ liệu được đọc, đích được ghi, khả năng liên lạc bên ngoài, thời lượng và hạn mức tính toán. Tách tác vụ không tin cậy khỏi dịch vụ nắm quyền. Hướng dẫn bằng ngôn ngữ tự nhiên hữu ích để hướng hành vi, nhưng quyết định cho phép phải được thực thi độc lập với nội dung model sinh."
+      ],
+      [
+        "Cô lập môi trường chạy",
+        "Container đóng gói môi trường và có thể chia sẻ kernel máy chủ. Mức cô lập cần được chọn theo rủi ro. Các phương án có lớp trung gian hệ thống hoặc máy ảo nhẹ thay đổi bề mặt chia sẻ, độ tương thích và thời gian khởi động. Hạn chế dữ liệu gắn vào phiên, chỉ cho ghi ở vùng tạm cần thiết, đặt quota CPU, bộ nhớ, thời gian và dọn dữ liệu khi kết thúc."
+      ],
+      [
+        "Quyền ra ngoài và quản lý bí mật",
+        "Cô lập tiến trình không tự xác định đích mạng được phép. Chính sách egress quy định kết nối đi, với mặc định giới hạn và ngoại lệ theo nhu cầu. Giữ thông tin xác thực dài hạn ở dịch vụ tin cậy bên ngoài. Khi cần dữ liệu, cho phép thao tác hẹp theo danh tính và thời hạn. Không để đầu ra, lỗi hay log trở thành bản sao của dữ liệu riêng."
+      ],
+      [
+        "Bằng chứng vận hành",
+        "Lập bảng yêu cầu, kết quả mong đợi, quan sát thực, phiên bản chính sách và người xem xét. Kiểm cả công việc hợp lệ có chạy được, công việc ngoài phạm vi có bị từ chối, tài nguyên có được giải phóng và log có đủ để điều tra. Dùng dữ liệu giả trong môi trường thử có kiểm soát. Báo giới hạn đã kiểm cùng rủi ro còn lại, tránh suy rằng vượt qua vài tình huống đồng nghĩa mọi cấu hình đều an toàn."
+      ],
+      [
+        "Lập bảng bằng chứng cho môi trường tạm",
+        "Với tác vụ phân tích bảng mẫu, mô tả rõ tệp tham chiếu được đọc, nơi đầu ra được ghi, dung lượng tối đa và thời gian lưu. Ca hợp lệ phải tạo được bảng đúng và chỉ để lại sản phẩm đã duyệt. Ca thiếu quyền phải kết thúc với trạng thái rõ, không tạo báo cáo giả thành công. Sau phiên kiểm khả năng thu hồi tài nguyên và đối chiếu log không chứa nội dung thô. Báo riêng phần chưa thử trên môi trường khác phiên bản."
+      ]
+    ]
+  },
+  {
+    "day": 25,
+    "title": "SRE cho AI, ngân sách lỗi và khả năng phục hồi",
+    "pages": "3–11, 15–23, 27–39",
+    "parts": [
+      [
+        "Hệ thống khỏe và nhiệm vụ đúng",
+        "Bốn tín hiệu cơ bản là độ trễ, lưu lượng, lỗi và mức bão hòa. Với AI, thêm chất lượng tác vụ và chi phí. HTTP 200 có thể đi kèm nội dung sai. Xây SLI ở đúng ranh giới, ví dụ số tác vụ đủ điều kiện hoàn tất đúng trong thời hạn chia tổng tác vụ đủ điều kiện. Chất lượng đến muộn cần một nguồn xác minh và cửa sổ cập nhật riêng."
+      ],
+      [
+        "Ngân sách và tốc độ tiêu",
+        "SLO 99,9% cho phép 0,1% lỗi trong cửa sổ. Burn rate = tỷ lệ lỗi quan sát / tỷ lệ lỗi cho phép. Nếu đang lỗi 0,6% thì đốt nhanh gấp 6 mức đều. Dưới giả định lưu lượng đều và tốc độ này kéo dài, ngân sách trọn 30 ngày đủ khoảng 5 ngày. So cửa sổ ngắn và dài để nhận biết sự cố đang tiếp diễn và đã tiêu đáng kể ngân sách."
+      ],
+      [
+        "Giảm tải có chủ đích",
+        "Quan sát hàng đợi, slot và KV cache thay vì chỉ xem CPU trung bình. Khi đã bão hòa, thêm retry vô hạn làm nhiều việc bị trễ hơn. Đặt thời hạn đầu cuối, phân ngân sách thử lại, áp lực ngược và từ chối sớm phần tải vượt công suất. Tách đường dự phòng cho việc quan trọng. Phản hồi suy giảm phải nói rõ phần chưa thực hiện và vẫn giữ điều kiện về quyền, độ đúng."
+      ],
+      [
+        "Kiểm tra khả năng phục hồi",
+        "Load test trả lời hệ chịu được bao nhiêu tải. Thử nghiệm sự cố có kiểm soát hỏi điều gì xảy ra khi một phụ thuộc không sẵn sàng. Đặt trạng thái ổn định, phạm vi nhỏ, ngưỡng dừng và đường phục hồi. Đo thời gian phục hồi, lượng việc tồn, số ca bị lặp và chất lượng sau khi trở về bình thường. Gắn hành động xử lý hoặc tạm ngưng phát hành với ngân sách lỗi còn lại."
+      ],
+      [
+        "Tính sức chịu tải khi có retry",
+        "Một hệ nhận 90 việc mỗi giây. Nếu 20% việc cần đúng một lần thử lại, tải kỳ vọng là 108 lượt mỗi giây. Cụm xử lý được 100 lượt mỗi giây sẽ tích thêm khoảng 8 lượt mỗi giây nếu điều kiện kéo dài. Sau một phút có thể tồn 480 lượt. Trong thực tế hàng đợi dài còn gây thêm timeout. Khi dự toán công suất, đo tỷ lệ thử lại ở nhiều mức tải thay vì coi nó là hằng số."
+      ]
+    ]
+  },
+  {
+    "day": 26,
+    "title": "LLMOps, AgentOps và quan sát bản phát hành",
+    "pages": "3–21, 30–39, 49–57, 66–75, 84–94",
+    "parts": [
+      [
+        "Đơn vị cần phiên bản hóa",
+        "Một bản chạy là tổ hợp mã ứng dụng, model, tham số sinh, prompt, schema công cụ, dữ liệu và chỉ mục truy hồi. Nếu phiên bản prompt trong registry đổi mà ứng dụng vẫn cùng commit, hành vi vẫn có thể thay đổi. Gắn mỗi trace với mã bản phát hành và tham chiếu bất biến tới các thành phần. Phân biệt nhãn môi trường có thể di chuyển với phiên bản dùng để tái hiện."
+      ],
+      [
+        "Cổng kiểm trước phát hành",
+        "Kiểm kiểu và hợp đồng, chạy tập nhiệm vụ giữ riêng, phân tích khác biệt với baseline theo nhóm quan trọng. Khai báo điều kiện phải đạt, biên suy giảm cho phép và cách xử lý mẫu quá ít. Shadow quan sát trên bản sao đã cô lập tác động. Canary cho bản mới phục vụ một phần người dùng thật. Xác định khi nào tăng tỷ lệ, tạm giữ để thu thêm bằng chứng hoặc quay lại."
+      ],
+      [
+        "Đọc trace theo đường găng",
+        "Một trace nối các span có quan hệ cha con. Chuỗi nối tiếp cộng thời gian, nhánh song song phải xét khoảng chồng lấn. Tách thời gian chờ, truy hồi, model, tool và lần thử lại. Nếu nhiều span ngắn lặp theo cùng một mẫu, kiểm số vòng và cơ chế gọi lặp trước khi đổi GPU. Phần trống giữa các span có thể do hàng đợi hoặc thiếu đo đạc, chưa đủ để quy lỗi cho model."
+      ],
+      [
+        "Thiết kế telemetry",
+        "Dùng counter cho số sự kiện tích lũy, gauge cho lượng đang có như hàng đợi, histogram cho phân phối độ trễ. Dùng nhãn ít giá trị như môi trường và phiên bản. Mã request chi tiết đặt trong trace hoặc log có cấu trúc thay vì tạo một chuỗi metric cho từng yêu cầu. Che dữ liệu riêng, kiểm độ phủ trace và ghi đủ thông tin để nối chất lượng, chi phí với cùng tác vụ."
+      ],
+      [
+        "So hai trace có cùng thời gian tổng",
+        "Cả hai yêu cầu mất 8 giây. Bản thứ nhất có một span model 7 giây. Bản thứ hai có bốn lần đọc tuần tự, mỗi lần 1,5 giây, rồi model 1 giây. Nếu giảm thời gian model một nửa và giữ mọi thứ khác, bản thứ nhất giảm 3,5 giây, bản thứ hai chỉ giảm 0,5 giây. Nhóm trace theo mẫu đường đi trước khi đề xuất tối ưu chung. Xác minh các lần đọc có phụ thuộc nhau trước khi chạy song song."
+      ]
+    ]
+  },
+  {
+    "day": 27,
+    "title": "FinOps cho agent và chi phí trên kết quả",
+    "pages": "3–15, 19–30, 33–36",
+    "parts": [
+      [
+        "Từ token đến hóa đơn",
+        "Một tác vụ có thể gồm nhiều lượt model, lời gọi công cụ và lần thử lại. Theo dõi token đầu vào không cache, ghi cache, đọc cache, đầu ra và suy luận theo định nghĩa của hóa đơn. Với nhóm tính riêng, cộng số lượng mỗi nhóm nhân đơn giá cùng đơn vị. Nếu reasoning đã nằm trong tổng output tính tiền, không đếm thêm lần nữa. Cần ghim bảng giá theo thời điểm và model."
+      ],
+      [
+        "Mẫu số và phân bổ",
+        "Tổng chi cho mọi lượt liên quan chia số tác vụ thật sự giải quyết. Quy định thời hạn mở lại và khi nào cần con người can thiệp. Gắn mã tác vụ để ghép nhiều request, thêm nhóm sản phẩm, môi trường, model và trung tâm chi phí để phân bổ. Showback hiển thị đơn vị đã dùng bao nhiêu, chargeback chuyển khoản chi sang ngân sách của đơn vị theo quy tắc đã thống nhất."
+      ],
+      [
+        "Đòn bẩy tối ưu",
+        "Định tuyến ca đơn giản sang model nhỏ với cổng kiểm chất lượng, giữ tiền tố ổn định để tận dụng cache, rút ngắn context sau khi đo nguy cơ mất bằng chứng, và xem số vòng agent. So chi phí trên ca giải quyết sau thay đổi. Nếu mỗi lượt rẻ hơn nhưng tỷ lệ thử lại tăng thì tổng tiền có thể tăng. Theo dõi riêng nhóm có chi phí đuôi cao để không bỏ sót ca lặp bất thường."
+      ],
+      [
+        "Tự vận hành hay thuê API",
+        "Với chi phí cố định tháng F, biến phí tự chạy v và giá thuê p mỗi đơn vị tương đương, sản lượng hòa vốn đơn giản là F/(p − v) khi p lớn hơn v. Điểm đó chỉ hữu ích nếu cụm đủ công suất ở mức độ trễ cần thiết. Tính cả thời gian rỗi, máy dự phòng, trực vận hành và khác biệt chất lượng. Nếu chi phí đơn vị tự chạy đã cao hơn p, tăng tải chưa tạo giao điểm theo mô hình này."
+      ],
+      [
+        "Phân bổ chi phí dùng chung",
+        "Hai nhóm chi trực tiếp 300 và 100 đơn vị. Dịch vụ chung tốn 80. Chia theo chi phí trực tiếp thì A nhận 60 và B nhận 20. Chia đều thì mỗi nhóm nhận 40. Cả hai cách đều khớp hóa đơn 480 nhưng tạo động lực khác nhau. Nếu hạ tầng chủ yếu phục vụ công suất đặt trước, lượng đặt trước có thể là căn cứ hợp lý hơn số token thực dùng. Ghi quy tắc và phần chưa gắn nhãn trong báo cáo."
+      ]
+    ]
+  },
+  {
+    "day": 28,
+    "title": "Tích hợp hệ thống AI và kiểm chứng đầu cuối",
+    "pages": "3–15, 21–39, 45–57, 63–67",
+    "parts": [
+      [
+        "Vẽ bản đồ theo luồng yêu cầu",
+        "Gom các thành phần thành bốn nhóm lôgic. Nền tảng gồm triển khai, GPU, serving và gateway. Nhóm agent có runtime, kết nối công cụ, ủy nhiệm, trạng thái và môi trường thực thi cô lập. Nhóm dữ liệu có pipeline, kho phiên bản, kiểm chất lượng và tìm kiếm vector. Nhóm vận hành nối độ tin cậy, phát hành, quan sát và chi phí. Một thành phần có thể phục vụ nhiều nhóm, nên mô tả trách nhiệm trước tên công nghệ."
+      ],
+      [
+        "Theo dấu một câu hỏi",
+        "Người dùng hỏi chính sách đang hiệu lực. Runtime khôi phục phiên theo danh tính, truy hồi tài liệu được phép, tra dữ kiện có cấu trúc khi cần và chuyển phần liên quan cho model qua gateway. Nếu ủy nhiệm việc dài, giữ mã tác vụ. Câu trả lời cần chỉ tới phiên bản nguồn. Lưu trace và chi phí theo cùng mã để nối từ sự kiện đầu vào tới kết quả người dùng nhìn thấy."
+      ],
+      [
+        "Bản đồ bằng chứng",
+        "Một container chạy cho biết tiến trình còn đó. Muốn chứng minh tuyến model đúng, kiểm phiên bản thực nhận tại gateway. Muốn chứng minh dữ liệu mới, nối sự kiện nguồn đến snapshot, chunk và index. Muốn chứng minh cô lập, kiểm cấu hình đã áp dụng và kết quả thử giả lập. Muốn chứng minh hiệu quả, đối soát chi phí với số ca đã được xác minh thay vì đếm mã HTTP thành công."
+      ],
+      [
+        "Chẩn đoán khi tích hợp",
+        "Nếu sau cập nhật dữ liệu, câu trả lời vẫn cũ, lập dãy mốc cùng mã tài liệu. Kiểm sự kiện đã tới, phiên bản đã công bố, embedding đã đổi, quyền lọc có hợp lệ và prompt thực tế chứa đoạn nào. Tìm điểm đầu tiên khác kỳ vọng. Sau sửa, bổ sung ca hồi quy gồm cập nhật, truy vấn lại và kiểm phiên bản. Trước khi mở rộng tải, xác minh cả đường lỗi, độ trễ và khả năng quay về bản ổn định."
+      ],
+      [
+        "Bài diễn tập bàn giao hệ thống",
+        "Chuẩn bị một câu có nguồn, một câu thiếu căn cứ và một yêu cầu cần phê duyệt. Ca đầu phải chỉ đúng phiên bản. Ca thứ hai phải nêu giới hạn hoặc hỏi thêm. Ca thứ ba giữ trạng thái chờ cho đến khi có quyết định đúng phạm vi. Đánh dấu bằng chứng tại runtime, kho dữ liệu, gateway và hệ thống đích. Nếu chỉ có ảnh chụp giao diện, người nhận bàn giao chưa thể xác định bước nào tạo ra kết quả khi cần điều tra."
+      ]
+    ]
+  }
+]

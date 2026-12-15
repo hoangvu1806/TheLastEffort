@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Validity của benchmark hỏi điều gì?",
+  "o": [
+   "Có lặp lại cùng điểm số?",
+   "Có đo đúng năng lực cần đo?",
+   "Có đủ tài nguyên GPU?",
+   "Có chạy nhanh hơn bản cũ?"
+  ],
+  "a": 1,
+  "d": 1,
+  "ex": "Một phép đo có thể rất ổn định nhưng đo nhầm năng lực."
+ },
+ {
+  "q": "pass^k yêu cầu điều gì trên k lần thử?",
+  "o": [
+   "Có ít nhất một lần đạt",
+   "Đa số lần thử đạt",
+   "Tất cả đều thành công",
+   "Lần cuối cùng đạt"
+  ],
+  "a": 2,
+  "d": 1,
+  "ex": "pass^k nhấn mạnh nhất quán, pass@k đo cơ hội có lời giải."
+ },
+ {
+  "q": "Agent không làm gì vẫn đạt một tác vụ bắt buộc thay đổi trạng thái. Kiểm gì trước?",
+  "o": [
+   "Chi phí lấy mẫu mỗi token",
+   "Tốc độ tải của trang kết quả",
+   "Số lượng tham số model",
+   "State đầu và tiêu chí đạt"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Thử no-op phát hiện đích đã thỏa sẵn hoặc checker quá lỏng."
+ },
+ {
+  "q": "Manifest giúp tái lập phép đo bằng cách nào?",
+  "o": [
+   "Ghi cấu hình, phiên bản, ca thử",
+   "Chỉ lưu phần trăm đạt cao nhất",
+   "Thay mọi trace bằng kết luận",
+   "Chọn lại ca sau khi xem lỗi"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Cần cố định môi trường, model, công cụ và ngân sách để đối chiếu."
+ },
+ {
+  "q": "Hai cách giải đều đúng yêu cầu nhưng checker chỉ nhận một chuỗi thao tác. Sai lệch gì?",
+  "o": [
+   "Chấp nhận mọi hành vi sai",
+   "Loại nhầm lời giải hợp lệ",
+   "Tăng độ phủ nhiệm vụ",
+   "Giảm chi phí thực thi"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Checker quá chặt vào đường đi có thể phạt cách đạt đích hợp lệ khác."
+ },
+ {
+  "q": "Mỗi lần chạy độc lập có xác suất đạt 0,8. Với k = 3, pass@3 và pass^3 lần lượt là gì?",
+  "o": [
+   "0,512 và 0,992",
+   "0,800 và 0,512",
+   "0,992 và 0,512",
+   "0,960 và 0,640"
+  ],
+  "a": 2,
+  "d": 3,
+  "ex": "Ít nhất một lần đạt là 1 − 0,2³. Cả ba lần đạt là 0,8³."
+ },
+ {
+  "q": "Có 5 lần chạy, 2 thành công. Chọn đều 2 lần khác nhau từ 5 lần đã có. Xác suất ít nhất một thành công?",
+  "o": [
+   "64%",
+   "40%",
+   "80%",
+   "70%"
+  ],
+  "a": 3,
+  "d": 3,
+  "ex": "Trong 10 cặp có 3 cặp toàn thất bại, nên xác suất là 1 − 3/10."
+ }
+]

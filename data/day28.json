@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Agent báo đã dời cuộc họp sang thứ Sáu. Người dùng cần biết lịch thực tế có được cập nhật đúng hay chưa. Bằng chứng nào đáng tin nhất?",
+  "o": [
+   "Lệnh gửi tới công cụ có đúng ngày thứ Sáu",
+   "Đọc lại đúng sự kiện từ lịch và đối chiếu thời gian mới",
+   "Công cụ xác nhận đã tiếp nhận yêu cầu thay đổi",
+   "Một agent khác đồng ý với bản tóm tắt hành động"
+  ],
+  "a": 1,
+  "d": 1,
+  "ex": "Lệnh đúng và thông báo tiếp nhận chỉ cho thấy yêu cầu đã được gửi. Kiểm lại trạng thái của đúng sự kiện mới xác nhận tác động thực tế."
+ },
+ {
+  "q": "Nhóm muốn dùng kiểm định McNemar để so sánh hai phiên bản trợ lý. Thiết kế thu thập kết quả nào phù hợp?",
+  "o": [
+   "Hai giá trị thời gian trung bình",
+   "Số token của một lần chạy",
+   "Nhị phân theo cặp trên cùng ca",
+   "Hai phân phối chi phí độc lập"
+  ],
+  "a": 2,
+  "d": 1,
+  "ex": "Mỗi tác vụ có một kết quả đạt hoặc trượt cho từng phiên bản."
+ },
+ {
+  "q": "Tại sao gán nhãn lỗi đầu tiên trong trace?",
+  "o": [
+   "Bỏ qua mọi hậu quả của lỗi",
+   "Chọn bước tốn token nhất",
+   "Quy mọi lỗi cho model cuối",
+   "Tìm điểm khởi phát chuỗi lỗi"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Một quan sát sai có thể kéo theo quyết định sai dù các bước sau tuân thủ đầu vào."
+ },
+ {
+  "q": "Khi nào kết luận HOLD hợp lý?",
+  "o": [
+   "Chưa đủ chứng cứ phát hành",
+   "Đã đạt mọi điều kiện phát hành",
+   "Chắc chắn vi phạm ngưỡng rollback",
+   "Đã xác nhận hồi quy buộc thu hồi"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "HOLD giữ nguyên hiện trạng trong lúc bổ sung chứng cứ hoặc sửa điều kiện còn thiếu."
+ },
+ {
+  "q": "Vì sao báo khoảng Wilson cùng tỷ lệ đạt?",
+  "o": [
+   "Xác định bước gây lỗi đầu tiên",
+   "Thể hiện bất định do cỡ mẫu",
+   "Tính chi phí cho một token",
+   "Loại hoàn toàn sai lệch tập mẫu"
+  ],
+  "a": 1,
+  "d": 2,
+  "ex": "Cùng tỷ lệ quan sát nhưng ít tác vụ hơn thường cho khoảng rộng hơn."
+ },
+ {
+  "q": "So 100 ca ghép cặp, 70 cùng đúng, 17 cùng sai, 11 chỉ bản mới đúng và 2 chỉ bản cũ đúng. Có bao nhiêu cặp bất đồng?",
+  "o": [
+   "9",
+   "87",
+   "13",
+   "30"
+  ],
+  "a": 2,
+  "d": 3,
+  "ex": "Cộng hai hướng đổi kết quả là 11 + 2. Hiệu 9 là mức tăng ròng theo số ca."
+ },
+ {
+  "q": "20 nhiệm vụ độc lập chạy mỗi nhiệm vụ 3 lần. Có 14 nhiệm vụ đạt cả ba. Khi ước lượng tỷ lệ đạt cả ba, dùng tử và mẫu nào?",
+  "o": [
+   "42/60",
+   "14/60",
+   "20/60",
+   "14/20"
+  ],
+  "a": 3,
+  "d": 3,
+  "ex": "Đơn vị suy luận là nhiệm vụ. 42/60 có cùng giá trị số nhưng giả định sai cỡ mẫu cho khoảng tin cậy."
+ }
+]

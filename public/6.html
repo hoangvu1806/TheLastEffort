@@ -1,0 +1,38 @@
+<p><strong>Ý chính.</strong> Tài liệu chỉ trở thành nguồn tri thức dùng được khi máy có thể đọc đúng cấu trúc, tìm đúng phần, xác định phạm vi áp dụng và truy ngược kết luận về bản gốc.</p><h3>6.1 · Ba loại thông tin và ba đường truy cập</h3><p>Dữ liệu có cấu trúc như lịch học, danh sách thiết bị hoặc kết quả đo thường có kiểu và khóa rõ. Dữ liệu bán cấu trúc như JSON, HTML, XML có trường hoặc thẻ nhưng hình dạng có thể thay đổi. Dữ liệu phi cấu trúc như văn bản tự do, ảnh và âm thanh cần bước diễn giải để xác định đơn vị thông tin. <sup>PDF 25 · tr. 7</sup></p><p>Hãy chọn cách đọc theo câu hỏi. “Có bao nhiêu phòng còn trống lúc 14 giờ?” cần truy vấn chính xác theo thời gian. “Vì sao cần đặt phòng trước?” cần điều khoản và phần giải thích. “Tôi đang so hai phương án nào?” cần trạng thái phiên. Dùng một kho vector để trả cả ba câu dễ làm mất tính chính xác của phép đếm hoặc dùng nhầm thông tin cũ.</p><h3>6.2 · Ba tầng raw, clean và ready</h3><ul>
+<li><strong>Raw</strong> giữ bản nhận được cùng mã nguồn, thời điểm thu thập và dấu kiểm nội dung. Nhờ vậy có thể chạy lại parser khi phát hiện lỗi.</li>
+<li><strong>Clean</strong> giữ văn bản đã chuẩn hóa, cấu trúc mục, biểu diễn bảng và liên kết về vị trí gốc. Những gì bị loại cần có quy tắc giải thích được.</li>
+<li><strong>Ready</strong> là dữ liệu phù hợp với cách dùng cụ thể, chẳng hạn bảng truy vấn, các đoạn đã có metadata, embedding hoặc tập ví dụ đánh giá. Một bản clean có thể tạo nhiều bản ready. <sup>PDF 26 · tr. 17</sup></li>
+</ul><p>Phân tầng giúp cô lập thay đổi. Khi đổi mô hình embedding, có thể dùng lại bản clean. Khi parser đọc sai bảng, cần quay về raw. Nếu chính nguồn sai, sửa downstream nhiều lần chỉ tạo thêm bản sao của lỗi.</p><h3>6.3 · Đọc PDF là khôi phục cấu trúc</h3><p>Một trang PDF mô tả cách vẽ chữ và hình ở các tọa độ. Thứ tự các phần tử trong file có thể khác thứ tự mắt người đọc. Tài liệu hai cột dễ bị nối xen kẽ. Bảng nhiều trang có thể mất hàng tiêu đề. Slide có sơ đồ đôi khi chứa chữ rời rạc mà thông điệp thật nằm ở chiều mũi tên. <sup>PDF 26 · tr. 30</sup> <sup>PDF 35 · tr. 23</sup></p><p>Với PDF có lớp văn bản, trích theo khối và giữ số trang. Với ảnh scan, dùng OCR và kiểm những ký hiệu dễ làm thay đổi nghĩa như ≤, dấu âm, dấu thập phân và số mũ. Với bảng, mỗi hàng trích ra cần giữ tên cột, đơn vị và tên bảng. Với biểu đồ, lưu tên trục, thang đo, chú giải và thời gian. Một chuỗi “80, 60, 40” không dùng được khi thiếu thông tin các con số đo gì. <sup>PDF 25 · tr. 23</sup></p><h3>6.4 · Chunking theo đơn vị ý nghĩa</h3><p>Mục tiêu của chunk là vừa đủ ngắn để truy hồi tập trung, vừa đủ thông tin để hiểu đúng khi tách khỏi phần còn lại. Cắt cố định theo token dễ thực hiện và dễ dự toán. Tách đệ quy thử các ranh giới lớn trước như chương, đoạn, câu rồi mới cắt theo kích thước. Tách theo cấu trúc giữ tiêu đề và mục con. Tách ngữ nghĩa dùng thay đổi về chủ đề để gợi ý điểm ngắt, cần đo lại trên dữ liệu thực.</p><p>Ví dụ một tài liệu gồm định nghĩa, công thức, giải thích ký hiệu và điều kiện áp dụng. Nếu đặt công thức ở cuối chunk A và điều kiện ở đầu chunk B, truy vấn về công thức có thể chỉ lấy A. Có ba cách xử lý. Gộp phần ngắn liên quan thành một khối. Giữ liên kết trước và sau để mở rộng theo nhu cầu. Hoặc tìm trên đoạn con và đưa phần cha vào ngữ cảnh.</p><p>Với cửa sổ dài L, phần chồng lặp O và tài liệu N token, bước dịch là L − O. Khi N lớn hơn L, số đoạn xấp xỉ 1 + ceil((N − L)/(L − O)). Với 2.000 token, L = 500 và O = 100, có 5 đoạn nếu giữ cả đoạn cuối ngắn. Tổng dung lượng được mã hóa là 2.400 token do bốn vùng lặp. Cần tính cả chi phí lưu và nguy cơ các đoạn gần giống chiếm hết top-k.</p><h3>6.5 · Metadata và vòng đời nguồn</h3><div><table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Mục đích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doc_id, version, chunk_id</td>
+<td>Phân biệt tài liệu, bản phát hành và phần được tìm</td>
+</tr>
+<tr>
+<td>section_path, page, vị trí</td>
+<td>Mở nguồn và khôi phục ngữ cảnh</td>
+</tr>
+<tr>
+<td>published_at, effective_from, effective_to</td>
+<td>Tách thời điểm công bố khỏi khoảng áp dụng</td>
+</tr>
+<tr>
+<td>owner, phạm vi đọc</td>
+<td>Xác định nơi xử lý tranh chấp và biên truy cập</td>
+</tr>
+<tr>
+<td>content_hash, parser_version, run_id</td>
+<td>Phát hiện thay đổi và tái tạo bản đã xử lý</td>
+</tr>
+<tr>
+<td>parent_id, prev_id, next_id</td>
+<td>Mở rộng sang phần cha hoặc đoạn kề</td>
+</tr>
+</tbody>
+</table></div><p>Khi một tài liệu được thay thế, truy vấn hiện tại và truy vấn lịch sử có thể cần hai phiên bản khác nhau. Khi tài liệu bị thu hồi, phải biết index, cache, trích đoạn và bản tóm tắt nào phụ thuộc vào nó. Liên kết xuất xứ chính là công cụ để xác định phạm vi cập nhật. <sup>PDF 25 · tr. 36</sup></p><h3>6.6 · Đánh giá trước khi tối ưu</h3><p>Chọn mẫu bao gồm văn bản thường, bảng, thuật ngữ hiếm, trường hợp ngoại lệ và câu thiếu nguồn. Gắn nhãn vị trí gốc thay vì chỉ ghi ID chunk. Chạy hai chiến lược chia đoạn trên cùng bộ câu hỏi. Với mỗi ca, ghi có tìm đủ bằng chứng không, cần bao nhiêu token và câu trả lời có giữ đúng điều kiện không. <sup>PDF 25 · tr. 47</sup> <sup>PDF 26 · tr. 69</sup></p><p><strong>Bài tập.</strong> Lấy một giáo trình có công thức xuyên hai trang. Tạo ba câu hỏi về định nghĩa, điều kiện áp dụng và một trường hợp ngoại lệ. So kết quả chia theo số token với chia theo đề mục. Ghi lại một câu mà cả hai cách đều thất bại và xác định lỗi đến từ bản trích hay từ cách chia.</p>

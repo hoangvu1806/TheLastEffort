@@ -1,0 +1,65 @@
+<p><strong>Ý chính.</strong> Sau Phase 1, mục tiêu là có thể giải thích vì sao một hệ thống được thiết kế như vậy, nhận ra điều kiện khiến thiết kế thất bại và đưa ra phép thử để kiểm chứng phương án thay thế.</p><h3>15.1 · Bốn tầng năng lực của Phase 1</h3><p><strong>Tầng mô hình.</strong> Bạn có thể đọc một yêu cầu API, ước lượng token, giải thích vì sao cùng câu hỏi có thể cho nhiều kết quả và phân biệt lỗi sinh với lỗi thiếu dữ liệu. Bằng chứng tốt là một so sánh nhỏ có kiểm soát, nêu cả ca mà model được chọn vẫn thất bại.</p><p><strong>Tầng sản phẩm.</strong> Bạn có thể mô tả ai đang làm việc gì, điểm tắc nghẽn nằm ở đâu, tại sao cần AI và trải nghiệm sẽ ra sao khi dự đoán sai. Bằng chứng là một quy trình trước sau, prototype và tiêu chí chấp nhận có thể quan sát.</p><p><strong>Tầng hệ thống.</strong> Bạn biết chia việc giữa chương trình, model, kho dữ liệu và con người. Có thể lần một kết luận về nguồn gốc, giải thích cách cập nhật và chỉ ra thành phần nào có quyền thay đổi trạng thái. Bằng chứng là một sơ đồ cùng trace và trường hợp thất bại.</p><p><strong>Tầng vận hành.</strong> Bạn có thể đo hiệu quả, chi phí, độ trễ và rủi ro, phát hành có giới hạn, phát hiện hồi quy và phục hồi. Bằng chứng là bộ đánh giá có phiên bản, dashboard giải thích được và một diễn tập xử lý sự cố. <sup>PDF 73 · tr. 4</sup></p><h3>15.2 · Retrospective là một vòng học có bằng chứng</h3><p>Một bản tổng kết liệt kê các việc đã làm giúp nhớ hoạt động. Một retrospective đi sâu hơn vào mối quan hệ giữa quyết định, kết quả và thay đổi cần thử. Chọn một tình huống đủ nhỏ để tái dựng. Ghi kỳ vọng ban đầu trước khi diễn giải kết quả, nhờ vậy tránh cảm giác rằng mọi thứ đều hiển nhiên sau khi đã biết đáp án. <sup>PDF 73 · tr. 2</sup> <sup>PDF 73 · tr. 5</sup></p><div><table>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th>Ví dụ về một câu trả lời có thể kiểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ta kỳ vọng gì?</td>
+<td>Thêm nhiều đoạn nguồn sẽ giúp trả lời câu hỏi nhiều điều kiện</td>
+</tr>
+<tr>
+<td>Điều gì thực sự xảy ra?</td>
+<td>Tỷ lệ tìm đủ tăng nhưng câu trả lời dài hơn và có thêm chi tiết lạc đề</td>
+</tr>
+<tr>
+<td>Dữ liệu nào ủng hộ?</td>
+<td>So các cặp có cùng truy vấn, xem danh sách trước và sau khi ghép</td>
+</tr>
+<tr>
+<td>Giả thuyết nguyên nhân?</td>
+<td>Các đoạn lặp chiếm ngân sách và che điều kiện cuối</td>
+</tr>
+<tr>
+<td>Thử nghiệm tiếp theo?</td>
+<td>Giữ retriever, thêm loại trùng, so chất lượng và token trên cùng tập</td>
+</tr>
+</tbody>
+</table></div><p>Khi làm nhóm, cho mỗi người viết riêng trước. Gom ý theo chủ đề, phân biệt quan sát và giả thuyết, sau đó chọn một thay đổi có người phụ trách, thời hạn và thước đo. Cách này giảm xu hướng mọi người đi theo ý kiến đầu tiên được nói ra. <sup>PDF 73 · tr. 7</sup></p><h3>15.3 · Đọc công việc theo năng lực</h3><p>Một chức danh có thể bao phủ nhiều dạng nhiệm vụ. Khi đọc mô tả công việc, đánh dấu <strong>động từ</strong>, <strong>đối tượng</strong>, <strong>ràng buộc</strong> và <strong>bằng chứng cần bàn giao</strong>. “Đưa hệ thống tìm kiếm vào sử dụng” có thể bao gồm phỏng vấn, chuẩn hóa kho dữ liệu, xây API, đánh giá chất lượng và đào tạo người dùng. Cần biết phần nào chiếm nhiều thời gian nhất và ai sở hữu quyết định khi chất lượng xung đột với chi phí. <sup>PDF 73 · tr. 8</sup></p><div><table>
+<thead>
+<tr>
+<th>Hướng năng lực</th>
+<th>Câu hỏi trung tâm</th>
+<th>Sản phẩm để tự kiểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sản phẩm AI</td>
+<td>Vấn đề đáng giải đến đâu và người dùng có được lợi?</td>
+<td>Problem brief, prototype, kế hoạch pilot</td>
+</tr>
+<tr>
+<td>Dữ liệu và tri thức</td>
+<td>Nguồn có đúng, mới, truy xuất và tái tạo được?</td>
+<td>Pipeline, data contract, tập truy vấn chuẩn</td>
+</tr>
+<tr>
+<td>Kỹ thuật ứng dụng và agent</td>
+<td>Hệ thống chọn bước, quản lý state và phục hồi thế nào?</td>
+<td>Công cụ có schema, trace, test trạng thái</td>
+</tr>
+<tr>
+<td>Đánh giá và độ tin cậy</td>
+<td>Bằng chứng nào đủ để phát hành?</td>
+<td>Rubric, golden set, báo cáo hồi quy</td>
+</tr>
+<tr>
+<td>Triển khai sát người dùng</td>
+<td>Làm sao tích hợp vào quy trình có sẵn và duy trì sau bàn giao?</td>
+<td>Tích hợp thử, phản hồi sử dụng, quy trình hỗ trợ</td>
+</tr>
+</tbody>
+</table></div><p>Bảng trên là các nhóm kỹ năng để tự soi, không phải danh sách tên track chính thức. Khi phân vân, thử cùng một chủ đề ở hai vai. Một buổi xây bộ dữ liệu, một buổi tổ chức buổi dùng thử, hoặc một buổi viết phép kiểm cho lỗi khó tái hiện. Quan sát phần việc nào khiến bạn muốn tiếp tục ngay cả khi phải xử lý phần khó. <sup>PDF 73 · tr. 15</sup></p><h3>15.4 · Cách trình bày một dự án để người khác đánh giá được</h3><p>Mở đầu bằng vấn đề và mốc so sánh. Đưa một sơ đồ nhỏ chỉ rõ phần nào là code, model, dữ liệu và người duyệt. Trình diễn một lần chạy tốt và một lần chạy hỏng. Chọn một quyết định kỹ thuật hoặc sản phẩm, giải thích phương án từng cân nhắc và phép đo làm thay đổi lựa chọn. Kết thúc bằng giới hạn, chi phí và một thử nghiệm tiếp theo.</p><p>Một bài trình bày như vậy cho thấy khả năng chuyển kiến thức sang bối cảnh khác. Chẳng hạn, người hiểu nguồn gốc sai số truy hồi có thể giải thích cả hệ tìm bài báo, tra cứu quy định và trợ lý viết mã, dù các kho tài liệu khác nhau.</p><h3>15.5 · Tự đánh giá trước Phase 2</h3><p>Với từng khái niệm, thử ba mức. Mức một là định nghĩa bằng lời của mình. Mức hai là tính một ví dụ hoặc vẽ cơ chế. Mức ba là tìm phản ví dụ và đề xuất phép kiểm. Nếu có thể đọc công thức cosine nhưng chưa giải thích được vì sao đổi model cần lập lại index, hãy quay lại phần biểu diễn. Nếu có thể dựng agent nhưng chưa biết khi nào phải dừng, hãy quay lại phần điều kiện hoàn tất và chi phí.</p><p>Viết một ghi chú chuyển giai đoạn gồm hai năng lực đã có bằng chứng, một mảng còn yếu, một vấn đề muốn đi sâu, một sản phẩm cần hoàn thành và tiêu chí tự đánh giá sau hai tuần. Giữ cả câu hỏi chưa có lời giải để việc ôn tập gắn với quyết định cụ thể.</p>

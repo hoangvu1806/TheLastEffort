@@ -1,0 +1,43 @@
+<p><strong>Ý chính.</strong> Một hệ tự cải thiện cần phân biệt thành phần đang làm việc, thành phần đề xuất sửa và thành phần có quyền chấp nhận bản sửa. Bất kỳ cơ chế tối ưu nào cũng có thể học đặc điểm của bộ chấm thay vì cải thiện năng lực thực.</p><h3>23.1 · Cái gì thực sự được cập nhật?</h3><p>Phản tỉnh trong một lượt thay đổi chiến lược tạm thời. Ghi nhớ xuyên phiên thay đổi thông tin các lần sau được nạp. Chỉnh prompt, skill hay harness thay đổi cách chương trình điều khiển model. SFT và RL thay đổi trọng số hoặc adapter. Mỗi hình thức có chi phí kiểm thử, độ bền và bán kính ảnh hưởng khác nhau. <sup>Bài 23 · tr. 9</sup> <sup>Bài 23 · tr. 15</sup></p><div><table>
+<thead>
+<tr>
+<th>Dấu hiệu lỗi lặp</th>
+<th>Nơi thử thay đổi</th>
+<th>Cách xác nhận</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bỏ qua một điều kiện đã có</td>
+<td>Chỉ dẫn hoặc ví dụ</td>
+<td>Biến thể có và không có điều kiện</td>
+</tr>
+<tr>
+<td>Quên quyết định từ phiên trước</td>
+<td>Chính sách ghi và đọc memory</td>
+<td>Bài kiểm nhiều phiên, đổi phạm vi</td>
+</tr>
+<tr>
+<td>Lặp một quy trình chuyên môn</td>
+<td>Skill theo nhiệm vụ</td>
+<td>Tỷ lệ kích hoạt đúng và kết quả khi kích hoạt</td>
+</tr>
+<tr>
+<td>Có dữ liệu đúng nhưng parser đánh rơi</td>
+<td>Mã xử lý hoặc schema</td>
+<td>Unit test và trace trước sau</td>
+</tr>
+<tr>
+<td>Thiếu kỹ năng ổn định dù đã cung cấp đủ dữ kiện</td>
+<td>Dữ liệu học hoặc trọng số</td>
+<td>Đánh giá ngoài họ mẫu huấn luyện</td>
+</tr>
+</tbody>
+</table></div><p>Thay đổi có phạm vi nhỏ thường dễ giải thích hơn. Nếu lỗi do parser bỏ danh sách rỗng, việc huấn luyện lại model để luôn tránh tạo danh sách rỗng có thể che mất một trường hợp hợp lệ. Chọn thành phần có trách nhiệm trực tiếp với quan hệ sai.</p><h3>23.2 · Vòng tối ưu với sáu quyết định</h3><ol>
+<li><strong>Mục tiêu.</strong> Xác định phép đo chính, ràng buộc phải giữ và chi phí mỗi lượt thử.</li>
+<li><strong>Bằng chứng.</strong> Thu trace đủ để tái hiện lỗi, bao gồm đầu vào đã lọc và kết quả thật của công cụ.</li>
+<li><strong>Bộ chấm.</strong> Trả điểm và lý do cụ thể cho từng thành phần. Nêu cả điều chưa kiểm.</li>
+<li><strong>Không gian thay đổi.</strong> Khoanh vùng prompt, ví dụ, kỹ năng hoặc mã có thể sửa. Giữ bộ kiểm độc lập.</li>
+<li><strong>Tìm ứng viên.</strong> Sinh bản thay đổi có diff, đánh giá nhanh rồi giữ các bản có lợi ở nhóm khác nhau.</li>
+<li><strong>Quyết định.</strong> Chạy phép kiểm độc lập, chấp nhận, giữ lại để điều tra hoặc quay về bản trước. Ghi phiên bản và đường phục hồi. <sup>Bài 23 · tr. 21</sup> <sup>Bài 23 · tr. 23</sup></li>
+</ol><p>Một trace có dòng “kiểm thử đã chạy” chỉ xác nhận có sự kiện kiểm thử. Muốn biết ca biên có được kiểm hay không phải đọc tập test và kết quả từng ca. Phản hồi “sai khi danh sách rỗng, hàm trả null thay vì []” cho bộ đề xuất một hướng sửa cụ thể hơn nhiều so với “đạt 80%”.</p><h3>23.3 · Ví dụ tối ưu một quy trình phân trang</h3><p>Phiên bản gốc xử lý đúng trang đầu nhưng lặp ở trang cuối. Đọc ba trace để tách hai giả thuyết. Có thể model không biết dấu hiệu kết thúc. Cũng có thể hàm chuyển đổi làm mất trường next_cursor. Ở trường hợp sau, sửa bộ chuyển đổi rồi thêm test cho trường bị thiếu, giá trị null và trang rỗng. Ở trường hợp đầu, cung cấp quy tắc dừng và đo số lần đọc thừa. <sup>Bài 23 · tr. 41</sup></p><p>Tạo biến thể ngoài ví dụ vừa hỏng. Có trang rỗng vẫn cung cấp con trỏ kế tiếp vì bộ lọc đã loại mọi mục của trang hiện tại. Có trang đầy nhưng con trỏ kết thúc. Vì thế quy tắc “dừng khi danh sách rỗng” chỉ đúng nếu hợp đồng nguồn bảo đảm điều đó. Đổi ví dụ thành một bất biến dựa trên hợp đồng giúp tránh sửa quá khớp.</p><h3>23.4 · DSPy, GEPA và biên Pareto</h3><p>Trong lối thiết kế khai báo của DSPy, signature mô tả quan hệ giữa đầu vào và đầu ra, các module tạo thành chương trình, còn metric xác định chất lượng. Quá trình compile tìm cấu hình chỉ dẫn hoặc minh họa phù hợp cho chương trình trong phạm vi optimizer cho phép. Chất lượng metric và tập phát triển quyết định hướng tìm kiếm. <sup>Bài 23 · tr. 42</sup></p><p>GEPA tận dụng phản hồi bằng lời từ các lần chạy để đề xuất biến thể và giữ các ứng viên mạnh ở những phần khác nhau của tập đánh giá. Xét A đạt 95% ở câu ngắn, 60% ở câu dài. B đạt 83% và 82%. C đạt 80% và 70%. Nếu hai chỉ số đều cần tối đa hóa và các điều kiện khác bằng nhau, B trội hơn C trên cả hai. A và B còn trên biên Pareto vì mỗi bản có lợi thế ở một chiều. <sup>Bài 23 · tr. 43</sup></p><p>Khi chọn bản phát hành, thêm độ trễ, chi phí, mức suy giảm được phép và tỷ trọng ca thật. Giữ nhiều ứng viên trong lúc tìm kiếm giúp tránh loại quá sớm một cải tiến chuyên biệt. Đặt trần số lần chấm và lưu kết quả theo phiên bản. Tối ưu quá lâu trên cùng bộ đề có thể chỉ tăng khả năng khớp bộ đề.</p><h3>23.5 · Từ một ghi chú đến skill và harness</h3><p>Một kinh nghiệm đáng lưu cần tình huống kích hoạt, các bước, điều kiện dừng, trường hợp không áp dụng và ví dụ đã kiểm. Skill đóng gói quy trình để chỉ nạp khi phù hợp. Nếu một điều kiện luôn phải giữ với mọi tác vụ cùng loại, cân nhắc đưa nó vào bộ thực thi hoặc verifier. <sup>Bài 23 · tr. 52</sup> <sup>Bài 23 · tr. 57</sup></p><p>Phân biệt ba cách đo. <strong>Kích hoạt đúng</strong> xem hệ thống có nhận ra lúc nào cần skill. <strong>Hiệu quả khi dùng</strong> xem kết quả có cải thiện trong đúng phạm vi. <strong>Tác động ngoài phạm vi</strong> xem bài khác có bị gọi nhầm hoặc tốn thêm context. Một skill rất tốt khi được gọi đúng vẫn có thể làm giảm chất lượng tổng nếu mô tả kích hoạt quá rộng.</p><p>Khi ghi chú trở thành kiến thức dùng lâu dài, cần biết nó đến từ đâu, có thể ảnh hưởng nhóm nào và ai được sửa. Kiểm mâu thuẫn với quy tắc hiện tại trước khi đưa vào vùng dùng chung. Một nhận xét cục bộ từ dự án A có thể hoàn toàn sai ở dự án B. <sup>Bài 23 · tr. 74</sup></p><h3>23.6 · Cổng chấp nhận và mốc C-M2</h3><p>Chia dữ liệu theo nguồn sinh tác vụ. Dev dùng tạo và sửa ứng viên. Validation hỗ trợ lựa chọn trong số lượt xem giới hạn. Held-out dùng báo cáo sau khi đã khóa lựa chọn. Nếu các biến thể của cùng tài liệu xuất hiện ở cả ba nơi, mức độc lập thấp hơn tưởng tượng. <sup>Bài 23 · tr. 30</sup></p><p>So theo cặp trên cùng ca và điều kiện. Ghi số ca được cứu, số bị hỏng mới, ca cùng đúng và ca cùng sai. Khi có nhiều lượt cho một nhiệm vụ, lấy mẫu bootstrap theo nhiệm vụ để giữ các lần chạy có liên quan trong cùng khối. Báo cả mức thay đổi lẫn độ bất định. <sup>Bài 23 · tr. 32</sup> <sup>Bài 23 · tr. 33</sup></p><p>Mốc C-M2 cần bảng so sánh Base, SFT, RL và phương án tối ưu được chọn trên cùng bộ đo. Ghi lý do giữ hoặc loại từng cấu hình. Sau phát hành, theo dõi thay đổi phân bố dữ liệu, tỷ lệ lỗi và chi phí. Nếu chất lượng giảm, đầu tiên phân biệt loại việc đã đổi với hành vi trên cùng loại việc đã xấu đi. <sup>Bài 23 · tr. 76</sup> <sup>Bài 28 · tr. 4</sup></p>

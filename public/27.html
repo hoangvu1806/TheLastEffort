@@ -1,0 +1,37 @@
+<p><strong>Ý chính.</strong> Khi agent thao tác giao diện, màn hình chỉ cho thấy một phần trạng thái ứng dụng. Chất lượng phụ thuộc việc chọn kênh quan sát, định vị đúng đối tượng và xác minh tác động sau hành động.</p><h3>27.1 · Chọn mức tự động hóa theo cấu trúc công việc</h3><p>Trước khi giao một quy trình cho model, kiểm xem hệ thống đã có API hoặc công cụ chính thức phù hợp chưa. Nếu có, đầu vào và đầu ra cấu trúc thường dễ kiểm thử hơn. Nếu thao tác lặp trên giao diện ổn định, có thể dùng chương trình xác định. Khi giao diện hoặc đường đi thay đổi đòi hỏi diễn giải, agent có thể đảm nhiệm phần quyết định còn mở. <sup>Bài 27 · tr. 9</sup></p><p>Ví dụ xuất một báo cáo. Nếu ứng dụng có chức năng xuất theo mã báo cáo và khoảng ngày, gọi chức năng đó. Nếu người dùng phải chọn cột tùy theo một câu hỏi ngôn ngữ tự do, model có thể chuyển yêu cầu thành danh sách trường, còn chương trình kiểm trường hợp lệ và tiến hành xuất. Phân chia này giảm số lần model phải diễn giải lại một giao diện quen thuộc.</p><h3>27.2 · DOM, accessibility tree và pixel</h3><div><table>
+<thead>
+<tr>
+<th>Kênh</th>
+<th>Thông tin nổi bật</th>
+<th>Hạn chế</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOM</td>
+<td>Cấu trúc phần tử, thuộc tính, quan hệ cha con</td>
+<td>Có phần ẩn, nhiều chi tiết trình bày</td>
+</tr>
+<tr>
+<td>Accessibility tree</td>
+<td>Vai trò, tên có thể truy cập, trạng thái điều khiển</td>
+<td>Phụ thuộc chất lượng nhãn và ngữ nghĩa giao diện</td>
+</tr>
+<tr>
+<td>Ảnh màn hình</td>
+<td>Vị trí, biểu tượng, lớp phủ, đồ họa</td>
+<td>Nhạy với tỷ lệ hiển thị, độ phân giải và tọa độ</td>
+</tr>
+<tr>
+<td>Trạng thái ứng dụng được phép đọc</td>
+<td>ID, nội dung đã lưu, kết quả nghiệp vụ</td>
+<td>Cần giao diện truy vấn phù hợp</td>
+</tr>
+</tbody>
+</table></div><p>Browser agent có thể dùng cấu trúc trang và ảnh kết hợp. Computer-use agent thao tác trên nhiều ứng dụng có thể phải phụ thuộc nhiều hơn vào ảnh, bàn phím và con trỏ. Với một biểu đồ vẽ trong canvas, DOM có thể chỉ cho biết có vùng canvas, còn dữ liệu nhìn thấy nằm ở pixel. Với danh sách nhiều nút cùng hình, vai trò và tên có thể đáng tin hơn tọa độ. <sup>Bài 27 · tr. 14</sup> <sup>Bài 27 · tr. 15</sup></p><h3>27.3 · Quan sát tối thiểu nhưng đủ quyết định</h3><p>Khi trích trang, ưu tiên phần đang hoạt động, nhãn trường, giá trị hiện tại, trạng thái bật tắt, thông báo lỗi, tiêu đề nhóm và vùng tương tác. Nếu chỉ giữ danh sách nút, năm nút “Chọn” trở nên không phân biệt được. Giữ quan hệ với hàng hoặc tiêu đề để khôi phục đối tượng của từng nút. <sup>Bài 27 · tr. 19</sup> <sup>Bài 27 · tr. 21</sup></p><p>Nén quan sát bằng cách loại menu lặp, chi tiết trang trí và vùng ngoài nhiệm vụ. Có thể gửi phần khác biệt so với lần quan sát trước. Tuy nhiên, thay đổi bố cục, mở hộp thoại hoặc chuyển tab có thể làm mọi tham chiếu cũ hết hiệu lực. Sau những sự kiện ấy, lấy snapshot mới. Đo tỷ lệ chọn đúng và số bước phải quay lại cùng số token tiết kiệm.</p><p><strong>Grounding và prior.</strong> Một model quen nút xác nhận nằm góc phải có thể chọn theo thói quen khi vị trí đã thay đổi. Kiểm bằng cách hoán đổi vị trí hai nút trong môi trường thử, giữ nguyên nhãn và hành vi. Nếu agent đi theo vị trí cũ, cần cải thiện định vị và kiểm trước thao tác. <sup>Bài 27 · tr. 27</sup></p><h3>27.4 · Một thao tác gồm năm bước</h3><ol>
+<li><strong>Ổn định.</strong> Chờ đúng điều kiện như dữ liệu tải xong hoặc hộp thoại sẵn sàng. Thời gian ngủ cố định có thể quá ngắn hôm nay và quá dài hôm khác.</li>
+<li><strong>Quan sát.</strong> Đọc vùng hiện tại và trạng thái liên quan. Xác định cửa sổ, tab và đối tượng đang chọn.</li>
+<li><strong>Kiểm trước.</strong> Xác nhận chỉ có một mục tiêu phù hợp, nó hiển thị, có thể thao tác và đúng ngữ cảnh.</li>
+<li><strong>Thực hiện.</strong> Chọn, nhập hoặc bấm một hành động có chủ đích. Ghi lại đối tượng và kết quả mong đợi.</li>
+<li><strong>Kiểm sau.</strong> Đọc thay đổi cụ thể. Một lần xuất tệp cần kiểm tệp đã có, đọc được và mang đúng nội dung yêu cầu. <sup>Bài 27 · tr. 45</sup></li>
+</ol><p>Khi thao tác hết thời gian chờ, có ba khả năng. Yêu cầu chưa tới ứng dụng, ứng dụng đang xử lý, hoặc tác động đã xảy ra nhưng phản hồi bị mất. Với thao tác đọc, thường có thể thử lại trong giới hạn. Với thao tác ghi, đối chiếu trạng thái theo định danh trước khi cân nhắc lặp. Khi chưa phân biệt được, giữ trạng thái chưa xác định và chuyển cho người có quyền. <sup>Bài 27 · tr. 46</sup></p><h3>27.5 · Sai số tích lũy và kinh tế của số bước</h3><p>Nếu một công việc cần 100 bước bắt buộc, mỗi bước có xác suất thành công 0,99 trong điều kiện các bước trước đã thành công, xác suất toàn chuỗi là 0,99¹⁰⁰ ≈ 36,6%. Với 20 bước cùng giả định, kết quả khoảng 81,8%. Đây là ví dụ lý thuyết cho tác vụ không có phục hồi. Dữ liệu thật có bước phụ thuộc nhau, độ khó khác nhau và đôi khi có thể thử lại.</p><p>Khi agent đã khám phá được một đoạn lặp ổn định, chuyển nó thành thao tác có đầu vào rõ và phép kiểm đầu ra. Ví dụ gộp việc đặt khoảng thời gian, chọn định dạng và xác minh bộ lọc thành một hàm. Sau đó đo thời gian, số lần gọi model và số ca lỗi mới khi giao diện thay đổi. <sup>Bài 27 · tr. 33</sup> <sup>Bài 27 · tr. 35</sup></p><p>Định tuyến model theo độ khó cũng cần tính chi phí định tuyến và ca phải làm lại. Một model nhỏ có thể đọc nhãn chuẩn, còn ảnh phức tạp cần model thị giác mạnh. Khi đánh giá, chạy lặp nhiều lần trên cùng điều kiện, ghi số bước tối đa và báo độ bất định. Một lượt thành công đẹp dễ che hành vi thiếu ổn định. <sup>Bài 27 · tr. 30</sup> <sup>Bài 27 · tr. 39</sup></p><h3>27.6 · Chọn verifier và giới hạn quyền</h3><p>Phép kiểm đơn giản như so ID, giá trị trường và trạng thái đã lưu có thể chính xác hơn một lời nhận xét tự do. Khi cần diễn giải hình ảnh, đặt câu hỏi đóng, cung cấp mục tiêu và phần màn hình cần xét. Giữ quyết định quyền hạn tại ứng dụng. Với thao tác hậu quả lớn hoặc khó đảo ngược, đưa người dùng xem rõ đối tượng, thay đổi và phạm vi trước khi xác nhận. <sup>Bài 27 · tr. 40</sup> <sup>Bài 27 · tr. 41</sup></p><p>Thông tin trên trang có thể do nhiều bên tạo. Duy trì mục tiêu ban đầu của người dùng, hạn chế phạm vi tài nguyên và tách dữ liệu được đọc khỏi chỉ dẫn điều khiển. Khi có dấu hiệu xung đột, dừng ở trạng thái có thể kiểm tra. Đánh giá riêng tỷ lệ hoàn tất, tỷ lệ chọn sai, số lần phục hồi thành công và tác động ngoài phạm vi. <sup>Bài 27 · tr. 17</sup></p>

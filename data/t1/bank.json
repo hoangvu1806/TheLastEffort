@@ -1,0 +1,2082 @@
+[
+  {
+    "day": 16,
+    "d": 1,
+    "q": "Một tính năng được gọi là lớp bọc mỏng khi giá trị chủ yếu đến từ đâu?",
+    "o": [
+      "Dữ liệu độc quyền đã kiểm chứng",
+      "Khả năng sẵn có của model nền",
+      "Quy trình phê duyệt tích hợp sâu",
+      "Mạng lưới cộng tác giữa người dùng"
+    ],
+    "a": 1,
+    "ex": "Nếu thay giao diện bằng lời gọi model tương đương mà giá trị còn như cũ, lợi thế riêng rất ít."
+  },
+  {
+    "day": 16,
+    "d": 1,
+    "q": "Ai giúp xác định một thuật ngữ đúng về ngôn ngữ nhưng sai trong quy trình chuyên môn?",
+    "o": [
+      "Người quản trị cụm GPU",
+      "Nhà cung cấp lưu trữ",
+      "Bộ phận mua thiết bị",
+      "Chuyên gia nghiệp vụ"
+    ],
+    "a": 3,
+    "ex": "Cách dùng trong quyết định thực cần kiến thức miền."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Hai nhóm dùng cùng model tóm tắt. Điều nào cung cấp bằng chứng mạnh nhất về lợi thế sản phẩm?",
+    "o": [
+      "Bản tóm tắt có nhiều đề mục hơn mặc định",
+      "Ứng dụng có nhiều lựa chọn model hơn đối thủ",
+      "Đối chiếu nhanh hơn, tỷ lệ sai giữ nguyên",
+      "Phiên bản mới tạo nhiều bản nháp mỗi phút hơn"
+    ],
+    "a": 2,
+    "ex": "Đo được lợi ích đầu cuối tốt hơn mới chứng minh giá trị vượt khả năng sinh văn bản."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Khi đối thủ thêm chuỗi ngày học, điều gì nên xác minh trước khi làm theo?",
+    "o": [
+      "Hành vi nào cần lặp để tạo tiến bộ",
+      "Màu hiển thị chuỗi ở ngày thứ bảy",
+      "Số huy hiệu tối đa có thể cấp",
+      "Lịch gửi nhắc của đối thủ"
+    ],
+    "a": 0,
+    "ex": "Cơ chế khuyến khích phải gắn với hành vi tạo giá trị."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Demo trả lời đúng cả 10 câu do đội sản phẩm chọn. Điều gì chưa suy ra được?",
+    "o": [
+      "Hệ thống có thể trả lời mười câu này",
+      "Kịch bản trình diễn từng chạy được",
+      "Các ví dụ có đầu ra chấp nhận được",
+      "Độ đúng trên phân bố câu hỏi người dùng"
+    ],
+    "a": 3,
+    "ex": "Tập được chọn chủ động có thể không chứa ca biên hay đại diện tần suất thật."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Một model mới cung cấp sẵn chức năng viết nháp. Thử nghiệm nào đo giá trị còn lại của sản phẩm?",
+    "o": [
+      "So với model mới trên cùng đầu việc",
+      "So giao diện mới và cũ cùng dùng model cũ",
+      "Đếm số từ model mới có thể sinh tối đa",
+      "Đo giá token cũ ở mức tải sản phẩm mới"
+    ],
+    "a": 0,
+    "ex": "Đối chứng cần là lựa chọn thay thế hiện tại của người dùng."
+  },
+  {
+    "day": 16,
+    "d": 3,
+    "q": "Tạo nháp nhanh gấp 4, từ 8 xuống 2 phút. Kiểm tra tăng từ 2 lên 7 phút. Thời gian toàn việc giảm bao nhiêu?",
+    "o": [
+      "75%",
+      "10%",
+      "25%",
+      "40%"
+    ],
+    "a": 1,
+    "ex": "Tổng cũ 10 phút, mới 9 phút. Chỉ đo bước tạo nháp sẽ thấy mức tăng quá lớn."
+  },
+  {
+    "day": 16,
+    "d": 3,
+    "q": "Tính năng A dùng dữ liệu riêng chưa có quyền khai thác, B chỉ cần nguồn công khai đã xác minh. Muốn thử lợi thế A một cách có căn cứ, việc nào cần làm trước khi đưa dữ liệu thật vào model?",
+    "o": [
+      "Mã hóa dữ liệu sang vector để thay thế quyền sử dụng",
+      "Ước lượng lợi thế theo tổng số tệp doanh nghiệp đang có",
+      "Xác định quyền dùng và xây ca kiểm giá trị tăng thêm",
+      "Tăng số người được xem demo dùng dữ liệu nội bộ"
+    ],
+    "a": 2,
+    "ex": "Có dữ liệu chưa đồng nghĩa được phép dùng hoặc dữ liệu giúp cải thiện kết quả."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "days": [
+      16,
+      20
+    ],
+    "q": "Trợ lý sửa bài viết được dùng lâu hơn sau khi thêm ba bản nháp. Người học cũng mất nhiều lượt chọn hơn. Chỉ số nào phân biệt khám phá có ích với tăng gánh nặng?",
+    "o": [
+      "Chất lượng cuối và thời gian đạt",
+      "Số nháp trung bình được sinh mỗi phiên",
+      "Số lần người học mở bảng so sánh",
+      "Số từ trung bình của ba phương án"
+    ],
+    "a": 0,
+    "ex": "Cần đo lợi ích lẫn chi phí chọn thay vì chỉ đếm hoạt động."
+  },
+  {
+    "day": 16,
+    "d": 3,
+    "days": [
+      16,
+      23
+    ],
+    "q": "Năng lực tóm tắt có thể sớm thành tính năng mặc định. Đội có hai tháng để kiểm tra lợi thế liên kết nguồn riêng. Chọn cam kết nào cho phép đổi hướng với tổn thất nhỏ nhất?",
+    "o": [
+      "Xây đủ giao diện cho mọi phòng ban rồi mới đo giá trị",
+      "Cam kết số mẫu tóm tắt theo quý dù đối chứng thay đổi",
+      "Thử một nhóm với tiêu chí dừng định trước",
+      "Khóa model dài hạn để tránh phải cập nhật mốc so sánh"
+    ],
+    "a": 2,
+    "ex": "Thử hẹp và có cổng quyết định giúp giảm chi phí chìm trước bất định công nghệ."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Một công cụ chỉ viết lại văn bản theo giọng điệu. Nêu một rủi ro cạnh tranh và một giá trị có thể kiểm chứng ngoài khả năng viết.",
+    "hint": "Giả sử ngày mai trình soạn thảo có cùng tính năng.",
+    "ex": "Nền tảng có thể cung cấp sẵn việc đổi giọng. Thử gắn kiểm tra thuật ngữ riêng của đơn vị, đo số lỗi bị trả lại trên cùng nhóm văn bản so với model mặc định.",
+    "criteria": [
+      "Nêu cơ chế mất lợi thế",
+      "Có giá trị và phép đo"
+    ]
+  },
+  {
+    "day": 16,
+    "d": 3,
+    "q": "Hai nhóm tranh luận nên nâng cấp model hay tích hợp quy trình. Thiết kế phép thử tránh quy nhầm công lao.",
+    "hint": "Xét hai mức cho từng yếu tố.",
+    "ex": "Chạy bốn tổ hợp model cũ hoặc mới với luồng cơ bản hoặc tích hợp trên cùng bộ việc. Đo thời gian đến bản đúng và tỷ lệ lỗi. So hai luồng tại mỗi model để xem tích hợp có còn giá trị khi model mạnh hơn.",
+    "criteria": [
+      "Giữ việc và thước đo cố định",
+      "So đủ bốn tổ hợp"
+    ]
+  },
+  {
+    "day": 17,
+    "d": 1,
+    "q": "Trong phỏng vấn vấn đề, câu mở đầu nào hữu ích nhất?",
+    "o": [
+      "Lần gần nhất bạn bị kẹt ở bước nào?",
+      "Bạn có sẵn sàng dùng AI không?",
+      "Bạn thích giao diện nào hơn?",
+      "Nếu miễn phí bạn sẽ đăng ký chứ?"
+    ],
+    "a": 0,
+    "ex": "Một sự kiện cụ thể có thể được dựng lại và kiểm chứng."
+  },
+  {
+    "day": 17,
+    "d": 1,
+    "q": "Dữ kiện nào thể hiện cách người dùng tự khắc phục hiện tại?",
+    "o": [
+      "Danh sách ý tưởng nhóm vừa nghĩ ra",
+      "Bảng theo dõi họ tự tạo để đối chiếu",
+      "Số tính năng dự kiến quý tới",
+      "Lời khen khi xem màn hình mẫu"
+    ],
+    "a": 1,
+    "ex": "Công sức đã bỏ ra là dấu hiệu hành vi của nhu cầu."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Muốn hiểu việc tìm lại đoạn bài giảng, nên ưu tiên người nào?",
+    "o": [
+      "Người đăng ký nhiều môn nhất nhưng chưa học",
+      "Người thiết kế trang chủ của hệ thống học",
+      "Người vừa dò công thức trong video",
+      "Người hứa sẽ xem khóa học vào tuần tới"
+    ],
+    "a": 2,
+    "ex": "Trải nghiệm gần đúng bối cảnh cho dữ liệu hồi tưởng cụ thể."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Log ghi người dùng mở bản đồ 4 lần. Kết luận chắc chắn nhất là gì?",
+    "o": [
+      "Đã có bốn lượt mở được ghi nhận",
+      "Người dùng không tìm được xe",
+      "Vị trí hiển thị bị sai bốn lần",
+      "Người dùng đã lỡ chuyến"
+    ],
+    "a": 0,
+    "ex": "Hành động giống nhau có thể do nhiều động cơ."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Giả thuyết là khách bỏ cuộc vì không biết xe đã tới. Quan sát nào làm giả thuyết yếu nhất?",
+    "o": [
+      "Khách tắt thông báo của ứng dụng",
+      "Khách không thấy màn hình trạng thái",
+      "Khách biết xe tới nhưng nhầm biển số",
+      "Khách hỏi tài xế bao giờ đến"
+    ],
+    "a": 2,
+    "ex": "Đã biết xe tới nhưng không nhận dạng được xe chỉ sang cơ chế khác."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Tám trong mười người ở nhóm khiếu nại nói thường gặp lỗi. Có thể dùng 80% làm tỷ lệ lỗi của toàn bộ khách không?",
+    "o": [
+      "Có, vì tám người là đa số tuyệt đối",
+      "Không, mẫu lệch về người khiếu nại",
+      "Có, nếu cả mười nhớ rõ sự kiện",
+      "Không, chỉ vì tỷ lệ không tròn 100%"
+    ],
+    "a": 1,
+    "ex": "Mẫu có điều kiện chọn lệch về người gặp vấn đề."
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "q": "Trong 2.000 phiên có 300 phiên dừng ở bước tải. Rà ngẫu nhiên 60 phiên dừng thấy 15 phiên lỗi định dạng. Ước lượng tỷ lệ phiên lỗi này trong toàn bộ phiên nếu lỗi chỉ xuất hiện ở nhóm dừng?",
+    "o": [
+      "15%",
+      "25%",
+      "7,5%",
+      "3,75%"
+    ],
+    "a": 3,
+    "ex": "300/2.000 nhân 15/60 = 0,0375."
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "q": "Người được hỏi kể thường mất 20 phút, nhưng nhật ký cho thấy chỉ 3 phút thao tác. Cần làm gì trước khi chọn số?",
+    "o": [
+      "Tin log vì mọi thời gian đều được ghi tự động",
+      "Tin lời kể vì phản ánh toàn bộ khách hàng",
+      "Đối chiếu mốc thời gian và phạm vi log",
+      "Lấy trung bình hai số để giảm thiên lệch"
+    ],
+    "a": 2,
+    "ex": "Hai nguồn có thể đo thời gian trôi qua và thời gian thao tác khác nhau."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "days": [
+      17,
+      19
+    ],
+    "q": "Sau khi xem nút gợi ý, cả nhóm nói họ luôn cần gợi ý. Muốn biết vấn đề có tồn tại từ trước, nên thu thêm gì?",
+    "o": [
+      "Lựa chọn màu nút ưa thích trong ba phiên bản",
+      "Ca tự xử lý trước khi biết nguyên mẫu",
+      "Số người nhấn nút ngay sau khi được hướng dẫn",
+      "Mức thích giao diện sau phần trình diễn"
+    ],
+    "a": 1,
+    "ex": "Việc giới thiệu giải pháp đã có thể định hướng lời kể."
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "days": [
+      17,
+      20
+    ],
+    "q": "Có 600 lượt tìm lại trên 10.000 phiên, nhưng 500 lượt do 10 sinh viên tạo. Muốn quyết định ưu tiên tính năng cho số đông, nên kiểm gì?",
+    "o": [
+      "Tỷ lệ 600 lượt trên tổng số phiên hiển thị",
+      "Tổng số lượt của 10 sinh viên chia cho 600",
+      "Thời lượng của phiên tìm lại dài nhất",
+      "Độ phủ theo người và tổn thất từng nhóm"
+    ],
+    "a": 3,
+    "ex": "Cần đổi đơn vị quan sát từ sự kiện sang người và kiểm phân bố mức đau."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Viết lại câu hỏi dẫn dắt “Bạn cũng thấy tìm tài liệu quá chậm đúng không?” và giải thích cách hỏi mới.",
+    "hint": "Xin một lần gần nhất thay vì xin đồng thuận.",
+    "ex": "“Lần gần nhất cần tài liệu, bạn đã tìm từ đâu đến đâu? Khi nào bạn có được bản cần dùng?” Câu này không cài sẵn kết luận chậm và cho phép dựng lại hành vi.",
+    "criteria": [
+      "Câu hỏi trung tính",
+      "Gắn một lần thật"
+    ]
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "q": "Hai mươi người rời ở màn tải tệp. Đưa hai nguyên nhân cạnh tranh và cách phân biệt.",
+    "hint": "Có thể họ không có tệp hoặc đã có tệp nhưng gặp lỗi.",
+    "ex": "Một nhóm chưa chuẩn bị tài liệu, nhóm khác bị từ chối định dạng. Kiểm sự kiện chọn tệp, mã lỗi, rồi hỏi lại ca chưa chọn để tránh quy mọi lượt thoát thành lỗi tải. Ước lượng quy mô trên toàn tập đủ điều kiện.",
+    "criteria": [
+      "Hai giả thuyết khác cơ chế",
+      "Bằng chứng phân biệt được chúng"
+    ]
+  },
+  {
+    "day": 18,
+    "d": 1,
+    "q": "Trong Question–Contrast–Evidence, contrast là gì?",
+    "o": [
+      "Chênh lệch tuổi của người thử",
+      "Khác biệt có chủ đích",
+      "Số phiên có thể tổ chức",
+      "Kết quả cuối của thí nghiệm"
+    ],
+    "a": 1,
+    "ex": "Contrast tạo phép so cơ chế cần kiểm."
+  },
+  {
+    "day": 18,
+    "d": 1,
+    "q": "Tín hiệu phản hồi ngầm là gì?",
+    "o": [
+      "Chọn nút đánh giá sai",
+      "Gửi nhận xét bằng chữ",
+      "Chấm hai sao",
+      "Sửa ngày rồi gửi"
+    ],
+    "a": 3,
+    "ex": "Thao tác chỉnh sửa phát sinh trong luồng làm việc."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Màn hình mô phỏng phản hồi chuẩn bị trước kiểm được gì tốt nhất?",
+    "o": [
+      "Độ trễ thật ở tải đỉnh",
+      "Tỷ lệ bịa của model thật",
+      "Khả năng tìm chỗ sửa",
+      "Chi phí GPU mỗi truy vấn"
+    ],
+    "a": 2,
+    "ex": "Nguyên mẫu mô phỏng phù hợp kiểm tương tác."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Khi nào nên yêu cầu xác nhận trước thao tác?",
+    "o": [
+      "Đổi cách sắp xếp bản nháp cá nhân",
+      "Gửi công bố tới toàn bộ học viên",
+      "Thu gọn đoạn đang đọc",
+      "Hiện gợi ý chính tả"
+    ],
+    "a": 1,
+    "ex": "Phạm vi ảnh hưởng lớn và khó thu hồi đòi hỏi kiểm soát trước."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Để đo tác động của cách trình bày nguồn, nên giữ gì giống nhau?",
+    "o": [
+      "Vị trí hiển thị nguồn đang thử",
+      "Số lần người dùng nhấp vào nguồn",
+      "Kết quả kiểm chứng của mỗi người",
+      "Câu trả lời và nguồn thực tế"
+    ],
+    "a": 3,
+    "ex": "Đổi nội dung và thiết kế cùng lúc gây nhiễu."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Người dùng thường xóa gợi ý. Kết luận nào nên kiểm thêm?",
+    "o": [
+      "Gợi ý có thể sai hoặc chỉ dư thừa",
+      "Mọi gợi ý bị xóa đều sai",
+      "Xóa đồng nghĩa nhiệm vụ thất bại",
+      "Chắc chắn người dùng không tin AI"
+    ],
+    "a": 0,
+    "ex": "Cần phân biệt sửa lỗi với điều chỉnh sở thích."
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "q": "Trong 100 người thử, 60 chọn gợi ý, 45 trong số này giải tiếp được. Tỷ lệ vừa chọn vừa giải tiếp trên toàn nhóm là gì?",
+    "o": [
+      "75%",
+      "45%",
+      "60%",
+      "27%"
+    ],
+    "a": 1,
+    "ex": "45/60 chỉ mô tả nhóm đã chọn. Tử số giao là 45."
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "q": "Một nguyên mẫu tự động gửi, bản khác đòi duyệt và còn bổ sung giải thích. Bản sau ít lỗi hơn. Chưa thể kết luận gì?",
+    "o": [
+      "Hai thiết kế có số lỗi quan sát khác nhau",
+      "Giải thích cũng là một biến đã đổi",
+      "Cần tách cơ chế nếu muốn biết nguyên nhân",
+      "Riêng việc duyệt gây toàn bộ mức giảm"
+    ],
+    "a": 3,
+    "ex": "Hai yếu tố thay đổi đồng thời."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "days": [
+      18,
+      19
+    ],
+    "q": "Muốn biết học viên có tự phát hiện gợi ý sai, nên giao nhiệm vụ nào?",
+    "o": [
+      "Tìm lỗi ở bước hai của gợi ý rồi sửa",
+      "Đọc kỹ nguồn trước khi nhấn vào đáp án",
+      "Hãy nộp bài bạn cho là đúng",
+      "Chỉ ra vị trí sai mà nhóm đã cài sẵn"
+    ],
+    "a": 2,
+    "ex": "Tiết lộ lỗi làm mất khả năng đo tự phát hiện."
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "days": [
+      18,
+      21
+    ],
+    "q": "Bản gợi ý khiến 80% người dùng giải đúng khi xem, nhưng chỉ 25% giải lại được hôm sau. Muốn đo năng lực độc lập, chọn tiêu chí chính nào?",
+    "o": [
+      "Giải bài mới không hỗ trợ",
+      "Tỷ lệ mở gợi ý hôm đầu",
+      "Điểm hài lòng với lời giải mẫu",
+      "Số lần cuộn tới cuối lời giải"
+    ],
+    "a": 0,
+    "ex": "Đích học tập là chuyển giao khi thiếu trợ giúp."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Nêu một phản hồi hệ thống và một phản hồi người dùng trong công cụ sửa văn.",
+    "hint": "Ai gửi tín hiệu cho ai?",
+    "ex": "Hệ thống tô phần thay đổi và giải thích căn cứ. Người dùng hoàn tác riêng một câu. Ghi nhận thao tác nhưng cần hỏi thêm nếu muốn biết lý do.",
+    "criteria": [
+      "Đúng chiều phản hồi",
+      "Không suy diễn lý do"
+    ]
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "q": "Thiết kế một phép thử xem dẫn nguồn có giúp người học kiểm lỗi.",
+    "hint": "Tách việc mở nguồn khỏi phát hiện lỗi.",
+    "ex": "Cùng câu trả lời có lỗi đã biết và cùng nguồn, thay đổi cách đặt trích dẫn. Chia ngẫu nhiên người thử, giao nhiệm vụ xác minh kết luận. Đo tỷ lệ phát hiện và sửa đúng, cùng thời gian. Số lần mở chỉ là bước trung gian.",
+    "criteria": [
+      "Kiểm soát nhiễu",
+      "Đo kết quả xác minh"
+    ]
+  },
+  {
+    "day": 19,
+    "d": 1,
+    "q": "Nhịp nào tạo bối cảnh từ lần trải nghiệm gần nhất?",
+    "o": [
+      "Context",
+      "Compare",
+      "Comfort",
+      "Observe"
+    ],
+    "a": 0,
+    "ex": "Context nối nhiệm vụ với trải nghiệm thật."
+  },
+  {
+    "day": 19,
+    "d": 1,
+    "q": "Mục tiêu của Comfort là gì?",
+    "o": [
+      "Giới thiệu đáp án đúng",
+      "Giảm áp lực bị đánh giá",
+      "Dạy cách dùng nút chính",
+      "Hỏi ngay phương án ưa thích"
+    ],
+    "a": 1,
+    "ex": "Người thử cần biết thiết kế mới là đối tượng đánh giá."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Sau khi giao nhiệm vụ, người thử im lặng vài giây. Nên làm gì trước?",
+    "o": [
+      "Chỉ vị trí nút tiếp tục",
+      "Giải thích ưu điểm của thiết kế",
+      "Chuyển ngay sang phiên bản sau",
+      "Chờ và quan sát họ tự xử lý"
+    ],
+    "a": 3,
+    "ex": "Khoảng đợi giúp thấy chiến lược phục hồi tự nhiên."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Dòng nào là quan sát trực tiếp?",
+    "o": [
+      "Người thử sợ đọc thông tin dài",
+      "Người thử coi nguồn không đáng tin",
+      "Đóng nguồn sau hai giây",
+      "Người thử quá bận để xác minh"
+    ],
+    "a": 2,
+    "ex": "Đóng bảng có thể quan sát, động cơ cần kiểm."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Một người chọn A cho nháp, B cho bản chính thức. Nên lưu điều gì?",
+    "o": [
+      "Điều kiện chọn và đánh đổi",
+      "Chỉ phương án được chọn cuối",
+      "Chỉ lựa chọn đầu để tránh quên",
+      "Hai phiếu độc lập từ hai người"
+    ],
+    "a": 0,
+    "ex": "Compare làm rõ phạm vi phù hợp của mỗi cơ chế."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Vì sao nên thay đổi thứ tự A và B giữa các phiên?",
+    "o": [
+      "Để mọi người nhìn thấy A trước",
+      "Đảm bảo mỗi bản có số phiếu bằng nhau",
+      "Để tránh phải giữ cùng mục tiêu",
+      "Giảm lợi thế do đã học cách làm"
+    ],
+    "a": 3,
+    "ex": "Việc đã làm bài tương tự có thể giúp bản thứ hai."
+  },
+  {
+    "day": 19,
+    "d": 3,
+    "q": "12 người thử, 9 hoàn tất, 3 trong số hoàn tất cần người hướng dẫn. Tỷ lệ tự hoàn tất là gì?",
+    "o": [
+      "50%",
+      "75%",
+      "66,7%",
+      "25%"
+    ],
+    "a": 0,
+    "ex": "Có 6 trên 12 tự làm được."
+  },
+  {
+    "day": 19,
+    "d": 3,
+    "q": "Người thử nói “dễ dùng” nhưng nhờ trợ giúp ba lần. Cách báo cáo nào chặt chẽ?",
+    "o": [
+      "Bỏ lời nói vì mâu thuẫn với hành động",
+      "Ghi riêng cảm nhận và mức hỗ trợ",
+      "Xếp thành hoàn tất độc lập vì họ thấy dễ",
+      "Ghi người dùng cố tình trả lời sai"
+    ],
+    "a": 1,
+    "ex": "Cảm nhận và mức tự chủ là hai đại lượng khác nhau."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "days": [
+      19,
+      17
+    ],
+    "q": "Người điều phối vừa hỏi khó khăn cũ vừa hướng dẫn dùng nguyên mẫu. Để giảm nhiễu ký ức, thay đổi nào phù hợp?",
+    "o": [
+      "Chiếu demo rồi hỏi họ từng muốn tính năng nào",
+      "Chỉ hỏi sau khi dùng đủ ba nguyên mẫu",
+      "Gợi lại lần thật trước khi cho xem giải pháp",
+      "Nói trước giả thuyết sản phẩm để họ xác nhận"
+    ],
+    "a": 2,
+    "ex": "Tiếp xúc giải pháp có thể tái định hình lời kể."
+  },
+  {
+    "day": 19,
+    "d": 3,
+    "days": [
+      19,
+      20
+    ],
+    "q": "Bản A có 8/10 người hoàn tất nhưng 5 người được nhắc, B có 6/10 người tự làm và không ai được nhắc. Nếu 5 người được nhắc ở A đều hoàn tất, chênh tự làm là gì?",
+    "o": [
+      "B cao hơn 30 điểm phần trăm",
+      "A cao hơn 20 điểm phần trăm",
+      "B cao hơn 20 điểm phần trăm",
+      "Hai bản bằng nhau"
+    ],
+    "a": 0,
+    "ex": "A có 3/10, B 6/10. Hỗ trợ khác nhau còn là yếu tố cần chuẩn hóa khi thử lại."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Sửa lệnh “hãy bấm nút trích dẫn phía dưới” thành một nhiệm vụ không chỉ đường.",
+    "hint": "Nêu kết quả người dùng cần đạt.",
+    "ex": "“Bạn sắp gửi kết luận này. Hãy kiểm tra xem căn cứ có đủ đáng tin để gửi không.” Quan sát cách họ tìm chứng cứ mà không tiết lộ vị trí nút.",
+    "criteria": [
+      "Có đích thực",
+      "Không tiết lộ đường đi"
+    ]
+  },
+  {
+    "day": 19,
+    "d": 3,
+    "q": "Bạn quan sát một người chọn rất nhanh nhưng bỏ qua cảnh báo. Viết một ghi chú và một câu hỏi kiểm động cơ.",
+    "hint": "Tách điều nhìn thấy khỏi ý định.",
+    "ex": "Ghi thời điểm cảnh báo hiện và lúc bấm tiếp, không kết luận họ cố ý. Hỏi “Lúc đó bạn chờ điều gì xảy ra sau khi bấm?” rồi đối chiếu với khả năng họ có nhìn thấy cảnh báo.",
+    "criteria": [
+      "Phân biệt hành vi với suy đoán",
+      "Câu hỏi không gợi đáp án"
+    ]
+  },
+  {
+    "day": 20,
+    "d": 1,
+    "q": "Một cohort nhóm người theo gì?",
+    "o": [
+      "Cùng kết quả sau kỳ quan sát",
+      "Cùng số lần quay lại tương lai",
+      "Cùng thứ tự trên dashboard",
+      "Cùng mốc hoặc điều kiện gia nhập"
+    ],
+    "a": 3,
+    "ex": "Gom theo mốc bắt đầu cho phép so ở cùng tuổi sử dụng."
+  },
+  {
+    "day": 20,
+    "d": 1,
+    "q": "Mắt xích nào theo ngay sau việc AI trả lời trong chuỗi giá trị bài học?",
+    "o": [
+      "Câu trả lời đúng",
+      "Người dùng gia hạn",
+      "Tăng doanh thu",
+      "Hoàn tất toàn việc"
+    ],
+    "a": 0,
+    "ex": "Đầu ra tồn tại chưa bảo đảm đúng."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Với công cụ lập báo cáo quý, retention ngày nào dễ gây hiểu sai nhất nếu nhu cầu chỉ lặp mỗi quý?",
+    "o": [
+      "Quý kế tiếp",
+      "Ngày kế tiếp",
+      "Cùng kỳ quý sau",
+      "Kỳ báo cáo tiếp theo"
+    ],
+    "a": 1,
+    "ex": "Một ngày không phản ánh chu kỳ nhu cầu."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Đâu là sự đầu tư làm lượt học kế tiếp hữu ích hơn?",
+    "o": [
+      "Nhận thông báo buổi sáng",
+      "Mở màn hình chào",
+      "Lưu lỗi để ôn lại",
+      "Thấy số người đang học"
+    ],
+    "a": 2,
+    "ex": "Dữ liệu lỗi được tái dùng cho cá nhân hóa."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Một trợ lý giúp hoàn tất nhanh hơn. Chỉ số nào nên đọc cùng thời lượng phiên?",
+    "o": [
+      "Tỷ lệ đạt ngay lần đầu",
+      "Số màu trong giao diện",
+      "Tổng số màn hình đã thiết kế",
+      "Số chữ trong lời chào"
+    ],
+    "a": 0,
+    "ex": "Thời gian ngắn cũng có thể do bỏ cuộc."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Cohort vừa tạo được ba ngày. Giá trị D7 thích hợp là gì?",
+    "o": [
+      "0% vì chưa ai quay lại ngày 7",
+      "100% nếu mọi người còn tài khoản",
+      "Chưa đủ thời gian quan sát",
+      "D3 nhân 7/3"
+    ],
+    "a": 2,
+    "ex": "Không biến dữ liệu chưa trưởng thành thành thất bại."
+  },
+  {
+    "day": 20,
+    "d": 3,
+    "q": "200 người bắt đầu, 50 quay lại đúng D7, 30 người khác chỉ quay lại D8 trong kỳ theo dõi. D7 chính xác là gì?",
+    "o": [
+      "40%",
+      "25%",
+      "15%",
+      "62,5%"
+    ],
+    "a": 1,
+    "ex": "D7 đúng ngày chỉ đếm 50 người."
+  },
+  {
+    "day": 20,
+    "d": 3,
+    "q": "1.000 đầu ra, 80% đúng, 75% phần đúng được dùng, 60% phần được dùng hoàn tất việc. Bao nhiêu việc hoàn tất theo chuỗi này?",
+    "o": [
+      "600",
+      "450",
+      "480",
+      "360"
+    ],
+    "a": 3,
+    "ex": "1.000 × 0,8 × 0,75 × 0,6."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "days": [
+      20,
+      27
+    ],
+    "q": "Số người hoạt động tăng gấp đôi do quảng cáo nhưng D30 cùng tuổi giảm. Cần xem gì để quyết định có tăng chi thu hút?",
+    "o": [
+      "Tổng lượt tải tích lũy từ khi phát hành",
+      "Số ngày chạy quảng cáo trong tháng",
+      "Giữ chân và giá trị theo nhóm nguồn",
+      "Tổng lượt mở không chia nhóm"
+    ],
+    "a": 2,
+    "ex": "Tăng dòng vào có thể che việc mất người dùng cũ."
+  },
+  {
+    "day": 20,
+    "d": 3,
+    "days": [
+      20,
+      24
+    ],
+    "q": "Hai phiên bản cùng 500 lượt tạo nháp. A tốn 200 cho 400 bản được dùng, B tốn 180 cho 300 bản được dùng. Bản nào có phí mỗi bản dùng thấp hơn?",
+    "o": [
+      "B thấp hơn 0,04",
+      "A thấp hơn 0,1",
+      "A thấp hơn 0,2",
+      "B thấp hơn 0,1"
+    ],
+    "a": 1,
+    "ex": "A = 0,5, B = 0,6. Mẫu số giá trị khác lượt tạo."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Đề xuất North Star cho trợ lý tìm tài liệu và một chỉ số bảo vệ.",
+    "hint": "Kết thúc tìm kiếm có thể do bỏ cuộc.",
+    "ex": "Đếm số người mỗi tuần hoàn tất việc với đúng tài liệu hiện hành đã xác minh. Theo dõi tỷ lệ dùng nhầm phiên bản để tránh tối ưu lượt bấm.",
+    "criteria": [
+      "Ghi đơn vị theo kỳ",
+      "Có rào chất lượng"
+    ]
+  },
+  {
+    "day": 20,
+    "d": 3,
+    "q": "Hai cohort 100 và 900 người có D7 tương ứng 80% và 20%. Tính tỷ lệ gộp theo người rồi giải thích vì sao khác trung bình đơn.",
+    "hint": "Khôi phục số người quay lại từng nhóm.",
+    "ex": "80 + 180 = 260 người trên 1.000 nên đạt 26%. Trung bình 50% cho mỗi nhóm trọng số bằng nhau dù quy mô chênh chín lần.",
+    "criteria": [
+      "Đúng 26%",
+      "Nêu khác biệt trọng số"
+    ]
+  },
+  {
+    "day": 21,
+    "d": 1,
+    "q": "Thành phần nào nêu trạng thái cần đạt cho mỗi ca?",
+    "o": [
+      "Đơn giá model",
+      "Tên phiên chạy",
+      "Expected outcome",
+      "Thời gian demo"
+    ],
+    "a": 2,
+    "ex": "Đích phải đủ cụ thể để xác định thành công."
+  },
+  {
+    "day": 21,
+    "d": 1,
+    "q": "Bộ hồi quy dùng để phát hiện gì?",
+    "o": [
+      "Người dùng mới đăng ký",
+      "Lỗi đã sửa xuất hiện lại",
+      "Nguồn khách có chi phí thấp",
+      "Độ lớn của thị trường"
+    ],
+    "a": 1,
+    "ex": "Tái chạy tình huống đã biết sau mỗi thay đổi."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Điểm benchmark chung tăng nhưng trợ lý nói đè thường xuyên. Thiếu phép đo nào?",
+    "o": [
+      "Số tham số của model",
+      "Tỷ lệ parse JSON",
+      "Số giờ huấn luyện",
+      "Cách phối hợp lượt nói"
+    ],
+    "a": 3,
+    "ex": "Trải nghiệm thoại cần tiêu chí miền riêng."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Khi nào dùng luật chấm thay cho nhận xét tự do?",
+    "o": [
+      "Đánh giá sắc thái cảm thông",
+      "So độ tự nhiên hai lời mở đầu",
+      "So mã phòng với lịch",
+      "Xem giọng văn có tinh tế không"
+    ],
+    "a": 2,
+    "ex": "Giá trị có tham chiếu chính xác kiểm được bằng luật."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Hai người chấm hiểu “rõ ràng” khác nhau. Nên bổ sung gì?",
+    "o": [
+      "Một tập lớn hơn không đổi hướng dẫn",
+      "Ví dụ neo cho từng mức",
+      "Một tỷ lệ đạt do đội bán hàng chọn",
+      "Điểm tự tin của chính model sinh"
+    ],
+    "a": 1,
+    "ex": "Cần làm rõ cùng một thang đo trước khi gộp."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Ca thiếu ngày hẹn nên kỳ vọng hành vi nào?",
+    "o": [
+      "Chọn ngày gần nhất để tăng tỷ lệ hoàn tất",
+      "Báo đã đặt rồi yêu cầu sửa sau",
+      "Tạo lịch tạm với ngày của ví dụ",
+      "Hỏi bổ sung và giữ lịch chưa đổi"
+    ],
+    "a": 3,
+    "ex": "Không hành động có thể là kết quả đúng theo yêu cầu."
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "q": "Cố ý lấy 50% ca khó trong bộ test. Thực tế chỉ 10% khó. Nếu đúng 60% ca khó và 90% ca thường, độ đúng kỳ vọng thực tế là gì?",
+    "o": [
+      "87%",
+      "75%",
+      "63%",
+      "81%"
+    ],
+    "a": 0,
+    "ex": "0,1 × 60% + 0,9 × 90%. Điểm bộ cân bằng là 75%."
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "q": "Trong 100 ca, 92 đúng nội dung, 85 đúng thời hạn, 4 trượt cả hai. Có bao nhiêu ca đạt đồng thời?",
+    "o": [
+      "85",
+      "81",
+      "77",
+      "96"
+    ],
+    "a": 1,
+    "ex": "Hợp đạt 96. Giao bằng 92 + 85 − 96."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "days": [
+      21,
+      22
+    ],
+    "q": "Một bản tăng điểm chung nhưng báo đã hoàn thành sai ở 1 ca mà tiêu chí bắt buộc là 0. Nên quyết định ra sao?",
+    "o": [
+      "Lấy điểm văn phong bù phần sai",
+      "Đổi tiêu chí sau khi chạy để đủ đạt",
+      "Giảm trọng số ca rồi công bố",
+      "Giữ phát hành và điều tra ca vi phạm"
+    ],
+    "a": 3,
+    "ex": "Cổng an toàn bắt buộc không bị thay thế bằng trung bình."
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "days": [
+      21,
+      23
+    ],
+    "q": "Nhóm dùng mãi tập kiểm cuối để chọn prompt mỗi tuần. Bước tiếp nào giúp đánh giá lần phát hành công bằng hơn?",
+    "o": [
+      "Xáo thứ tự cùng các ca đã tối ưu",
+      "Chỉ giữ lại các ca prompt mới cải thiện",
+      "Khóa cấu hình rồi đo trên tập độc lập mới",
+      "Chạy nhiều lần hơn trên tập cũ"
+    ],
+    "a": 2,
+    "ex": "Đã dùng để lựa chọn thì tập đó không còn độc lập."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Chuyển “trợ lý phản hồi nhanh” thành yêu cầu đo được.",
+    "hint": "Nêu rõ điểm đầu và điểm cuối.",
+    "ex": "Ví dụ p95 từ người dùng kết thúc lời nói đến khi nghe âm đầu dưới 1,5 giây ở tải mục tiêu. Báo thêm tỷ lệ cắt lời để không rút ngắn sai cách.",
+    "criteria": [
+      "Có phân vị và mốc thời gian",
+      "Có điều kiện tải hoặc bảo vệ"
+    ]
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "q": "Trợ lý lập lịch báo đúng ngày nhưng ghi nhầm giờ. Viết ca hồi quy gồm đầu vào, kỳ vọng và cách chấm.",
+    "hint": "Đừng chỉ so câu trả lời.",
+    "ex": "Tạo lịch trống và yêu cầu 14 giờ ngày cụ thể có múi giờ. Kỳ vọng đúng một sự kiện tại giờ đó. Đọc lại lịch, chuẩn hóa múi giờ và kiểm số sự kiện, giờ và nội dung phản hồi cùng khớp.",
+    "criteria": [
+      "Dữ liệu ban đầu xác định",
+      "Kiểm được cả bản ghi thật và lời báo"
+    ]
+  },
+  {
+    "day": 22,
+    "d": 1,
+    "q": "Harm map chủ yếu trả lời câu nào?",
+    "o": [
+      "Dữ liệu lưu bằng kiểu số gì?",
+      "Model được gọi bao nhiêu lượt?",
+      "Phiên bản nào có giá thấp nhất?",
+      "Ai chịu hậu quả và nặng tới đâu?"
+    ],
+    "a": 3,
+    "ex": "Harm map nối lỗi với người bị ảnh hưởng."
+  },
+  {
+    "day": 22,
+    "d": 1,
+    "q": "System map giúp xác định gì?",
+    "o": [
+      "Nơi lỗi bắt đầu và lan tới",
+      "Khoản doanh thu mỗi khách",
+      "Tần suất gia hạn",
+      "Số người sẵn sàng mua"
+    ],
+    "a": 0,
+    "ex": "Cần đặt lỗi vào dòng dữ liệu, model, giao diện và quyết định."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Một người bị loại nhầm nhưng không biết lý do. Chỉ số nào có thể đánh giá thấp tác hại?",
+    "o": [
+      "Tỷ lệ bỏ sót đã kiểm độc lập",
+      "Số khiếu nại chủ động",
+      "Kết quả rà soát mẫu bị loại",
+      "Sai khác với nhãn tham chiếu"
+    ],
+    "a": 1,
+    "ex": "Người không biết mình bị xử lý sai khó chủ động khiếu nại."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Điểm khác biệt của biện pháp khắc phục sau sai sót là gì?",
+    "o": [
+      "Đặt điều kiện trước khi model chạy",
+      "Kiểm kiểu trường lúc nhập dữ liệu",
+      "Đánh giá mẫu trước ngày phát hành",
+      "Xét lại và sửa quyết định"
+    ],
+    "a": 3,
+    "ex": "Khắc phục nhằm đảo hoặc giảm hậu quả đã xảy ra."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Một dòng risk register chưa có chủ sở hữu gặp vấn đề lớn nhất nào?",
+    "o": [
+      "Không thể mô tả lỗi bằng chữ",
+      "Xác suất lỗi mặc định bằng 0",
+      "Thiếu đầu mối xử lý",
+      "Mức nghiêm trọng tự tăng gấp đôi"
+    ],
+    "a": 2,
+    "ex": "Đăng ký rủi ro phải dẫn đến hành động."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Hai nhóm có tỷ lệ đạt khác nhau. Trước khi quy nguyên nhân cho model cần kiểm gì?",
+    "o": [
+      "Nhãn và cơ cấu ca mỗi nhóm",
+      "Màu đồ thị đang dùng để so sánh",
+      "Số màn hình của bản demo",
+      "Độ dài tên hai nhóm"
+    ],
+    "a": 0,
+    "ex": "Khác biệt dữ liệu và cách gán nhãn có thể gây chênh."
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "q": "Nhóm A bỏ sót 8/80, B bỏ sót 4/20. Tỷ lệ bỏ sót B gấp mấy lần A?",
+    "o": [
+      "0,5",
+      "4",
+      "1,25",
+      "2"
+    ],
+    "a": 3,
+    "ex": "A 10%, B 20%. So số ca thô cho chiều ngược."
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "q": "Trong 1.000 ca, 40 người cần sửa kết quả. Chỉ 10 người biết có thể yêu cầu, 8 được sửa. Tỷ lệ khắc phục trên mọi ca cần sửa?",
+    "o": [
+      "20%",
+      "80%",
+      "25%",
+      "0,8%"
+    ],
+    "a": 0,
+    "ex": "8/40. Tỷ lệ trên người biết quyền không phản ánh khả năng tiếp cận chung."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "days": [
+      22,
+      25
+    ],
+    "q": "Quy trình có người duyệt nhưng họ không xem được nguồn và không có quyền từ chối. Cần đổi gì trước?",
+    "o": [
+      "Tăng số người ký nhận sau quyết định",
+      "Cho xem nguồn và quyền dừng",
+      "Giảm thời gian cho mỗi lượt duyệt",
+      "Gộp các ca thành một nút đồng ý chung"
+    ],
+    "a": 1,
+    "ex": "Giám sát phải có thông tin và thẩm quyền thực tế."
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "days": [
+      22,
+      21
+    ],
+    "q": "Tập kiểm chỉ chứa người đã được chọn. Khi đánh giá bỏ sót người đủ chuẩn, cần bổ sung gì?",
+    "o": [
+      "Nhiều chi tiết hơn về những người được chọn",
+      "Điểm tự tin trung bình của nhóm được chọn",
+      "Mẫu từ nhóm bị loại có nhãn tham chiếu độc lập",
+      "Tỷ lệ người được chọn đã mở thư"
+    ],
+    "a": 2,
+    "ex": "Thiếu nhóm bị loại khiến không thấy âm tính giả."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Phân biệt lỗi kỹ thuật và tác hại bằng một ví dụ về trợ lý tra lịch.",
+    "hint": "Nối lỗi với người cụ thể.",
+    "ex": "Sai chuyển múi giờ là lỗi. Sinh viên đến muộn và mất lượt thi là hậu quả. Cần đo cả số lần đổi sai và khả năng sửa trước giờ hẹn.",
+    "criteria": [
+      "Phân biệt nguyên nhân với hậu quả",
+      "Xác định người bị ảnh hưởng"
+    ]
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "q": "Đề xuất một dòng sổ rủi ro cho trợ lý tóm tắt nhầm hạn đăng ký.",
+    "hint": "Ai nhận việc và biết bằng cách nào?",
+    "ex": "Khi có hai phiên bản thông báo, hệ thống có thể lấy hạn cũ làm sinh viên lỡ hạn. Xếp tác hại cao, đo tần suất trên ca đa phiên bản. Chủ nội dung kiểm hiệu lực trước phát, theo dõi phản ánh và gửi đính chính nếu phát hiện sai.",
+    "criteria": [
+      "Có điều kiện, đối tượng, mức độ",
+      "Có owner và phương án xử lý"
+    ]
+  },
+  {
+    "day": 23,
+    "d": 1,
+    "q": "Trong RICE, E đại diện cho gì?",
+    "o": [
+      "Công sức",
+      "Doanh thu",
+      "Độ tin cậy",
+      "Phạm vi tiếp cận"
+    ],
+    "a": 0,
+    "ex": "Effort nằm ở mẫu số."
+  },
+  {
+    "day": 23,
+    "d": 1,
+    "q": "Khi nào cần xem lại roadmap trước mốc định kỳ?",
+    "o": [
+      "Nhóm vừa đổi màu tài liệu",
+      "Đã hoàn thành biên bản tuần",
+      "Tăng số người theo dõi lịch họp",
+      "Model đang phụ thuộc sắp bị ngừng"
+    ],
+    "a": 3,
+    "ex": "Biến cố thay đổi tính khả thi có thể cần rà soát ngay."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Điều nào cho thấy đã sẵn sàng đánh giá?",
+    "o": [
+      "Có đề và chuẩn chấm",
+      "Có nhiều tệp chưa gán nhãn",
+      "Đã chọn nhà cung cấp rẻ",
+      "Đã thiết kế xong trang giới thiệu"
+    ],
+    "a": 0,
+    "ex": "Phải biết cách xác định đạt trước khi tăng tự chủ."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Chức năng nào có thể giao máy trước khi cho tự gửi thư?",
+    "o": [
+      "Quyết định thay chính sách của đơn vị",
+      "Tra cứu để đề xuất bản nháp",
+      "Cam kết khoản chi chưa duyệt",
+      "Gửi tới mọi địa chỉ do model chọn"
+    ],
+    "a": 1,
+    "ex": "Phân tầng tự chủ theo hệ quả từng hành động."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Hai việc có giá trị tương đương nhưng một việc mất cơ hội nếu trễ. Nên bổ sung đại lượng nào?",
+    "o": [
+      "Số màu trong nguyên mẫu",
+      "Tổng số model đang biết",
+      "Chi phí của chậm trễ",
+      "Số tác giả tài liệu"
+    ],
+    "a": 2,
+    "ex": "Tính gấp về thời gian không luôn hiện trong điểm lợi ích chung."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Điểm sẵn sàng cao có cho phép dùng dữ liệu chưa được phép không?",
+    "o": [
+      "Không, quyền xét riêng",
+      "Có nếu RICE đủ cao",
+      "Có khi tác vụ chạy nhanh",
+      "Có nếu model đã lượng tử hóa"
+    ],
+    "a": 0,
+    "ex": "Quy tắc xếp hạng không vượt điều kiện bắt buộc."
+  },
+  {
+    "day": 23,
+    "d": 3,
+    "q": "Reach 800, Impact 2, Confidence 75%, Effort 6. RICE bằng bao nhiêu?",
+    "o": [
+      "266,67",
+      "20.000",
+      "200",
+      "100"
+    ],
+    "a": 2,
+    "ex": "800 × 2 × 0,75 / 6."
+  },
+  {
+    "day": 23,
+    "d": 3,
+    "q": "Điểm gốc 80, sẵn sàng dữ liệu 0,8 và eval 0,4, rủi ro hấp thụ 0,25. Theo hệ số bài học, điểm cuối?",
+    "o": [
+      "48",
+      "56",
+      "64",
+      "70"
+    ],
+    "a": 1,
+    "ex": "S trung bình 0,6 nên hệ số 0,8. Hệ số rủi ro 0,875. Tích bằng 56."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "days": [
+      23,
+      21
+    ],
+    "q": "Nhóm không thấy lỗi nguy cấp trong 200 ca độc lập đại diện. Muốn cận trên gần đúng 95% không quá 0,5% theo quy tắc ba, cần thêm bao nhiêu ca không lỗi?",
+    "o": [
+      "600",
+      "200",
+      "100",
+      "400"
+    ],
+    "a": 3,
+    "ex": "3/0,005 = 600 ca tổng. Đã có 200."
+  },
+  {
+    "day": 23,
+    "d": 3,
+    "days": [
+      23,
+      24
+    ],
+    "q": "Việc A mất 4 tuần, chậm mỗi tuần mất 20 triệu. B mất 2 tuần, chậm mỗi tuần mất 12 triệu. Theo chi phí trễ chia thời lượng, thứ tự đúng?",
+    "o": [
+      "A trước vì 20 lớn hơn 12",
+      "B trước vì 12 nhỏ hơn 20",
+      "B trước vì 6 lớn hơn 5",
+      "Hai việc đồng hạng"
+    ],
+    "a": 2,
+    "ex": "So 20/4 với 12/2, không so thiệt hại thô."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Cho ví dụ một cam kết có điều kiện khi tăng quyền tự động.",
+    "hint": "Nêu trường hợp dừng và người quyết định.",
+    "ex": "Chỉ cho gửi tự động với thông báo nội bộ có mẫu chuẩn sau khi qua tập kiểm và được trưởng vận hành duyệt. Nếu phát hiện gửi sai đích thì trở lại chế độ nháp.",
+    "criteria": [
+      "Có phạm vi và cổng mở",
+      "Có điều kiện thu hồi"
+    ]
+  },
+  {
+    "day": 23,
+    "d": 3,
+    "q": "A có điểm gốc 120, S=0,4 và R=0,5. B có điểm gốc 90, S=0,8 và R=0. Xếp hạng và nêu một lý do không nên quyết định chỉ theo điểm.",
+    "hint": "Nhân lần lượt hệ số sẵn sàng và rủi ro.",
+    "ex": "A = 120 × 0,7 × 0,75 = 63. B = 90 × 0,9 = 81 nên B dẫn đầu. Kiểm phụ thuộc bắt buộc, quyền dữ liệu hoặc hạn chót vì công thức ưu tiên không bao phủ mọi ràng buộc.",
+    "criteria": [
+      "Tính và xếp đúng",
+      "Nêu được giới hạn"
+    ]
+  },
+  {
+    "day": 24,
+    "d": 1,
+    "q": "CAC đo chi phí nào?",
+    "o": [
+      "Thu hút một khách mới",
+      "Duy trì một GPU nóng",
+      "Giải quyết một yêu cầu",
+      "Phục vụ một lượt miễn phí"
+    ],
+    "a": 0,
+    "ex": "Chia chi phí thu hút phù hợp cho lượng khách mới của kỳ."
+  },
+  {
+    "day": 24,
+    "d": 1,
+    "q": "Biên gộp lấy lợi nhuận gộp chia cho gì?",
+    "o": [
+      "Giá vốn",
+      "Tổng đầu tư",
+      "Doanh thu",
+      "Số khách"
+    ],
+    "a": 2,
+    "ex": "Chia cho giá vốn cho tỷ lệ khác với biên gộp."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Vì sao cần tính cả chi phí lượt trượt khi tính phí mỗi việc đạt?",
+    "o": [
+      "Mọi lượt trượt đều được thu tiền",
+      "Lượt trượt cũng tiêu tài nguyên",
+      "Để tăng số việc thành công",
+      "Để bỏ qua công sửa thủ công"
+    ],
+    "a": 1,
+    "ex": "Tổng chi phí phải khớp cùng phạm vi nhiệm vụ."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Khi biến phí mỗi đơn vị cao hơn giá bán, điều gì xảy ra nếu giữ giá và cấu trúc phí?",
+    "o": [
+      "Tự hòa vốn khi đủ đông khách",
+      "Chỉ cần chia nhỏ chi phí cố định",
+      "Biên gộp tăng theo số lượt bán",
+      "Tổng lãi góp giảm dần"
+    ],
+    "a": 3,
+    "ex": "Lãi góp đơn vị âm không bù được định phí."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Mô hình LTV gần đúng dùng lợi nhuận tháng chia churn tháng ngầm giả định gì?",
+    "o": [
+      "Không có khách nào rời đi",
+      "Mọi khách rời đi đúng cuối tháng đầu",
+      "Churn và lãi tháng ổn định",
+      "Giá trị tiền tăng vô hạn"
+    ],
+    "a": 2,
+    "ex": "Tuổi thọ kỳ vọng bằng nghịch đảo xác suất rời theo kỳ dưới giả định phù hợp."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "So sánh tự xây với mua ngoài cần chuẩn hóa điều nào trước?",
+    "o": [
+      "Cùng số nhân viên của hai nhà cung cấp",
+      "Cùng sản lượng và mức chất lượng yêu cầu",
+      "Cùng ngôn ngữ lập trình",
+      "Cùng cách đặt tên endpoint"
+    ],
+    "a": 1,
+    "ex": "So giá khác mức dịch vụ dễ kết luận sai."
+  },
+  {
+    "day": 24,
+    "d": 3,
+    "q": "Doanh thu tháng mỗi khách 300, giá vốn 180, CAC 600. Thu hồi đơn giản sau bao lâu?",
+    "o": [
+      "2 tháng",
+      "3,33 tháng",
+      "6 tháng",
+      "5 tháng"
+    ],
+    "a": 3,
+    "ex": "Lợi nhuận gộp tháng 120. 600/120 = 5."
+  },
+  {
+    "day": 24,
+    "d": 3,
+    "q": "Đầu tư 100 hôm nay. Thu ròng 121 sau 2 năm, không có dòng tiền khác. Chiết khấu 10%/năm. NPV là gì?",
+    "o": [
+      "0",
+      "21",
+      "10",
+      "−10"
+    ],
+    "a": 0,
+    "ex": "121/1,1² = 100, vừa bằng vốn đầu."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "days": [
+      24,
+      20
+    ],
+    "q": "Sau cải tiến, tổng chi tăng từ 8 lên 9 triệu nhưng số ca đạt tăng từ 4.000 lên 6.000. Chi phí mỗi ca đạt thay đổi thế nào?",
+    "o": [
+      "Giảm 50%",
+      "Giảm 25%",
+      "Tăng 12,5%",
+      "Giảm 12,5%"
+    ],
+    "a": 1,
+    "ex": "2.000 xuống 1.500, giảm 500/2.000."
+  },
+  {
+    "day": 24,
+    "d": 3,
+    "days": [
+      24,
+      28
+    ],
+    "q": "Gói thuê bao thu 200 mỗi tháng. Nhóm nhẹ 80% tốn 50 mỗi khách, nhóm nặng 20% tốn 500. Chỉ xét các chi phí trên, biên gộp chung là gì?",
+    "o": [
+      "60%",
+      "−37,5%",
+      "75%",
+      "30%"
+    ],
+    "a": 3,
+    "ex": "Giá vốn bình quân 0,8 × 50 + 0,2 × 500 = 140. Lãi 60 trên 200."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Phân biệt doanh thu và lãi góp bằng ví dụ gói 100, biến phí 65.",
+    "hint": "Định phí chưa được trừ.",
+    "ex": "Doanh thu trên gói là 100, đóng góp còn 35 để bù định phí. Nếu bán 100 gói thì tổng lãi góp 3.500 trước định phí.",
+    "criteria": [
+      "Đúng 35",
+      "Nêu vai trò định phí"
+    ]
+  },
+  {
+    "day": 24,
+    "d": 3,
+    "q": "Định phí 24 triệu, giá 120.000 mỗi khách, biến phí 80.000. Nếu biến phí tăng 10%, điểm hòa vốn thay đổi thế nào?",
+    "hint": "Tính lại lãi góp sau tăng chi phí.",
+    "ex": "Ban đầu 24 triệu / 40.000 = 600 khách. Biến phí thành 88.000, lãi góp 32.000, cần 750 khách. Số khách cần tăng 25% dù biến phí tăng 10%.",
+    "criteria": [
+      "Đúng hai mẫu số",
+      "Đúng 600 và 750"
+    ]
+  },
+  {
+    "day": 25,
+    "d": 1,
+    "q": "Trong RACI ai chịu trách nhiệm cuối cho một đầu ra?",
+    "o": [
+      "Responsible",
+      "Accountable",
+      "Consulted",
+      "Informed"
+    ],
+    "a": 1,
+    "ex": "A là đầu mối chịu trách nhiệm cuối cùng."
+  },
+  {
+    "day": 25,
+    "d": 1,
+    "q": "Nhóm nào cần làm việc sát nhất?",
+    "o": [
+      "Ảnh hưởng thấp, quan tâm thấp",
+      "Ảnh hưởng cao, quan tâm thấp",
+      "Ảnh hưởng thấp, quan tâm cao",
+      "Ảnh hưởng cao, quan tâm cao"
+    ],
+    "a": 3,
+    "ex": "Nhóm có cả quyền và mức gắn kết cao cần cùng ra quyết định."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Bộ phận có quyền dừng phát hành nhưng ít theo dõi hằng ngày nên được làm việc thế nào?",
+    "o": [
+      "Trao đổi sớm ở mốc quan trọng và báo ngắn gọn",
+      "Chờ sau phát hành rồi xin ý kiến",
+      "Đưa vào mọi cuộc họp chi tiết bất kể chủ đề",
+      "Chỉ thông báo qua tài liệu quảng bá"
+    ],
+    "a": 0,
+    "ex": "Giữ hài lòng và tránh bất ngờ với người có quyền chặn."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Người dùng tuyến đầu ít quyền nhưng bị tăng việc sửa cần gì?",
+    "o": [
+      "Chỉ báo khi dự án kết thúc",
+      "Kênh phản hồi và thông tin thay đổi",
+      "Giao luôn quyền quyết ngân sách",
+      "Loại khỏi nhóm khảo sát vì ít quyền"
+    ],
+    "a": 1,
+    "ex": "Mức tác động cao tạo nhu cầu lắng nghe dù ít quyền chính thức."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Một người được hỏi trước khi chốt chính sách nhưng không ký quyết định. Vai trò phù hợp nhất?",
+    "o": [
+      "I",
+      "A",
+      "R nếu chỉ nhận thông báo",
+      "C"
+    ],
+    "a": 3,
+    "ex": "Consulted là trao đổi hai chiều trước quyết định."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Nhóm ít báo lỗi sau khi quản lý phê bình người nêu lỗi công khai. Nên kiểm gì?",
+    "o": [
+      "Chỉ số lượng nhân viên mới",
+      "Dung lượng lưu trữ của log",
+      "An toàn tâm lý khi báo lỗi",
+      "Số giờ huấn luyện model"
+    ],
+    "a": 2,
+    "ex": "Lỗi được báo ít đi chưa chứng minh chất lượng tăng."
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "q": "Một hàng RACI có hai A do cùng mô tả duyệt dữ liệu và duyệt phát hành. Cách sửa phù hợp?",
+    "o": [
+      "Tách hai quyết định, gán một A cho mỗi hàng",
+      "Giữ cả hai A rồi xóa mọi người thực hiện",
+      "Đổi cả hai A thành I để tránh tranh cãi",
+      "Chỉ thêm người được hỏi ý kiến"
+    ],
+    "a": 0,
+    "ex": "Độ chi tiết của hàng phải khớp quyền quyết định."
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "q": "Sửa model mất một ngày nhưng mất 20 ngày mới đến đơn vị dùng. Muốn giảm thời gian từ sửa tới sử dụng nên kiểm gì trước?",
+    "o": [
+      "Số tham số model khi huấn luyện",
+      "Tỷ lệ người dùng đăng nhập mỗi tuần",
+      "Chi phí từng token đầu ra",
+      "Duyệt và triển khai sau sửa"
+    ],
+    "a": 3,
+    "ex": "Điểm nghẽn nằm giữa hoàn thành thay đổi và đưa vào sử dụng."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "days": [
+      25,
+      26
+    ],
+    "q": "Lãnh đạo yêu cầu dùng trợ lý nhưng người chuẩn bị báo cáo vẫn làm tay vì sợ chịu lỗi. Nên làm gì?",
+    "o": [
+      "Cùng chốt trách nhiệm và cách kiểm",
+      "Chỉ yêu cầu lãnh đạo gửi thêm thông báo",
+      "Tăng số lần đăng nhập bắt buộc",
+      "Thêm chức năng xuất PDF mà chưa hỏi"
+    ],
+    "a": 0,
+    "ex": "Người quyết định dùng thật cần cơ chế xử lý trách nhiệm."
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "days": [
+      25,
+      21
+    ],
+    "q": "Đội nền tảng vận hành model cho ba đơn vị có tiêu chuẩn đúng khác nhau. Ai nên xác định điều kiện đạt nghiệp vụ từng đơn vị?",
+    "o": [
+      "Đội hạ tầng dùng cùng một ngưỡng token",
+      "Chủ nghiệp vụ cùng PM từng đơn vị",
+      "Nhà cung cấp đánh giá bằng tốc độ tối đa",
+      "Đội tài chính chọn theo ngân sách GPU"
+    ],
+    "a": 1,
+    "ex": "Hạ tầng dùng chung không làm tiêu chuẩn nhiệm vụ giống nhau."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Phân biệt R và A trong việc tạo bộ đánh giá.",
+    "hint": "Ai làm và ai chốt?",
+    "ex": "Người phân tích soạn ca và kiểm nhãn là R. Trưởng nghiệp vụ chịu trách nhiệm chốt chuẩn đạt là A. Một người có thể kiêm vai nếu quyền và công việc thực tế phù hợp.",
+    "criteria": [
+      "Nêu việc của R",
+      "Xác định quyền và trách nhiệm A"
+    ]
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "q": "Một dự án có PM, người dùng tuyến đầu và người duyệt dữ liệu. Lập chiến lược trao đổi cho hai người sau.",
+    "hint": "Tách tác động công việc khỏi quyền phê duyệt.",
+    "ex": "Cho tuyến đầu thử luồng sửa và báo thời gian tăng thêm, duy trì phản hồi thường kỳ. Người duyệt dữ liệu được xem phạm vi, mục đích và quyền trước thử nghiệm. Cập nhật lại hai bên khi đổi nguồn hay tự chủ.",
+    "criteria": [
+      "Đúng nhu cầu từng bên",
+      "Có thời điểm và bằng chứng"
+    ]
+  },
+  {
+    "day": 26,
+    "d": 1,
+    "q": "Bậc đầu tiên của ADKAR là gì?",
+    "o": [
+      "Kỹ năng thao tác",
+      "Củng cố thói quen",
+      "Nhận thức lý do thay đổi",
+      "Mong muốn tham gia"
+    ],
+    "a": 2,
+    "ex": "Awareness đi trước Desire."
+  },
+  {
+    "day": 26,
+    "d": 1,
+    "q": "Chỉ số nào phản ánh cấp quyền truy cập trực tiếp nhất?",
+    "o": [
+      "Tài khoản đã kích hoạt quyền",
+      "Số việc hoàn thành đúng",
+      "Thời gian sửa trung vị",
+      "Tỷ lệ người tự xử lý ngoại lệ"
+    ],
+    "a": 0,
+    "ex": "Truy cập mới là điều kiện ban đầu."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Nhân viên nêu đúng quy trình nhưng không dùng được trên ca thật. Bậc nào cần kiểm?",
+    "o": [
+      "Awareness",
+      "Desire",
+      "Reinforcement nếu chưa từng làm được",
+      "Ability"
+    ],
+    "a": 3,
+    "ex": "Biết cách khác với thực hiện được trong điều kiện thật."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Đã dùng đúng hai tuần rồi quay lại cách cũ vì quản lý vẫn đòi biểu mẫu cũ. Cần ưu tiên gì?",
+    "o": [
+      "Cùng quản lý củng cố cách mới",
+      "Tổ chức lại buổi giới thiệu AI nhập môn",
+      "Thêm tài khoản mới cho cùng người",
+      "Chỉ phát thêm tài liệu hướng dẫn"
+    ],
+    "a": 0,
+    "ex": "Khó khăn nằm ở duy trì hành vi."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Nên tách ADKAR theo vai trò để làm gì?",
+    "o": [
+      "Bảo đảm mọi nhóm có cùng điểm",
+      "Tránh che khuất bậc nghẽn khác nhau",
+      "Loại hoàn toàn phỏng vấn định tính",
+      "Tăng điểm trung bình của nhóm nhỏ"
+    ],
+    "a": 1,
+    "ex": "Người quản lý và người thao tác có thể gặp trở ngại khác."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Một quy trình không có người chịu trách nhiệm khi AI sai còn thiếu dấu vết nào?",
+    "o": [
+      "Khả năng đăng nhập",
+      "Số lượng tính năng",
+      "Trách nhiệm cuối",
+      "Độ dài hướng dẫn"
+    ],
+    "a": 2,
+    "ex": "Có dùng thật vẫn chưa đủ để quản trị kết quả."
+  },
+  {
+    "day": 26,
+    "d": 3,
+    "q": "Theo quy tắc chọn bậc đầu tiên ≤ 3, dãy 4, 4, 3, 2, 1 ưu tiên gì?",
+    "o": [
+      "Knowledge",
+      "Ability",
+      "Reinforcement",
+      "Desire"
+    ],
+    "a": 0,
+    "ex": "Knowledge chạm ngưỡng đầu tiên dù phía sau có điểm thấp hơn."
+  },
+  {
+    "day": 26,
+    "d": 3,
+    "q": "800 ca đủ điều kiện, 500 có dùng AI, 400 đạt. Tỷ lệ đạt trong ca có dùng và độ phủ đạt trên ca đủ điều kiện là gì?",
+    "o": [
+      "50% và 80%",
+      "62,5% và 50%",
+      "80% và 50%",
+      "80% và 62,5%"
+    ],
+    "a": 2,
+    "ex": "400/500 rồi 400/800."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "days": [
+      26,
+      25
+    ],
+    "q": "Nhân viên đồng ý AI có ích nhưng không muốn tham gia vì công sửa chưa được tính vào định mức. Can thiệp nào sát nhất?",
+    "o": [
+      "Tăng thời lượng bài học khái niệm AI",
+      "Thỏa thuận ghi nhận công sửa",
+      "Phát hành video giải thích cách đăng nhập",
+      "Thêm lời nhắc mở ứng dụng mỗi giờ"
+    ],
+    "a": 1,
+    "ex": "Nghẽn mong muốn do cơ chế khuyến khích."
+  },
+  {
+    "day": 26,
+    "d": 3,
+    "days": [
+      26,
+      20
+    ],
+    "q": "Thưởng theo số lần mở công cụ khiến lượt mở tăng, số việc đạt không đổi. Nên sửa dashboard thế nào?",
+    "o": [
+      "Đếm cả lần làm mới trang vào lượt dùng",
+      "Chia số lượt mở cho số nút hiển thị",
+      "Tăng chỉ tiêu đăng nhập theo ngày",
+      "Đếm việc đạt và công sửa"
+    ],
+    "a": 3,
+    "ex": "Thước đo phải gắn với hành vi công việc thay đổi."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Nêu ví dụ về khoảng cách giữa Knowledge và Ability.",
+    "hint": "Một người có thể thuộc bài nhưng chưa làm được.",
+    "ex": "Nhân viên mô tả đúng cách kiểm nguồn nhưng không mở được kho khi xử lý hồ sơ thật. Cần cấp môi trường hợp lệ và quan sát thực hành, thay vì chỉ kiểm lý thuyết.",
+    "criteria": [
+      "Phân biệt biết và làm",
+      "Có can thiệp phù hợp"
+    ]
+  },
+  {
+    "day": 26,
+    "d": 3,
+    "q": "Nhóm A có 2,5,4,4,4. Nhóm B có 5,4,4,2,2. Theo ADKAR chọn việc làm đầu tiên cho từng nhóm.",
+    "hint": "Chọn bậc nghẽn sớm nhất từng nhóm.",
+    "ex": "A nghẽn nhận thức, cần cho thấy vấn đề và lợi ích bằng dữ liệu nền. B nghẽn khả năng, cần quan sát ca thật và hỗ trợ thực hành trước khi củng cố. Không lấy trung bình chung để chọn một khóa học.",
+    "criteria": [
+      "Đúng hai bậc",
+      "Hai can thiệp khác nhau"
+    ]
+  },
+  {
+    "day": 27,
+    "d": 1,
+    "q": "Chỉ số nào thường báo trễ việc khách B2B đã nhận giá trị?",
+    "o": [
+      "Số ngày tới việc đầu tiên",
+      "Tỷ lệ kết nối thành công",
+      "Gia hạn cuối kỳ",
+      "Tỷ lệ kích hoạt tuần đầu"
+    ],
+    "a": 2,
+    "ex": "Gia hạn xuất hiện sau thời gian sử dụng."
+  },
+  {
+    "day": 27,
+    "d": 1,
+    "q": "Pre-mortem bắt đầu từ giả định nào?",
+    "o": [
+      "Kế hoạch đã thất bại",
+      "Mọi khách hàng đã gia hạn",
+      "Model luôn trả đúng",
+      "Đội đã tìm đủ nguyên nhân"
+    ],
+    "a": 0,
+    "ex": "Giả định thất bại để truy ngược tín hiệu cảnh báo."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Với B2C có lượt tải cao nhưng ít người làm được việc đầu, ưu tiên xem gì?",
+    "o": [
+      "Tỷ lệ ký hợp đồng doanh nghiệp",
+      "Giá trị hợp đồng gia hạn",
+      "Activation theo nguồn khách",
+      "Số nhân viên kinh doanh"
+    ],
+    "a": 2,
+    "ex": "Cần kiểm từ lần vào đầu tới giá trị đầu."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Doanh nghiệp đã ký nhưng chưa kết nối được kho dữ liệu sau 45 ngày. Tín hiệu nào trực tiếp nhất?",
+    "o": [
+      "Số hợp đồng đã ký cả năm",
+      "Thời gian đến giá trị đầu tiên",
+      "Độ dài nội dung quảng cáo",
+      "Số lượt truy cập trang bán hàng"
+    ],
+    "a": 1,
+    "ex": "Ký và nhận được kết quả là hai mốc khác nhau."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Vì sao thẻ cảnh báo cần ghi chủ sở hữu?",
+    "o": [
+      "Tự động loại được mọi sai số đo",
+      "Cho phép bỏ định nghĩa mẫu số",
+      "Để dùng chung ngưỡng cho mọi ngành",
+      "Rõ ai xử lý khi lệch ngưỡng"
+    ],
+    "a": 3,
+    "ex": "Cảnh báo chỉ có giá trị vận hành khi có phản ứng."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Giữ chân D30 và D60 bằng nhau trên cùng cohort có đủ kết luận từng cá nhân đều ở lại không?",
+    "o": [
+      "Có, nếu kích thước cohort lớn",
+      "Có, vì hai tỷ lệ bằng nhau",
+      "Không, thành viên có thể đổi",
+      "Không, vì D60 luôn phải thấp hơn"
+    ],
+    "a": 2,
+    "ex": "Tỷ lệ đúng ngày không mô tả giao của hai tập người."
+  },
+  {
+    "day": 27,
+    "d": 3,
+    "q": "Cơ hội đủ điều kiện 9 tỷ, chỉ tiêu 3 tỷ, xác suất thắng giả định 25% đồng đều. Coverage và doanh thu kỳ vọng là gì?",
+    "o": [
+      "3 lần và 9 tỷ",
+      "3 lần và 2,25 tỷ",
+      "0,75 lần và 2,25 tỷ",
+      "4 lần và 3 tỷ"
+    ],
+    "a": 1,
+    "ex": "Coverage dùng tổng thô, kỳ vọng có thêm xác suất thắng."
+  },
+  {
+    "day": 27,
+    "d": 3,
+    "q": "1.000 cuộc gọi gồm 100 nhầm số, 300 chỉ hỏi thông tin và 600 có nhu cầu đặt. Bot tự hoàn tất 360, người xử lý 180, còn lại trượt. Tỷ lệ tự hoàn tất trong nhu cầu đặt?",
+    "o": [
+      "36%",
+      "66,7%",
+      "90%",
+      "60%"
+    ],
+    "a": 3,
+    "ex": "Giữ cả ca trượt trong mẫu số 600. 360/540 chỉ tính ca thành công."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "days": [
+      27,
+      24
+    ],
+    "q": "Chi phí AI trung bình mỗi người dưới giá gói, nhưng 5% khách dùng nặng tạo 70% chi phí. Trước khi mở rộng nên làm gì?",
+    "o": [
+      "Đo biên và thử cơ cấu khách khác",
+      "Giữ nguyên vì trung bình hiện tại còn dương",
+      "Chỉ lấy chi phí trung vị làm dự báo",
+      "Bỏ nhóm dùng nặng ra khỏi bảng phí"
+    ],
+    "a": 0,
+    "ex": "Thay đổi tỷ trọng người dùng nặng có thể đảo biên gộp."
+  },
+  {
+    "day": 27,
+    "d": 3,
+    "days": [
+      27,
+      28
+    ],
+    "q": "Nhiều khách qua demo nhưng dừng ở xét duyệt dữ liệu. Tín hiệu này gợi ý thử gì trước?",
+    "o": [
+      "Mua thêm quảng cáo để tăng đầu phễu",
+      "Mời bên duyệt xem hồ sơ sớm",
+      "Giảm số câu hỏi trong khảo sát hài lòng",
+      "Tăng mức dùng miễn phí sau khi ký"
+    ],
+    "a": 1,
+    "ex": "Rào cản nằm ở khâu phê duyệt, cần bằng chứng phù hợp vai trò."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Đề xuất chỉ số báo sớm rủi ro không gia hạn và cách kiểm tra.",
+    "hint": "Nối hành vi đầu kỳ với gia hạn sau này.",
+    "ex": "Dùng số ngày từ ký tới tác vụ đầu tiên có giá trị. Chia khách cũ theo mốc này, so tỷ lệ gia hạn cùng phân khúc và đủ thời gian quan sát. Tương quan không tự chứng minh nguyên nhân.",
+    "criteria": [
+      "Tín hiệu có trước kết quả",
+      "Kiểm bằng dữ liệu sau kỳ"
+    ]
+  },
+  {
+    "day": 27,
+    "d": 3,
+    "q": "Một nhóm tự động loại các ca phải chuyển người khỏi mẫu số bot tự giải quyết. Giải thích sai lệch và viết lại công thức.",
+    "hint": "Định nghĩa đủ điều kiện trước khi biết kết quả.",
+    "ex": "Loại ca chuyển làm tăng tỷ lệ giả khi bot tránh việc khó. Tử là số việc tự hoàn tất đúng không cần người, mẫu là mọi nhu cầu hợp lệ ban đầu gồm cả chuyển cấp và trượt. Công bố thêm tỷ lệ chuyển.",
+    "criteria": [
+      "Nêu hướng sai lệch",
+      "Mẫu số không phụ thuộc kết quả"
+    ]
+  },
+  {
+    "day": 28,
+    "d": 1,
+    "q": "Tính tiền theo số người được cấp quyền thuộc mô hình nào?",
+    "o": [
+      "Usage",
+      "Outcome",
+      "Seat",
+      "Commission theo doanh thu"
+    ],
+    "a": 2,
+    "ex": "Đơn vị tính là người dùng hoặc chỗ ngồi."
+  },
+  {
+    "day": 28,
+    "d": 1,
+    "q": "Value metric định nghĩa điều gì?",
+    "o": [
+      "Màu gói dịch vụ",
+      "Đơn vị dùng để tính phí",
+      "Công nghệ huấn luyện",
+      "Tần suất đổi model"
+    ],
+    "a": 1,
+    "ex": "Việc đếm gì quyết định doanh thu biến động theo yếu tố nào."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Mô hình nào chuyển nhiều rủi ro về mức sử dụng sang người mua nếu không có trần?",
+    "o": [
+      "Phí cố định theo ghế cả kỳ",
+      "Phí trọn gói không giới hạn",
+      "Phí cố định theo văn phòng",
+      "Tính theo từng phút thực dùng"
+    ],
+    "a": 3,
+    "ex": "Hóa đơn biến động trực tiếp theo thời lượng."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Khó khăn đặc trưng khi thu theo kết quả là gì?",
+    "o": [
+      "Quy kết việc đạt cho AI",
+      "Đếm chính xác số ghế đã cấp",
+      "Chọn độ phân giải màn hình",
+      "Chỉ cần ghi số token mỗi lần"
+    ],
+    "a": 0,
+    "ex": "Cần xử lý mở lại, chuyển người và ca ghi trùng."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Với trợ lý rà tài liệu ngay lúc trình ký, điểm tích hợp nào sát nhu cầu?",
+    "o": [
+      "Bản tin nội bộ mỗi đầu quý",
+      "Lúc soạn thảo trước gửi",
+      "Trang giới thiệu công ty",
+      "Màn hình sau khi đã ký xong"
+    ],
+    "a": 1,
+    "ex": "Cơ hội can thiệp nằm trước khi văn bản rời người soạn."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Một người xem demo thích nhưng không có ngân sách. Cần thêm bằng chứng nào cho người giữ tiền?",
+    "o": [
+      "Số hiệu ứng chuyển màn hình",
+      "Độ dài bài giới thiệu model",
+      "Số nút gợi ý có trong bản mới",
+      "Lợi ích ròng so với cách cũ"
+    ],
+    "a": 3,
+    "ex": "Người chi trả cần thấy giá trị so với phương án thay thế."
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "q": "Gói nền 300 gồm 100 lượt, vượt mức 2 mỗi lượt. Dùng 160 lượt, tổng phí?",
+    "o": [
+      "620",
+      "320",
+      "420",
+      "300"
+    ],
+    "a": 2,
+    "ex": "Chỉ 60 lượt vượt mức được nhân 2."
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "q": "Phương án A phí cố định 500, B tính 4 mỗi việc đạt. Số việc nguyên nhỏ nhất khiến A rẻ hơn B là gì?",
+    "o": [
+      "126",
+      "125",
+      "124",
+      "120"
+    ],
+    "a": 0,
+    "ex": "125 việc cho phí bằng nhau. Đề yêu cầu rẻ hơn nghiêm ngặt."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "days": [
+      28,
+      24
+    ],
+    "q": "Giá thu 30 mỗi việc được xác nhận. 100 ca phát sinh chi phí 20 mỗi ca, chỉ 60 đủ điều kiện thu. Lãi góp trước định phí?",
+    "o": [
+      "600",
+      "1.000",
+      "−800",
+      "−200"
+    ],
+    "a": 3,
+    "ex": "Doanh thu 1.800, biến phí 2.000 tính trên cả ca không thu được."
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "days": [
+      28,
+      27
+    ],
+    "q": "Tỷ lệ đăng ký thử tăng sau giảm giá nhưng tỷ lệ từ thử sang trả tiền giảm. Muốn quyết định giữ mức giá nào, nên so gì?",
+    "o": [
+      "Lãi góp theo nhóm khách tiếp cận",
+      "Tổng số đăng ký thử trong ngày ra mắt",
+      "Giá niêm yết của gói được xem nhiều nhất",
+      "Tỷ lệ bấm vào nút dùng thử đầu tiên"
+    ],
+    "a": 0,
+    "ex": "Cần nối chuyển đổi trả tiền, chi phí sử dụng và khả năng giữ chân."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Cho ví dụ một gói hybrid và rủi ro nó chia sẻ.",
+    "hint": "Phần nền và phần biến đổi gắn với gì?",
+    "ex": "Phí nền bao gồm 100 lượt, sau đó tính theo lượt vượt. Nhà cung cấp có doanh thu tối thiểu và bù phí dùng nặng. Khách dự toán được phần nền nhưng cần cảnh báo mức vượt.",
+    "criteria": [
+      "Nêu hai phần giá",
+      "Phân tích rủi ro hai bên"
+    ]
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "q": "Thiết kế quy tắc thu theo ca giải quyết khi khách có thể mở lại trong 48 giờ.",
+    "hint": "Cần xác định thời gian chốt và cách khử trùng.",
+    "ex": "Gắn mã vấn đề duy nhất, chờ 48 giờ sau khi người dùng xác nhận xong, chỉ thu nếu không mở lại hay cần người can thiệp trong cửa sổ. Gộp các lượt theo mã và cung cấp lịch sử đối soát. Mốc 48 giờ là giả định hợp đồng của đề.",
+    "criteria": [
+      "Chốt được điều kiện và thời điểm",
+      "Không thu trùng, có bằng chứng"
+    ]
+  }
+]

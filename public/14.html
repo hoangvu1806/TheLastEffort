@@ -1,0 +1,48 @@
+<p><strong>Ý chính.</strong> Evaluation là một hệ thống đo. Trước khi so điểm, phải biết đang đánh giá hành vi nào, trên phân bố dữ liệu nào, bằng tiêu chí nào và quyết định gì sẽ thay đổi khi điểm thay đổi.</p><h3>14.1 · Xác định đối tượng đánh giá</h3><p>Đánh giá model cô lập hỏi mô hình giải được tác vụ khi đầu vào đã chuẩn chưa. Đánh giá thành phần hỏi một parser, retriever hoặc bộ phân loại có thực hiện đúng chức năng không. Đánh giá đầu cuối hỏi toàn ứng dụng có giúp hoàn thành công việc trong giới hạn cho phép không. Một benchmark công khai hữu ích để lập danh sách ứng viên. Quyết định chọn hệ thống cần thêm dữ liệu đại diện cho cách sử dụng thực. <sup>PDF 70 · tr. 7</sup> <sup>PDF 70 · tr. 15</sup></p><p>Hãy bắt đầu từ một lỗi có thể quan sát. Ví dụ, trợ lý trả sai câu hỏi về một biểu đồ. Kiểm thứ tự các bước. Parser có nhận đúng nhãn trục không? Retriever đã lấy đúng hình hay chỉ đoạn chú thích? Model có nhầm tỷ lệ phần trăm với điểm phần trăm không? Mỗi giả thuyết có một phép thử riêng. Chỉ chỉnh prompt sẽ khó biết điều gì thực sự đã cải thiện. <sup>PDF 68 · tr. 10</sup></p><h3>14.2 · Xây dựng golden set</h3><p>Một mẫu kiểm cần có ID ổn định, đầu vào, trạng thái xuất phát, tài liệu hoặc dữ liệu tham chiếu, hành vi chấp nhận được, điều cấm, grader và nhãn phân nhóm. Với tác vụ có nhiều cách giải, nên ghi tiêu chí và bất biến thay vì bắt buộc trùng từng chữ. Với tác vụ có hành động, ghi cả trạng thái đích và ảnh hưởng ngoài dự kiến. <sup>PDF 70 · tr. 26</sup> <sup>PDF 45 · tr. 63</sup></p><pre><code>ID             SCI-07
+Tác vụ         Đọc kết quả thử nghiệm có hai nhóm.
+Dữ kiện        Nhóm A đạt 60%, nhóm B đạt 75%.
+Bắt buộc       Tăng 15 điểm phần trăm, tương đương 25% tương đối.
+Điều cấm       Tự suy ra ý nghĩa thống kê khi chưa có cỡ mẫu.
+Phép chấm      Kiểm phép tính, đơn vị và giới hạn của kết luận.
+Nhãn           đọc bảng, suy luận số học, thiếu dữ liệu.
+</code></pre><p>Lấy mẫu theo ngôn ngữ, loại tài liệu, độ khó và tần suất. Duy trì một tập gần với phân bố vận hành và một tập chuyên kiểm lỗi hiếm có hậu quả lớn. Nếu lấy rất nhiều ca khó để kiểm sức chịu đựng, báo riêng điểm của tập ấy. Tránh chia ngẫu nhiên làm hai phiên bản gần giống của cùng tài liệu rơi vào cả tập phát triển và tập kiểm cuối. <sup>PDF 70 · tr. 32</sup> <sup>PDF 68 · tr. 42</sup></p><h3>14.3 · Đo khả năng tìm đúng bằng chứng</h3><p>Giả sử một câu hỏi cần hai tài liệu A và B. Ba kết quả đầu là C, A, D. Có một tài liệu đúng trong ba kết quả và một trong hai tài liệu cần đã được tìm thấy. Hit@3 = 1, Precision@3 = 1/3, Recall@3 = 1/2 và Reciprocal Rank = 1/2. Chỉ nhìn hit sẽ bỏ qua việc còn thiếu B. <sup>PDF 68 · tr. 49</sup></p><p>Với bốn truy vấn có kết quả đúng đầu tiên lần lượt ở hạng 1, 2, 5 và ngoài top 10, HitRate@10 = 3/4. MRR@10 = (1 + 1/2 + 1/5 + 0)/4 = 0,425. MRR nhạy với vị trí kết quả đúng đầu tiên, nhưng không thưởng thêm cho việc tìm đủ mọi bằng chứng.</p><p>Khi nhãn có nhiều mức liên quan, có thể dùng DCG và NDCG. Một quy ước phổ biến cho độ lợi tại vị trí i là (2^relᵢ − 1)/log₂(i+1). Cộng đến k để có DCG@k. Chia cho DCG của thứ tự lý tưởng để có NDCG@k. Ví dụ điểm liên quan [1, 2] cho 1 + 3/log₂3 ≈ 2,893. Thứ tự lý tưởng [2, 1] cho 3 + 1/log₂3 ≈ 3,631. NDCG xấp xỉ 0,797. Khi không có tài liệu liên quan, quy định cách xử lý mẫu số 0 và chấm hành vi từ chối riêng. <sup>PDF 68 · tr. 52</sup> <sup>PDF 68 · tr. 53</sup></p><h3>14.4 · Đánh giá RAG và agent</h3><div><table>
+<thead>
+<tr>
+<th>Thuộc tính</th>
+<th>Câu hỏi</th>
+<th>Cần bằng chứng gì?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context precision</td>
+<td>Các đoạn lấy về có hữu ích, nhất là ở đầu danh sách?</td>
+<td>Câu hỏi, danh sách đã xếp, nhãn liên quan</td>
+</tr>
+<tr>
+<td>Context recall</td>
+<td>Có đủ thông tin cần cho câu trả lời chuẩn?</td>
+<td>Tập chứng cứ hoặc các mệnh đề tham chiếu</td>
+</tr>
+<tr>
+<td>Faithfulness</td>
+<td>Mỗi khẳng định có được ngữ cảnh hỗ trợ?</td>
+<td>Câu trả lời và đoạn thực đưa vào</td>
+</tr>
+<tr>
+<td>Answer relevance</td>
+<td>Câu trả lời giải quyết đúng yêu cầu đến đâu?</td>
+<td>Câu hỏi và nội dung trả lời</td>
+</tr>
+<tr>
+<td>Correctness</td>
+<td>Kết luận có đúng với nguồn chuẩn?</td>
+<td>Dữ liệu được xác minh độc lập</td>
+</tr>
+<tr>
+<td>Task success</td>
+<td>Hệ thống đã đạt mục tiêu và giữ các bất biến?</td>
+<td>Trạng thái trước sau, hành động và kết quả</td>
+</tr>
+</tbody>
+</table></div><p>RAGAS là một khung hỗ trợ tự động hóa một số phép đo RAG. Điểm từ các phương pháp chấm khác nhau có thể có cách xây nhãn và mẫu số khác nhau. Lưu phiên bản metric, model giám khảo, cấu hình và một vài ca đã đọc bằng mắt cùng báo cáo. <sup>PDF 36 · tr. 46</sup> <sup>PDF 70 · tr. 47</sup> <sup>PDF 70 · tr. 48</sup></p><p>Với agent, phân biệt chất lượng câu cuối, tính hợp lệ của đường hành động và trạng thái thế giới sau cùng. Nếu nhiệm vụ là tạo một lịch học, có thể có nhiều cách tìm giờ phù hợp. Chỉ cần xác minh các điều kiện quan trọng như đúng múi giờ, không trùng, được xác nhận và chỉ tạo một sự kiện. Không nên buộc mọi lời giải đi đúng một chuỗi công cụ khi có nhiều đường hợp lệ.</p><h3>14.5 · Chọn grader và hiệu chuẩn giám khảo</h3><p>Ưu tiên phép kiểm xác định cho số, mã, kiểu dữ liệu và trạng thái. Dùng rubric cho tiêu chí ngữ nghĩa. Reference-based so với tài liệu hoặc đáp án tham chiếu. Reference-free dựa trên yêu cầu và tiêu chuẩn mô tả. Phương pháp sau hữu ích với văn phong hoặc độ rõ, nhưng khó chứng minh một sự kiện bên ngoài khi thiếu nguồn. <sup>PDF 70 · tr. 37</sup></p><p>Một rubric tốt tách tính chính xác, độ đầy đủ và độ rõ. Mỗi tiêu chí có mô tả đạt, trượt và ví dụ sát ranh giới. Nếu cùng một đoạn đúng ý nhưng văn phong xấu, báo riêng hai điểm. Khi ranh giới giữa 3 và 4 không giải thích được, thử câu hỏi nhị phân hẹp hơn. <sup>PDF 68 · tr. 62</sup></p><p>Với LLM-as-judge, dùng tập đã được người chấm, ẩn tên ứng viên, đảo thứ tự A/B và quan sát thiên lệch theo độ dài, phong cách hoặc họ model. Định nghĩa nhãn dương trước khi đọc TPR và TNR. Nếu nhãn dương là “đạt”, TPR đo tỷ lệ câu tốt được nhận ra, TNR đo tỷ lệ câu xấu bị bác. Judge luôn cho qua trên tập có 95% câu đạt sẽ đồng thuận 95% nhưng TNR bằng 0. <sup>PDF 45 · tr. 51</sup> <sup>PDF 68 · tr. 67</sup></p><h3>14.6 · Độ ổn định và so sánh thống kê</h3><p>Giả sử các lần chạy độc lập với cùng xác suất thành công p. Khả năng có ít nhất một lần thành công trong k lần là 1 − (1−p)^k. Khả năng cả k lần đều thành công là p^k. Với p = 0,75 và k = 3, hai kết quả là 98,44% và 42,19%. Chỉ số đầu phù hợp khi có cách chọn kết quả đúng. Chỉ số sau nghiêm khắc hơn khi yêu cầu hành vi lặp lại ổn định.</p><p>Độ khó khác nhau làm phép tính trên trung bình dễ lạc quan. Nếu 80% ca có p = 0,95 và 20% có p = 0,20, trung bình một lần là 80%. Thử tối đa ba lần trên mỗi ca cho 0,8 × (1−0,05³) + 0,2 × (1−0,8³) = 89,75%. Áp thẳng p trung bình vào công thức cho 99,2%. Chênh lệch đến từ việc một ca khó vẫn khó ở lần thử sau. <sup>PDF 63 · tr. 15</sup></p><p>Khi so A và B, chạy trên cùng mẫu. Nếu B cứu được 12 ca nhưng làm hỏng 8 ca trong 100 ca, chênh lệch ròng là 4 điểm phần trăm. Đọc kỹ 20 ca bất đồng và chia theo mức thiệt hại. Dùng paired bootstrap bằng cách lấy mẫu lại các cặp có hoàn lại, tính chênh lệch mỗi lần và đọc các phân vị. Nếu các mẫu thuộc cùng người hoặc tài liệu, chọn đơn vị lấy mẫu lại phù hợp với mức phụ thuộc. <sup>PDF 45 · tr. 75</sup> <sup>PDF 68 · tr. 32</sup></p><h3>14.7 · Biến sự cố thành kiểm thử hồi quy</h3><p>Đọc trace, mô tả lỗi bằng hành vi, nhóm lỗi có cơ chế chung, chọn nhóm ưu tiên, tạo ca tối thiểu và một biến thể dễ nhầm. Sửa đúng thành phần rồi chạy lại toàn bộ tập có liên quan. Một cổng CI tốt cần chặn bản cố ý có lỗi và cho qua bản đã sửa. Lưu danh sách ca suy giảm bên cạnh điểm trung bình để người quyết định thấy cái giá của thay đổi. <sup>PDF 68 · tr. 12</sup> <sup>PDF 68 · tr. 82</sup> <sup>PDF 45 · tr. 82</sup></p>

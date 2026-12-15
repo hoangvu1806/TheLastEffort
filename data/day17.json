@@ -1,0 +1,86 @@
+[
+ {
+  "q": "Ontology trong đồ thị xác định gì?",
+  "o": [
+   "Kiểu thực thể và quan hệ",
+   "Tần suất cập nhật GPU",
+   "Độ dài tối đa mỗi prompt",
+   "Số token trong tài liệu"
+  ],
+  "a": 0,
+  "d": 1,
+  "ex": "Ontology quy định loại nút, loại cạnh và các liên kết có nghĩa."
+ },
+ {
+  "q": "Seed trong truy hồi đồ thị là gì?",
+  "o": [
+   "Số chiều vector",
+   "Nút xuất phát",
+   "Nhãn của câu trả lời",
+   "Toàn bộ đồ thị con"
+  ],
+  "a": 1,
+  "d": 1,
+  "ex": "Liên kết thực thể đưa truy vấn về một hay nhiều nút xuất phát."
+ },
+ {
+  "q": "Vì sao lưu nguồn cho từng cạnh?",
+  "o": [
+   "Giảm bậc của nút trung tâm",
+   "Đổi mọi cạnh thành hai chiều",
+   "Kiểm chứng từng mắt xích suy luận",
+   "Loại nhu cầu phân giải tên"
+  ],
+  "a": 2,
+  "d": 2,
+  "ex": "Một đường đi chỉ đáng tin khi quan hệ thành phần có căn cứ."
+ },
+ {
+  "q": "Khi nào GraphRAG có lợi rõ nhất?",
+  "o": [
+   "Đọc nguyên văn một câu đã biết trang",
+   "Đếm ký tự trong một đoạn",
+   "Kiểm tra định dạng một số",
+   "Nối dự án với người qua nhóm"
+  ],
+  "a": 3,
+  "d": 2,
+  "ex": "Quan hệ nhiều bước có thể nằm rải rác ở các đoạn không gần truy vấn."
+ },
+ {
+  "q": "Hai người trùng tên bị gộp thành một nút. Hậu quả nào đáng lo nhất?",
+  "o": [
+   "Xuất hiện đường liên hệ giả",
+   "Mất mọi cạnh của cả đồ thị",
+   "Độ sâu truy vấn bị khóa ở 1",
+   "Chỉ thay đổi kiểu hiển thị"
+  ],
+  "a": 0,
+  "d": 2,
+  "ex": "Gộp sai làm dữ kiện của hai thực thể bị nối chéo."
+ },
+ {
+  "q": "Có A → B, A → C, B → D, C → D, D → E. BFS theo chiều mũi tên đến 2 bước từ A, bỏ A, thu bao nhiêu nút phân biệt?",
+  "o": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "a": 1,
+  "d": 3,
+  "ex": "Tầng một là B và C. Tầng hai chỉ có D dù tới bằng hai đường."
+ },
+ {
+  "q": "Seed đúng, dữ kiện có ở nguồn nhưng cạnh cần thiết vắng trong graph. Ưu tiên kiểm gì?",
+  "o": [
+   "Số token dành cho câu trả lời",
+   "Nhiệt độ của bước tổng hợp",
+   "Trích xuất và chuẩn hóa quan hệ",
+   "Thứ tự hiển thị trích dẫn"
+  ],
+  "a": 2,
+  "d": 3,
+  "ex": "Tăng độ sâu không tạo ra cạnh bị mất ở giai đoạn xây đồ thị."
+ }
+]

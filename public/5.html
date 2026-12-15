@@ -1,0 +1,51 @@
+<p><strong>Ý chính.</strong> AI đưa sự bất định vào sản phẩm. Thiết kế tốt cần mô tả cả kết quả mong đợi lẫn cách người dùng nhận ra, sửa và phục hồi khi kết quả sai. Mức tự động hóa là một quyết định sản phẩm có thể thay đổi theo mức rủi ro.</p><h3>5.1 · Từ tính năng đến giá trị sử dụng</h3><p>Một trình soạn thảo có thể đề xuất câu tiếp theo, sửa ngữ pháp hoặc tóm tắt một báo cáo. Ba tính năng cùng dùng mô hình ngôn ngữ nhưng tiêu chí thành công khác nhau. Với gợi ý câu, độ trễ và mức gián đoạn quan trọng. Với sửa ngữ pháp, cần giữ nghĩa. Với tóm tắt, cần giữ số liệu, điều kiện và những điểm bất đồng. <sup>PDF 22 · tr. 26</sup> <sup>PDF 23 · tr. 7</sup></p><p>Viết chuỗi giả thuyết theo ba tầng. <strong>Năng lực</strong> là việc mô hình làm được trong điều kiện kiểm tra. <strong>Hành vi</strong> là thay đổi trong cách người dùng làm việc. <strong>Kết quả</strong> là tác động cuối cùng. Chẳng hạn tóm tắt chính xác hơn có thể giúp người đọc lọc bài nhanh hơn, từ đó tăng số tài liệu phù hợp được đọc sâu. Mỗi mũi nối đều cần kiểm chứng. Một bản tóm tắt hấp dẫn cũng có thể khiến người đọc dừng sớm và bỏ qua giới hạn của nghiên cứu.</p><h3>5.2 · Hiểu sai số qua ma trận nhầm lẫn</h3><p>Chọn một nhãn dương cụ thể, ví dụ “đoạn văn cần biên tập viên xem lại”. Bộ phát hiện đưa ra quyết định có hoặc không. So với nhãn tham chiếu, có bốn khả năng.</p><div><table>
+<thead>
+<tr>
+<th>Kết quả</th>
+<th>Thực sự cần xem</th>
+<th>Thực sự không cần</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đánh dấu</td>
+<td>TP · phát hiện đúng</td>
+<td>FP · gây thêm việc</td>
+</tr>
+<tr>
+<td>Bỏ qua</td>
+<td>FN · để lọt lỗi</td>
+<td>TN · bỏ qua đúng</td>
+</tr>
+</tbody>
+</table></div><p>Trong 100 đoạn, có 20 đoạn cần xem. Hệ thống đánh dấu 25 đoạn, trong đó 16 đúng. Suy ra TP = 16, FP = 9, FN = 4, TN = 71. <strong>Precision</strong> bằng 16/25 = 64%, phản ánh độ hữu ích của hàng chờ. <strong>Recall</strong> bằng 16/20 = 80%, phản ánh mức bao phủ lỗi. <strong>Accuracy</strong> bằng 87/100 = 87%. <strong>F1</strong> bằng 2TP/(2TP + FP + FN) ≈ 71,1%. <sup>PDF 23 · tr. 23</sup></p><p>Nếu một lần xem thừa tốn 1 phút và một lỗi lọt mất 10 phút sửa về sau, tổng tổn thất ước tính là 9 × 1 + 4 × 10 = 49 phút. Thay ngưỡng sẽ làm thay đổi cả hai loại lỗi. Ngưỡng có F1 cao nhất có thể khác ngưỡng tiết kiệm thời gian nhất. Cần xét thêm dung lượng của nhóm duyệt và các lỗi nghiêm trọng tuyệt đối phải chặn.</p><h3>5.3 · Chọn mức tự chủ và thiết kế niềm tin</h3><p>Có thể thiết kế cùng một năng lực qua nhiều mức. Mức đầu chỉ làm nổi bật đoạn đáng xem. Mức tiếp theo đề xuất sửa kèm lý do. Cao hơn nữa là áp dụng những sửa đổi dễ hoàn tác, còn nội dung ảnh hưởng ý nghĩa cần người duyệt. Chỉ tự động hóa hoàn toàn khi có cách xác minh đáng tin, giới hạn thiệt hại và đường khôi phục. <sup>PDF 22 · tr. 48</sup></p><p><strong>Niềm tin phù hợp</strong> là người dùng biết khi nào nên dựa vào hệ thống và khi nào cần kiểm tra. Một giao diện luôn dùng giọng chắc chắn dễ khuyến khích phụ thuộc quá mức. Một giao diện liên tục cảnh báo chung chung dễ khiến người dùng bỏ qua cảnh báo. Hãy hiển thị đúng chỗ khác biệt giữa bản gốc và bản sửa, đoạn chứng cứ, thay đổi nào còn đang chờ và cách hoàn tác. <sup>PDF 24 · tr. 44</sup> <sup>PDF 24 · tr. 52</sup></p><h3>5.4 · Bốn trạng thái trải nghiệm cần có trong prototype</h3><div><table>
+<thead>
+<tr>
+<th>Trạng thái</th>
+<th>Thông tin cần cho người dùng</th>
+<th>Hành động khả dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kết quả đủ căn cứ</td>
+<td>Bản đề xuất và đoạn gốc liên quan</td>
+<td>Chấp nhận từng phần hoặc toàn bộ</td>
+</tr>
+<tr>
+<td>Nhiều cách hiểu</td>
+<td>Điểm mơ hồ có thể làm đổi nghĩa</td>
+<td>Chọn một nghĩa hoặc bổ sung bối cảnh</td>
+</tr>
+<tr>
+<td>Nguồn thiếu hoặc mâu thuẫn</td>
+<td>Phần nào chưa xác minh được và vì sao</td>
+<td>Mở nguồn, giữ bản cũ, xin người khác xem</td>
+</tr>
+<tr>
+<td>Kết quả đã dùng bị phát hiện sai</td>
+<td>Phạm vi ảnh hưởng và phiên bản trước</td>
+<td>Khôi phục, đánh dấu lỗi, tạo bản sửa</td>
+</tr>
+</tbody>
+</table></div><p>Khi kiểm thử, quan sát người dùng có phát hiện một lỗi cố ý cài vào bản nháp hay không. Đo thời gian họ cần để kiểm tra, sửa hoặc quay lại cách làm cũ. Điểm hài lòng sau một lần dùng thuận lợi dễ bỏ sót chi phí phục hồi. <sup>PDF 22 · tr. 37</sup> <sup>PDF 24 · tr. 60</sup></p><h3>5.5 · Từ canvas đến MVP</h3><p>Canvas gom các giả định cốt lõi lên một trang. Viết rõ nhóm người dùng, điểm khó, giá trị, nguồn dữ liệu, dạng sai nghiêm trọng, cách xử lý, chi phí và tín hiệu học. Tiếp theo, viết thin spec cho một luồng nhỏ có thể chạy từ đầu đến cuối. Nêu rõ mục tiêu và những phần chủ động để ngoài phạm vi thử. <sup>PDF 23 · tr. 36</sup> <sup>PDF 24 · tr. 20</sup></p><p>Ví dụ MVP cho biên tập học thuật chỉ phát hiện thuật ngữ bị dùng không nhất quán trong một chương. Người dùng xem từng cặp câu, quyết định hai cách viết có thật sự cùng nghĩa và áp dụng sửa trong phạm vi chọn. Thử nghiệm đo thời gian rà soát, số lỗi còn sót, số gợi ý làm đổi nghĩa và tỷ lệ hoàn tác. Mở rộng sang sửa cả tài liệu sau khi hiểu sai số của luồng này.</p><h3>5.6 · Đọc tín hiệu phản hồi</h3><p>Tỷ lệ chấp nhận cao có thể đến từ gợi ý tốt, người dùng quá vội hoặc giao diện khó từ chối. Tỷ lệ sửa cao có thể phản ánh sai kiến thức hoặc nhu cầu cá nhân hóa văn phong. Lưu loại thay đổi và lý do trên một mẫu đủ nhỏ để con người kiểm lại. Đối chiếu phản hồi với chất lượng cuối cùng trước khi biến hành vi người dùng thành nhãn học.</p><p><strong>Câu hỏi ôn tập.</strong> Một tính năng giúp viết nháp nhanh hơn 5 phút nhưng thêm 7 phút kiểm chứng. Nên đo lại ở đâu? Tính từ lúc bắt đầu đến khi hoàn thành bản đủ chất lượng, tách thời gian đọc, xác minh, sửa và làm lại. Đo ở cấp công việc hoàn chỉnh sẽ cho thấy điểm cần cải tiến.</p>
