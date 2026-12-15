@@ -125,7 +125,7 @@ export function Gate({ admin = false, dest }) {
         <div className="panorama">
           <Landscape />
         </div>
-        <form onSubmit={enter}>
+        <form method="post" onSubmit={enter}>
           <h1>{admin ? "Quản trị viên" : "Vào phòng ôn thi"}</h1>
           <p>
             {admin
