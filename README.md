@@ -47,7 +47,7 @@ Mở http://127.0.0.1:3143. Khi phát triển dùng `npm.cmd run dev`. Dữ li�
 
 ## Nội dung
 
-Có 1.035 câu khác nhau trên bốn track, gồm 376 câu Phase 1 dùng chung, 156 câu riêng Track 1, 156 câu riêng Track 2, 191 câu riêng Track 3 và 156 câu riêng Track 4.
+Riêng chương trình ban đầu có 1.035 câu khác nhau trên bốn track, gồm 376 câu Phase 1 dùng chung, 156 câu riêng Track 1, 156 câu riêng Track 2, 191 câu riêng Track 3 và 156 câu riêng Track 4.
 
 | Đường dẫn | Nội dung | Trắc nghiệm | Tự luận |
 |---|---|---:|---:|
@@ -59,6 +59,14 @@ Có 1.035 câu khác nhau trên bốn track, gồm 376 câu Phase 1 dùng chung,
 Chuyển bằng menu Track khi không làm bài. Tiến độ, lịch sử và bài đang làm lưu riêng theo track để bảo toàn lịch sử cũ. Track 1, 2 và 4 mở sẵn Phase 2. Mỗi bài chuyên ngành có 8 câu trắc nghiệm đơn, 2 tình huống liên bài và 2 tự luận.
 
 Tab Mẹo thi dùng data/tips.json, gồm 20 mẹo Phase 1 và 13 mẹo cho mỗi track. Chọn phase rồi tìm theo từ khóa, mở lời giải hoặc luyện câu cùng bài.
+
+## Level 2 · Track Data
+
+Chọn Level 2 trong menu Track hoặc vào /level2. Cả hai phase dùng riêng data/level2.json và không trộn ngân hàng của bốn track cũ. Có 288 câu gồm 240 trắc nghiệm (48 tình huống liên bài) và 48 tự luận có gợi ý, lời giải, tiêu chí. Mỗi bài có một mẹo và ví dụ thử nhanh. Tổng hai chương trình có 1.323 câu.
+
+- Phase 1 dùng Day 01–15, hiện có Day 01–14. Phase 2 từ Day 16 có các bài 16–19, 21–24, 27 và 28. Chưa có PDF Day 15, 20, 25, 26 trong Slide-TrackData. Day 19 ưu tiên bản v2, Day 27 có hai bản cùng nội dung.
+- Chạy npm run wiki để tạo các chương trong data/wiki/level2, hai trang toàn văn và bản ngoại tuyến Level-2-Phase-1-Wiki.html, Level-2-Phase-2-Wiki.html bên cạnh Slide-TrackData nếu có thư mục nguồn. Web yêu cầu xác minh và không phục vụ PDF gốc.
+- Số Day được giữ nguyên. Để bảo toàn mã câu đã lưu, nối bài bổ sung cuối mảng, không đổi thứ tự câu hiện có. Thi thử 90 phút, 85 câu với tỷ lệ tùy chỉnh như chương trình ban đầu. Level 2 không rút câu Toán và Python từ chương trình khác.
 
 ## Cập nhật nội dung
 

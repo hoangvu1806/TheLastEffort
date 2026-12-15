@@ -1,0 +1,4418 @@
+[
+  {
+    "day": 1,
+    "title": "Từ dữ liệu đến dự đoán đầu tiên",
+    "pages": "3–10, 21–39, 48–66",
+    "parts": [
+      [
+        "Mô hình học điều gì?",
+        "AI bao gồm cả hệ áp dụng luật viết tay. Machine learning ước lượng quy luật từ dữ liệu. Deep learning dùng mạng nhiều lớp để học cả biểu diễn và ánh xạ đầu ra. Trong ảnh đường phố, đặc trưng ban đầu có thể phản ứng với cạnh, các lớp sau kết hợp chúng thành cấu trúc phức tạp. Nhãn định nghĩa điều cần dự đoán. Một ảnh có thể mang nhãn cảnh, nhiều hộp vật thể hoặc ma trận lớp theo pixel tùy nhiệm vụ."
+      ],
+      [
+        "Vòng học và vòng dữ liệu",
+        "Khi học có giám sát, mô hình dự đoán, hàm mất mát đo sai lệch so với nhãn, lan truyền ngược tính gradient, bộ tối ưu cập nhật tham số. Suy luận dùng tham số đã học. Pretraining cho điểm xuất phát, fine-tuning điều chỉnh bằng dữ liệu đích. Nếu xe máy thường xuyên bị bỏ nhãn, việc tối ưu lâu hơn có thể củng cố một tín hiệu sai. Ưu tiên kiểm tra định nghĩa lớp, phân bố mẫu và nhãn trước khi kết luận thiếu năng lực mô hình."
+      ],
+      [
+        "Đọc kết quả YOLO11",
+        "Lưu ảnh gốc, phiên bản trọng số, ngưỡng điểm và ánh xạ tên lớp. Xem ảnh khi chưa có hộp để lập danh sách vật cần tìm rồi đối chiếu từng dự đoán. Ghi riêng bỏ sót, nhận dư, sai lớp và sai biên. Kiểm tra cả vùng không có dự đoán. Confidence dùng để xếp hạng theo mô hình, muốn diễn giải thành tỷ lệ đúng cần đối chiếu trên mẫu đại diện. Giữ tập kiểm thử độc lập với các lần điều chỉnh."
+      ]
+    ],
+    "quiz": "Một ảnh có 8 vật, model trả 9 hộp. Có chắc chỉ dư một hộp?",
+    "answer": "Nếu chỉ 6 hộp khớp hợp lệ thì dư 3 và thiếu 2. Hiệu hai tổng che mất lỗi hai chiều.",
+    "bank": [
+      {
+        "day": 1,
+        "d": 1,
+        "q": "Đầu ra nào cần để đếm riêng từng xe bằng detector?",
+        "o": [
+          "Một nhãn cho cảnh",
+          "Hộp và lớp từng xe",
+          "Histogram màu",
+          "Tên camera"
+        ],
+        "a": 1,
+        "ex": "Phải phân biệt các đối tượng riêng trong cùng ảnh."
+      },
+      {
+        "day": 1,
+        "d": 1,
+        "q": "Bước nào trực tiếp thay đổi trọng số khi học?",
+        "o": [
+          "Bước của optimizer",
+          "Vẽ đường bao",
+          "Đọc batch",
+          "Xuất dự đoán"
+        ],
+        "a": 0,
+        "ex": "Gradient cho hướng, optimizer thực hiện cập nhật."
+      },
+      {
+        "day": 1,
+        "d": 1,
+        "q": "YOLO11 đã học sẵn chạy trên ảnh mới để lấy hộp. Đây là gì?",
+        "o": [
+          "Học tăng cường",
+          "Gán nhãn thủ công",
+          "Chia tập",
+          "Suy luận"
+        ],
+        "a": 3,
+        "ex": "Không có bước học lại từ nhãn."
+      },
+      {
+        "day": 1,
+        "d": 2,
+        "q": "Nếu cùng ảnh được dùng để chọn ngưỡng và báo điểm cuối, rủi ro chính là gì?",
+        "o": [
+          "Mọi hộp thành hình vuông",
+          "Mất ánh xạ lớp gốc",
+          "Tăng số tham số mạng",
+          "Điểm lạc quan do chọn theo mẫu"
+        ],
+        "a": 3,
+        "ex": "Tối ưu theo tập chấm làm mất tính độc lập."
+      },
+      {
+        "day": 1,
+        "d": 2,
+        "q": "Muốn biết model bỏ sót gì, nên làm gì trước khi xem kết quả?",
+        "o": [
+          "Sắp hộp theo confidence",
+          "Ẩn hộp điểm thấp",
+          "Liệt kê vật trên ảnh gốc",
+          "Đếm tên lớp được trả về"
+        ],
+        "a": 2,
+        "ex": "Danh sách độc lập giúp tránh bị gợi ý bởi model."
+      },
+      {
+        "day": 1,
+        "d": 2,
+        "q": "Nguồn nào phù hợp để fine-tune cho giao lộ địa phương?",
+        "o": [
+          "Ảnh studio nền trắng cùng độ phân giải",
+          "Mẫu giao lộ đích có nhãn nhất quán",
+          "Nhiều bản sao một khung hình",
+          "Dữ liệu kiểm thử đã dùng xếp hạng"
+        ],
+        "a": 1,
+        "ex": "Dữ liệu cần phản ánh phân bố triển khai và tách khỏi kiểm thử."
+      },
+      {
+        "day": 1,
+        "d": 3,
+        "q": "Hàm mất mát giảm nhưng xe nhỏ hiếm vẫn bị bỏ sót. Phép kiểm nào có sức phân biệt nhất?",
+        "o": [
+          "Tính lại loss trung bình trên toàn bộ train",
+          "Đo recall theo kích thước và rà nhãn xe nhỏ",
+          "Đếm tổng số tham số được cập nhật",
+          "Xem năm dự đoán tự tin nhất của lớp xe"
+        ],
+        "a": 1,
+        "ex": "Chỉ số gộp có thể bị nhóm lớn chi phối."
+      },
+      {
+        "day": 1,
+        "d": 3,
+        "q": "100 dự đoán cùng điểm khoảng 0,9 chỉ có 65 đúng trên mẫu đại diện. Nhận xét sát nhất?",
+        "o": [
+          "Nhóm điểm này có dấu hiệu quá tự tin",
+          "Recall toàn tập bằng 65%",
+          "Có đúng 35 vật bị bỏ sót",
+          "Mọi dự đoán phải giảm 0,25"
+        ],
+        "a": 0,
+        "ex": "Độ đúng thực nghiệm của nhóm thấp hơn mức điểm. Không suy rộng ra mọi nhóm."
+      },
+      {
+        "day": 1,
+        "d": 2,
+        "days": [
+          1,
+          2
+        ],
+        "q": "30 vật thật, 28 dự đoán và 24 cặp khớp một-một. Bao nhiêu FP và FN?",
+        "o": [
+          "6 và 4",
+          "2 và 0",
+          "4 và 2",
+          "4 và 6"
+        ],
+        "a": 3,
+        "ex": "Trừ cặp đúng khỏi hai tổng riêng."
+      },
+      {
+        "day": 1,
+        "d": 3,
+        "days": [
+          1,
+          8
+        ],
+        "q": "Sau vòng học chủ động, model B đạt 91% trên lô mới nhiều cảnh ban ngày. A từng đạt 86% trên lô cũ nhiều cảnh mưa. Nhóm muốn quy 5 điểm tăng cho vòng học. Bằng chứng nào còn thiếu?",
+        "o": [
+          "So loss thấp nhất của hai lần huấn luyện khác nhau",
+          "Cân bằng số ảnh hai lô, giữ nguyên thành phần cảnh",
+          "Đo lại B trên chính các ảnh vừa được chọn để học",
+          "Chạy A và B trên cùng tập kiểm thử độc lập"
+        ],
+        "a": 3,
+        "ex": "Cần cố định đối chứng để tách tiến bộ khỏi thay đổi mẫu."
+      },
+      {
+        "day": 1,
+        "d": 2,
+        "q": "So sánh học luật viết tay với học có giám sát qua ví dụ nhận diện xe.",
+        "hint": "Ai xác định quy luật?",
+        "ex": "Luật viết tay quy định điều kiện về hình dạng. Mô hình có giám sát học từ ảnh và nhãn, phụ thuộc độ phủ và chất lượng ví dụ. Cả hai cần kiểm thử trên cảnh mới.",
+        "criteria": [
+          "Nêu nguồn quy luật",
+          "Liên hệ dữ liệu và kiểm thử"
+        ]
+      },
+      {
+        "day": 1,
+        "d": 3,
+        "q": "Một detector chạy tốt ban ngày nhưng yếu lúc mưa. Thiết kế điều tra trước khi huấn luyện lại.",
+        "hint": "Tách điều kiện và kiểm tra nhãn độc lập.",
+        "ex": "Lấy mẫu ngày khô và mưa có cự ly tương tự. Rà nhãn mù, so lỗi theo lớp và kích thước với cùng ngưỡng. Chỉ bổ sung dữ liệu huấn luyện mưa sau khi xác nhận thiếu phủ. Giữ riêng tuyến kiểm thử.",
+        "criteria": [
+          "Đối chứng cùng tiêu chí",
+          "Tách lỗi nhãn và lỗi tổng quát hóa"
+        ]
+      }
+    ],
+    "rule": "Đếm riêng vật chuẩn, dự đoán và số cặp khớp. FP bằng số dự đoán trừ TP, FN bằng số vật chuẩn trừ TP."
+  },
+  {
+    "day": 2,
+    "title": "Phát hiện vật thể và chuẩn hóa hộp 2D",
+    "pages": "15–39, 51–63, 75–87",
+    "parts": [
+      [
+        "Hộp là một hợp đồng",
+        "Chốt taxonomy, cách xử lý phần khuất và kích thước tối thiểu trước khi vẽ. Hai hộp có thể cùng hợp lý nhưng một người ôm phần thấy, người kia suy ra cả vật. Độ chồng cao chưa chứng minh họ dùng cùng quy tắc. Trong CVAT hãy kiểm cả tên lớp và thuộc tính, nhất là vật chạm biên ảnh."
+      ],
+      [
+        "Đổi hệ tọa độ",
+        "Với tọa độ liên tục xyxy, rộng bằng x₂−x₁, cao bằng y₂−y₁. YOLO dạng chuẩn hóa lưu tâm và kích thước chia lần lượt cho chiều rộng và chiều cao ảnh. Hộp (20,10,60,30) trên ảnh 100×50 cho (0,4, 0,4, 0,4, 0,4). Đọc ngược về pixel rồi vẽ lên ảnh để bắt nhầm góc với tâm."
+      ],
+      [
+        "IoU, NMS và phép ghép",
+        "IoU là giao chia hợp. NMS thông dụng giữ hộp điểm cao và loại dự đoán cùng lớp quá chồng theo ngưỡng. Khi đánh giá, ghép từng dự đoán với tối đa một nhãn đúng lớp chưa được ghép. Precision đo phần dự đoán đúng, recall đo phần vật thật tìm thấy. AP tổng hợp đường precision–recall, cần ghi rõ ngưỡng IoU trước khi so hai bảng."
+      ]
+    ],
+    "quiz": "Hai hộp cùng diện tích 100, giao 80. IoU có bằng 80%?",
+    "answer": "Hợp 120 nên IoU khoảng 66,7%. Chia cho một hộp là phép đo khác.",
+    "bank": [
+      {
+        "day": 2,
+        "d": 1,
+        "q": "Detection bổ sung gì so với phân loại toàn ảnh?",
+        "o": [
+          "Tốc độ của camera",
+          "Lịch sử từng ID",
+          "Vị trí từng vật",
+          "Nhãn từng pixel"
+        ],
+        "a": 2,
+        "ex": "Hộp định vị đối tượng."
+      },
+      {
+        "day": 2,
+        "d": 1,
+        "q": "Trong nhãn YOLO chuẩn hóa, chiều cao hộp chia cho gì?",
+        "o": [
+          "Chiều rộng ảnh",
+          "Chiều cao ảnh",
+          "Diện tích ảnh",
+          "Chiều dài đường chéo"
+        ],
+        "a": 1,
+        "ex": "Hai trục có mẫu số riêng."
+      },
+      {
+        "day": 2,
+        "d": 1,
+        "q": "Bước nào thường giảm nhiều hộp dự đoán trùng một vật?",
+        "o": [
+          "NMS",
+          "Padding",
+          "Phân tầng mẫu",
+          "Đổi RGB sang xám"
+        ],
+        "a": 0,
+        "ex": "NMS lọc hộp theo độ chồng và điểm."
+      },
+      {
+        "day": 2,
+        "d": 2,
+        "q": "Hộp rộng 90 px trên ảnh rộng 600 px. Giá trị w chuẩn hóa?",
+        "o": [
+          "0,15",
+          "0,30",
+          "0,075",
+          "0,60"
+        ],
+        "a": 0,
+        "ex": "90/600 = 0,15."
+      },
+      {
+        "day": 2,
+        "d": 2,
+        "q": "Tăng ngưỡng điểm trên danh sách cố định sau NMS. Điều gì không thể tăng?",
+        "o": [
+          "Tỷ lệ đúng trong hộp giữ lại",
+          "Số vật bị bỏ sót",
+          "Điểm trung bình phần giữ",
+          "Số hộp còn lại"
+        ],
+        "a": 3,
+        "ex": "Tập sau lọc là tập con."
+      },
+      {
+        "day": 2,
+        "d": 2,
+        "q": "Cùng một hộp đúng vị trí nhưng dự đoán sai lớp trong đánh giá theo lớp. Hệ quả?",
+        "o": [
+          "Một TP",
+          "Chỉ một FN",
+          "Một FP và một FN",
+          "Bỏ qua cả hai lớp"
+        ],
+        "a": 2,
+        "ex": "Lớp dự đoán nhận dư và lớp thật bị thiếu."
+      },
+      {
+        "day": 2,
+        "d": 3,
+        "q": "Hai hộp 10×10 lệch ngang 2, không lệch dọc. IoU gần nhất?",
+        "o": [
+          "0,8",
+          "0,5",
+          "0,667",
+          "0,333"
+        ],
+        "a": 2,
+        "ex": "Giao 80 và hợp 120."
+      },
+      {
+        "day": 2,
+        "d": 3,
+        "q": "Hai xe sát nhau cùng lớp hay bị gộp sau NMS. Thử gì để kiểm chứng?",
+        "o": [
+          "Đổi nhãn cả hai thành một lớp mới",
+          "So hộp trước và sau NMS cùng ảnh",
+          "Chỉ nhìn số hộp cuối theo ngày",
+          "Giảm mạnh ngưỡng IoU NMS ngay"
+        ],
+        "a": 1,
+        "ex": "Nếu hai hộp đúng đã có trước lọc, kiểm ngưỡng triệt tiêu."
+      },
+      {
+        "day": 2,
+        "d": 2,
+        "days": [
+          2,
+          6
+        ],
+        "q": "Hai nhãn viên có IoU trung bình 0,92 nhưng cứ gặp xe có gương nhô ra là một người lấy cả gương, người kia bỏ. Cần chốt điều gì trước khi gán tiếp?",
+        "o": [
+          "Quy tắc biên có ví dụ về gương",
+          "Ngưỡng IoU tối thiểu trên toàn lô",
+          "Cách tính trung bình theo kích thước xe",
+          "Quy tắc giữ hộp có diện tích lớn hơn"
+        ],
+        "a": 0,
+        "ex": "Đây là bất đồng quy ước."
+      },
+      {
+        "day": 2,
+        "d": 3,
+        "days": [
+          2,
+          3
+        ],
+        "q": "Hai dự đoán đều khớp duy nhất một GT, đều qua ngưỡng và sau lọc vẫn còn. Precision và recall?",
+        "o": [
+          "0,5 và 1",
+          "1 và 0,5",
+          "1 và 1",
+          "0,5 và 0,5"
+        ],
+        "a": 0,
+        "ex": "Chỉ ghép một TP, còn một FP."
+      },
+      {
+        "day": 2,
+        "d": 2,
+        "q": "Đổi hộp (100,50,300,150) trên ảnh 800×400 sang YOLO.",
+        "hint": "Tìm tâm rồi chia theo trục.",
+        "ex": "Tâm (200,100), kích thước (200,100). Cả bốn số chuẩn hóa đều 0,25. Kiểm ngược hai góc để xác nhận.",
+        "criteria": [
+          "Tâm và kích thước",
+          "Chuẩn hóa đúng trục"
+        ]
+      },
+      {
+        "day": 2,
+        "d": 3,
+        "q": "Vì sao cùng lệch 2 pixel nhưng IoU giảm mạnh hơn ở vật nhỏ?",
+        "hint": "So hai hình vuông tịnh tiến ngang.",
+        "ex": "Cạnh 10 cho IoU 8/12, cạnh 100 cho 98/102. Lệch chiếm phần lớn hơn ở vật nhỏ. Nên phân tích theo kích thước và xem quy tắc biên.",
+        "criteria": [
+          "Minh họa định lượng",
+          "Hệ quả cho QC"
+        ]
+      }
+    ],
+    "rule": "IoU luôn chia cho hợp. Trừ phần giao một lần khi cộng diện tích hai hộp."
+  },
+  {
+    "day": 3,
+    "title": "Theo dõi đa vật thể và nhận dạng lại",
+    "pages": "15–39, 51–75, 87–99",
+    "parts": [
+      [
+        "Một vật xuyên nhiều khung",
+        "Detector cho danh sách hộp từng ảnh. Tracker dự đoán vị trí từ trạng thái trước, ghép với quan sát hiện tại, cập nhật và quản lý track mất dấu. Kalman cung cấp dự đoán cùng bất định. Ghép cặp cần ràng buộc một-một, tránh hai track cùng nhận một detection."
+      ],
+      [
+        "Khi hai vật giao nhau",
+        "IoU cao giúp ghép khi chuyển động nhỏ nhưng dễ nhầm sau che khuất. ReID so đặc trưng ngoại hình, vẫn có thể nhầm khi xe cùng màu. ByteTrack tận dụng hộp điểm thấp để nối các track còn thiếu sau lượt ghép mạnh. Không nên khởi tạo vô điều kiện mọi hộp yếu. Kiểm cả đoạn trước và sau giao cắt khi duyệt nội suy."
+      ],
+      [
+        "Đọc điểm tracking",
+        "MOTA = 1 − (FN + FP + IDSW)/tổng số lần vật thật xuất hiện. Mẫu số đếm vật theo frame. IDF1 dùng 2IDTP/(2IDTP + IDFP + IDFN) sau ghép danh tính. MOTA cao chưa đảm bảo một người giữ nguyên ID. Khi xuất MOT, đối chiếu số frame, quy ước tọa độ và xem lại video tô màu từng track."
+      ]
+    ],
+    "quiz": "Một xe xuất hiện 50 khung, một xe 20 khung. Mẫu số MOTA?",
+    "answer": "70 lần xuất hiện, không phải hai xe hay 50 khung.",
+    "bank": [
+      {
+        "day": 3,
+        "d": 1,
+        "q": "Thứ cần giữ qua các frame của một vật là gì?",
+        "o": [
+          "Tọa độ tâm",
+          "Diện tích pixel",
+          "Điểm detector",
+          "Track ID"
+        ],
+        "a": 3,
+        "ex": "ID biểu diễn sự liên tục danh tính."
+      },
+      {
+        "day": 3,
+        "d": 1,
+        "q": "ReID khai thác tín hiệu nào trực tiếp?",
+        "o": [
+          "Tần số khung hình",
+          "Độ dài clip",
+          "Ngoại hình",
+          "Thời gian xuất file"
+        ],
+        "a": 2,
+        "ex": "Embedding cho phép so dáng vẻ."
+      },
+      {
+        "day": 3,
+        "d": 1,
+        "q": "Trong tracker, Kalman thường giúp gì?",
+        "o": [
+          "Đổi tên lớp",
+          "Dự đoán trạng thái",
+          "Tạo mask",
+          "Chia tập test"
+        ],
+        "a": 1,
+        "ex": "Ước lượng vị trí và vận tốc từ lịch sử."
+      },
+      {
+        "day": 3,
+        "d": 2,
+        "q": "30 fps, mất quan sát 1,5 giây. Có bao nhiêu khung cần xem xét?",
+        "o": [
+          "15",
+          "45",
+          "20",
+          "60"
+        ],
+        "a": 1,
+        "ex": "Nhân thời lượng với tốc độ khung."
+      },
+      {
+        "day": 3,
+        "d": 2,
+        "q": "Hộp điểm thấp gần vị trí dự báo có thể hữu ích thế nào trong ByteTrack?",
+        "o": [
+          "Nối track chưa ghép",
+          "Tạo ngay ID mới",
+          "Thay toàn bộ GT",
+          "Xóa track điểm cao"
+        ],
+        "a": 0,
+        "ex": "Lượt ghép sau cứu quan sát yếu có căn cứ."
+      },
+      {
+        "day": 3,
+        "d": 2,
+        "q": "Hai xe vẫn đủ hộp nhưng trao đổi ID. Kiểm lỗi gì?",
+        "o": [
+          "False positive thuần túy",
+          "Thiếu lớp",
+          "Cắt mất biên",
+          "ID switch"
+        ],
+        "a": 3,
+        "ex": "Danh tính thay đổi dù phát hiện còn đủ."
+      },
+      {
+        "day": 3,
+        "d": 3,
+        "q": "GT có 200 lượt, 12 FN, 6 FP và 2 IDSW. MOTA?",
+        "o": [
+          "91%",
+          "94%",
+          "10%",
+          "90%"
+        ],
+        "a": 3,
+        "ex": "1 − 20/200."
+      },
+      {
+        "day": 3,
+        "d": 3,
+        "q": "IDTP=40, IDFP=10, IDFN=30. IDF1 gần bao nhiêu?",
+        "o": [
+          "80%",
+          "57,1%",
+          "66,7%",
+          "50%"
+        ],
+        "a": 2,
+        "ex": "80/(80+10+30)."
+      },
+      {
+        "day": 3,
+        "d": 2,
+        "days": [
+          3,
+          2
+        ],
+        "q": "Ảnh có hai vật nhưng detector trả một hộp chung. Kiểm gì trước khi chỉnh ReID?",
+        "o": [
+          "Bảng màu ID",
+          "Đầu ra phát hiện trước ghép",
+          "Tốc độ xuất MOT",
+          "Chiều embedding mới"
+        ],
+        "a": 1,
+        "ex": "Ghép không tạo lại hai quan sát đã thiếu."
+      },
+      {
+        "day": 3,
+        "d": 3,
+        "days": [
+          3,
+          6
+        ],
+        "q": "Hai bản MOT dùng ID 7 và 11 cho cùng một người từ đầu tới cuối. Ở một đoạn khác, ID 7 của bản đầu lại gán sang người khác. Cách so nào vừa bỏ qua tên số tùy ý, vừa bắt được đổi người?",
+        "o": [
+          "Ghép lại độc lập ở mỗi frame theo IoU cao nhất",
+          "Ghép danh tính nhất quán trên toàn chuỗi",
+          "So trực tiếp giá trị số của ID trên từng dòng",
+          "Đổi tên ID theo vị trí từ trái sang phải mỗi frame"
+        ],
+        "a": 1,
+        "ex": "ID tùy ý về tên, cần so tính liên tục."
+      },
+      {
+        "day": 3,
+        "d": 2,
+        "q": "Mô tả cách QC tại một lần che khuất.",
+        "hint": "Xem hai phía của sự kiện.",
+        "ex": "Đánh dấu frame cuối thấy rõ và đầu tái xuất, đối chiếu hướng, vận tốc và ngoại hình. Không nội suy bừa qua khoảng chưa có căn cứ. Ghi quyết định giữ hay tách ID theo guideline.",
+        "criteria": [
+          "Có mốc thời gian",
+          "Có bằng chứng ghép"
+        ]
+      },
+      {
+        "day": 3,
+        "d": 3,
+        "q": "Một clip có MOTA tốt nhưng IDF1 giảm. Đề xuất kiểm tra để phân biệt lỗi detector và lỗi liên kết.",
+        "hint": "Thay riêng nguồn hộp.",
+        "ex": "So FN, FP và ID switch theo đoạn. Chạy cùng tracker với hộp chuẩn, quan sát giao cắt. Nếu lỗi còn với hộp chuẩn, rà ghép và tuổi track. Nếu cải thiện lớn, xem hộp yếu và NMS.",
+        "criteria": [
+          "Đối chứng thành phần",
+          "Diễn giải hai kết quả"
+        ]
+      }
+    ],
+    "rule": "Trong MOTA, cộng số vật thật qua từng frame. Một ID có thể góp nhiều lần vào mẫu số."
+  },
+  {
+    "day": 4,
+    "title": "Keypoint, skeleton và ước lượng tư thế",
+    "pages": "10–24, 31–52",
+    "parts": [
+      [
+        "Định nghĩa mốc",
+        "Keypoint là điểm có nghĩa giải phẫu hoặc hình học ổn định. Skeleton quy định tên, thứ tự và cạnh nối. Trái phải theo cơ thể người được gán, không theo màn hình. Khi lật ảnh phải biến đổi tọa độ và hoán đổi cặp nhãn trái phải theo quy ước tăng cường dữ liệu."
+      ],
+      [
+        "Hai đường suy luận",
+        "Top-down tìm người rồi cắt từng vùng để dự đoán khớp. Bỏ sót người ở bước đầu sẽ mất cả bộ khớp. Bottom-up tìm các mốc trên ảnh rồi nhóm thành người, khó ở cảnh đông. Heatmap diễn tả điểm tin cậy trên lưới, cần đổi tọa độ từ crop về ảnh gốc khi đánh giá."
+      ],
+      [
+        "Visibility và QC",
+        "Với quy ước COCO, v=0 là chưa gán, v=1 đã định vị nhưng khuất, v=2 thấy rõ. Không ép tọa độ cho điểm không đủ căn cứ. Mỗi mốc xuất ba số x,y,v. Kiểm độ dài mảng, số điểm có v>0, nối lại bộ khung để phát hiện hoán vị. Khớp sai bên có thể nằm đúng trên một khớp khác nên kiểm tọa độ trong ảnh là chưa đủ."
+      ]
+    ],
+    "quiz": "17 mốc, ba mốc v=0 và bốn mốc v=1. num_keypoints là bao nhiêu?",
+    "answer": "14 vì v=1 vẫn đã gán. Số mốc nhìn rõ là 10.",
+    "bank": [
+      {
+        "day": 4,
+        "d": 1,
+        "q": "Skeleton quy định điều gì?",
+        "o": [
+          "Quan hệ giữa mốc",
+          "Tần số video",
+          "Số ảnh huấn luyện",
+          "Màu nền"
+        ],
+        "a": 0,
+        "ex": "Các cạnh nối biểu diễn cấu trúc."
+      },
+      {
+        "day": 4,
+        "d": 1,
+        "q": "Top-down khởi đầu bằng gì?",
+        "o": [
+          "Ghép các cổ tay",
+          "Đếm cạnh",
+          "Nội suy clip",
+          "Định vị người"
+        ],
+        "a": 3,
+        "ex": "Pose được ước lượng trên vùng người."
+      },
+      {
+        "day": 4,
+        "d": 1,
+        "q": "Trong COCO v=2 nghĩa gì?",
+        "o": [
+          "Bị khuất",
+          "Chưa gán",
+          "Thấy rõ",
+          "Ngoài ảnh"
+        ],
+        "a": 2,
+        "ex": "Mốc đã gán và visible."
+      },
+      {
+        "day": 4,
+        "d": 2,
+        "q": "17 mốc COCO cần mấy số trong keypoints?",
+        "o": [
+          "34",
+          "17",
+          "51",
+          "68"
+        ],
+        "a": 2,
+        "ex": "Mỗi điểm có ba thành phần."
+      },
+      {
+        "day": 4,
+        "d": 2,
+        "q": "Người đối diện máy giơ tay phải. Mốc thuộc bên nào của người?",
+        "o": [
+          "Trái",
+          "Phải",
+          "Bên gần camera",
+          "Tùy màu áo"
+        ],
+        "a": 1,
+        "ex": "Dùng phía giải phẫu."
+      },
+      {
+        "day": 4,
+        "d": 2,
+        "q": "Mốc khuất nhưng định vị được theo hướng dẫn COCO. Chọn gì?",
+        "o": [
+          "v=1",
+          "v=0",
+          "v=2",
+          "Xóa phần tử"
+        ],
+        "a": 0,
+        "ex": "Giữ vị trí trong schema."
+      },
+      {
+        "day": 4,
+        "d": 3,
+        "q": "Crop gốc tại (80,30) được phóng 2 lần. Điểm crop (40,60) về ảnh gốc là gì?",
+        "o": [
+          "(100,60)",
+          "(120,90)",
+          "(60,45)",
+          "(160,150)"
+        ],
+        "a": 0,
+        "ex": "Chia hai trước khi cộng offset."
+      },
+      {
+        "day": 4,
+        "d": 3,
+        "q": "Mọi điểm đúng vị trí nhưng cạnh nối sai sau export. Kiểm gì trước?",
+        "o": [
+          "Độ sáng của crop",
+          "Tỷ lệ mẫu validation",
+          "Ngưỡng NMS hộp",
+          "Thứ tự mốc và chỉ số cạnh"
+        ],
+        "a": 3,
+        "ex": "Topology có thể bị lệch index."
+      },
+      {
+        "day": 4,
+        "d": 2,
+        "days": [
+          4,
+          3
+        ],
+        "q": "Hai người đi ngang, khung xương người A nối cổ tay B. Lỗi nào?",
+        "o": [
+          "Chuyển nhãn cảnh",
+          "Sai tốc độ video",
+          "Ghép mốc sai người",
+          "Thiếu ảnh âm"
+        ],
+        "a": 2,
+        "ex": "Phải giữ quan hệ mốc và instance."
+      },
+      {
+        "day": 4,
+        "d": 3,
+        "days": [
+          4,
+          7
+        ],
+        "q": "Sau chuyển đổi COCO, mọi bộ xương vẽ chồng khít với bản cũ nhưng mốc bị che bị đánh dấu là nhìn rõ. Test tự động nào bắt đúng lỗi?",
+        "o": [
+          "So khoảng cách Euclid của từng cặp x,y",
+          "So số mốc có v lớn hơn 0 trên mỗi người",
+          "So (x,y,v) theo tên mốc và người",
+          "So tập cạnh và chiều dài từng đoạn xương"
+        ],
+        "a": 2,
+        "ex": "Mất ngữ nghĩa visibility mà hình học giữ nguyên."
+      },
+      {
+        "day": 4,
+        "d": 2,
+        "q": "Phân biệt v=0 với v=1 bằng ví dụ cổ tay.",
+        "hint": "Có tọa độ đủ căn cứ không?",
+        "ex": "Ngoài khung không gán được thì v=0. Bị tay áo che nhưng định vị được theo guideline thì v=1. Cả hai vẫn giữ slot trong mảng.",
+        "criteria": [
+          "Phân biệt bằng chứng",
+          "Giữ schema"
+        ]
+      },
+      {
+        "day": 4,
+        "d": 3,
+        "q": "Thiết kế kiểm thử phép lật ngang pose.",
+        "hint": "Xem biến đổi hai lần và một lần.",
+        "ex": "Dùng người bất đối xứng. Với chỉ số pixel từ 0, x mới bằng W−1−x, y giữ nguyên. Đổi cặp trái phải và visibility tương ứng. Lật hai lần phải khôi phục nhãn, đồng thời kiểm một lần để tránh lỗi đối xứng tự triệt.",
+        "criteria": [
+          "Công thức và cặp nhãn",
+          "Có kiểm thử một chiều"
+        ]
+      }
+    ],
+    "rule": "Đếm mốc COCO đã gán bằng số giá trị v lớn hơn 0. Chỉ v=2 mới là nhìn rõ."
+  },
+  {
+    "day": 5,
+    "title": "Phân đoạn ảnh và quyền sở hữu pixel",
+    "pages": "3–29, 42–55, 68–94",
+    "parts": [
+      [
+        "Ba bài toán từ một ảnh",
+        "Semantic cho mỗi pixel một lớp, nên hai xe chạm nhau có thể thành một vùng. Instance tách từng xe. Panoptic cần cả vùng nền như mặt đường và danh tính từng vật đếm được, với một chủ sở hữu cuối cùng cho mỗi pixel hợp lệ. Phân biệt nền thật với vùng chưa xác định được loại khỏi chấm."
+      ],
+      [
+        "Từ polygon sang mask",
+        "Polygon dễ chỉnh đỉnh nhưng đường tự cắt, lỗ và biên sát ảnh dễ sai khi tô kín. Raster hóa rồi chồng mask lên ảnh, kiểm khe hẹp, vùng chồng và vật sát nhau. Khi đổi kích thước mask chứa mã lớp, nội suy gần nhất giữ mã, còn tuyến tính có thể sinh giá trị lớp không có thật."
+      ],
+      [
+        "Học và đo",
+        "U-Net nén ảnh để gom ngữ cảnh, giải mã để phục hồi độ phân giải. Skip connection đưa chi tiết không gian sang decoder. Với một lớp, IoU = TP/(TP+FP+FN), Dice = 2TP/(2TP+FP+FN). Nền lớn làm pixel accuracy trông tốt dù mất hết vật nhỏ. Báo theo lớp và chốt cách xử lý lớp vắng cả hai phía."
+      ]
+    ],
+    "quiz": "IoU 0,5 thì Dice bằng mấy?",
+    "answer": "2IoU/(1+IoU) = 2/3 nếu tính trên cùng mask và mẫu số khác 0.",
+    "bank": [
+      {
+        "day": 5,
+        "d": 1,
+        "q": "Cần đếm riêng hai xe chạm nhau. Dùng gì?",
+        "o": [
+          "Một nhãn cảnh",
+          "Instance mask",
+          "Semantic một lớp xe",
+          "Histogram"
+        ],
+        "a": 1,
+        "ex": "ID tách từng xe."
+      },
+      {
+        "day": 5,
+        "d": 1,
+        "q": "Mô hình nào dùng encoder và decoder có skip connection đặc trưng?",
+        "o": [
+          "U-Net",
+          "Kalman",
+          "K-means",
+          "NMS"
+        ],
+        "a": 0,
+        "ex": "Đường nối giữ chi tiết."
+      },
+      {
+        "day": 5,
+        "d": 1,
+        "q": "Đâu là dạng nhãn theo pixel?",
+        "o": [
+          "Track ID",
+          "Class name",
+          "Yaw",
+          "Mask"
+        ],
+        "a": 3,
+        "ex": "Mask mang giá trị tại từng vị trí."
+      },
+      {
+        "day": 5,
+        "d": 2,
+        "q": "TP=30, FP=5, FN=15. IoU?",
+        "o": [
+          "0,75",
+          "0,5",
+          "0,86",
+          "0,6"
+        ],
+        "a": 3,
+        "ex": "Giao 30, hợp 50."
+      },
+      {
+        "day": 5,
+        "d": 2,
+        "q": "Đổi kích thước bản đồ ID lớp dùng cách nào?",
+        "o": [
+          "Trung bình vùng",
+          "Bilinear",
+          "Nearest neighbor",
+          "Làm mờ Gaussian"
+        ],
+        "a": 2,
+        "ex": "Không pha mã lớp."
+      },
+      {
+        "day": 5,
+        "d": 2,
+        "q": "Trong panoptic, hai vùng cùng chiếm một pixel hợp lệ sau ghép. Cần gì?",
+        "o": [
+          "Giữ cả hai ID",
+          "Phân xử quyền sở hữu",
+          "Cộng mã hai lớp",
+          "Chỉ đổi màu"
+        ],
+        "a": 1,
+        "ex": "Đầu ra cần một nhãn nhất quán."
+      },
+      {
+        "day": 5,
+        "d": 3,
+        "q": "Mask thật có 50 pixel, dự đoán 70, giao 30. Dice?",
+        "o": [
+          "0,333",
+          "0,5",
+          "0,6",
+          "0,429"
+        ],
+        "a": 1,
+        "ex": "2×30/(50+70)."
+      },
+      {
+        "day": 5,
+        "d": 3,
+        "q": "Nền 98%, model đoán nền hết. IoU vật có mặt trong ảnh?",
+        "o": [
+          "0",
+          "0,98",
+          "1",
+          "Không xác định"
+        ],
+        "a": 0,
+        "ex": "Có FN nhưng không có TP."
+      },
+      {
+        "day": 5,
+        "d": 2,
+        "days": [
+          5,
+          6
+        ],
+        "q": "Hai người bất đồng về lỗ trong bánh xe. Cần bổ sung gì?",
+        "o": [
+          "Đổi màu brush",
+          "Giảm kích thước batch",
+          "Tăng số epoch",
+          "Ví dụ pixel thuộc nền hay vật"
+        ],
+        "a": 3,
+        "ex": "Quy tắc sở hữu pixel phải thống nhất."
+      },
+      {
+        "day": 5,
+        "d": 3,
+        "days": [
+          5,
+          2
+        ],
+        "q": "Hai mask đều chạm bốn cạnh của cùng hộp. Một mask chỉ tô viền vật, mask còn lại tô kín. Vì sao box IoU có thể bằng 1 trong khi Dice thấp?",
+        "o": [
+          "Hai mask cùng hộp nên số pixel dương phải bằng nhau",
+          "Dice loại toàn bộ pixel trên viền trước khi tính",
+          "IoU hộp bắt buộc bằng Dice khi cùng một lớp",
+          "Cực trị tọa độ giống, miền tô khác"
+        ],
+        "a": 3,
+        "ex": "Hai hình có cùng cực trị vẫn có vùng tô khác nhau."
+      },
+      {
+        "day": 5,
+        "d": 2,
+        "q": "Chọn nhãn cho bài toán tách từng người và phân lớp toàn bộ nền.",
+        "hint": "Xét cả thứ đếm được và vùng nền.",
+        "ex": "Panoptic gán lớp vùng nền và ID cho từng người. Xử lý vùng khuất theo quy ước, tránh hai ID trên cùng pixel.",
+        "criteria": [
+          "Chọn đúng biểu diễn",
+          "Xử lý chồng lấn"
+        ]
+      },
+      {
+        "day": 5,
+        "d": 3,
+        "q": "Một vật có phần rỗng biến thành khối đặc sau export. Điều tra thế nào?",
+        "hint": "So từng bước biểu diễn.",
+        "ex": "Kiểm polygon và lỗ gốc, raster hóa rồi so mask sau nhập lại. Đo FP tại vùng rỗng và xem định dạng có hỗ trợ lỗ. Nếu mất cấu trúc, dùng mask phù hợp rồi chạy lại round-trip.",
+        "criteria": [
+          "Khoanh vị trí mất dữ liệu",
+          "Đề xuất kiểm lại"
+        ]
+      }
+    ],
+    "rule": "Nếu đã biết IoU cùng một mask, đổi nhanh sang Dice bằng 2IoU/(1+IoU)."
+  },
+  {
+    "day": 6,
+    "title": "Quy trình gán nhãn và kiểm soát chất lượng",
+    "pages": "3–36, 47–69, 80–89",
+    "parts": [
+      [
+        "Từ mục tiêu đến lô thử",
+        "Bắt đầu từ quyết định cần hỗ trợ, phạm vi lớp, đơn vị gán và hậu quả của sai số. Thu thập đúng miền, loại mẫu không đủ điều kiện theo tiêu chí ghi trước, chuẩn hóa định dạng và viết guideline. Luôn giữ bản gốc để kiểm chứng. Guideline hữu dụng cần ví dụ đúng, phản ví dụ và đường chuyển ca mơ hồ."
+      ],
+      [
+        "Hiệu chuẩn trước sản xuất",
+        "Cho nhiều người gán độc lập cùng lô pilot, sau đó phân loại bất đồng về lớp, hình học và thuộc tính. Reviewer đối chiếu bằng chứng, phân xử, bổ sung ca chuẩn rồi thử lại trên mẫu mới trước khi nhân rộng. Đồng thuận cao có thể xảy ra khi cả nhóm hiểu sai như nhau nên phải có đối chiếu độc lập."
+      ],
+      [
+        "Đọc lỗi và ký bàn giao",
+        "Với hàng là nhãn chuẩn và cột là nhãn gán, tổng hàng cho số thực, tổng cột cho số được gán. Đọc các ô ngoài đường chéo theo hướng nhầm. Kết hợp kiểm tự động toàn bộ, kiểm mẫu ngẫu nhiên và kiểm tập trung nhóm rủi ro. Giao kèm phiên bản, kết quả kiểm, giới hạn sử dụng và quyết định sửa hoặc chấp nhận."
+      ]
+    ],
+    "quiz": "Hàng xe máy có 72 đúng và 8 nhầm sang xe đạp. Recall?",
+    "answer": "72/80 = 90%. Muốn tính precision còn cần cột xe máy.",
+    "bank": [
+      {
+        "day": 6,
+        "d": 1,
+        "q": "Pilot diễn ra nhằm mục đích gì?",
+        "o": [
+          "Chốt điểm test",
+          "Tự động xóa ca khó",
+          "Thử quy tắc trước nhân rộng",
+          "Đóng gói model"
+        ],
+        "a": 2,
+        "ex": "Lô nhỏ giúp phát hiện mơ hồ sớm."
+      },
+      {
+        "day": 6,
+        "d": 1,
+        "q": "Ai xử lý ca chưa có tiền lệ theo quy trình?",
+        "o": [
+          "Người xuất file nhanh nhất",
+          "Người phân xử được chỉ định",
+          "Bộ nén ảnh",
+          "Bộ chia tập"
+        ],
+        "a": 1,
+        "ex": "Cần quyết định nhất quán."
+      },
+      {
+        "day": 6,
+        "d": 1,
+        "q": "Ô ngoài đường chéo biểu diễn gì?",
+        "o": [
+          "Nhầm lớp",
+          "Số ảnh gốc",
+          "Thời gian gán",
+          "Điểm confidence"
+        ],
+        "a": 0,
+        "ex": "Nhãn chuẩn và nhãn gán khác nhau."
+      },
+      {
+        "day": 6,
+        "d": 2,
+        "q": "Kiểm tự động nào phù hợp nhất?",
+        "o": [
+          "Hộp có chiều rộng âm",
+          "Xe có đúng kiểu thân",
+          "Hành vi có mơ hồ",
+          "Nguyên nhân che khuất"
+        ],
+        "a": 0,
+        "ex": "Ràng buộc hình học kiểm được bằng luật."
+      },
+      {
+        "day": 6,
+        "d": 2,
+        "q": "Mẫu nào dùng ước lượng lỗi chung thuận tiện nhất?",
+        "o": [
+          "Chỉ nhóm đã khiếu nại",
+          "Chỉ ảnh nhiều vật",
+          "Chỉ nhãn người mới",
+          "Ngẫu nhiên từ toàn lô"
+        ],
+        "a": 3,
+        "ex": "Hạn chế lệch chọn."
+      },
+      {
+        "day": 6,
+        "d": 2,
+        "q": "Hai người cùng sai với GT. Chỉ số nào vẫn có thể cao?",
+        "o": [
+          "Độ đúng so chuẩn của ca đó",
+          "Số TP của ca sai",
+          "Đồng thuận cặp",
+          "Recall lớp bị bỏ hết"
+        ],
+        "a": 2,
+        "ex": "Đồng thuận không bảo đảm đúng."
+      },
+      {
+        "day": 6,
+        "d": 3,
+        "q": "Một lớp có 45 đúng, 5 gán dư, 15 bỏ sót. Precision?",
+        "o": [
+          "75%",
+          "69,2%",
+          "90%",
+          "81,8%"
+        ],
+        "a": 2,
+        "ex": "45/(45+5)."
+      },
+      {
+        "day": 6,
+        "d": 3,
+        "q": "Nhóm khó chiếm 10% có lỗi 30%, nhóm còn lại lỗi 2%. Lỗi gộp?",
+        "o": [
+          "16%",
+          "4,8%",
+          "3,2%",
+          "28%"
+        ],
+        "a": 1,
+        "ex": "0,1×30 + 0,9×2."
+      },
+      {
+        "day": 6,
+        "d": 2,
+        "days": [
+          6,
+          7
+        ],
+        "q": "Trong bản v1, nhãn xe tải gồm cả bán tải. Từ v2, bán tải tách riêng. Đội muốn trộn hai lô mà vẫn đánh giá được lớp mới. Chọn cách bàn giao.",
+        "o": [
+          "Ghi phiên bản, rà tách lại lớp cũ",
+          "Đổi mọi xe tải v1 thành bán tải khi nhập",
+          "Giữ nguyên ID và coi mọi nhãn v1 đã đúng v2",
+          "Nhân đôi hộp v1 với cả hai nhãn trong v2"
+        ],
+        "a": 0,
+        "ex": "Cùng ID có thể đổi nghĩa."
+      },
+      {
+        "day": 6,
+        "d": 3,
+        "days": [
+          6,
+          8
+        ],
+        "q": "Reviewer chỉ kiểm hộp AI đã tạo. Nhóm lỗi nào khó phát hiện nhất?",
+        "o": [
+          "Vật không hề có hộp",
+          "Hộp trùng",
+          "Sai tên lớp trong hộp",
+          "Điểm thấp trên hộp"
+        ],
+        "a": 0,
+        "ex": "Thiếu kiểm tra độc lập vùng trống."
+      },
+      {
+        "day": 6,
+        "d": 2,
+        "q": "Viết một quy tắc gán có ca biên.",
+        "hint": "Chọn vật chạm mép.",
+        "ex": "Ví dụ nếu dự án gán phần thấy thì cắt hộp tại mép, đánh dấu truncated. Nếu không đủ dấu hiệu phân lớp, chuyển reviewer. Đưa ảnh ví dụ cho cả hai nhánh.",
+        "criteria": [
+          "Quyết định kiểm được",
+          "Nhánh mơ hồ"
+        ]
+      },
+      {
+        "day": 6,
+        "d": 3,
+        "q": "Đồng thuận tăng sau buổi hướng dẫn, làm sao biết độ đúng cũng tăng?",
+        "hint": "Cần mẫu mới và chuẩn độc lập.",
+        "ex": "So hai lô tương đương về độ khó với GT được phân xử độc lập. Đo theo lớp trước và sau, kiểm riêng lỗi nghiêm trọng và cặp cùng sai. Không dùng lại chính ảnh đã giảng làm bằng chứng duy nhất.",
+        "criteria": [
+          "Đối chứng độc lập",
+          "Phân tích loại lỗi"
+        ]
+      }
+    ],
+    "rule": "Hàng là chuẩn thì recall chia tổng hàng. Cột là dự đoán thì precision chia tổng cột."
+  },
+  {
+    "day": 7,
+    "title": "Pipeline, quản trị và bàn giao dữ liệu",
+    "pages": "3–27, 35–59",
+    "parts": [
+      [
+        "Dòng dữ liệu có thể truy lại",
+        "Gắn mã ổn định cho nguồn, phiên ghi và mẫu. Tách bản gốc khỏi ảnh đã đổi kích thước, nhãn đang sửa và snapshot phát hành. Manifest nối mã ảnh với đường dẫn, phiên bản nhãn, split, checksum và phép biến đổi. Hash giống nhau giúp nhận bản sao byte, không bắt hết các khung gần trùng."
+      ],
+      [
+        "Kiểm vòng chuyển đổi",
+        "Định dạng có thể khác đơn vị, gốc tọa độ, cách đánh số lớp và khả năng mang thuộc tính. Chọn bộ mẫu có hộp sát biên, ảnh rỗng và lớp hiếm. Xuất, đọc lại, đưa về cùng đơn vị, ghép đối tượng rồi so lớp, sai lệch tọa độ và thuộc tính. Mở được tệp mới chỉ là kiểm cú pháp."
+      ],
+      [
+        "Quản trị và tách tập",
+        "Giữ các frame cùng chuyến hoặc cùng chủ thể trong một split theo mục tiêu đánh giá. Quyền thu thập, truy cập, lưu trữ và chia sẻ là các quyết định khác nhau. Bàn giao cả phạm vi được phép, quy tắc ẩn danh, phiên bản và cách tái tạo. Nếu đổi taxonomy, ghi rõ bảng ánh xạ và ca phải gán lại."
+      ]
+    ],
+    "quiz": "Hai frame khác checksum có chắc độc lập?",
+    "answer": "Không. Hai frame liền nhau có thể khác vài pixel nhưng gần như cùng cảnh. Kiểm mã chuỗi.",
+    "bank": [
+      {
+        "day": 7,
+        "d": 1,
+        "q": "Tệp nào nối ảnh với nhãn và split?",
+        "o": [
+          "Bảng màu",
+          "Trọng số",
+          "Log loss",
+          "Manifest"
+        ],
+        "a": 3,
+        "ex": "Manifest giữ quan hệ theo mẫu."
+      },
+      {
+        "day": 7,
+        "d": 1,
+        "q": "Checksum giống nhau thường gợi ý gì?",
+        "o": [
+          "Cùng tác giả",
+          "Cùng tuyến đường",
+          "Trùng nội dung byte",
+          "Cùng độ khó"
+        ],
+        "a": 2,
+        "ex": "Hash so nội dung tệp."
+      },
+      {
+        "day": 7,
+        "d": 1,
+        "q": "Round-trip kết thúc bằng gì?",
+        "o": [
+          "Tạo thư mục mới",
+          "Đọc lại và so bản gốc",
+          "Gửi email tên file",
+          "Đếm epoch"
+        ],
+        "a": 1,
+        "ex": "Cần so sau biến đổi ngược."
+      },
+      {
+        "day": 7,
+        "d": 2,
+        "q": "Đánh giá tuyến mới nên chia theo gì?",
+        "o": [
+          "Pixel",
+          "Tuyến",
+          "Hộp riêng",
+          "Thứ tự tên ngẫu nhiên từng ảnh"
+        ],
+        "a": 1,
+        "ex": "Chặn cùng tuyến đi qua nhiều tập."
+      },
+      {
+        "day": 7,
+        "d": 2,
+        "q": "Schema mất thuộc tính khuất khi đổi format. Là lỗi gì?",
+        "o": [
+          "Mất ngữ nghĩa",
+          "Sai số làm tròn",
+          "Lệch thời gian",
+          "Đổi tốc độ khung"
+        ],
+        "a": 0,
+        "ex": "Hình học có thể vẫn đúng."
+      },
+      {
+        "day": 7,
+        "d": 2,
+        "q": "Dữ liệu được phép dùng nội bộ. Muốn chuyển cho đối tác cần kiểm gì?",
+        "o": [
+          "Số lượng thư mục",
+          "Tốc độ tải",
+          "Loại GPU",
+          "Phạm vi chia sẻ được duyệt"
+        ],
+        "a": 3,
+        "ex": "Quyền nội bộ không bao hàm bên ngoài."
+      },
+      {
+        "day": 7,
+        "d": 3,
+        "q": "Nguồn A mã hóa lớp 2 là người, nguồn B mã hóa lớp 2 là xe. Pipeline chỉ kiểm ID có trong khoảng hợp lệ rồi ghép. Sai lệch nào đi qua được phép kiểm này?",
+        "o": [
+          "Cùng nghĩa bị tách thành hai mã khác nhau",
+          "Tất cả hộp nguồn B tự chuyển sang đơn vị mét",
+          "Các dòng lớp 2 đều bị loại ở bước kiểm phạm vi",
+          "Một mã học hai nghĩa"
+        ],
+        "a": 3,
+        "ex": "Phải ánh xạ theo nghĩa."
+      },
+      {
+        "day": 7,
+        "d": 3,
+        "q": "Một ảnh 800×400 được resize thành 400×400 không padding. Tâm (200,100) đổi thành gì?",
+        "o": [
+          "(100,50)",
+          "(200,50)",
+          "(100,100)",
+          "(200,100)"
+        ],
+        "a": 2,
+        "ex": "Hai tỷ lệ là 0,5 và 1."
+      },
+      {
+        "day": 7,
+        "d": 2,
+        "days": [
+          7,
+          4
+        ],
+        "q": "Keypoint còn nguyên số lượng nhưng đổi thứ tự. So gì?",
+        "o": [
+          "Số ảnh split",
+          "Tên mốc theo vị trí mảng",
+          "Dung lượng tệp",
+          "Độ sáng trung bình"
+        ],
+        "a": 1,
+        "ex": "Thứ tự là một phần schema."
+      },
+      {
+        "day": 7,
+        "d": 3,
+        "days": [
+          7,
+          3
+        ],
+        "q": "Sau ghép 2 clip, cùng ID 5 chỉ hai xe khác nhau. Cách giữ đúng danh tính cục bộ?",
+        "o": [
+          "Gộp mọi ID bằng nhau",
+          "Dùng cặp clip và ID",
+          "Đổi mọi xe thành ID 5",
+          "Xóa clip ngắn"
+        ],
+        "a": 1,
+        "ex": "ID thường chỉ duy nhất trong phạm vi chuỗi."
+      },
+      {
+        "day": 7,
+        "d": 2,
+        "q": "Nêu bộ thông tin để truy một nhãn sai về nguồn.",
+        "hint": "Bắt đầu từ mã mẫu.",
+        "ex": "Lưu ID phiên ghi và frame, bản gốc, phép biến đổi, phiên bản guideline và nhãn, lịch sử duyệt. Dùng manifest để lần từ release về đúng mẫu.",
+        "criteria": [
+          "Nguồn và định danh",
+          "Phiên bản và lịch sử"
+        ]
+      },
+      {
+        "day": 7,
+        "d": 3,
+        "q": "Hai lần chạy cùng mã cho kết quả khác dù tên dataset giống nhau. Điều tra gì?",
+        "hint": "Tên logic có thể trỏ bản khác.",
+        "ex": "Đối chiếu hash manifest, phiên bản nhãn, danh sách split, cấu hình tiền xử lý và seed. Khôi phục snapshot cũ, chạy lại từng thay đổi riêng để tìm nguyên nhân.",
+        "criteria": [
+          "Kiểm tra dữ liệu thực",
+          "Thử lại có kiểm soát"
+        ]
+      }
+    ],
+    "rule": "Phân biệt trùng tệp và rò rỉ ngữ cảnh. Kiểm cả checksum và nhóm nguồn trước khi chia."
+  },
+  {
+    "day": 8,
+    "title": "Nhãn AI hỗ trợ và học chủ động",
+    "pages": "3–24, 31–52",
+    "parts": [
+      [
+        "Không để hộp gợi ý dẫn mắt",
+        "Xem ảnh trống trước rồi bật prelabel. Chia thao tác thành giữ, sửa, xóa và thêm vật thiếu. Detector từ vựng mở dựa vào mô tả lớp, nhưng từ đồng nghĩa và phạm vi dự án có thể khác dữ liệu học trước. Cần lưu phiên bản mô hình và prompt để so các vòng."
+      ],
+      [
+        "Hai cách sai sau duyệt",
+        "Residual error là lỗi ban đầu còn sót, new error do bước chỉnh sửa tạo ra. So nhãn trước và sau với cùng chuẩn độc lập. Nếu 30 lỗi ban đầu sửa được 24 nhưng sinh thêm 4 thì còn 10, cải thiện ròng 20. Đo cả thời gian rà vùng trống và công sửa, thay vì chỉ đếm số hộp giữ nguyên."
+      ],
+      [
+        "Chọn vòng tiếp theo",
+        "Active learning chọn mẫu chưa gán có khả năng mang thêm thông tin, gán nhãn và huấn luyện lại. Bất định giúp tìm ranh giới, đa dạng giảm lặp, lấy mẫu ngẫu nhiên giúp phát hiện vùng model tự tin sai. Dữ liệu mô phỏng bổ sung cảnh hiếm nhưng cần đo lợi ích trên tập thật giữ riêng."
+      ]
+    ],
+    "quiz": "Sửa 9 lỗi nhưng thêm 3 lỗi, giảm ròng bao nhiêu?",
+    "answer": "Giảm 6. Số lỗi đã chạm tới không bằng cải thiện cuối cùng.",
+    "bank": [
+      {
+        "day": 8,
+        "d": 1,
+        "q": "Prelabel là gì?",
+        "o": [
+          "Nhãn gợi ý trước duyệt",
+          "Điểm kiểm thử cuối",
+          "Nhãn chuẩn bất biến",
+          "Tệp chia tập"
+        ],
+        "a": 0,
+        "ex": "Con người cần xác nhận."
+      },
+      {
+        "day": 8,
+        "d": 1,
+        "q": "Mẫu active learning điển hình lấy từ đâu?",
+        "o": [
+          "Bộ test khóa",
+          "Đáp án đã công bố",
+          "Log điểm cuối",
+          "Kho chưa gán"
+        ],
+        "a": 3,
+        "ex": "Chọn nơi đầu tư công gán."
+      },
+      {
+        "day": 8,
+        "d": 1,
+        "q": "Thêm nhầm hộp khi sửa là lỗi gì?",
+        "o": [
+          "Residual error",
+          "Domain split",
+          "New error",
+          "Missing frame"
+        ],
+        "a": 2,
+        "ex": "Lỗi xuất hiện sau thao tác."
+      },
+      {
+        "day": 8,
+        "d": 2,
+        "q": "Có 80 lỗi ban đầu, sửa 65 và thêm 5. Còn bao nhiêu?",
+        "o": [
+          "15",
+          "10",
+          "20",
+          "25"
+        ],
+        "a": 2,
+        "ex": "80−65+5."
+      },
+      {
+        "day": 8,
+        "d": 2,
+        "q": "Vì sao lấy cả mẫu ngẫu nhiên?",
+        "o": [
+          "Bảo đảm mọi ảnh đều khó",
+          "Bắt vùng tự tin sai",
+          "Loại mọi ảnh rỗng",
+          "Đảm bảo AP tăng"
+        ],
+        "a": 1,
+        "ex": "Bất định không thấy hết điểm mù."
+      },
+      {
+        "day": 8,
+        "d": 2,
+        "q": "100 frame gần trùng đều điểm thấp. Làm gì trước khi gửi gán?",
+        "o": [
+          "Gom cụm chọn đại diện",
+          "Gán tất cả theo thứ tự",
+          "Nhân đôi từng frame",
+          "Bỏ hết nhóm khó"
+        ],
+        "a": 0,
+        "ex": "Tối đa thông tin trên công sức."
+      },
+      {
+        "day": 8,
+        "d": 3,
+        "q": "A mất 12 giây gán tay. B mất 3 giây suy luận nối tiếp, 8 giây duyệt, 2 giây sửa. So thời gian toàn luồng?",
+        "o": [
+          "B chậm 1 giây",
+          "B nhanh 4 giây",
+          "B nhanh 1 giây",
+          "Hai cách bằng nhau"
+        ],
+        "a": 0,
+        "ex": "B tổng 13 giây, công người 10 giây."
+      },
+      {
+        "day": 8,
+        "d": 3,
+        "q": "Chọn 100 ảnh có hộp điểm thấp nhưng bỏ mọi ảnh không hộp. Rủi ro gì?",
+        "o": [
+          "Mọi ảnh âm được gán quá mức",
+          "Làm tăng số lớp gốc",
+          "Khiến điểm thấp thành cao",
+          "Bỏ qua ca model trượt toàn bộ"
+        ],
+        "a": 3,
+        "ex": "Ảnh có vật nhưng không phát hiện cũng cần duyệt."
+      },
+      {
+        "day": 8,
+        "d": 2,
+        "days": [
+          8,
+          6
+        ],
+        "q": "Nhóm có AI duyệt nhanh hơn nhưng chủ yếu sửa các hộp đã hiện. Muốn kiểm tra họ có bỏ sót vật mà model không gợi ý hay không, đối chứng nào mạnh nhất?",
+        "o": [
+          "Đo tỷ lệ giữ nguyên hộp trong nhóm có AI",
+          "So thời gian duyệt giữa hai phiên bản giao diện",
+          "Gán mù trên mẫu đồng mức khó, so với gold",
+          "Chỉ tính IoU trên các hộp được cả hai bên giữ"
+        ],
+        "a": 2,
+        "ex": "Cần chuẩn và điều kiện không thấy prelabel."
+      },
+      {
+        "day": 8,
+        "d": 3,
+        "days": [
+          8,
+          7
+        ],
+        "q": "Điểm tăng sau khi đưa frame cạnh test vào train. Kiểm gì?",
+        "o": [
+          "Font tên lớp",
+          "Kích thước cửa sổ",
+          "Rò rỉ theo video gốc",
+          "Ngày đổi máy"
+        ],
+        "a": 2,
+        "ex": "Hai frame liền nhau khó coi là độc lập."
+      },
+      {
+        "day": 8,
+        "d": 2,
+        "q": "Đề xuất bốn thao tác khi duyệt nhãn detector.",
+        "hint": "Xét cả vật chưa có hộp.",
+        "ex": "Giữ hộp đúng, sửa lớp hoặc biên sai, xóa dự đoán dư, thêm vật bỏ sót. Xem ảnh gốc riêng trước để tránh bỏ trống.",
+        "criteria": [
+          "Đủ thao tác",
+          "Chống thiên lệch"
+        ]
+      },
+      {
+        "day": 8,
+        "d": 3,
+        "q": "So sánh hai vòng học dưới ngân sách nhãn bằng nhau.",
+        "hint": "Giữ test thật cố định.",
+        "ex": "Cùng model gốc, một nhánh lấy ngẫu nhiên, nhánh kia kết hợp bất định và đa dạng. Đo theo giờ người và recall lớp hiếm trên cùng tập thật khác chuỗi. Kiểm cả nhóm phổ biến để phát hiện hồi quy.",
+        "criteria": [
+          "Đối chứng và ngân sách",
+          "Đánh giá độc lập"
+        ]
+      }
+    ],
+    "rule": "Mức giảm lỗi ròng bằng số sửa đúng trừ số lỗi phát sinh. Đừng tính cả thao tác sai là tiến bộ."
+  },
+  {
+    "day": 9,
+    "title": "Vạch đường, vùng đi được, đèn và biển báo",
+    "pages": "3–15, 21–45",
+    "parts": [
+      [
+        "Chọn hình học theo câu hỏi",
+        "Polyline giữ hướng và độ cong vạch, polygon hoặc mask mô tả vùng đi được, hộp định vị biển và cụm đèn. Chốt rõ gán tim hay mép vạch, đường đứt biểu diễn từng đoạn hay một chuỗi. Một mặt phẳng giống mặt đường chưa đủ để kết luận thuộc vùng dự án cho phép."
+      ],
+      [
+        "Tách vật thể và thuộc tính",
+        "Đèn có vị trí, trạng thái sáng và quan hệ với hướng quan sát. Cụm sáng rõ nhất đôi khi dành cho nhánh khác. Theo dõi thay đổi trạng thái qua video mà không tạo ID mới chỉ vì đổi màu. Với biển mờ, tách phát hiện có biển khỏi khả năng đọc nội dung. Giữ unknown nếu thiếu bằng chứng theo schema."
+      ],
+      [
+        "Kiểm theo loại lỗi",
+        "Đo khoảng cách ngang hoặc độ liên tục cho đường, IoU cho vùng, độ đúng lớp và thuộc tính cho biển. Kiểm riêng frame chuyển pha và vùng bị xe che. Nếu dùng một điểm hộp chung thì có thể bỏ lọt lỗi gán hướng dù vị trí hoàn hảo."
+      ]
+    ],
+    "quiz": "Hộp đèn đúng và màu đúng nhưng áp cho sai hướng. Có đạt cả nhiệm vụ?",
+    "answer": "Không. Cần chấm riêng relevance, tức quan hệ với hướng cần xét.",
+    "bank": [
+      {
+        "day": 9,
+        "d": 1,
+        "q": "Biểu diễn nào hợp với đường tim cong?",
+        "o": [
+          "Một điểm",
+          "Polyline",
+          "Một nhãn ảnh",
+          "Track ID"
+        ],
+        "a": 1,
+        "ex": "Chuỗi điểm giữ hướng."
+      },
+      {
+        "day": 9,
+        "d": 1,
+        "q": "Muốn đo diện tích vùng đi được dùng gì?",
+        "o": [
+          "Mask",
+          "Đường mở",
+          "Tâm hộp",
+          "Mã khung"
+        ],
+        "a": 0,
+        "ex": "Vùng kín có diện tích."
+      },
+      {
+        "day": 9,
+        "d": 1,
+        "q": "Đèn đổi đỏ sang xanh thay đổi gì trực tiếp?",
+        "o": [
+          "Camera ID",
+          "Tọa độ gốc",
+          "Mã video",
+          "State"
+        ],
+        "a": 3,
+        "ex": "Trạng thái thay theo thời gian."
+      },
+      {
+        "day": 9,
+        "d": 2,
+        "q": "Biển ở xa chỉ thấy khung tròn. Xử lý chữ số ra sao?",
+        "o": [
+          "Chọn số hay gặp nhất",
+          "Dùng số nhà bên cạnh",
+          "Suy từ kích thước biển",
+          "Ghi chưa đọc được theo schema"
+        ],
+        "a": 3,
+        "ex": "Tách nhận biết và đọc nội dung."
+      },
+      {
+        "day": 9,
+        "d": 2,
+        "q": "Hai người nối khác nhau qua đoạn đứt. Cần chốt gì?",
+        "o": [
+          "Màu đường vẽ",
+          "Thứ tự giao việc",
+          "Quy ước ngắt và nối",
+          "Tên thư mục"
+        ],
+        "a": 2,
+        "ex": "Hình học phụ thuộc quy định."
+      },
+      {
+        "day": 9,
+        "d": 2,
+        "q": "Đánh giá lệch vạch song song trên ảnh dùng đại lượng nào trực tiếp?",
+        "o": [
+          "Số lượng đỉnh",
+          "Khoảng cách ngang cùng mức y",
+          "Diện tích toàn ảnh",
+          "Thời lượng clip"
+        ],
+        "a": 1,
+        "ex": "Cần so tại cùng vị trí tham chiếu."
+      },
+      {
+        "day": 9,
+        "d": 3,
+        "q": "Vùng chuẩn 120, dự đoán 100, giao 80. IoU gần nhất?",
+        "o": [
+          "66,7%",
+          "57,1%",
+          "80%",
+          "72,7%"
+        ],
+        "a": 1,
+        "ex": "80/140."
+      },
+      {
+        "day": 9,
+        "d": 3,
+        "q": "Đúng vị trí 90/100 biển. Trong 90 biển đó đọc đúng 72. Tỷ lệ đúng cả hai trên tổng?",
+        "o": [
+          "72%",
+          "80%",
+          "90%",
+          "64,8%"
+        ],
+        "a": 0,
+        "ex": "72/90 là có điều kiện."
+      },
+      {
+        "day": 9,
+        "d": 2,
+        "days": [
+          9,
+          3
+        ],
+        "q": "Cụm đèn đổi màu ba lần, cùng vật suốt đoạn. Cần bao nhiêu track nếu nhãn theo cụm?",
+        "o": [
+          "3",
+          "4",
+          "2",
+          "1"
+        ],
+        "a": 3,
+        "ex": "Màu là thuộc tính động."
+      },
+      {
+        "day": 9,
+        "d": 3,
+        "days": [
+          9,
+          5
+        ],
+        "q": "Một mask vô tình nối hai vùng tách biệt bằng dải rộng hai pixel. Điểm IoU chỉ giảm 0,1%. Bổ sung kiểm tra nào nhạy trực tiếp với lỗi này?",
+        "o": [
+          "So tỷ lệ pixel dương trên toàn tập",
+          "Tính lại diện tích hộp bao hai vùng gộp",
+          "So trung bình độ tin cậy của các pixel nền",
+          "So thành phần liên thông tại khe"
+        ],
+        "a": 3,
+        "ex": "Lỗi nhỏ về diện tích có thể làm đổi topology."
+      },
+      {
+        "day": 9,
+        "d": 2,
+        "q": "Tại sao cần phân biệt màu đèn và relevance?",
+        "hint": "Xét hai hướng rẽ.",
+        "ex": "Đèn đỏ có thể thuộc hướng bên cạnh. Lưu màu quan sát được và liên kết với làn hoặc hướng theo guideline. Khi không rõ, chuyển kiểm tra.",
+        "criteria": [
+          "Có ví dụ",
+          "Tách thuộc tính"
+        ]
+      },
+      {
+        "day": 9,
+        "d": 3,
+        "q": "Lập kế hoạch QC cho cảnh giao lộ nhiều vật che.",
+        "hint": "Mỗi loại nhãn có lỗi riêng.",
+        "ex": "Kiểm đường ở đoạn bị che và quy tắc nối, so biên vùng bằng mask, rà đèn qua mốc đổi màu và đúng hướng. Với biển mờ, đối chiếu trạng thái không đọc được. Gửi ca tranh chấp kèm frame liền kề.",
+        "criteria": [
+          "Đo theo hình học",
+          "Dùng bằng chứng thời gian"
+        ]
+      }
+    ],
+    "rule": "Tách vị trí, thuộc tính và quan hệ với làn. Chấm đúng vị trí không bảo đảm đúng hướng áp dụng."
+  },
+  {
+    "day": 10,
+    "title": "Từ landmark tới hành vi trong cabin",
+    "pages": "3–18, 23–38",
+    "parts": [
+      [
+        "Người nào và thời điểm nào?",
+        "DMS tập trung người lái, OMS bao quát người ngồi và trạng thái cabin. Xác định ghế, người và mốc thời gian trước khi diễn giải cử động. Một ảnh đóng mắt có thể là một phần cái chớp mắt. Khi nhãn là sự kiện, cần quy tắc bắt đầu, kết thúc và bằng chứng liên tục."
+      ],
+      [
+        "Từ điểm đến đặc trưng",
+        "Mốc mặt quanh mắt, môi và đường viền cho phép tính tỷ lệ hình học. Ví dụ khoảng mở mắt chia chiều rộng giúp giảm ảnh hưởng kích thước ảnh nhưng vẫn nhạy với góc quay. Mốc khuất bởi kính và mốc ngoài khung có độ tin cậy khác nhau. Không thay dữ liệu thiếu bằng số 0 rồi coi đó là trạng thái mắt nhắm."
+      ],
+      [
+        "Học từ chuỗi",
+        "Chuỗi có trục thời gian, người, khớp và tọa độ. Mạng thời gian khai thác diễn biến, mạng đồ thị khai thác kết nối giữa khớp. Cần giữ ID đúng và thời gian thực khi đổi fps. Kiểm một đoạn trước, trong và sau sự kiện, đồng thời loại trừ khả năng tay người khác đi vào vùng người lái."
+      ]
+    ],
+    "quiz": "Chín frame ở 30 fps và ở 15 fps có cùng thời lượng?",
+    "answer": "Tính theo độ dài mỗi frame, lần lượt là 0,3 và 0,6 giây. Phải quy đổi về thời gian trước khi so.",
+    "bank": [
+      {
+        "day": 10,
+        "d": 1,
+        "q": "DMS tập trung ai?",
+        "o": [
+          "Người đi đường",
+          "Xe phía trước",
+          "Người lái",
+          "Người gán nhãn"
+        ],
+        "a": 2,
+        "ex": "D là Driver."
+      },
+      {
+        "day": 10,
+        "d": 1,
+        "q": "OMS cần thông tin nào để phân biệt nhiều người?",
+        "o": [
+          "Chỉ màu nội thất",
+          "Ghế và ID người",
+          "Tên video",
+          "Model xe"
+        ],
+        "a": 1,
+        "ex": "Cần liên kết đúng đối tượng."
+      },
+      {
+        "day": 10,
+        "d": 1,
+        "q": "Mốc môi thuộc dạng nào?",
+        "o": [
+          "Landmark",
+          "Cuboid",
+          "Lane",
+          "Voxel"
+        ],
+        "a": 0,
+        "ex": "Đó là điểm có ý nghĩa hình học."
+      },
+      {
+        "day": 10,
+        "d": 2,
+        "q": "Kính phản sáng che mắt. Quyết định nào thận trọng?",
+        "o": [
+          "Đánh dấu khó quan sát",
+          "Gán nhắm mắt",
+          "Gán mở mắt",
+          "Xóa cả người"
+        ],
+        "a": 0,
+        "ex": "Không thấy không đồng nghĩa nhắm."
+      },
+      {
+        "day": 10,
+        "d": 2,
+        "q": "Tỷ lệ mở mắt giúp giảm ảnh hưởng nào khi phóng đều?",
+        "o": [
+          "Thay đổi danh tính",
+          "Mất frame",
+          "Đổi thứ tự mốc",
+          "Tỷ lệ kích thước ảnh"
+        ],
+        "a": 3,
+        "ex": "Tử và mẫu cùng nhân hệ số."
+      },
+      {
+        "day": 10,
+        "d": 2,
+        "q": "Đặc trưng nào bị mất khi trộn ngẫu nhiên thứ tự frame?",
+        "o": [
+          "Kích thước mỗi ảnh",
+          "Số kênh màu",
+          "Diễn tiến hành vi",
+          "Tên camera"
+        ],
+        "a": 2,
+        "ex": "Sự kiện cần thứ tự thời gian."
+      },
+      {
+        "day": 10,
+        "d": 3,
+        "q": "30 frame liên tục ở 25 fps, tính đủ thời lượng mỗi frame. Kết quả?",
+        "o": [
+          "0,83 giây",
+          "1,5 giây",
+          "1,2 giây",
+          "0,25 giây"
+        ],
+        "a": 2,
+        "ex": "30/25."
+      },
+      {
+        "day": 10,
+        "d": 3,
+        "q": "Cùng tỷ lệ mắt thấp trong chuỗi nhưng đa số điểm bị che. Cần làm gì trước khi diễn giải?",
+        "o": [
+          "Kéo dài kết luận cả clip",
+          "Kiểm tỷ lệ mốc hợp lệ",
+          "Thay mọi điểm thiếu bằng 0",
+          "Tăng độ sáng mọi video"
+        ],
+        "a": 1,
+        "ex": "Đặc trưng sai nếu đầu vào không quan sát được."
+      },
+      {
+        "day": 10,
+        "d": 2,
+        "days": [
+          10,
+          4
+        ],
+        "q": "Mảng mặt còn đủ chiều nhưng mắt trái và phải đảo. Kiểm gì?",
+        "o": [
+          "Ánh xạ index giải phẫu",
+          "ID camera",
+          "Tổng frame",
+          "Âm thanh"
+        ],
+        "a": 0,
+        "ex": "Thứ tự mốc có nghĩa."
+      },
+      {
+        "day": 10,
+        "d": 3,
+        "days": [
+          10,
+          3
+        ],
+        "q": "Trong clip hai người, ứng dụng báo tay người lái chuyển sang ghế khách đúng hai frame giao nhau rồi quay lại. Từng cổ tay vẫn ở trên một bàn tay thật. Kiểm gì để tách lỗi liên kết khỏi lỗi định vị?",
+        "o": [
+          "Lần theo ID vai–khuỷu–tay qua đoạn giao",
+          "Chỉ đo khoảng cách tới cổ tay thật gần nhất",
+          "So số mốc nhìn thấy của cả cabin mỗi frame",
+          "Tăng ngưỡng điểm mốc mà không đối chiếu người"
+        ],
+        "a": 0,
+        "ex": "Lỗi ghép có thể tạo hành vi giả."
+      },
+      {
+        "day": 10,
+        "d": 2,
+        "q": "Vì sao một ảnh không đủ xác nhận hành vi kéo dài?",
+        "hint": "Tách trạng thái và thời lượng.",
+        "ex": "Một ảnh chỉ cho trạng thái tức thời. Dùng chuỗi có timestamp, kiểm khoảng quan sát hợp lệ và điều kiện thời lượng trước khi gán sự kiện.",
+        "criteria": [
+          "Phân biệt hai mức",
+          "Yêu cầu chuỗi"
+        ]
+      },
+      {
+        "day": 10,
+        "d": 3,
+        "q": "Thiết kế dữ liệu cho hai người có tay chồng nhau.",
+        "hint": "Giữ cả lớp người, ghế và mốc.",
+        "ex": "Mỗi người một ID liên kết ghế. Gán mốc theo phía cơ thể và visibility. Tua các khung hai bên để đối chiếu vai, khuỷu, cổ tay. Nếu không tách được thì đánh dấu bất định thay vì mượn tay người khác.",
+        "criteria": [
+          "Quan hệ người và ghế",
+          "Đối chiếu khi che"
+        ]
+      }
+    ],
+    "rule": "Chia số frame cho fps khi video CFR và đếm đủ độ dài từng frame. Kiểm đơn vị trước khi so hai clip."
+  },
+  {
+    "day": 11,
+    "title": "Camera fisheye và quan sát quanh xe 360°",
+    "pages": "3–21, 27–45, 51–55",
+    "parts": [
+      [
+        "Từ từng camera tới ảnh ghép",
+        "SVM trong bài là Surround View Monitor. Camera góc rộng ánh xạ các tia nhìn lên mặt ảnh, làm hình dạng và tỷ lệ thay đổi theo vị trí. Một cạnh thẳng ngoài thực có thể cong ở rìa. Phân biệt ảnh fisheye thô, ảnh hiệu chỉnh và ảnh nhìn từ trên đã ghép trước khi chọn tọa độ nhãn."
+      ],
+      [
+        "Gán hình theo miền ảnh",
+        "Gắn camera ID và frame rõ ràng. Vẽ đúng phần quan sát theo quy tắc đối tượng, không tự kéo thẳng nét cong cho đẹp. Với ô đỗ, kiểm thứ tự góc và cạnh lối vào theo schema. Vật xuất hiện ở hai ảnh camera có hai hình chiếu, chỉ liên kết danh tính xuyên camera nếu dự án yêu cầu."
+      ],
+      [
+        "QC theo vị trí",
+        "Chia mẫu theo camera trước, sau, trái, phải và theo tâm, rìa, vùng nối. Đối chiếu đường biên, vật sát xe và các góc ô đỗ bị cắt. Nếu nhiều vật cùng lệch gần đường nối nhưng ảnh gốc ổn, kiểm biến đổi và phép ghép trước khi sửa thủ công từng nhãn."
+      ]
+    ],
+    "quiz": "Tâm đúng 99%, rìa đúng 70%. Có thể lấy 84,5% làm tỷ lệ chung?",
+    "answer": "Chỉ khi hai nhóm có cùng trọng số. Nếu mục tiêu là theo số mẫu thì phải biết số mẫu từng vùng.",
+    "bank": [
+      {
+        "day": 11,
+        "d": 1,
+        "q": "SVM trong ngữ cảnh 360° là gì?",
+        "o": [
+          "Support Vector Machine",
+          "Semantic Vector Map",
+          "Single Video Mask",
+          "Surround View Monitor"
+        ],
+        "a": 3,
+        "ex": "Xét ngữ cảnh camera quanh xe."
+      },
+      {
+        "day": 11,
+        "d": 1,
+        "q": "Nơi thường thấy méo hình mạnh trên fisheye?",
+        "o": [
+          "Tên tệp",
+          "Tâm quang học",
+          "Rìa ảnh",
+          "Bảng nhãn"
+        ],
+        "a": 2,
+        "ex": "Phép chiếu thay đổi theo góc."
+      },
+      {
+        "day": 11,
+        "d": 1,
+        "q": "Gán ảnh độc lập không yêu cầu ID xuyên thời gian dùng chế độ gì?",
+        "o": [
+          "Track bắt buộc",
+          "Shape",
+          "ReID",
+          "Interpolation"
+        ],
+        "a": 1,
+        "ex": "Không cần nối chuỗi."
+      },
+      {
+        "day": 11,
+        "d": 2,
+        "q": "Điểm gốc trên ảnh thô mang sang ảnh đã nắn cần gì?",
+        "o": [
+          "Giữ nguyên xy",
+          "Phép biến đổi tương ứng",
+          "Cộng 1 pixel",
+          "Chỉ đổi tên ảnh"
+        ],
+        "a": 1,
+        "ex": "Miền tọa độ đã thay đổi."
+      },
+      {
+        "day": 11,
+        "d": 2,
+        "q": "Một ô đỗ đúng bốn góc nhưng sai lối vào. Kiểm gì?",
+        "o": [
+          "Thứ tự và nghĩa từng góc",
+          "Số lượng tệp",
+          "Tên người gán",
+          "Tốc độ phát"
+        ],
+        "a": 0,
+        "ex": "Hoán vị có thể đảo hướng."
+      },
+      {
+        "day": 11,
+        "d": 2,
+        "q": "Muốn tìm lỗi riêng camera sau nên chia báo cáo theo gì?",
+        "o": [
+          "Tên lớp duy nhất",
+          "Số ngày học",
+          "Tên model",
+          "Camera ID"
+        ],
+        "a": 3,
+        "ex": "Gộp camera che sai khác."
+      },
+      {
+        "day": 11,
+        "d": 3,
+        "q": "900 mẫu tâm đúng 99%, 100 mẫu rìa đúng 70%. Độ đúng gộp?",
+        "o": [
+          "84,5%",
+          "97%",
+          "89,1%",
+          "96,1%"
+        ],
+        "a": 3,
+        "ex": "891+70 trên 1.000."
+      },
+      {
+        "day": 11,
+        "d": 3,
+        "q": "Hai camera gốc đều hiển thị một cột đúng vị trí. Ảnh ghép có hai cột cạnh nhau, chỉ ở đường nối. Hiện tượng lặp lại khi xe và cột đều đứng yên. Kiểm bước nào trước?",
+        "o": [
+          "Điều kiện duy trì ID vật qua nhiều frame",
+          "Quy tắc loại hộp dự đoán có điểm thấp",
+          "Biến đổi hình học và ghép vùng chồng",
+          "Bộ phân lớp đối tượng ở từng camera gốc"
+        ],
+        "a": 2,
+        "ex": "Dấu hiệu tập trung đường nối gợi lỗi ghép."
+      },
+      {
+        "day": 11,
+        "d": 2,
+        "days": [
+          11,
+          9
+        ],
+        "q": "Vạch cong trên ảnh thô. Hình học nào bám biên tốt?",
+        "o": [
+          "Đường thẳng qua hai đầu",
+          "Polyline đủ điểm theo độ cong",
+          "Một hộp bao trục",
+          "Một tâm và nhãn màu"
+        ],
+        "a": 1,
+        "ex": "Phải theo hình chiếu thực."
+      },
+      {
+        "day": 11,
+        "d": 3,
+        "days": [
+          11,
+          7
+        ],
+        "q": "Lỗi chỉ xuất hiện khi hai ảnh cùng frame khác camera ghi chung thư mục. Nghi gì?",
+        "o": [
+          "Sai taxonomy vật",
+          "Khóa thiếu camera ID",
+          "Nhiễu cảm biến",
+          "Thiếu lớp nền"
+        ],
+        "a": 1,
+        "ex": "Tên theo frame đơn lẻ có thể bị ghi đè."
+      },
+      {
+        "day": 11,
+        "d": 2,
+        "q": "Phân biệt hai hộp của cùng vật trong hai camera với hộp trùng.",
+        "hint": "Xác định đơn vị ảnh.",
+        "ex": "Hai camera có hệ ảnh khác nhau nên mỗi ảnh có nhãn riêng. Trùng là hai nhãn thừa của một vật trong cùng đơn vị gán. Có thể dùng ID chung nếu schema yêu cầu.",
+        "criteria": [
+          "Đúng phạm vi ảnh",
+          "Liên kết khi cần"
+        ]
+      },
+      {
+        "day": 11,
+        "d": 3,
+        "q": "Đề xuất kế hoạch lấy mẫu kiểm thử SVM có rủi ro ở rìa.",
+        "hint": "Phân tầng trước khi tính tổng.",
+        "ex": "Lấy đủ bốn camera, trong mỗi camera tách tâm, rìa và vùng nối, bổ sung trường hợp sát xe. Báo lỗi từng tầng và tỷ lệ theo hỗn hợp sử dụng thật. Kiểm riêng ca nghiêm trọng trước bàn giao.",
+        "criteria": [
+          "Độ phủ vị trí",
+          "Tổng hợp có trọng số"
+        ]
+      }
+    ],
+    "rule": "Muốn gộp tỷ lệ theo mẫu, cộng số đúng rồi chia tổng mẫu. Trung bình đều chỉ đúng cho nhóm có cùng trọng số."
+  },
+  {
+    "day": 12,
+    "title": "Đọc đám mây điểm và dựng cuboid",
+    "pages": "3–21, 27–45",
+    "parts": [
+      [
+        "Từ tia đo tới điểm",
+        "LiDAR cung cấp mẫu bề mặt có tọa độ 3D, đôi khi thêm cường độ phản hồi. Các tia theo góc quét tạo vệt vòng. Cùng khoảng cách góc, khoảng cách giữa hai điểm trên vật xa thường lớn hơn. Mặt sau bị khuất có thể không có điểm, nên khối vật lý không đồng nhất với bao nhỏ nhất của cụm điểm."
+      ],
+      [
+        "Quy ước hệ xe",
+        "Trong hệ ego của bài, x hướng trước, y sang trái, z lên trên. Tâm (10,−3,1) ở phía trước và bên phải xe. Không chuyển quy ước này sang nguồn khác khi chưa kiểm trục, đơn vị và gốc. Cuboid định hướng quanh trục đứng gồm ba tọa độ tâm, chiều dài, rộng, cao và yaw."
+      ],
+      [
+        "Đặt hộp qua ba góc nhìn",
+        "Tách mặt đường khỏi cụm vật. Từ trên xuống xác định trục dài, hướng đầu và footprint. Nhìn cạnh để chỉnh đáy, nóc và chiều dài. Nhìn trước kiểm rộng, cao và điểm nền lẫn vào. Quay lại phối cảnh để chắc hộp không ăn sang vật bên cạnh. Khi thiếu bằng chứng, ghi mức bất định thay vì co hộp theo mặt gần."
+      ]
+    ],
+    "quiz": "Đáy ở z=−1, nóc z=0,6. Tâm z là bao nhiêu?",
+    "answer": "Trung điểm −0,2 m, chiều cao 1,6 m. Tọa độ tâm không phải tọa độ đáy.",
+    "bank": [
+      {
+        "day": 12,
+        "d": 1,
+        "q": "Yaw mô tả gì?",
+        "o": [
+          "Góc quanh trục đứng",
+          "Độ cao",
+          "Khoảng cách",
+          "Tốc độ quét"
+        ],
+        "a": 0,
+        "ex": "Yaw định hướng footprint."
+      },
+      {
+        "day": 12,
+        "d": 1,
+        "q": "Trong hệ bài học y dương chỉ đâu?",
+        "o": [
+          "Phải xe",
+          "Trước xe",
+          "Dưới xe",
+          "Trái xe"
+        ],
+        "a": 3,
+        "ex": "Ego dùng x trước, y trái."
+      },
+      {
+        "day": 12,
+        "d": 1,
+        "q": "Cuboid upright dùng bao nhiêu tham số hình học?",
+        "o": [
+          "4",
+          "6",
+          "7",
+          "9"
+        ],
+        "a": 2,
+        "ex": "3 tâm, 3 kích thước, 1 góc."
+      },
+      {
+        "day": 12,
+        "d": 2,
+        "q": "View nào thuận tiện kiểm hướng và footprint?",
+        "o": [
+          "Ảnh chân dung",
+          "Histogram lớp",
+          "Top",
+          "Bảng log"
+        ],
+        "a": 2,
+        "ex": "BEV cho mặt phẳng ngang."
+      },
+      {
+        "day": 12,
+        "d": 2,
+        "q": "Vì sao vật xa thường thưa điểm?",
+        "o": [
+          "Mọi vật xa đều nhỏ hơn thật",
+          "Khoảng tia tăng theo cự ly",
+          "Vì đổi nhãn lớp",
+          "Do màu hộp"
+        ],
+        "a": 1,
+        "ex": "Với bước góc cố định, khoảng tuyến tính tăng."
+      },
+      {
+        "day": 12,
+        "d": 2,
+        "q": "Thiếu điểm mặt sau cho biết gì?",
+        "o": [
+          "Có thể do tự che khuất",
+          "Vật không có chiều sâu",
+          "Phải đặt chiều dài 0",
+          "Hộp luôn sai lớp"
+        ],
+        "a": 0,
+        "ex": "Điểm phản xạ chỉ ở bề mặt được quan sát."
+      },
+      {
+        "day": 12,
+        "d": 3,
+        "q": "Tâm z=0,4 m, cao 1,8 m. Đáy ở đâu?",
+        "o": [
+          "−0,5 m",
+          "−1,4 m",
+          "1,3 m",
+          "0,9 m"
+        ],
+        "a": 0,
+        "ex": "0,4−1,8/2."
+      },
+      {
+        "day": 12,
+        "d": 3,
+        "q": "Bạn xoay cuboid chữ nhật quanh trục đứng đi qua tâm thêm 180° mà giữ mọi tham số khác. Chỉ số nào có thể hoàn hảo dù nhãn sai hướng đầu?",
+        "o": [
+          "Sai số góc có hướng vẫn bằng 0°",
+          "Vị trí điểm giữa mặt trước không đổi",
+          "Hướng trục dọc có dấu không đổi",
+          "BEV-IoU vẫn bằng 1"
+        ],
+        "a": 3,
+        "ex": "Hình chữ nhật đối xứng tâm."
+      },
+      {
+        "day": 12,
+        "d": 2,
+        "days": [
+          12,
+          13
+        ],
+        "q": "Mọi hộp đặt thấp nửa chiều cao so với GT. Nghi gì?",
+        "o": [
+          "Lệch nhãn màu",
+          "NMS quá mạnh",
+          "Nhầm tâm với đáy",
+          "Sai ID"
+        ],
+        "a": 2,
+        "ex": "Độ lệch theo H/2 là dấu hiệu quy ước z."
+      },
+      {
+        "day": 12,
+        "d": 3,
+        "days": [
+          12,
+          14
+        ],
+        "q": "Xe xa chỉ còn vài điểm, trước đó thấy rõ. Dùng thông tin nào ổn định hơn?",
+        "o": [
+          "Tọa độ tâm cũ bất biến",
+          "Số điểm cũ làm chiều rộng",
+          "Kích thước từ frame rõ",
+          "ID xe gần nhất"
+        ],
+        "a": 2,
+        "ex": "Kích thước vật cứng ổn định hơn vị trí."
+      },
+      {
+        "day": 12,
+        "d": 2,
+        "q": "Mô tả quy trình kiểm hộp sát mặt đất.",
+        "hint": "Đặt hướng trước khi chỉnh cao.",
+        "ex": "Kiểm trục và mặt đường địa phương, đặt yaw cùng footprint trên top, chỉnh đáy và nóc ở side, đối chiếu chiều rộng và vật bên cạnh ở front.",
+        "criteria": [
+          "Thứ tự view",
+          "Đáy theo mặt đường"
+        ]
+      },
+      {
+        "day": 12,
+        "d": 3,
+        "q": "Một cụm điểm hình chữ L chỉ lộ hai mặt xe. Làm sao tránh hộp co nhỏ?",
+        "hint": "Điểm thấy chỉ ràng buộc một phần.",
+        "ex": "Ước lượng hướng từ hai mặt, kiểm mặt đất và kích thước hợp lý từ frame rõ cùng xe. Chiếu lại các view, đánh dấu phần thiếu bằng chứng. Không kéo hộp tới cụm khác để đủ chiều dài.",
+        "criteria": [
+          "Giải thích độ thưa",
+          "Đối chiếu có căn cứ"
+        ]
+      }
+    ],
+    "rule": "Tâm z là trung điểm nóc và đáy. Đổi ngược bằng cách cộng hoặc trừ nửa chiều cao."
+  },
+  {
+    "day": 13,
+    "title": "Detector 3D và chẩn đoán lỗi tọa độ",
+    "pages": "9–27, 33–51",
+    "parts": [
+      [
+        "Biểu diễn đám mây điểm",
+        "Khác lưới ảnh, điểm không có thứ tự tự nhiên và mật độ không đều. Voxel chia theo ba chiều. PointPillars gom điểm trong cột thẳng đứng, học đặc trưng cột rồi rải lên mặt phẳng BEV để xử lý bằng mạng 2D. Đặc trưng có thể giữ tín hiệu cao độ dù lưới chỉ có hai trục."
+      ],
+      [
+        "Đầu ra và phép đo",
+        "CenterPoint dùng tâm đối tượng trên bản đồ nhìn từ trên, sau đó hồi quy độ lệch, kích thước và hướng. Hộp hợp lý trên BEV chưa chắc đúng cao độ. IoU 3D sử dụng thể tích giao chia thể tích hợp. So AP cần cùng lớp, độ khó, miền đánh giá và ngưỡng IoU."
+      ],
+      [
+        "Kiểm pipeline trước khi sửa nhãn",
+        "Nếu cả cảnh nổi hoặc chìm, kiểm đơn vị, gốc cảm biến, phân bố điểm mặt đường và convention tâm hay đáy. So một mẫu chuẩn qua từng bước đọc, biến đổi và hiển thị. Khi chỉ một vật lệch mới ưu tiên rà footprint, yaw, chiều cao và lớp. Lưu cấu hình từng lượt A/B/C để tái hiện."
+      ]
+    ],
+    "quiz": "Hai hộp có footprint trùng nhưng không giao chiều cao. IoU BEV và 3D?",
+    "answer": "BEV bằng 1, IoU 3D bằng 0. Cần xem mặt bên để phát hiện.",
+    "bank": [
+      {
+        "day": 13,
+        "d": 1,
+        "q": "PointPillars gom điểm thành gì?",
+        "o": [
+          "Chuỗi từ",
+          "Cột đứng",
+          "Vùng ảnh RGB",
+          "Đường cong 2D"
+        ],
+        "a": 1,
+        "ex": "Mỗi ô ngang tạo một pillar."
+      },
+      {
+        "day": 13,
+        "d": 1,
+        "q": "CenterPoint dùng tín hiệu trung tâm nào?",
+        "o": [
+          "Tâm vật trên BEV",
+          "Màu nền",
+          "Đường chân trời",
+          "ID người gán"
+        ],
+        "a": 0,
+        "ex": "Phát hiện tâm rồi hồi quy hộp."
+      },
+      {
+        "day": 13,
+        "d": 1,
+        "q": "Đơn vị giao dùng cho IoU 3D?",
+        "o": [
+          "Chiều dài",
+          "Diện tích",
+          "Số frame",
+          "Thể tích"
+        ],
+        "a": 3,
+        "ex": "Giao hai khối."
+      },
+      {
+        "day": 13,
+        "d": 2,
+        "q": "Biểu diễn chia cả z thành ô?",
+        "o": [
+          "Pillar toàn chiều cao",
+          "Box 2D",
+          "Polyline",
+          "Voxel"
+        ],
+        "a": 3,
+        "ex": "Voxel chia không gian ba chiều."
+      },
+      {
+        "day": 13,
+        "d": 2,
+        "q": "Điểm mặt đường có đỉnh histogram z khác dự kiến. Kiểm gì?",
+        "o": [
+          "Độ dài tên lớp",
+          "Màu điểm",
+          "Gốc hệ tọa độ",
+          "Số nhãn viên"
+        ],
+        "a": 2,
+        "ex": "Gốc khác làm dịch phân bố z."
+      },
+      {
+        "day": 13,
+        "d": 2,
+        "q": "So hai AP khác ngưỡng IoU có hạn chế gì?",
+        "o": [
+          "Cùng AP luôn cùng chất lượng",
+          "Tiêu chí khớp khác nhau",
+          "Ngưỡng chỉ đổi màu",
+          "AP không dùng GT"
+        ],
+        "a": 1,
+        "ex": "Phải đồng nhất điều kiện."
+      },
+      {
+        "day": 13,
+        "d": 3,
+        "q": "Hai khối thể tích 12 và 18, giao 6. IoU?",
+        "o": [
+          "0,2",
+          "0,25",
+          "0,5",
+          "0,333"
+        ],
+        "a": 1,
+        "ex": "6/(12+18−6)."
+      },
+      {
+        "day": 13,
+        "d": 3,
+        "q": "Hộp cùng đáy ngang, cùng cao 2, lệch z 0,5. IoU 3D nếu footprint trùng?",
+        "o": [
+          "0,6",
+          "0,75",
+          "0,5",
+          "0,8"
+        ],
+        "a": 0,
+        "ex": "Phần cao giao 1,5 trên hợp 2,5."
+      },
+      {
+        "day": 13,
+        "d": 2,
+        "days": [
+          13,
+          12
+        ],
+        "q": "Toàn bộ cảnh lớn gấp 100 lần chuẩn. Kiểm gì?",
+        "o": [
+          "Màu hộp",
+          "Cỡ batch",
+          "Điểm tin cậy",
+          "Mét và centimet"
+        ],
+        "a": 3,
+        "ex": "Sai hệ số đồng loạt thường do đơn vị."
+      },
+      {
+        "day": 13,
+        "d": 3,
+        "days": [
+          13,
+          7
+        ],
+        "q": "Cùng checkpoint, cùng camera nhưng người thứ hai đọc được số hộp sau lọc khác. Trước khi kết luận không tái lập được mô hình, cần so hồ sơ nào?",
+        "o": [
+          "Tên công khai của tập và số dòng README",
+          "Số hộp trung bình trước khi chia train và test",
+          "Số tham số mạng và số ảnh đã dùng huấn luyện",
+          "Hash dữ liệu, tiền xử lý và ngưỡng"
+        ],
+        "a": 3,
+        "ex": "Cùng trọng số vẫn có thể nhận tensor khác."
+      },
+      {
+        "day": 13,
+        "d": 2,
+        "q": "Phân biệt pillar và voxel.",
+        "hint": "Đếm trục chia lưới.",
+        "ex": "Voxel chia x,y,z. Pillar gom theo x,y và mã hóa đặc trưng từ điểm dọc cột, có thể dùng z làm đầu vào trước khi rải BEV.",
+        "criteria": [
+          "Phân biệt trục",
+          "Cách giữ cao độ"
+        ]
+      },
+      {
+        "day": 13,
+        "d": 3,
+        "q": "Lập đối chứng cho nghi ngờ lệch z do tiền xử lý.",
+        "hint": "Giữ điểm và checkpoint cố định.",
+        "ex": "Đo z mặt đường trên dữ liệu thô, đối chiếu quy ước mô hình. Chạy hai bản chỉ khác chuyển gốc, so đáy hộp trên nhiều vật với GT cùng hệ. Nếu lệch cùng hướng biến mất, sửa pipeline rồi tái xuất.",
+        "criteria": [
+          "Cô lập biến",
+          "Kiểm trên nhiều vật"
+        ]
+      }
+    ],
+    "rule": "Kiểm riêng trục z. Giao thể tích cần cả diện tích giao footprint và độ cao giao dương."
+  },
+  {
+    "day": 14,
+    "title": "Duy trì track 3D và đối chiếu camera–LiDAR",
+    "pages": "3–27, 35–59",
+    "parts": [
+      [
+        "Bất biến và đại lượng động",
+        "Với vật cứng, kiểm lớp, danh tính và kích thước xuyên chuỗi. Vị trí, hướng và số điểm có thể đổi. Frame dày điểm làm neo kích thước cho frame thưa. Trong ego frame, cả vật đứng yên cũng có thể dịch chuyển khi xe mang cảm biến di chuyển."
+      ],
+      [
+        "Lỗi chỉ thấy khi phát lại",
+        "Split là một vật bị cắt thành nhiều track. Merge là nhiều vật dùng chung một track. ID switch xảy ra khi liên kết danh tính đổi. Vẽ đồ thị tâm, kích thước và yaw theo thời gian. Trước khi kết luận quay đột ngột, xét tính tuần hoàn của góc và quy ước hướng đầu."
+      ],
+      [
+        "Từ 3D đến pixel",
+        "Ngoại tại đổi điểm sang hệ camera. Trong mô hình lỗ kim sau hiệu chỉnh, với Z dương, u=fx·X/Z+cx và v=fy·Y/Z+cy. Nội tại chứa tiêu cự và tâm ảnh. Một pixel xác định tia nhìn, không cho duy nhất khoảng cách. Kiểm cả mốc thời gian vì hai cảm biến có thể nhìn vật ở thời điểm khác."
+      ]
+    ],
+    "quiz": "Yaw từ 179° sang −179° có nhất thiết quay 358°?",
+    "answer": "Khoảng cách góc ngắn nhất chỉ 2°. Cần chuẩn hóa góc trước khi tìm bước nhảy.",
+    "bank": [
+      {
+        "day": 14,
+        "d": 1,
+        "q": "Hai vật cùng một track là lỗi gì?",
+        "o": [
+          "Split",
+          "Padding",
+          "Merge",
+          "Crop"
+        ],
+        "a": 2,
+        "ex": "Nhiều vật bị gộp."
+      },
+      {
+        "day": 14,
+        "d": 1,
+        "q": "Tham số nào thuộc nội tại camera?",
+        "o": [
+          "Tịnh tiến LiDAR",
+          "Tiêu cự",
+          "Vận tốc xe",
+          "Track ID"
+        ],
+        "a": 1,
+        "ex": "Nội tại mô tả phép chiếu."
+      },
+      {
+        "day": 14,
+        "d": 1,
+        "q": "Đổi hệ LiDAR sang camera dùng gì?",
+        "o": [
+          "Ngoại tại",
+          "Ngưỡng lớp",
+          "NMS",
+          "Tỷ lệ train"
+        ],
+        "a": 0,
+        "ex": "Dùng phép quay và tịnh tiến."
+      },
+      {
+        "day": 14,
+        "d": 2,
+        "q": "Vật đứng yên đổi vị trí trong hệ xe. Giải thích nào hợp lý?",
+        "o": [
+          "Xe mang cảm biến di chuyển",
+          "Vật chắc chắn đổi lớp",
+          "ID phải đổi",
+          "Hộp phải co lại"
+        ],
+        "a": 0,
+        "ex": "Gốc hệ xe đang chuyển động."
+      },
+      {
+        "day": 14,
+        "d": 2,
+        "q": "Một pixel cho gì nếu biết nội tại mà chưa biết độ sâu?",
+        "o": [
+          "Một điểm 3D duy nhất",
+          "Chiều dài vật",
+          "Vận tốc vật",
+          "Một tia nhìn"
+        ],
+        "a": 3,
+        "ex": "Mọi độ sâu dương dọc tia cho cùng pixel."
+      },
+      {
+        "day": 14,
+        "d": 2,
+        "q": "Vì sao cần xem frame dày điểm?",
+        "o": [
+          "Giữ nguyên tâm cho cả chuỗi",
+          "Tăng số ID",
+          "Ước lượng kích thước ổn định",
+          "Xóa frame bị che"
+        ],
+        "a": 2,
+        "ex": "Cùng vật cứng nên tận dụng mốc rõ."
+      },
+      {
+        "day": 14,
+        "d": 3,
+        "q": "fx=500, X=2, Z=10, cx=320. u bằng bao nhiêu?",
+        "o": [
+          "100",
+          "820",
+          "420",
+          "220"
+        ],
+        "a": 2,
+        "ex": "500×2/10+320."
+      },
+      {
+        "day": 14,
+        "d": 3,
+        "q": "Vật đi tương đối 8 m/s. Lệch 75 ms tạo sai lệch dịch chuyển bao nhiêu?",
+        "o": [
+          "6 m",
+          "0,6 m",
+          "0,075 m",
+          "1,2 m"
+        ],
+        "a": 1,
+        "ex": "8×0,075."
+      },
+      {
+        "day": 14,
+        "d": 2,
+        "days": [
+          14,
+          12
+        ],
+        "q": "Cụm điểm xe mỏng đi khi xa, kích thước hộp giảm nửa. Kiểm gì?",
+        "o": [
+          "So kích thước cùng ID ở frame rõ",
+          "Tạo ID mới theo số điểm",
+          "Xóa mọi hộp xa",
+          "Đổi đơn vị góc"
+        ],
+        "a": 0,
+        "ex": "Không để độ thưa làm co vật."
+      },
+      {
+        "day": 14,
+        "d": 3,
+        "days": [
+          14,
+          13
+        ],
+        "q": "Cuboid khớp cụm LiDAR từ nhiều góc nhìn nhưng lệch trên ảnh của hàng loạt vật tĩnh khi xe đứng yên. Giả thuyết nào giải thích trực tiếp sự khác nhau giữa hai phép kiểm?",
+        "o": [
+          "Sai biến đổi sang camera hoặc nội tại",
+          "Sai chính sách giữ ID khi mất dấu tạm thời",
+          "Lỗi dự báo vận tốc khi phương tiện tăng tốc",
+          "Ngưỡng ghép track quá cao trong cảnh đông"
+        ],
+        "a": 0,
+        "ex": "BEV đúng chưa xác nhận phép chiếu sang ảnh."
+      },
+      {
+        "day": 14,
+        "d": 2,
+        "q": "Nêu dấu hiệu một track bị tách sai.",
+        "hint": "Xem ranh giới mất dấu.",
+        "ex": "ID cũ kết thúc ngay trước che khuất, ID mới xuất hiện ở vị trí và hướng phù hợp sau đó. Đối chiếu kích thước, quỹ đạo và vật cạnh tranh trước khi nối.",
+        "criteria": [
+          "Nêu dấu hiệu",
+          "Có đối chiếu khác vật"
+        ]
+      },
+      {
+        "day": 14,
+        "d": 3,
+        "q": "Tách lỗi đồng bộ và hiệu chuẩn bằng hai nhóm cảnh.",
+        "hint": "So mẫu tĩnh với mẫu chuyển động.",
+        "ex": "Dùng cả xe và vật đứng yên để kiểm chiếu nhiều vị trí. Nếu lệch vẫn có, rà nội ngoại tại. Khi tĩnh đúng nhưng lệch tăng theo tốc độ tương đối, so timestamp và thử căn thời gian. Hai lỗi có thể cùng tồn tại.",
+        "criteria": [
+          "Đối chứng tĩnh",
+          "Cơ chế động"
+        ]
+      }
+    ],
+    "rule": "Lấy hiệu góc theo đường ngắn nhất quanh vòng tròn. Kiểm hướng đầu độc lập với độ giao hộp."
+  },
+  {
+    "day": 16,
+    "title": "Thu thập có mục tiêu và đo độ phủ",
+    "pages": "3–24, 31–52",
+    "parts": [
+      [
+        "Đọc yêu cầu từ lỗi",
+        "Đổi lời nhờ “thêm ảnh khó” thành lát dữ liệu xác định được bằng đối tượng, điều kiện, tiêu chí nhận và loại, số cảnh độc lập và mục tiêu cải thiện. Xem cả số ca bỏ sót, tỷ lệ lỗi, mức quan trọng và độ tin cậy của mẫu. Recall thấp trên hai ca chưa đủ quyết định toàn bộ ngân sách."
+      ],
+      [
+        "Tìm và kiểm độ phủ",
+        "Dùng metadata để lọc camera, giờ và tuyến. Tìm bằng embedding với ví dụ dương để phát hiện hình ảnh tương tự ngay cả khi tên tệp vô nghĩa. Xem thủ công các kết quả gần nhưng sai chủ đề, thêm ví dụ âm. Gom theo phiên quay, sự kiện và độ giống để tránh một đoạn video lấp đầy chỉ tiêu."
+      ],
+      [
+        "Hồ sơ bàn giao",
+        "Mỗi mẫu cần nguồn, quyền sử dụng, điều kiện hạn chế, mã chuỗi và lý do chọn. Tách nhóm chưa rõ quyền khỏi lô phát hành. Báo cả số ảnh và số cảnh sau khử trùng, bảng độ phủ chéo, phần chưa đạt và kế hoạch bù. Một PoC có giá trị khi người khác có thể tái hiện cách lấy mẫu."
+      ]
+    ],
+    "quiz": "A bỏ 4/10, B bỏ 90/1000. Nhóm nào có nhiều lỗi hơn?",
+    "answer": "B có nhiều lỗi ở mẫu quan sát, A có tỷ lệ bỏ cao hơn. Chọn ưu tiên còn phụ thuộc mức quan trọng và phân bố đích.",
+    "bank": [
+      {
+        "day": 16,
+        "d": 1,
+        "q": "Muốn lọc ảnh theo camera trước tiên dùng gì?",
+        "o": [
+          "Metadata",
+          "Độ dài nhãn",
+          "Số đỉnh polygon",
+          "Tốc độ học"
+        ],
+        "a": 0,
+        "ex": "ID camera là trường cấu trúc."
+      },
+      {
+        "day": 16,
+        "d": 1,
+        "q": "Tìm ảnh giống một ảnh mẫu khi tên vô nghĩa dùng gì?",
+        "o": [
+          "Thứ tự file",
+          "Mã nhân viên",
+          "Cỡ thư mục",
+          "Embedding ảnh"
+        ],
+        "a": 3,
+        "ex": "Đặc trưng thị giác hỗ trợ tìm gần."
+      },
+      {
+        "day": 16,
+        "d": 1,
+        "q": "Đơn vị nào giảm đếm lặp video?",
+        "o": [
+          "Pixel",
+          "Dung lượng",
+          "Sự kiện độc lập",
+          "Số lần sao chép"
+        ],
+        "a": 2,
+        "ex": "Một sự kiện có thể có nhiều frame."
+      },
+      {
+        "day": 16,
+        "d": 2,
+        "q": "Ảnh tải được nhưng chưa rõ quyền. Xếp đâu?",
+        "o": [
+          "Train ngay",
+          "Test công khai",
+          "Chờ xác minh",
+          "Bỏ thông tin nguồn"
+        ],
+        "a": 2,
+        "ex": "Truy cập được chưa đủ quyền sử dụng."
+      },
+      {
+        "day": 16,
+        "d": 2,
+        "q": "80 ảnh từ 4 clip, mỗi clip đúng một sự kiện riêng. Có mấy sự kiện?",
+        "o": [
+          "80",
+          "4",
+          "20",
+          "320"
+        ],
+        "a": 1,
+        "ex": "Đếm đơn vị độc lập."
+      },
+      {
+        "day": 16,
+        "d": 2,
+        "q": "Đủ ảnh đêm và đủ ảnh mưa nhưng thiếu đêm mưa. Xem bảng nào?",
+        "o": [
+          "Bảng chéo thời điểm × thời tiết",
+          "Tổng số ảnh",
+          "Danh sách tác giả",
+          "Histogram độ dài tên"
+        ],
+        "a": 0,
+        "ex": "Hai phân bố biên chưa xác định giao."
+      },
+      {
+        "day": 16,
+        "d": 3,
+        "q": "Cần 150 mẫu hợp lệ, tỷ lệ đạt dự kiến 60%. Thu bao nhiêu để kỳ vọng đủ?",
+        "o": [
+          "250",
+          "210",
+          "90",
+          "375"
+        ],
+        "a": 0,
+        "ex": "150/0,6. Không bảo đảm chắc chắn."
+      },
+      {
+        "day": 16,
+        "d": 3,
+        "q": "100 ảnh chia 10 cảnh, một cảnh chiếm 91 ảnh. Giới hạn 3 ảnh mỗi cảnh, giữ tối đa bao nhiêu?",
+        "o": [
+          "30",
+          "10",
+          "13",
+          "12"
+        ],
+        "a": 3,
+        "ex": "Chín cảnh còn lại mỗi cảnh đúng một ảnh."
+      },
+      {
+        "day": 16,
+        "d": 2,
+        "days": [
+          16,
+          19
+        ],
+        "q": "Có thể gán 50 frame. Trong 50 vị trí đầu theo entropy, 45 frame là một xe đi qua cùng góc đường. Mục tiêu là tăng số sự kiện khác nhau mà vẫn ưu tiên khó. Làm gì?",
+        "o": [
+          "Giữ nguyên top 50 vì mỗi frame có timestamp riêng",
+          "Ưu tiên clip dài theo tổng entropy chưa chuẩn hóa",
+          "Giới hạn theo cụm rồi xếp theo độ khó",
+          "Chọn 50 frame cách đều trong riêng clip đứng đầu"
+        ],
+        "a": 2,
+        "ex": "Cân bằng giá trị biên và độ phủ."
+      },
+      {
+        "day": 16,
+        "d": 3,
+        "days": [
+          16,
+          28
+        ],
+        "q": "Lớp A recall 50% trên 2 vật, lớp B 80% trên 500. Kết luận chắc chắn nào đúng?",
+        "o": [
+          "A luôn ưu tiên cao nhất",
+          "A có nhiều lỗi tuyệt đối hơn",
+          "B có 100 FN trong mẫu",
+          "B không cần xác minh thêm"
+        ],
+        "a": 2,
+        "ex": "A có 1 FN, mẫu rất nhỏ."
+      },
+      {
+        "day": 16,
+        "d": 2,
+        "q": "Viết một yêu cầu thu thập đo được.",
+        "hint": "Chốt lát và đơn vị đếm.",
+        "ex": "Ví dụ lấy 40 sự kiện xe máy ban đêm từ ít nhất bốn tuyến, tối đa hai frame mỗi sự kiện, có camera ID và quyền sử dụng rõ. Báo số sự kiện đủ điều kiện sau kiểm.",
+        "criteria": [
+          "Tiêu chí chọn",
+          "Đơn vị và truy vết"
+        ]
+      },
+      {
+        "day": 16,
+        "d": 3,
+        "q": "Hai nguồn đều đủ 500 ảnh. So sánh giá trị trước khi mua thêm.",
+        "hint": "Xem cái mới thêm vào kho.",
+        "ex": "Kiểm quyền và chất lượng, khử trùng với kho cũ, so số cảnh độc lập lấp ô thiếu. Chia chi phí cho số cảnh mới đạt. Thử lô nhỏ và đo trên cùng lát thật độc lập.",
+        "criteria": [
+          "Tính lợi ích tăng thêm",
+          "Đối chứng và chi phí"
+        ]
+      }
+    ],
+    "rule": "Đọc cả tỷ lệ lỗi lẫn số đếm và quy mô nhóm. Xếp ưu tiên theo mục tiêu đã cho trong đề."
+  },
+  {
+    "day": 17,
+    "title": "Dữ liệu tổng hợp từ mô phỏng và AI sinh",
+    "pages": "3–23, 33–53, 63–83",
+    "parts": [
+      [
+        "Chọn công cụ theo nhãn",
+        "Simulator điều khiển được actor, camera, ánh sáng và lịch chuyển động. Dùng khi cần trạng thái 3D hoặc quan hệ qua nhiều frame. AI sinh ảnh tạo nhanh nhiều biến thể hình thức nhưng mô tả trong prompt chưa chứng minh vật thật sự xuất hiện. Xác minh nội dung và gán lại nhãn cần thiết."
+      ],
+      [
+        "Tái lập cảnh",
+        "Ghi bản đồ, phiên bản tài nguyên, seed, cấu hình camera, vị trí lắp, FOV và bước thời gian. Ở chế độ đồng bộ, ghép khung ảnh với trạng thái cùng tick. Seed không thay thế việc lưu cấu hình. Khác góc nhìn có thể làm phân bố kích thước vật khác hẳn dữ liệu đích."
+      ],
+      [
+        "Nhãn tự động cũng cần duyệt",
+        "Hộp từ trạng thái thế giới có thể nằm sau camera, ngoài ảnh hoặc bị vật khác che. Kiểm độ sâu, cắt theo biên ảnh, xác minh phần thấy và chuyển lớp sang taxonomy đích. Bàn giao kèm nguồn sinh, quyền, tỷ lệ loại, chi phí trên mỗi ảnh dùng được và ví dụ lỗi. Đánh giá cuối cần dữ liệu thật độc lập."
+      ]
+    ],
+    "quiz": "Sinh 1.000 ảnh giá 0,09 mỗi ảnh, giữ 750. Chi phí sinh mỗi ảnh đạt?",
+    "answer": "90/750 = 0,12 trước chi phí kiểm và gán nhãn.",
+    "bank": [
+      {
+        "day": 17,
+        "d": 1,
+        "q": "Nguồn nào có sẵn trạng thái actor 3D?",
+        "o": [
+          "Prompt văn bản",
+          "Simulator",
+          "Ảnh JPEG đơn",
+          "Tên kịch bản"
+        ],
+        "a": 1,
+        "ex": "Thế giới mô phỏng chứa biến trạng thái."
+      },
+      {
+        "day": 17,
+        "d": 1,
+        "q": "Seed hỗ trợ việc gì?",
+        "o": [
+          "Tái lập lựa chọn ngẫu nhiên",
+          "Xác nhận bản quyền",
+          "Xóa domain gap",
+          "Đảm bảo nhãn đúng"
+        ],
+        "a": 0,
+        "ex": "Còn cần đúng cấu hình."
+      },
+      {
+        "day": 17,
+        "d": 1,
+        "q": "FOV mô tả gì?",
+        "o": [
+          "Tần suất ID",
+          "Màu nhãn",
+          "Độ tin cậy",
+          "Góc nhìn"
+        ],
+        "a": 3,
+        "ex": "Góc nhìn quyết định phạm vi ảnh."
+      },
+      {
+        "day": 17,
+        "d": 2,
+        "q": "Prompt yêu cầu ba người, ảnh chỉ có hai. Gán theo gì?",
+        "o": [
+          "Số trong prompt",
+          "Số token",
+          "Số seed",
+          "Nội dung ảnh đã kiểm"
+        ],
+        "a": 3,
+        "ex": "Prompt là yêu cầu đầu vào."
+      },
+      {
+        "day": 17,
+        "d": 2,
+        "q": "Vì sao cần tick đồng bộ?",
+        "o": [
+          "Tạo nhiều class",
+          "Tăng số camera",
+          "Ghép trạng thái với ảnh đúng lúc",
+          "Giảm số polygon"
+        ],
+        "a": 2,
+        "ex": "Lệch tick tạo sai vị trí."
+      },
+      {
+        "day": 17,
+        "d": 2,
+        "q": "Vật trong thế giới nằm sau camera. Nhãn ảnh nhìn thấy nên làm gì?",
+        "o": [
+          "Kẹp vào mép ảnh",
+          "Loại khỏi ảnh đó",
+          "Đặt hộp ở tâm",
+          "Đổi thành vật nhỏ"
+        ],
+        "a": 1,
+        "ex": "Không có hình chiếu nhìn thấy."
+      },
+      {
+        "day": 17,
+        "d": 3,
+        "q": "Mỗi cảnh cho 4 góc máy, có 60 cảnh. Chia tập tránh rò rỉ theo gì?",
+        "o": [
+          "240 ảnh riêng lẻ",
+          "60 nhóm cảnh",
+          "Từng hộp riêng",
+          "Tên lớp"
+        ],
+        "a": 1,
+        "ex": "Bốn góc chia sẻ thế giới."
+      },
+      {
+        "day": 17,
+        "d": 3,
+        "q": "Nguồn A giá 0,1 giữ 50%, B giá 0,15 giữ 90%. Chỉ tính phí sinh, chọn gì?",
+        "o": [
+          "B khoảng 0,167 mỗi ảnh đạt",
+          "A vì 0,1 nhỏ hơn 0,15",
+          "Hai bên cùng 0,2",
+          "A vì chỉ tốn 0,05"
+        ],
+        "a": 0,
+        "ex": "A tốn 0,2 mỗi ảnh dùng được."
+      },
+      {
+        "day": 17,
+        "d": 2,
+        "days": [
+          17,
+          18
+        ],
+        "q": "Ảnh dựng có màu và nhiễu sát dữ liệu thật nhưng cùng một xe ở cùng cự ly lại chiếm gấp đôi chiều rộng ảnh. Nên thử thay đổi nào trước khi sinh tiếp?",
+        "o": [
+          "Đổi cường độ bóng và nhiệt độ màu",
+          "Tăng số seed trên cấu hình đang dùng",
+          "Thay phân bố số lượng xe trong mỗi cảnh",
+          "Đối chiếu FOV và vị trí camera"
+        ],
+        "a": 3,
+        "ex": "Góc nhìn là nguồn lệch hình học."
+      },
+      {
+        "day": 17,
+        "d": 3,
+        "days": [
+          17,
+          16
+        ],
+        "q": "Có 300 ảnh nhưng do một seed lặp nguyên cảnh. Chỉ tiêu nào bị thổi phồng?",
+        "o": [
+          "Số tiền đã thanh toán",
+          "Số byte lưu thực tế",
+          "Độ phân giải mỗi ảnh",
+          "Độ phủ tính qua số ảnh"
+        ],
+        "a": 3,
+        "ex": "Số ảnh không chứng minh số tình huống."
+      },
+      {
+        "day": 17,
+        "d": 2,
+        "q": "Vì sao simulator biết hộp thế giới mà vẫn có nhãn ảnh sai?",
+        "hint": "Phân biệt tồn tại với nhìn thấy.",
+        "ex": "Actor có thể ở sau vật khác hoặc ngoài FOV. Cần ghép đúng tick, chiếu sang camera, xét che khuất và quy tắc cắt.",
+        "criteria": [
+          "Hai không gian",
+          "Kiểm tính thấy"
+        ]
+      },
+      {
+        "day": 17,
+        "d": 3,
+        "q": "Thiết kế một lô hỗn hợp mô phỏng và sinh ảnh.",
+        "hint": "Xác định đầu ra từng nguồn.",
+        "ex": "Dùng mô phỏng cho chuỗi có hình học cần truy vết. Dùng ảnh sinh cho biến thể ngoại hình sau duyệt tay. Lưu nguồn và cấu hình, tách cảnh gốc khỏi test và đo trên dữ liệu thật theo từng nhóm.",
+        "criteria": [
+          "Phân vai nguồn",
+          "Đánh giá độc lập"
+        ]
+      }
+    ],
+    "rule": "Chia tổng chi phí sinh cho số ảnh hợp lệ sau lọc. Cộng chi phí kiểm nếu đề hỏi toàn bộ dây chuyền."
+  },
+  {
+    "day": 18,
+    "title": "Khoảng cách miền và tăng cường dữ liệu",
+    "pages": "3–33, 43–73",
+    "parts": [
+      [
+        "Nhận diện domain gap",
+        "So dữ liệu tạo với dữ liệu thật theo ánh sáng, nhiễu, cấu trúc cảnh, kích thước vật và tương quan lớp. Một mô hình có thể học dấu vết render thay vì hình dạng vật. Domain randomization làm đa dạng điều kiện, còn tái dựng từ cảnh thật giữ đặc điểm nơi quay nhưng không tự tạo thêm tình huống độc lập."
+      ],
+      [
+        "Biến đổi phải đi cùng nhãn",
+        "Đổi sáng thường giữ tọa độ nếu vật còn quan sát được. Crop, lật, xoay phải tác động đồng bộ lên hộp, keypoint và mask. Sau crop cần cắt biên và kiểm phần còn thấy. MixUp trộn tín hiệu, CutMix thay một miền ảnh, nên quy tắc cập nhật nhãn phụ thuộc nhiệm vụ. Với instance phải xử lý che và tránh trùng ID."
+      ],
+      [
+        "Đo bằng thí nghiệm loại trừ",
+        "Tách train trước khi sinh biến thể. So baseline thật, thật cộng tăng cường và thật cộng synthetic trên cùng test thật. Giữ số bước học tương đương, đo cả lát khó lẫn phổ biến. Nếu tăng ảnh chỉ giúp test tổng hợp, xem lại phân bố và tỷ trọng trộn trước khi mở rộng."
+      ]
+    ],
+    "quiz": "100 ảnh gốc tạo 5 biến thể mỗi ảnh. Có 600 cảnh độc lập không?",
+    "answer": "Có 600 ảnh nếu giữ cả bản gốc nhưng chỉ 100 nhóm nguồn. Chia theo nguồn trước.",
+    "bank": [
+      {
+        "day": 18,
+        "d": 1,
+        "q": "Domain gap mô tả gì?",
+        "o": [
+          "Số ký tự tên lớp",
+          "Kích thước lô",
+          "Khác phân bố giữa miền",
+          "Khoảng trống ổ cứng"
+        ],
+        "a": 2,
+        "ex": "Ví dụ nhiễu thật khác render."
+      },
+      {
+        "day": 18,
+        "d": 1,
+        "q": "Phép nào thường giữ nguyên tọa độ?",
+        "o": [
+          "Crop",
+          "Đổi độ sáng nhẹ",
+          "Lật ngang",
+          "Xoay ảnh"
+        ],
+        "a": 1,
+        "ex": "Không đổi hình học."
+      },
+      {
+        "day": 18,
+        "d": 1,
+        "q": "CutMix làm gì?",
+        "o": [
+          "Thay vùng ảnh bằng vùng nguồn khác",
+          "Trộn đều toàn ảnh",
+          "Chỉ đổi metadata",
+          "Xóa mọi nhãn"
+        ],
+        "a": 0,
+        "ex": "Nhãn phải theo vùng bị thay."
+      },
+      {
+        "day": 18,
+        "d": 2,
+        "q": "Tăng cường nên thực hiện sau bước nào để tránh rò rỉ?",
+        "o": [
+          "Chia nhóm nguồn thành split",
+          "Công bố test",
+          "Chấm điểm cuối",
+          "Gộp train và test"
+        ],
+        "a": 0,
+        "ex": "Biến thể cùng gốc phải đi cùng nhau."
+      },
+      {
+        "day": 18,
+        "d": 2,
+        "q": "Lật ảnh có nhãn rẽ trái. Ngoài tọa độ còn kiểm gì?",
+        "o": [
+          "Ngày xuất tệp",
+          "Số seed",
+          "Mã camera vật lý mới",
+          "Ngữ nghĩa hướng"
+        ],
+        "a": 3,
+        "ex": "Phép lật có thể đổi lớp hướng."
+      },
+      {
+        "day": 18,
+        "d": 2,
+        "q": "Mask ID lớp khi xoay nên dùng gì?",
+        "o": [
+          "Trung bình bốn điểm",
+          "Làm mờ",
+          "Nội suy gần nhất",
+          "Trộn alpha mã lớp"
+        ],
+        "a": 2,
+        "ex": "Bảo toàn mã rời rạc."
+      },
+      {
+        "day": 18,
+        "d": 3,
+        "q": "Crop bắt đầu x=40 rộng 100. Hộp x từ 20 đến 90. Sau dịch và cắt, khoảng nào?",
+        "o": [
+          "−20 đến 50",
+          "20 đến 90",
+          "0 đến 50",
+          "40 đến 90"
+        ],
+        "a": 2,
+        "ex": "Trừ 40 rồi clip."
+      },
+      {
+        "day": 18,
+        "d": 3,
+        "q": "Trộn 600 thật và 400 sinh, muốn giữ nguyên thật nhưng đưa tỷ lệ sinh xuống 25%. Giữ mấy ảnh sinh?",
+        "o": [
+          "150",
+          "200",
+          "250",
+          "300"
+        ],
+        "a": 1,
+        "ex": "x/(600+x)=0,25."
+      },
+      {
+        "day": 18,
+        "d": 2,
+        "days": [
+          18,
+          17
+        ],
+        "q": "Cảnh synthetic thiếu bóng và nhiễu đồng loạt. Thử gì?",
+        "o": [
+          "Đa dạng hóa điều kiện render sát miền đích",
+          "Sao chép thêm cùng cảnh",
+          "Bỏ hết ảnh thật khỏi test",
+          "Chỉ đổi seed chia tập"
+        ],
+        "a": 0,
+        "ex": "Nhắm vào tín hiệu khác biệt miền."
+      },
+      {
+        "day": 18,
+        "d": 3,
+        "days": [
+          18,
+          28
+        ],
+        "q": "AP tổng tăng 2 điểm khi thêm ảnh sinh nhưng lát mưa giảm 9. Đội chưa công bố số mẫu và chỉ tiêu theo điều kiện. Cần gì để quyết định có dùng bản mới?",
+        "o": [
+          "Cỡ mẫu, ngưỡng từng lát và lỗi trên ảnh thật",
+          "Chỉ lấy trung bình số học của hai chênh lệch",
+          "Chấm riêng ảnh mưa tổng hợp rồi thay kết quả thật",
+          "Dùng tỷ lệ ảnh sinh trong train để suy ra độ tin cậy"
+        ],
+        "a": 0,
+        "ex": "Điểm tổng che hồi quy cục bộ."
+      },
+      {
+        "day": 18,
+        "d": 2,
+        "q": "Nêu cách sửa nhãn khi crop một phần vật.",
+        "hint": "Đổi gốc rồi cắt.",
+        "ex": "Trừ offset, kẹp vào khung mới, tính phần còn thấy. Loại hộp rỗng và xử lý vật chạm biên theo quy tắc. Kiểm overlay.",
+        "criteria": [
+          "Biến đổi đúng",
+          "Xử lý ca biên"
+        ]
+      },
+      {
+        "day": 18,
+        "d": 3,
+        "q": "Cải thiện sau thêm synthetic có thể do tăng bước học. Thiết kế đối chứng.",
+        "hint": "Giữ ngân sách tối ưu.",
+        "ex": "So nhánh lặp dữ liệu thật với nhánh trộn synthetic có cùng số bước, cùng khởi tạo và quy trình. Lặp seed, đánh giá trên cùng test thật và báo chênh lệch theo lát.",
+        "criteria": [
+          "Khống chế số bước",
+          "So theo lát và seed"
+        ]
+      }
+    ],
+    "rule": "Đếm nhóm gốc trước khi đếm biến thể. Tách tập theo nhóm để tránh ảnh họ hàng ở hai phía."
+  },
+  {
+    "day": 19,
+    "title": "Tự động hóa pipeline và chiến lược chọn mẫu",
+    "pages": "Bản v2, 3–63, 83–143",
+    "parts": [
+      [
+        "Ba phép đo bất định",
+        "Least confidence ưu tiên xác suất lớn nhất thấp. Margin lấy chênh lệch hai xác suất cao nhất, càng nhỏ càng khó phân biệt. Entropy H=−Σp ln p dùng cả phân bố, chuẩn hóa bằng ln K với K>1. Quy ước 0 ln 0 bằng 0. Chỉ dùng phân bố lớp hợp lệ, không nhầm confidence hộp đơn lẻ với cả vector xác suất."
+      ],
+      [
+        "Từ box đến hàng chờ",
+        "Muốn chọn frame phải quy định cách tổng hợp điểm các box. Lấy cực đại bất định nhạy với một vật khó, lấy trung bình có thể làm chìm nó giữa nhiều vật dễ. Frame không có box cần tuyến kiểm riêng. Khử gần trùng, dành quota cho lớp thiếu và mẫu ngẫu nhiên rồi mới gửi người gán."
+      ],
+      [
+        "Quản lý vận hành",
+        "Pipeline cần mã mẫu ổn định, checkpoint, trạng thái lỗi và cơ chế chạy lại không tạo bản ghi trùng. Theo dõi thời gian mỗi frame, tỷ lệ sửa, lỗi còn lại trên gold độc lập và số mẫu đạt trên giờ. Tốc độ đột ngột tăng chỉ là tín hiệu kiểm tra. Quyết định dựa trên đối chiếu chất lượng và điều kiện nghiệm thu."
+      ]
+    ],
+    "quiz": "Hai lớp có p=0,51 và 0,49. Margin và ý nghĩa?",
+    "answer": "Chênh 0,02. Hai lựa chọn sát nhau nên ưu tiên xem xét nếu các điều kiện khác như nhau.",
+    "bank": [
+      {
+        "day": 19,
+        "d": 1,
+        "q": "Margin dùng mấy xác suất cao nhất?",
+        "o": [
+          "1",
+          "3 bắt buộc",
+          "Tất cả bắt buộc",
+          "2"
+        ],
+        "a": 3,
+        "ex": "Lấy hiệu hai vị trí đầu."
+      },
+      {
+        "day": 19,
+        "d": 1,
+        "q": "Phân bố nào có entropy nhị phân cao nhất?",
+        "o": [
+          "0,9 và 0,1",
+          "1 và 0",
+          "0,5 và 0,5",
+          "0,7 và 0,3"
+        ],
+        "a": 2,
+        "ex": "Đều nhau là bất định nhất."
+      },
+      {
+        "day": 19,
+        "d": 1,
+        "q": "Mẫu gold có vai trò gì?",
+        "o": [
+          "Tăng FPS",
+          "Đối chiếu chất lượng",
+          "Đổi taxonomy",
+          "Thay tên file"
+        ],
+        "a": 1,
+        "ex": "Có đáp án tham chiếu."
+      },
+      {
+        "day": 19,
+        "d": 2,
+        "q": "Entropy chuẩn hóa K lớp chia cho gì nếu dùng ln?",
+        "o": [
+          "K",
+          "ln K",
+          "K²",
+          "1/K"
+        ],
+        "a": 1,
+        "ex": "ln K là cực đại của entropy."
+      },
+      {
+        "day": 19,
+        "d": 2,
+        "q": "40 frame gold sai 3. Tỷ lệ lỗi?",
+        "o": [
+          "7,5%",
+          "3%",
+          "13,3%",
+          "92,5%"
+        ],
+        "a": 0,
+        "ex": "3/40."
+      },
+      {
+        "day": 19,
+        "d": 2,
+        "q": "Cần bắt một hộp rất bất định giữa nhiều hộp dễ. Gộp entropy cách nào nhạy nhất?",
+        "o": [
+          "Min",
+          "Trung vị",
+          "Phân vị thấp",
+          "Max"
+        ],
+        "a": 3,
+        "ex": "Giữ điểm cực trị."
+      },
+      {
+        "day": 19,
+        "d": 3,
+        "q": "A=(0,5,0,5,0), B=(0,5,0,25,0,25). Least confidence và entropy so ra sao?",
+        "o": [
+          "LC chọn A, entropy hòa",
+          "LC hòa, entropy A cao hơn",
+          "Cả hai đều hòa",
+          "LC hòa, entropy B cao hơn"
+        ],
+        "a": 3,
+        "ex": "Max cùng 0,5 nhưng B trải trên ba lớp."
+      },
+      {
+        "day": 19,
+        "d": 3,
+        "q": "Với 10 fps lấy frame 0,5,10,… trong 60 giây đủ 600 frame. Được bao nhiêu?",
+        "o": [
+          "60",
+          "300",
+          "120",
+          "100"
+        ],
+        "a": 2,
+        "ex": "Bước 5 cho 2 mẫu mỗi giây."
+      },
+      {
+        "day": 19,
+        "d": 2,
+        "days": [
+          19,
+          16
+        ],
+        "q": "Hàng đợi có 500 ảnh, ngân sách chỉ đủ 50. Hai mươi cụm cảnh khác nhau nhưng một cụm chiếm gần hết nhóm bất định cao. Muốn kiểm cả độ phủ lẫn chất lượng, nên ưu tiên cách nào?",
+        "o": [
+          "Cộng điểm bất định mọi frame và chọn cụm có tổng lớn nhất",
+          "Đặt quota theo cụm và giữ một phần mẫu ngẫu nhiên",
+          "Chỉ xét frame có đúng một box để so sánh điểm thuận tiện",
+          "Dùng toàn bộ ngân sách cho 50 frame đứng đầu theo entropy"
+        ],
+        "a": 1,
+        "ex": "Ưu tiên thông tin mới."
+      },
+      {
+        "day": 19,
+        "d": 3,
+        "days": [
+          19,
+          23
+        ],
+        "q": "Một nhóm nhanh gấp đôi, sai gold 8% khi trần cho phép 5%. Quyết định nào hợp lý?",
+        "o": [
+          "Chấp nhận vì năng suất cao",
+          "Tạm giữ lô và rà nguyên nhân",
+          "Đổi trần sau khi biết kết quả",
+          "Xóa mẫu gold bị sai"
+        ],
+        "a": 1,
+        "ex": "Ngưỡng chất lượng đã cam kết bị vượt."
+      },
+      {
+        "day": 19,
+        "d": 2,
+        "q": "So margin với entropy khi có hơn hai lớp.",
+        "hint": "Xét phần đuôi.",
+        "ex": "Margin chỉ nhìn hai lớp đầu, entropy nhìn mọi lớp. Hai vector có cùng hai số đầu nhưng phần còn lại trải khác nhau có thể cùng margin và khác entropy.",
+        "criteria": [
+          "Nêu phạm vi",
+          "Có tình huống phân biệt"
+        ]
+      },
+      {
+        "day": 19,
+        "d": 3,
+        "q": "Thiết kế cách chọn khi detector không trả hộp ở cảnh đêm.",
+        "hint": "Không có box thì không có entropy lớp box.",
+        "ex": "Tạo nhánh ảnh không phát hiện, phân tầng theo camera và ánh sáng, rà mù để tách âm thật và bỏ sót. Bổ sung mẫu thiếu vào train, theo dõi recall đêm trên tập khóa và so baseline.",
+        "criteria": [
+          "Nhánh cho ảnh trống",
+          "Đo lại độc lập"
+        ]
+      }
+    ],
+    "rule": "Sắp theo xác suất rồi trừ hai số đầu. Margin càng nhỏ thì hai lớp dẫn đầu càng khó phân biệt."
+  },
+  {
+    "day": 21,
+    "title": "DMS theo frame và theo sự kiện",
+    "pages": "11–35, 43–59",
+    "parts": [
+      [
+        "Tầng quan sát và tầng diễn giải",
+        "Gán trạng thái nhìn thấy ở từng frame trước khi ghép thành đoạn. Landmark là bằng chứng hỗ trợ. Tỷ lệ mở mắt EAR thường lấy tổng hai khoảng cách dọc chia hai lần khoảng ngang. Điểm thấp cũng có thể do landmark sai, góc nhìn hoặc kính. Khi không quan sát được cần dùng trạng thái thiếu bằng chứng theo guideline."
+      ],
+      [
+        "Đếm thời gian đúng biên",
+        "Nếu hai đầu a,b đều thuộc sự kiện thì có b−a+1 frame. Video CFR bước 1 dùng số frame chia fps. Với VFR dùng PTS của frame tiếp sau b trừ PTS của a. Khi lấy thưa hoặc chuyển định dạng cần bảng nối chỉ số trong công cụ với nguồn. Quy tắc lớn hơn 0,5 giây ở 30 fps yêu cầu ít nhất 16 frame."
+      ],
+      [
+        "Kiểm hai chiều",
+        "Từ sự kiện, kiểm xem có frame mâu thuẫn trong đoạn. Từ nhãn frame, tìm chuỗi liên tục đủ dài chưa có sự kiện. Không tự sửa theo cảnh báo. Đọc mẫu RGB, NIR ban đêm và kính phản xạ riêng, báo cả số kiểm lẫn số lỗi để tránh tỷ lệ gộp che nhóm yếu."
+      ]
+    ],
+    "quiz": "Đoạn từ 100 đến 114 ở 30 fps có vượt 0,5 giây?",
+    "answer": "15 frame đúng 0,5 giây. Dấu lớn hơn nghiêm ngặt loại trường hợp này.",
+    "bank": [
+      {
+        "day": 21,
+        "d": 1,
+        "q": "VFR cần dữ liệu nào để đo thời gian?",
+        "o": [
+          "FPS danh nghĩa duy nhất",
+          "PTS",
+          "Tên lớp",
+          "Số keypoint"
+        ],
+        "a": 1,
+        "ex": "Khoảng giữa frame thay đổi."
+      },
+      {
+        "day": 21,
+        "d": 1,
+        "q": "EAR chủ yếu mô tả gì?",
+        "o": [
+          "Độ mở mắt tương đối",
+          "Khoảng cách tới camera",
+          "ID người",
+          "Độ dài video"
+        ],
+        "a": 0,
+        "ex": "Dùng mốc quanh mắt."
+      },
+      {
+        "day": 21,
+        "d": 1,
+        "q": "Kính che mốc mắt gây điều gì?",
+        "o": [
+          "Chắc chắn nhắm mắt",
+          "Chắc chắn mở mắt",
+          "Thay đổi FPS",
+          "Giảm độ tin cậy quan sát"
+        ],
+        "a": 3,
+        "ex": "Cần đánh dấu thiếu bằng chứng."
+      },
+      {
+        "day": 21,
+        "d": 2,
+        "q": "Đoạn [20,35] gồm hai đầu có bao nhiêu frame?",
+        "o": [
+          "15",
+          "14",
+          "17",
+          "16"
+        ],
+        "a": 3,
+        "ex": "35−20+1."
+      },
+      {
+        "day": 21,
+        "d": 2,
+        "q": "Một giây CFR 30 fps lấy mỗi ba frame. Còn mấy mẫu?",
+        "o": [
+          "30",
+          "90",
+          "10",
+          "3"
+        ],
+        "a": 2,
+        "ex": "Tần suất lấy mẫu là 10 Hz."
+      },
+      {
+        "day": 21,
+        "d": 2,
+        "q": "Script thấy EAR thấp trong frame gán mở. Nên làm gì?",
+        "o": [
+          "Đổi ngay thành nhắm",
+          "Rà ảnh và mốc",
+          "Xóa clip",
+          "Chỉnh FPS"
+        ],
+        "a": 1,
+        "ex": "Cờ là nghi vấn."
+      },
+      {
+        "day": 21,
+        "d": 3,
+        "q": "PTS đầu đoạn 1,20 s, đầu frame cuối 1,73 s, đầu frame sau 1,79 s. Thời lượng?",
+        "o": [
+          "0,53 s",
+          "0,59 s",
+          "0,06 s",
+          "0,56 s"
+        ],
+        "a": 1,
+        "ex": "Lấy 1,79−1,20."
+      },
+      {
+        "day": 21,
+        "d": 3,
+        "q": "Ngưỡng lớn hơn 0,5 giây tại 25 fps cần tối thiểu mấy frame?",
+        "o": [
+          "13",
+          "12",
+          "14",
+          "16"
+        ],
+        "a": 0,
+        "ex": "Số nguyên nhỏ nhất vượt 12,5."
+      },
+      {
+        "day": 21,
+        "d": 2,
+        "days": [
+          21,
+          23
+        ],
+        "q": "Tệp sự kiện rỗng nhưng có 30 frame liên tiếp gán closed ở CFR 30 fps. Script hiện chỉ lặp trên từng sự kiện kiểm tra xem có frame open chen vào. Sửa thế nào để phát hiện thiếu sự kiện?",
+        "o": [
+          "Giảm ngưỡng độ dài trong vòng lặp qua event",
+          "Tăng dung sai biên đầu cuối cho từng event",
+          "Thêm kiểm tra độ dài khi đã tìm được event",
+          "Trích đoạn closed rồi đối chiếu bảng event"
+        ],
+        "a": 3,
+        "ex": "Không có event để vòng lặp một chiều xem."
+      },
+      {
+        "day": 21,
+        "d": 3,
+        "days": [
+          21,
+          28
+        ],
+        "q": "NIR sai 5/20, RGB sai 1/80. Tỷ lệ chung và NIR?",
+        "o": [
+          "15% và 25%",
+          "6% và 5%",
+          "13,125% và 20%",
+          "6% và 25%"
+        ],
+        "a": 3,
+        "ex": "Gộp 6/100, riêng NIR 5/20."
+      },
+      {
+        "day": 21,
+        "d": 2,
+        "q": "Vì sao cần bảng đối chiếu frame sau chuyển video?",
+        "hint": "Một số frame có thể bị nhân hoặc bỏ.",
+        "ex": "Chỉ số CVAT không chắc là chỉ số nguồn. Lưu ID clip, frame xuất, frame gốc và PTS để tái dựng biên và kiểm sự kiện.",
+        "criteria": [
+          "Rủi ro sai chỉ số",
+          "Thông tin ánh xạ"
+        ]
+      },
+      {
+        "day": 21,
+        "d": 3,
+        "q": "Một chuỗi nhắm 20 frame xen một frame không thấy mắt. Có ghép thành một event không?",
+        "hint": "Xem chính sách khoảng trống.",
+        "ex": "Không dùng unknown làm closed mặc định. Kiểm frame lân cận và quy tắc cho phép nối. Nếu yêu cầu liên tục, tách hai đoạn rồi tính lại độ dài từng đoạn. Nếu được nối, ghi căn cứ và vị trí thiếu.",
+        "criteria": [
+          "Xử lý unknown",
+          "Đếm lại theo quy tắc"
+        ]
+      }
+    ],
+    "rule": "Gạch chân dấu lớn hơn hay lớn hơn hoặc bằng. Đoạn đóng có số frame bằng cuối trừ đầu cộng một."
+  },
+  {
+    "day": 22,
+    "title": "OMS, vị trí ghế và kiểm tra thuộc tính",
+    "pages": "12–30, 39–57, 66",
+    "parts": [
+      [
+        "Mô hình dữ liệu cabin",
+        "Tách instance người, ghế và đồ vật. Quan hệ ai ở ghế nào phải dựa trên sơ đồ ghế theo xe và bằng chứng tư thế, không suy chỉ từ trái phải ảnh. Một ghế bị chắn không đồng nghĩa trống. Với người hàng sau, dùng các khung lân cận xác nhận sự hiện diện và quan hệ ghế."
+      ],
+      [
+        "Thuộc tính có điều kiện",
+        "Occluded mô tả đối tượng bị che. Khả năng chấm từng thuộc tính còn phụ thuộc vùng liên quan. Nhìn rõ người không có nghĩa nhìn được khóa dây. Tách trạng thái dây nhìn thấy khỏi xác nhận cài khóa, và giữ unknown đúng chỗ. Không dùng hình dáng đồ vật để tự suy ra có người."
+      ],
+      [
+        "Nghiệm thu nhiều cổng",
+        "Ghép đối tượng, kiểm lớp và biên, sau đó chấm từng thuộc tính trên mẫu có thể đánh giá. Công bố tỷ lệ chấm được để tránh che lỗi bằng unknown. Phiếu minh họa đặt ngưỡng riêng cho nhóm hộp nhỏ và lớn, kiểm độc lập seat, age, belt và bỏ sót trẻ. Quy ước cạnh dùng để chia nhóm cần chốt trước."
+      ]
+    ],
+    "quiz": "Chấm được 90 trong 100 ca, đúng 88. Accuracy và độ phủ?",
+    "answer": "88/90 ≈ 97,78% trên phần chấm được, độ phủ 90%. Không báo 97,78% mà bỏ mẫu số.",
+    "bank": [
+      {
+        "day": 22,
+        "d": 1,
+        "q": "Seat biểu diễn gì?",
+        "o": [
+          "Màu áo",
+          "Tuổi chính xác",
+          "Vị trí ghế",
+          "Độ cao máy"
+        ],
+        "a": 2,
+        "ex": "Đây là thuộc tính không gian."
+      },
+      {
+        "day": 22,
+        "d": 1,
+        "q": "Occluded áp cho gì trong schema bài?",
+        "o": [
+          "Tốc độ ghi",
+          "Đối tượng bị che",
+          "Lịch sử duyệt",
+          "Mã camera"
+        ],
+        "a": 1,
+        "ex": "Nó mô tả tình trạng quan sát."
+      },
+      {
+        "day": 22,
+        "d": 1,
+        "q": "Thấy dây qua vai, không thấy khóa. Kết luận nào có căn cứ?",
+        "o": [
+          "Dây nhìn thấy",
+          "Chắc chắn đã cài",
+          "Chắc chắn chưa cài",
+          "Ghế trống"
+        ],
+        "a": 0,
+        "ex": "Khóa là bằng chứng khác."
+      },
+      {
+        "day": 22,
+        "d": 2,
+        "q": "Hàng sau bị ghế trước che hoàn toàn ở một frame. Xem thêm gì?",
+        "o": [
+          "Khung lân cận cùng clip",
+          "Bảng màu ghế",
+          "Nhãn xe khác",
+          "Tên tệp bất kỳ"
+        ],
+        "a": 0,
+        "ex": "Tìm bằng chứng theo thời gian."
+      },
+      {
+        "day": 22,
+        "d": 2,
+        "q": "Nếu ngưỡng ≥0,85, IoU 0,84 thì sao?",
+        "o": [
+          "Đạt vì làm tròn một chữ số",
+          "Đạt nếu tên đúng",
+          "Bỏ qua luôn",
+          "Không đạt hình học"
+        ],
+        "a": 3,
+        "ex": "So giá trị với ngưỡng đã quy định."
+      },
+      {
+        "day": 22,
+        "d": 2,
+        "q": "Hai người bị gán cùng ghế đơn tại một thời điểm. Cần gì?",
+        "o": [
+          "Gộp hai hộp tự động",
+          "Xóa người nhỏ hơn",
+          "Gắn cờ quan hệ ghế",
+          "Chuyển cả hai sang ghế khác"
+        ],
+        "a": 2,
+        "ex": "Cần kiểm căn cứ thực."
+      },
+      {
+        "day": 22,
+        "d": 3,
+        "q": "Phiếu yêu cầu ≥98% trên 150 ca chấm được. Tối đa bao nhiêu sai?",
+        "o": [
+          "2",
+          "4",
+          "3",
+          "5"
+        ],
+        "a": 2,
+        "ex": "2% của 150 là 3."
+      },
+      {
+        "day": 22,
+        "d": 3,
+        "q": "Nếu ngưỡng 0,85 cho cạnh ngắn GT ≥50, còn lại 0,70 cho 20–49, hộp 80×48 IoU 0,78 thì sao?",
+        "o": [
+          "Trượt vì cạnh dài 80",
+          "Đạt theo ngưỡng 0,70",
+          "Trượt vì diện tích lớn",
+          "Đạt theo ngưỡng 0,85"
+        ],
+        "a": 1,
+        "ex": "Cạnh dùng phân nhóm là 48."
+      },
+      {
+        "day": 22,
+        "d": 2,
+        "days": [
+          22,
+          23
+        ],
+        "q": "Sau thay guideline, accuracy seat từ 94% lên 99% nhưng nhiều ca ghế sau trở thành unknown. Để phân biệt cải thiện thật với thay đổi mẫu số, cần kiểm gì?",
+        "o": [
+          "Độ phủ và điểm trên cùng ca chấm được",
+          "Chỉ lấy số đúng chia số có nhãn của từng bản",
+          "So số lượng người trung bình trên mỗi chuyến",
+          "Gộp unknown vào nhóm ghế trống rồi tính lại"
+        ],
+        "a": 0,
+        "ex": "Mẫu số có thể đã giảm."
+      },
+      {
+        "day": 22,
+        "d": 3,
+        "days": [
+          22,
+          28
+        ],
+        "q": "Cổng yêu cầu không bỏ sót trẻ trong mẫu kiểm. Accuracy 99,9% nhưng có một ca bỏ sót. Kết luận?",
+        "o": [
+          "Không qua cổng bắt buộc",
+          "Qua vì điểm tổng cao",
+          "Bỏ ca đó khỏi mẫu",
+          "Lấy trung bình hai tiêu chí"
+        ],
+        "a": 0,
+        "ex": "Điều kiện cứng tách khỏi trung bình."
+      },
+      {
+        "day": 22,
+        "d": 2,
+        "q": "Phân biệt ghế trống và ghế không quan sát được.",
+        "hint": "Có đủ bằng chứng âm không?",
+        "ex": "Ghế trống cần quan sát vùng ghế đủ rõ mà không có người. Vùng bị chắn cần unknown hoặc chuyển duyệt theo schema. Không suy từ thiếu detection.",
+        "criteria": [
+          "Bằng chứng âm",
+          "Giữ bất định"
+        ]
+      },
+      {
+        "day": 22,
+        "d": 3,
+        "q": "Xây báo cáo lỗi thuộc tính sau sửa.",
+        "hint": "Giữ mẫu đối chứng cố định.",
+        "ex": "So cùng ID trước và sau trên chuẩn độc lập. Báo đúng trên số chấm được và tỷ lệ unknown cho từng seat, age, belt, kèm bỏ sót người và ca quan trọng. Kiểm xem lợi ích có do loại bớt mẫu khó.",
+        "criteria": [
+          "Mẫu số theo thuộc tính",
+          "Rà ca bị loại"
+        ]
+      }
+    ],
+    "rule": "Thuộc tính chỉ chấm trên ca đủ bằng chứng. Luôn báo thêm tỷ lệ có thể chấm trên toàn bộ ca."
+  },
+  {
+    "day": 23,
+    "title": "Dữ liệu cabin, quyền sử dụng và QC tự động",
+    "pages": "3–39, 48–66",
+    "parts": [
+      [
+        "Kiểm từ kịch bản thu",
+        "Đối chiếu kế hoạch với số clip hợp lệ theo ánh sáng, ghế, tình huống và chủ thể độc lập. Tần suất frame lớn không thay thế được đa dạng người. Kiểm đồng ý sử dụng theo đúng phạm vi, tách bảng nhận diện khỏi mã dùng khi gán. Giữ các phiên của cùng người trong một nhóm khi mục tiêu là tổng quát hóa sang người mới."
+      ],
+      [
+        "Nguồn thật và nguồn tổng hợp",
+        "Dữ liệu sinh giúp lấp kịch bản hiếm, cần đánh dấu nguồn, kiểm giải phẫu, tính liên tục và quan hệ người với ghế. Nếu điều kiện khó chỉ có ảnh sinh, mô hình có thể dựa vào dấu vết nguồn. Lưu ma trận nguồn × điều kiện và đánh giá lại trên mẫu thật độc lập."
+      ],
+      [
+        "Viết luật không bỏ đuôi chuỗi",
+        "Quét các đoạn True liên tiếp, nhớ chốt đoạn còn mở ở cuối clip bằng phần tử False tạm. Với khoảng đóng, độ dài giao là max(0,min(b,d)−max(a,c)+1). Trong Python, đoạn [a,b] dùng slice a:b+1. Luật sinh danh sách nghi vấn, người kiểm quyết định. Lấy mẫu cả phần không bị cờ để đo bỏ sót."
+      ]
+    ],
+    "quiz": "Hai đoạn [4,10] và [10,15] giao mấy frame?",
+    "answer": "Một frame số 10. Khoảng đóng phải cộng 1 và chặn dưới bằng 0.",
+    "bank": [
+      {
+        "day": 23,
+        "d": 1,
+        "q": "Mã thay tên người giúp gì?",
+        "o": [
+          "Tăng FPS",
+          "Xóa mọi rủi ro riêng tư",
+          "Thay đồng ý sử dụng",
+          "Giảm lộ thông tin định danh"
+        ],
+        "a": 3,
+        "ex": "Vẫn cần bảo vệ bảng ánh xạ."
+      },
+      {
+        "day": 23,
+        "d": 1,
+        "q": "Khi chưa rõ đồng ý sử dụng nên làm gì?",
+        "o": [
+          "Công bố luôn",
+          "Gắn mã ngẫu nhiên rồi dùng",
+          "Tách lô chờ xác minh",
+          "Đổi tên clip"
+        ],
+        "a": 2,
+        "ex": "Đổi mã không cấp quyền."
+      },
+      {
+        "day": 23,
+        "d": 1,
+        "q": "Cờ QC tự động là gì?",
+        "o": [
+          "Lỗi chắc chắn",
+          "Ca cần kiểm chứng",
+          "Nhãn gold",
+          "Quyết định phát hành"
+        ],
+        "a": 1,
+        "ex": "Cần đo cờ sai."
+      },
+      {
+        "day": 23,
+        "d": 2,
+        "q": "Python lấy đủ frame 3 đến 8 dùng gì?",
+        "o": [
+          "x[3:8]",
+          "x[3:9]",
+          "x[2:8]",
+          "x[4:9]"
+        ],
+        "a": 1,
+        "ex": "Stop không được lấy."
+      },
+      {
+        "day": 23,
+        "d": 2,
+        "q": "Vì sao thêm False tạm sau chuỗi?",
+        "o": [
+          "Đóng đoạn True cuối",
+          "Tăng độ dài nhãn thật",
+          "Đảo mọi trạng thái",
+          "Xóa đoạn ngắn"
+        ],
+        "a": 0,
+        "ex": "Tạo chuyển tiếp để ghi nhận đoạn."
+      },
+      {
+        "day": 23,
+        "d": 2,
+        "q": "Muốn ước lượng lỗi lọt qua bộ cờ cần xem gì?",
+        "o": [
+          "Chỉ cờ đúng",
+          "Chỉ cờ sai",
+          "Tổng camera",
+          "Mẫu không bị cờ"
+        ],
+        "a": 3,
+        "ex": "Lỗi lọt thuộc nhóm âm dự đoán."
+      },
+      {
+        "day": 23,
+        "d": 3,
+        "q": "Máy gắn cờ 1.100 clip, xác nhận 640 lỗi trong đó. Precision gần bao nhiêu?",
+        "o": [
+          "3,2%",
+          "41,8%",
+          "Không cần biết số cờ",
+          "58,2%"
+        ],
+        "a": 3,
+        "ex": "640/1100."
+      },
+      {
+        "day": 23,
+        "d": 3,
+        "q": "[8,18] và [12,14] giao mấy frame?",
+        "o": [
+          "2",
+          "6",
+          "3",
+          "7"
+        ],
+        "a": 2,
+        "ex": "14−12+1."
+      },
+      {
+        "day": 23,
+        "d": 2,
+        "days": [
+          23,
+          21
+        ],
+        "q": "Luật yêu cầu ít nhất 16 frame. [22,37] có đủ độ dài?",
+        "o": [
+          "Thiếu một",
+          "Đủ đúng 16",
+          "Dư một",
+          "Chỉ có 14"
+        ],
+        "a": 1,
+        "ex": "Tính cả hai đầu."
+      },
+      {
+        "day": 23,
+        "d": 3,
+        "days": [
+          23,
+          22
+        ],
+        "q": "Cùng một người đổi ghế qua các clip nằm cả train và test. Đánh giá với người mới bị gì?",
+        "o": [
+          "Chỉ lỗi thứ tự ghế",
+          "Rò rỉ theo danh tính",
+          "Không ảnh hưởng vì khác ghế",
+          "Chỉ thay phân bố màu"
+        ],
+        "a": 1,
+        "ex": "Đổi ghế không tạo chủ thể độc lập."
+      },
+      {
+        "day": 23,
+        "d": 2,
+        "q": "Vẽ logic tìm đoạn True trên [0,1,1,0,1].",
+        "hint": "Đánh số từ 0.",
+        "ex": "Mở tại 1, gặp 0 ở 3 nên đóng ở 2. Mở tại 4 rồi chốt khi hết dãy. Hai đoạn là [1,2] và [4,4].",
+        "criteria": [
+          "Đúng đoạn giữa",
+          "Không mất đuôi"
+        ]
+      },
+      {
+        "day": 23,
+        "d": 3,
+        "q": "Một bộ cờ có precision cao, chưa biết recall. Thiết kế audit.",
+        "hint": "Xét cả hai nhóm.",
+        "ex": "Xác nhận các cờ và lấy mẫu ngẫu nhiên trong phần còn lại. Ước lượng tỷ lệ lỗi chưa cờ nhân quy mô phần đó rồi dùng TP/(TP+FN ước tính). Báo cỡ mẫu và bất định theo nhóm.",
+        "criteria": [
+          "Lấy mẫu âm",
+          "Quy đổi đúng quy mô"
+        ]
+      }
+    ],
+    "rule": "Với khoảng đóng, lấy đầu muộn hơn và cuối sớm hơn. Cộng một rồi chặn kết quả âm về 0."
+  },
+  {
+    "day": 24,
+    "title": "Dây chuyền cuboid và phân xử lỗi E1–E8",
+    "pages": "7–11, 19–31",
+    "parts": [
+      [
+        "Tách vai để giữ đối chứng",
+        "Người gán dựng cuboid và ghi ca mơ hồ. Người kiểm đối chiếu cụm điểm cùng hình ảnh, ghi mã lỗi và vị trí. Người phân xử xử lý bất đồng, chốt bản sửa và lưu bằng chứng. Vòng sau cần đối chiếu lại bằng cùng luật. Gold ẩn dùng đo độc lập sau khi khóa kết quả."
+      ],
+      [
+        "Bản đồ tám mã",
+        "Trong lab, E1 là ngược đầu, E2 sai đáy, E3 sai kích thước, E4 sai lớp. E5 là thiếu vật, E6 hộp ma, E7 lệch tâm, E8 sai thuộc tính che. Phân biệt loại lỗi với mức nghiêm trọng. Hộp trùng footprint khi quay 180° nên kiểm hướng đầu bằng camera, còn sai đáy cần đo theo mặt đường địa phương."
+      ],
+      [
+        "Từ script tới quyết định",
+        "Với hộp có tâm z và cao H, đáy bằng z−H/2. So chênh với mặt đường theo ngưỡng của lab. Với kích thước, dùng sai lệch tuyệt đối chia giá trị tham chiếu. Script chỉ nên gắn cờ khi thiếu bằng chứng. Đối chiếu cả số vật bị bỏ, không xóa vật khó để làm đẹp điểm của các hộp còn lại."
+      ]
+    ],
+    "quiz": "Kích thước chuẩn 4 m, đo 4,6 m. Có vượt ngưỡng lớn hơn 15%?",
+    "answer": "Sai lệch đúng 15%, chưa vượt. Phân biệt > và ≥ khi chấm.",
+    "bank": [
+      {
+        "day": 24,
+        "d": 1,
+        "q": "E1 chỉ lỗi gì?",
+        "o": [
+          "Ngược đầu",
+          "Sai đáy",
+          "Sai lớp",
+          "Hộp ma"
+        ],
+        "a": 0,
+        "ex": "E1 liên quan yaw."
+      },
+      {
+        "day": 24,
+        "d": 1,
+        "q": "Vật đủ điều kiện không có hộp thuộc mã nào?",
+        "o": [
+          "E6",
+          "E7",
+          "E8",
+          "E5"
+        ],
+        "a": 3,
+        "ex": "Thiếu vật khác hộp dư."
+      },
+      {
+        "day": 24,
+        "d": 1,
+        "q": "Gold ẩn dùng để làm gì?",
+        "o": [
+          "Chép nhãn trước khi làm",
+          "Tăng mật độ điểm",
+          "Đánh giá độc lập",
+          "Đặt hướng camera"
+        ],
+        "a": 2,
+        "ex": "Tránh điều chỉnh trực tiếp theo đáp án."
+      },
+      {
+        "day": 24,
+        "d": 2,
+        "q": "Hộp đúng lớp nhưng tâm trượt khỏi cụm điểm. Mã nào?",
+        "o": [
+          "E4",
+          "E1",
+          "E7",
+          "E8"
+        ],
+        "a": 2,
+        "ex": "E7 mô tả lệch tâm."
+      },
+      {
+        "day": 24,
+        "d": 2,
+        "q": "Bật sai occluded thuộc mã gì?",
+        "o": [
+          "E3",
+          "E8",
+          "E5",
+          "E2"
+        ],
+        "a": 1,
+        "ex": "Đây là lỗi thuộc tính."
+      },
+      {
+        "day": 24,
+        "d": 2,
+        "q": "Lab gắn E2 khi lệch đáy quá 0,3 m. Đáy −0,25, đường −0,1. Chênh lệch?",
+        "o": [
+          "0,15 m",
+          "0,35 m",
+          "0,25 m",
+          "0,1 m"
+        ],
+        "a": 0,
+        "ex": "Lấy trị tuyệt đối hiệu."
+      },
+      {
+        "day": 24,
+        "d": 3,
+        "q": "Tâm z=1,2, H=1,6, mặt đường z=0. Với trần 0,3, nhận xét?",
+        "o": [
+          "Đáy cao 0,4 nên gắn cờ",
+          "Đáy thấp 0,4 nên gắn cờ",
+          "Đáy đúng 0,3",
+          "Không thể tính"
+        ],
+        "a": 0,
+        "ex": "1,2−0,8 bằng 0,4."
+      },
+      {
+        "day": 24,
+        "d": 3,
+        "q": "Hướng chuẩn 350°, nhãn 10°. Lệch góc ngắn nhất?",
+        "o": [
+          "340°",
+          "180°",
+          "160°",
+          "20°"
+        ],
+        "a": 3,
+        "ex": "Đi qua mốc 0."
+      },
+      {
+        "day": 24,
+        "d": 2,
+        "days": [
+          24,
+          27
+        ],
+        "q": "Một hộp gần đột ngột không có điểm đúng lúc cả vùng mất tín hiệu. Nên làm gì?",
+        "o": [
+          "Xóa ngay mọi hộp",
+          "Đổi tất cả sang E1",
+          "Rà cảm biến trước khi kết luận E6",
+          "Gán nhãn mới theo số điểm"
+        ],
+        "a": 2,
+        "ex": "Mất nguồn có thể tạo cờ hộp ma giả."
+      },
+      {
+        "day": 24,
+        "d": 3,
+        "days": [
+          24,
+          28
+        ],
+        "q": "Một nhóm xóa nhiều hộp khó. Độ đúng trong phần còn giữ tăng, nhưng chưa biết số vật thật nào đã biến mất khỏi nhãn. Cần đối chiếu gì?",
+        "o": [
+          "IoU trung bình của riêng các cặp đã ghép",
+          "Tỷ lệ lỗi thuộc tính trên hộp còn lại",
+          "FN và recall trên gold cố định",
+          "Thời gian duyệt trên mỗi hộp được giữ"
+        ],
+        "a": 2,
+        "ex": "Vật thật bị xóa thành bỏ sót."
+      },
+      {
+        "day": 24,
+        "d": 2,
+        "q": "Viết một phiếu lỗi E2 có thể kiểm lại.",
+        "hint": "Ghi cả quy ước z.",
+        "ex": "Ghi scene, frame, ID và phiên bản. Ví dụ tâm 1,2 m, cao 1,6 m, đường 0, đáy cao 0,4 m vượt 0,3. Đính view cạnh, đề xuất chỉnh và đo lại.",
+        "criteria": [
+          "Định vị và bằng chứng",
+          "Tính và kiểm lại"
+        ]
+      },
+      {
+        "day": 24,
+        "d": 3,
+        "q": "Hai reviewer tranh luận ngược đầu hay lệch tâm. Cách phân xử?",
+        "hint": "Kiểm riêng hai đại lượng.",
+        "ex": "So tâm và footprint với cụm điểm trên BEV. Dùng camera và chuỗi để xác nhận đầu đuôi, không đồng nhất hướng chạy lùi với hướng đầu. Ghi E1 và E7 riêng nếu đều có bằng chứng.",
+        "criteria": [
+          "Phân tách góc và tâm",
+          "Nguồn kiểm độc lập"
+        ]
+      }
+    ],
+    "rule": "Sai lệch tương đối chia cho giá trị chuẩn. Chỉ làm tròn sau khi so với ngưỡng quy định."
+  },
+  {
+    "day": 27,
+    "title": "Kiểm định camera–LiDAR theo chuỗi",
+    "pages": "3–21, 27–39, 45–49",
+    "parts": [
+      [
+        "Ba nguồn bằng chứng",
+        "Đặt ảnh, điểm và nhãn cạnh nhau ở cùng frame. Kiểm quy ước hệ, chiều biến đổi và timestamp trước khi quy lỗi cho nhãn. Trong camera lỗ kim, dịch ngang ΔX khi độ sâu gần như cố định cho độ lệch xấp xỉ fx·ΔX/Z pixel. Vì vậy cùng sai số mét có thể trông rất khác ở gần và xa."
+      ],
+      [
+        "Đọc dấu hiệu theo thời gian",
+        "Rà bảy nhóm gồm đổi ID, phân mảnh, gộp vật, hộp ma, thiếu hộp giữa track, nhảy kích thước hoặc hướng và nối qua khoảng trống vô lý. Vẽ số điểm mỗi hộp, độ dài cạnh, vận tốc và yaw đã xử lý vòng góc. Tìm lỗi cùng xảy ra trên nhiều vật trước khi sửa một track. Mất cả dải điểm khác với một hộp rời cụm."
+      ],
+      [
+        "Tách phát triển và kiểm tra",
+        "Dùng chuỗi dev thiết kế luật và chốt ngưỡng. Trên hold-out mới, báo số lỗi thật bắt được, số cờ sai và loại lỗi bị lọt. Nếu chỉnh ngưỡng theo kết quả hold-out thì chuỗi đó đã tham gia phát triển. Giữ một chuỗi khác để xác nhận, ghi điều kiện camera, tốc độ và mật độ điểm đi kèm kết luận."
+      ]
+    ],
+    "quiz": "Lệch 0,2 giây, chuyển động ngang tương đối 5 m/s, fx=600, Z=20. Sai lệch xấp xỉ?",
+    "answer": "Dịch 1 m tương ứng khoảng 30 pixel nếu độ sâu ổn định. Dấu còn tùy chiều chuyển động.",
+    "bank": [
+      {
+        "day": 27,
+        "d": 1,
+        "q": "Một vật bị chia thành nhiều ID gọi là gì?",
+        "o": [
+          "Merge",
+          "Undistort",
+          "Projection",
+          "Fragmentation"
+        ],
+        "a": 3,
+        "ex": "Một danh tính bị cắt đoạn."
+      },
+      {
+        "day": 27,
+        "d": 1,
+        "q": "Tập nào dành để tinh chỉnh ngưỡng ban đầu?",
+        "o": [
+          "Hold-out cuối",
+          "Kết quả khách hàng",
+          "Dev",
+          "Bản gold đã niêm phong cuối"
+        ],
+        "a": 2,
+        "ex": "Giữ tập kiểm độc lập."
+      },
+      {
+        "day": 27,
+        "d": 1,
+        "q": "Đại lượng nào nối hai đồng hồ cảm biến?",
+        "o": [
+          "Cỡ hộp",
+          "Chênh timestamp",
+          "Điểm lớp",
+          "Độ rộng ảnh"
+        ],
+        "a": 1,
+        "ex": "Cần cùng đơn vị và gốc thời gian."
+      },
+      {
+        "day": 27,
+        "d": 2,
+        "q": "Track có hộp tại 7 và 9, vật còn ở 8 nhưng thiếu hộp. Cờ nào?",
+        "o": [
+          "Ngược đầu",
+          "Khoảng trống trong track",
+          "Sai lớp",
+          "Sai tiêu cự"
+        ],
+        "a": 1,
+        "ex": "Thiếu quan sát ở giữa tuổi track."
+      },
+      {
+        "day": 27,
+        "d": 2,
+        "q": "Một ID phình ra bao hai cụm riêng. Nghi lỗi gì?",
+        "o": [
+          "Merge",
+          "Split",
+          "Mất nhãn đơn thuần",
+          "Sai mã camera"
+        ],
+        "a": 0,
+        "ex": "Hai vật có thể bị gộp."
+      },
+      {
+        "day": 27,
+        "d": 2,
+        "q": "Đoạn mất dữ liệu dài 0,2 s nối hai tâm cách 8 m trong cùng hệ. Tốc độ ngụ ý?",
+        "o": [
+          "1,6 m/s",
+          "4 m/s",
+          "16 m/s",
+          "40 m/s"
+        ],
+        "a": 3,
+        "ex": "Chia khoảng cách cho thời gian."
+      },
+      {
+        "day": 27,
+        "d": 3,
+        "q": "Cùng sai số ngang và tiêu cự, tăng Z từ 10 lên 40. Độ lệch pixel còn bao nhiêu?",
+        "o": [
+          "Một nửa",
+          "Gấp bốn",
+          "Không đổi",
+          "Một phần tư"
+        ],
+        "a": 3,
+        "ex": "Sai lệch tỉ lệ nghịch Z."
+      },
+      {
+        "day": 27,
+        "d": 3,
+        "q": "Recall dev 92%, hold-out 34%. Chênh tuyệt đối là bao nhiêu?",
+        "o": [
+          "58% tương đối",
+          "34 điểm phần trăm",
+          "58 điểm phần trăm",
+          "63 điểm phần trăm"
+        ],
+        "a": 2,
+        "ex": "Lấy hiệu. Giảm tương đối khoảng 63%."
+      },
+      {
+        "day": 27,
+        "d": 2,
+        "days": [
+          27,
+          24
+        ],
+        "q": "BEV-IoU cao nhưng hướng đầu ngược camera. Mã lab nào cần xem?",
+        "o": [
+          "E2",
+          "E1",
+          "E5",
+          "E7"
+        ],
+        "a": 1,
+        "ex": "Đảo 180° không đổi miền hộp."
+      },
+      {
+        "day": 27,
+        "d": 3,
+        "days": [
+          27,
+          28
+        ],
+        "q": "Camera và point cloud khớp ở từng timestamp. Tất cả nhãn của chuỗi từ một mốc trở đi khớp hoàn hảo với quan sát frame kế tiếp. Ưu tiên kiểm gì?",
+        "o": [
+          "Ma trận nội tại chung cho cả chuyến",
+          "Ánh xạ chỉ số nhãn sau mốc đó",
+          "Ngưỡng điểm thấp để giữ track cũ",
+          "Quy tắc chọn mặt trước của từng lớp"
+        ],
+        "a": 1,
+        "ex": "Chữ ký toàn khung nghi lỗi quy trình."
+      },
+      {
+        "day": 27,
+        "d": 2,
+        "q": "Phân biệt hộp ma với vùng mất tín hiệu.",
+        "hint": "So cả vùng và frame liền kề.",
+        "ex": "Hộp ma đáng nghi khi điểm lân cận bình thường và camera không thấy vật tương ứng. Nếu nhiều vật đồng thời mất điểm trên một vùng, kiểm cảm biến, tạm giữ đoạn và xem frame trước sau.",
+        "criteria": [
+          "Phạm vi lỗi",
+          "Đối chiếu cảm biến"
+        ]
+      },
+      {
+        "day": 27,
+        "d": 3,
+        "q": "Thiết kế phép thử lệch thời gian thay vì chỉnh tay hộp.",
+        "hint": "Dùng nhóm tĩnh và các vận tốc khác nhau.",
+        "ex": "Kiểm mẫu tĩnh để ước lượng sai chiếu nền. Với cảnh động thử các offset timestamp trên dev, đo sai số theo chiều vận tốc và độ sâu. Chốt offset rồi đánh giá chuỗi độc lập. Nếu lệch tĩnh vẫn còn, kiểm ngoại tại.",
+        "criteria": [
+          "Mô hình sai số",
+          "Tách dev và kiểm tra"
+        ]
+      }
+    ],
+    "rule": "Đổi mili giây sang giây, nhân vận tốc ngang tương đối rồi nhân tiêu cự theo pixel và chia độ sâu."
+  },
+  {
+    "day": 28,
+    "title": "Đánh giá độc lập và quyết định phát hành",
+    "pages": "3–15, 18–27",
+    "parts": [
+      [
+        "Tái tạo con số trước",
+        "Khóa tập, phiên bản nhãn, lớp được xét, ngưỡng confidence, IoU và quy tắc ghép một-một. Tính precision=TP/(TP+FP), recall=TP/(TP+FN), F1=2TP/(2TP+FP+FN). Báo số đếm cạnh tỷ lệ. Một lỗi kéo dài 20 frame có thể là 20 FN khi chấm theo box nhưng chỉ một đợt cần điều tra trên track."
+      ],
+      [
+        "Bốn giả thuyết nguyên nhân",
+        "LBL liên quan nhãn, MDL liên quan mô hình, SNS liên quan tín hiệu cảm biến, PRC liên quan quy trình. Hai phiên bản cùng bất đồng một track chỉ gợi ý xem lại nhãn. Kiểm thêm ảnh và điểm. Nếu chỉ bản mới suy giảm theo cự ly trong khi nguồn ổn, đối chứng cùng đầu vào. Lệch nhiều track cùng frame gợi ý kiểm phép ghép nguồn."
+      ],
+      [
+        "Release, Hold, Rework",
+        "Release khi các điều kiện đặt trước đã đạt trong phạm vi xét. Hold khi còn nghi vấn quan trọng hoặc một lát bắt buộc suy giảm. Rework khi xác định lỗi có thể sửa với bằng chứng. Khóa bản gốc, ghi diff và người duyệt. Nếu GT đổi, chấm lại cả hai model trên cùng bản sửa để tránh tạo lợi thế cho model vừa dùng phát hiện lỗi."
+      ]
+    ],
+    "quiz": "Recall từ 82,3% xuống 78,8% giảm bao nhiêu?",
+    "answer": "Giảm 3,5 điểm phần trăm, tương đối khoảng 4,25% so với mốc 82,3%.",
+    "bank": [
+      {
+        "day": 28,
+        "d": 1,
+        "q": "Mã nào chỉ nguyên nhân thuộc model?",
+        "o": [
+          "MDL",
+          "LBL",
+          "SNS",
+          "PRC"
+        ],
+        "a": 0,
+        "ex": "MDL là model."
+      },
+      {
+        "day": 28,
+        "d": 1,
+        "q": "Chỉ số nào có FN trong mẫu số và tử TP?",
+        "o": [
+          "Precision",
+          "Tỷ lệ cờ sai",
+          "Tốc độ gán",
+          "Recall"
+        ],
+        "a": 3,
+        "ex": "Recall chia số dương thật."
+      },
+      {
+        "day": 28,
+        "d": 1,
+        "q": "Tạm giữ phần chưa đủ căn cứ gọi là gì?",
+        "o": [
+          "Release",
+          "Merge",
+          "Hold",
+          "Export"
+        ],
+        "a": 2,
+        "ex": "Chờ xác minh hoặc đạt điều kiện thoát."
+      },
+      {
+        "day": 28,
+        "d": 2,
+        "q": "Cả dải điểm mất vài frame. Kiểm giả thuyết nào trước?",
+        "o": [
+          "LBL một xe",
+          "MDL một lớp",
+          "SNS",
+          "Sai màu nhãn"
+        ],
+        "a": 2,
+        "ex": "Tín hiệu nguồn mất trên vùng."
+      },
+      {
+        "day": 28,
+        "d": 2,
+        "q": "Một vật bị bỏ liên tục 8 frame. Chấm theo box và đợt thế nào?",
+        "o": [
+          "1 FN và 8 đợt",
+          "8 FN và 1 đợt",
+          "8 FP và 1 đợt",
+          "1 FP và 1 đợt"
+        ],
+        "a": 1,
+        "ex": "Đơn vị thống kê khác nhau."
+      },
+      {
+        "day": 28,
+        "d": 2,
+        "q": "GT được sửa sau khi xem bản mới. Phải chấm lại ai?",
+        "o": [
+          "Cả bản cũ và mới",
+          "Chỉ bản mới",
+          "Chỉ bản cũ",
+          "Không cần chấm"
+        ],
+        "a": 0,
+        "ex": "Cần chung chuẩn."
+      },
+      {
+        "day": 28,
+        "d": 3,
+        "q": "TP=60, FP=20, FN=10. F1?",
+        "o": [
+          "0,8",
+          "0,75",
+          "0,857",
+          "0,667"
+        ],
+        "a": 0,
+        "ex": "120/(120+20+10)."
+      },
+      {
+        "day": 28,
+        "d": 3,
+        "q": "A và B cùng bỏ 12 vật, A bỏ riêng 7, B bỏ riêng 3. B giảm ròng mấy FN?",
+        "o": [
+          "12",
+          "10",
+          "16",
+          "4"
+        ],
+        "a": 3,
+        "ex": "A có 19, B có 15."
+      },
+      {
+        "day": 28,
+        "d": 2,
+        "days": [
+          28,
+          27
+        ],
+        "q": "Hai phiên bản model cùng bất đồng với một track suốt 25 frame. Đội muốn sửa nhãn theo biểu quyết của model rồi dùng nhãn mới chứng minh bản mới tốt hơn. Bước đầu hợp lệ là gì?",
+        "o": [
+          "Chốt GT theo model có điểm trung bình cao hơn",
+          "Đưa cả 25 frame vào nhóm lỗi nhãn đã xác nhận",
+          "Duyệt độc lập bằng ảnh và điểm gốc",
+          "Loại mọi ca hai model đồng thuận khỏi so sánh"
+        ],
+        "a": 2,
+        "ex": "Hai model có thể cùng sai."
+      },
+      {
+        "day": 28,
+        "d": 3,
+        "days": [
+          28,
+          16
+        ],
+        "q": "Lát hiếm tụt từ 4/5 xuống 2/5. Báo thế nào?",
+        "o": [
+          "Suy ra toàn hệ giảm 40%",
+          "Bỏ qua vì mẫu nhỏ",
+          "Giảm 40 điểm phần trăm trên 5 ca, cần kiểm thêm",
+          "Chỉ ghi giảm hai phần trăm"
+        ],
+        "a": 2,
+        "ex": "Ghi cả số lượng và mức bất định."
+      },
+      {
+        "day": 28,
+        "d": 2,
+        "q": "Nêu điều kiện chuyển một lô từ Rework sang Release.",
+        "hint": "Cần bằng chứng sau sửa.",
+        "ex": "Xác định phạm vi, sửa có phiên bản, duyệt độc lập, chạy lại kiểm tra và các lát liên quan. Chỉ phát hành khi đạt ngưỡng đã chốt và không còn nghi vấn bắt buộc.",
+        "criteria": [
+          "Truy vết sau sửa",
+          "Cổng định trước"
+        ]
+      },
+      {
+        "day": 28,
+        "d": 3,
+        "q": "Precision tăng nhưng recall lớp hiếm giảm. Lập kế hoạch ra quyết định.",
+        "hint": "So cùng ngưỡng và cùng mẫu.",
+        "ex": "Tái lập TP, FP, FN cùng quy tắc ghép, cắt theo lớp và khoảng cách, gom FN theo track. Kiểm nguồn để phân loại LBL, MDL, SNS, PRC. Nếu vi phạm cổng bắt buộc thì giữ phạm vi bị ảnh hưởng, nêu tiêu chí đo lại sau sửa.",
+        "criteria": [
+          "Tái lập và truy nguyên",
+          "Quyết định có điều kiện"
+        ]
+      }
+    ],
+    "rule": "Trừ hai tỷ lệ phần trăm cho chênh lệch điểm phần trăm. Muốn tính mức giảm tương đối phải chia tiếp cho mốc cũ."
+  }
+]

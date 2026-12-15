@@ -101,7 +101,7 @@ for (const t of [1, 2, 3, 4]) {
   });
 }
 
-for (const track of [1, 2, 3, 4])
+for (const track of [1, 2, 3, 4, "level2"])
   test("All phase ratios on track " + track, () => {
     const { bank } = catalog(track);
     for (let ratio = 0; ratio <= 100; ratio += 5)
@@ -160,4 +160,50 @@ test("access expiry, role isolation, reset, revocation and rate limit", async (t
   assert.ok(a.change(id, false));
   assert.equal(a.session(next.token), null);
   assert.equal(a.login(key, false), null);
+});
+
+test("Level 2 · Track Data · sources, bank, wiki and exam coverage", () => {
+  const { bank, titles, tips, sections } = catalog("level2");
+  assert.equal(bank.length, 288);
+  assert.equal(bank.filter((q) => q.hint).length, 48);
+  assert.equal(bank.filter((q) => q.days).length, 48);
+  assert.equal(new Set(bank.map((q) => q.q)).size, 288);
+  assert.deepEqual(
+    tips.map((t) => t.length),
+    [14, 10],
+  );
+  for (const q of bank) {
+    assert.ok(q.q && q.ex && titles[q.day - 1]);
+    if (q.days)
+      assert.ok(
+        q.days[0] !== q.days[1] &&
+          q.days.every((d) => titles[d - 1] && d > 15 === q.day > 15),
+      );
+    if (q.o) {
+      assert.ok(q.o.length === 4 && new Set(q.o).size === 4 && q.o[q.a]);
+    } else assert.ok(q.hint && q.criteria.length === 2);
+  }
+  for (let day = 1; day <= 28; day++) {
+    const missing = [15, 20, 25, 26].includes(day);
+    assert.equal(!!titles[day - 1], !missing);
+    if (missing) continue;
+    const html = fs.readFileSync("data/wiki/level2/" + day + ".html", "utf8");
+    assert.equal(html.match(/<h3>/g).length, sections[day - 1].length);
+    assert.equal(bank.filter((q) => q.day === day).length, 12);
+  }
+  for (const phase of [1, 2]) {
+    const html = fs.readFileSync(
+      "data/wiki/Level-2-Phase-" + phase + "-Wiki.html",
+      "utf8",
+    );
+    assert.equal(html.match(/<article id=/g).length, phase === 1 ? 14 : 10);
+    assert.ok(!html.includes(".pdf") && !html.includes("undefined"));
+  }
+  for (let n = 0; n < 500; n++) {
+    const ids = paper(bank, n),
+      qs = ids.map((id) => bank[id]);
+    assert.equal(new Set(qs.map((q) => q.day)).size, 24);
+    assert.equal(qs.filter((q) => q.days).length, 22);
+    assert.equal(remaining(create(ids, true, "level2", 100), 100), 5400);
+  }
 });

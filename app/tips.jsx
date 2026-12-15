@@ -59,7 +59,10 @@ export default function Tips({
       </p>
       <div className="tools">
         <div className="switch">
-          {["Phase 1", "Phase 2 · Track " + track].map((s, i) => (
+          {[
+            "Phase 1",
+            track === "level2" ? "Phase 2 · Data" : "Phase 2 · Track " + track,
+          ].map((s, i) => (
             <button
               key={i}
               aria-pressed={phase === i}
@@ -84,7 +87,12 @@ export default function Tips({
         </label>
       </div>
       <div className="tipcount" role="status">
-        {items.length} mẹo · {phase ? "Track " + track : "Kiến thức nền tảng"}
+        {items.length} mẹo ·{" "}
+        {track === "level2"
+          ? "Level 2 · Data"
+          : phase
+            ? "Track " + track
+            : "Kiến thức nền tảng"}
       </div>
       {!items.length && (
         <p>

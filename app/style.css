@@ -895,3 +895,13 @@ aside .soft {
     animation: none !important;
   }
 }
+
+.source-note {
+  font-size: 13px;
+  color: #666680;
+  margin: 0 0 20px;
+}
+.menu {
+  max-height: calc(100dvh - 110px);
+  overflow: auto;
+}

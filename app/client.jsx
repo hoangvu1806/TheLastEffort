@@ -83,7 +83,13 @@ function Wiki({ track, sections, day, title, close, start }) {
   useEffect(() => {
     const c = new AbortController();
     fetch(
-      (day > 15 && track !== 3 ? "/t" + track + "/" : "/") + day + ".html",
+      (track === "level2"
+        ? "/level2/"
+        : day > 15 && track !== 3
+          ? "/t" + track + "/"
+          : "/") +
+        day +
+        ".html",
       { signal: c.signal },
     )
       .then((r) => {
@@ -151,6 +157,9 @@ function Clock({ run, finish }) {
   );
 }
 export default function Client({ bank, titles, sections, track, tips }) {
+  const dataLevel = track === "level2";
+  const trackName = dataLevel ? "Level 2" : "Track " + track;
+  const phaseName = dataLevel ? "Phase 2 · Data" : "Phase 2 · " + trackName;
   const key = track === 3 ? "last-effort-v1" : "last-effort-v1-t" + track;
   const [saved, save] = useState({
     known: {},
@@ -161,7 +170,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
   const [ready, init] = useState(false),
     [warning, warn] = useState(false);
   const [tab, go] = useState(0),
-    [phase, select] = useState(track === 3 ? 0 : 1),
+    [phase, select] = useState(track === 3 || dataLevel ? 0 : 1),
     [term, search] = useState("");
   const [review, inspect] = useState(null),
     [wiki, read] = useState(0),
@@ -338,6 +347,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
     .map((title, i) => ({ title, day: i + 1 }))
     .filter(
       ({ day, title }) =>
+        title &&
         (term.trim() || +(day > 15) === phase) &&
         norm(
           [
@@ -397,7 +407,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   onClick={() => toggle(!tracks)}
                 >
                   <span className="dot" />
-                  Track {track} <ChevronDown />
+                  {trackName} <ChevronDown />
                 </button>
                 {tracks && (
                   <div className="menu">
@@ -428,6 +438,18 @@ export default function Client({ bank, titles, sections, track, tips }) {
                         )}
                       </button>
                     ))}
+                    <button
+                      onClick={() => {
+                        toggle(false);
+                        if (!dataLevel)
+                          window.location.assign(
+                            "/level2" + (tab === 3 ? "#meo-thi" : ""),
+                          );
+                      }}
+                    >
+                      Level 2{" "}
+                      {dataLevel ? <Check /> : <small>Track Data</small>}
+                    </button>
                     <SignOut />
                   </div>
                 )}
@@ -466,12 +488,12 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   {tab === 0
                     ? "Ôn tập theo bài"
                     : tab === 1
-                      ? `Thi thử Track ${track}`
+                      ? `Thi thử ${trackName}`
                       : "Lịch sử làm bài"}
                 </h1>
                 <p>
                   {tab === 0
-                    ? `28 bài học  ·  ${bank.length} câu hỏi  ·  2 giai đoạn`
+                    ? `${titles.filter(Boolean).length} bài học  ·  ${bank.length} câu hỏi  ·  2 giai đoạn`
                     : tab === 1
                       ? `80 trắc nghiệm  ·  5 tự luận  ·  ${EXAM_MINUTES} phút`
                       : log.length + " lượt gần nhất trên thiết bị này"}
@@ -518,7 +540,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                       onClick={() =>
                         begin(
                           paper(bank, serial, log, ratio),
-                          `Thi thử Track ${track} · ${ratio}:${100 - ratio}`,
+                          `Thi thử ${trackName} · ${ratio}:${100 - ratio}`,
                           true,
                         )
                       }
@@ -537,7 +559,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
               <>
                 <section className="tools">
                   <div className="switch">
-                    {["Phase 1", `Phase 2 · Track ${track}`].map((p, i) => (
+                    {["Phase 1", phaseName].map((p, i) => (
                       <button
                         key={i}
                         aria-pressed={!term.trim() && phase === i}
@@ -562,7 +584,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   </label>
                 </section>
                 <div className="row special">
-                  {phase === 0 && !term.trim() && (
+                  {!dataLevel && phase === 0 && !term.trim() && (
                     <button
                       onClick={() => {
                         const pool = shuffle(bank.filter((q) => q.foundation));
@@ -583,11 +605,15 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   {track !== 3 && (
                     <a
                       className="wiki-full"
-                      href={`/Track-${track}-Wiki.html`}
+                      href={
+                        dataLevel
+                          ? `/Level-2-Phase-${phase + 1}-Wiki.html`
+                          : `/Track-${track}-Wiki.html`
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Wiki Track {track} ↗
+                      Wiki {dataLevel ? "Phase " + (phase + 1) : trackName} ↗
                     </a>
                   )}
                   <button
@@ -600,24 +626,41 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   >
                     Tự luận · {bank.filter((q) => q.hint).length}
                   </button>
-                  <button
-                    onClick={() =>
-                      begin(
-                        shuffle(bank.filter((q) => q.topic).map((q) => q.id)),
-                        "Toán & Python",
-                      )
-                    }
-                  >
-                    Toán & Python · {bank.filter((q) => q.topic).length}
-                  </button>
+                  {!dataLevel && (
+                    <button
+                      onClick={() =>
+                        begin(
+                          shuffle(bank.filter((q) => q.topic).map((q) => q.id)),
+                          "Toán & Python",
+                        )
+                      }
+                    >
+                      Toán & Python · {bank.filter((q) => q.topic).length}
+                    </button>
+                  )}
                 </div>
+                {dataLevel && (
+                  <p className="source-note">
+                    Level 2 · Track Data · Chưa có slide bài{" "}
+                    {term.trim()
+                      ? "15, 20, 25, 26"
+                      : phase
+                        ? "20, 25, 26"
+                        : "15"}
+                    .
+                  </p>
+                )}
                 <div className="between sectiontitle">
                   <h2>
                     {term.trim()
                       ? "Kết quả tìm kiếm"
-                      : phase
-                        ? subjects[track]
-                        : "Kiến thức nền tảng"}{" "}
+                      : dataLevel
+                        ? phase
+                          ? "Thu thập và kiểm định dữ liệu"
+                          : "Nền tảng gán nhãn dữ liệu"
+                        : phase
+                          ? subjects[track]
+                          : "Kiến thức nền tảng"}{" "}
                     <small>{days.length} bài</small>
                   </h2>
                   <div className="row stats">
@@ -704,7 +747,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   <span>{firstCount} câu</span>
                 </div>
                 <div className="between">
-                  <b>Phase 2 · Track {track}</b>
+                  <b>{phaseName}</b>
                   <span>{85 - firstCount} câu</span>
                 </div>
                 <p>

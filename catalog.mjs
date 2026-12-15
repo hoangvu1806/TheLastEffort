@@ -5,6 +5,36 @@ const data = (name) =>
     readFileSync(path.join(process.cwd(), "data", name + ".json"), "utf8"),
   );
 export function catalog(track) {
+  if (track === "level2") {
+    const lessons = data("level2"),
+      titles = Array(28).fill(null),
+      sections = Array(28).fill(null),
+      tips = [[], []];
+    const bank = [];
+    for (const {
+      day,
+      title,
+      parts,
+      rule,
+      quiz,
+      answer,
+      bank: items,
+    } of lessons) {
+      titles[day - 1] = title;
+      sections[day - 1] = parts
+        .map(([heading], i) => day + "." + (i + 1) + " · " + heading)
+        .concat("Tự kiểm và vận dụng");
+      tips[Number(day > 15)].push({ day, title, rule, quiz, answer });
+      bank.push(...items);
+    }
+    return {
+      track,
+      titles,
+      sections,
+      tips,
+      bank: bank.map((q, id) => ({ ...q, id })),
+    };
+  }
   if (![1, 2, 3, 4].includes(track)) throw new Error("Track chưa mở");
   const titles = data("titles"),
     sections = data("sections");

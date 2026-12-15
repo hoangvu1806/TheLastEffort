@@ -32,20 +32,38 @@ footer{margin:24px 0;font-size:14px}section{min-width:0}
 @media print{aside,footer{display:none}main{display:block}article{break-before:page}details{break-inside:avoid}h3{break-after:avoid}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 `;
-for (const t of [1, 2, 4]) {
-  const name =
-    t === 4
+const dataLessons = JSON.parse(
+  readFileSync(join(root, "data", "level2.json"), "utf8"),
+);
+for (const t of [1, 2, 4, "p1", "p2"]) {
+  const level = typeof t === "string";
+  const phase = level ? Number(t[1]) : 2;
+  const label = level ? "Level 2 · Phase " + phase : "Track " + t;
+  const filename = level
+    ? "Level-2-Phase-" + phase + "-Wiki.html"
+    : "Track-" + t + "-Wiki.html";
+  const name = level
+    ? phase === 1
+      ? "Nền tảng gán nhãn dữ liệu"
+      : "Thu thập và kiểm định dữ liệu"
+    : t === 4
       ? "AI cho robot và hệ tự hành"
       : t === 1
         ? "Quản lý sản phẩm AI"
         : "Hạ tầng và vận hành AI";
   const read = (f) =>
     JSON.parse(readFileSync(join(root, "data", "t" + t, f + ".json"), "utf8"));
-  const wiki = read("wiki"),
-    bank = read("bank");
-  const folder = join(root, "data/wiki", "t" + t);
+  const wiki = level
+      ? dataLessons.filter((w) => (phase === 1 ? w.day <= 15 : w.day > 15))
+      : read("wiki"),
+    bank = level ? wiki.flatMap((w) => w.bank) : read("bank");
+  const folder = join(root, "data/wiki", level ? "level2" : "t" + t);
   mkdirSync(folder, { recursive: true });
-  const directory = t === 4 ? "Track 4" : "track" + t;
+  const directory = level
+    ? "Slide-TrackData"
+    : t === 4
+      ? "Track 4"
+      : "track" + t;
   const src = join(download, directory);
   const files = existsSync(src)
     ? readdirSync(src, { recursive: true })
@@ -57,7 +75,7 @@ for (const t of [1, 2, 4]) {
     .join("");
   let count = 0;
   const chapters = wiki
-    .map(({ day, title, pages, parts }) => {
+    .map(({ day, title, pages, parts, quiz, answer, rule }) => {
       const problems = bank.filter((q) => q.day === day && q.hint);
       const lesson = parts
         .map(
@@ -67,6 +85,9 @@ for (const t of [1, 2, 4]) {
         .join("\n");
       const practice =
         "<h3>Tự kiểm và vận dụng</h3>" +
+        (level
+          ? `<p><b>Mẹo làm bài</b> · ${e(rule)}</p><details><summary>${e(quiz)}</summary><p>${e(answer)}</p></details>`
+          : "") +
         problems
           .map(
             (q) =>
@@ -74,16 +95,18 @@ for (const t of [1, 2, 4]) {
           )
           .join("");
       const body =
-        `<small>Track ${t} · Bài ${day} · Trang tham chiếu ${e(pages)}</small>` +
+        `<small>${label} · Bài ${day} · Trang tham chiếu ${e(pages)}</small>` +
         lesson +
         practice;
       set(join(folder, day + ".html"), body);
       count += body.length;
       const links = files
         .filter((f) =>
-          t === 4
-            ? Number(f.match(/^Day (\d+)/i)?.[1]) === day
-            : Number(f.split(/[\\/]/).at(-1).match(/\d+/)?.[0]) === day,
+          level
+            ? Number(f.match(/^Day(\d+)_/i)?.[1]) === day
+            : t === 4
+              ? Number(f.match(/^Day (\d+)/i)?.[1]) === day
+              : Number(f.split(/[\\/]/).at(-1).match(/\d+/)?.[0]) === day,
         )
         .map(
           (f, i) =>
@@ -93,9 +116,9 @@ for (const t of [1, 2, 4]) {
       return `<article id="d${day}"><h2>${day} · ${e(title)}</h2>${body}<footer>${links}　<a href="#top">Về mục lục ↑</a></footer></article>`;
     })
     .join("\n");
-  const html = `<!doctype html><html lang="vi" id="top"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Track ${t} · ${name}</title><style>:root{--ink:${t === 1 ? "#6341c8" : "#17686a"};--wash:${t === 1 ? "#f0edff" : "#e4f5f2"}}${css}</style>
- <main><aside><b>Last Effort / Track ${t}</b><input type="search" aria-label="Tìm trong bài" placeholder="Tìm trong 13 bài…"><nav>${nav}</nav><small id="status" role="status"></small></aside>
- <section><header><small>PHASE 2　/　TRACK ${t}</small><h1>${name}</h1><p>13 bài giảng · 26 bài tự kiểm</p><small>Tìm theo thuật ngữ trong toàn văn hoặc chọn một bài từ mục lục. Thử giải trước khi mở gợi ý. Các ví dụ tính toán dùng số liệu minh họa. Số trang theo thứ tự trong tệp PDF.</small></header>
+  const html = `<!doctype html><html lang="vi" id="top"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${label} · ${name}</title><style>:root{--ink:${t === 1 ? "#6341c8" : "#17686a"};--wash:${t === 1 ? "#f0edff" : "#e4f5f2"}}${css}</style>
+ <main><aside><b>Last Effort / ${label}</b><input type="search" aria-label="Tìm trong bài" placeholder="Tìm trong ${wiki.length} bài…"><nav>${nav}</nav><small id="status" role="status"></small></aside>
+ <section><header><small>${level ? "LEVEL 2 · TRACK DATA　/　PHASE " + phase : "PHASE 2　/　TRACK " + t}</small><h1>${name}</h1><p>${wiki.length} bài giảng · ${bank.filter((q) => q.hint).length} bài tự kiểm</p><small>Tìm theo thuật ngữ trong toàn văn hoặc chọn một bài từ mục lục. Thử giải trước khi mở gợi ý. Các ví dụ tính toán dùng số liệu minh họa. Số trang theo thứ tự trong tệp PDF.${level ? " Số bài theo Day của slide gốc. Chưa có tài liệu bài " + (phase === 1 ? "15" : "20, 25, 26") + "." : ""}</small></header>
  ${chapters}<small>Last Effort · Phát triển bởi <a href="https://hoangvu.id.vn/" target="_blank" rel="noopener noreferrer">Hoàng Vũ ↗</a></small></section></main><script>
  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replaceAll('đ','d')
  const entries=[...document.querySelectorAll('article')].map((a,i)=>[a,document.querySelectorAll('nav a')[i],norm(a.textContent)])
@@ -103,13 +126,13 @@ for (const t of [1, 2, 4]) {
  let closed=[];window.onbeforeprint=()=>{closed=Array.from(document.querySelectorAll('details:not([open])'));closed.forEach(el=>el.open=true)};window.onafterprint=()=>closed.forEach(el=>el.open=false)
  </script></html>`;
   set(
-    join(root, "data/wiki", "Track-" + t + "-Wiki.html"),
+    join(root, "data/wiki", filename),
     html.replace(
       /<footer>.*?<\/footer>/g,
       '<footer><a href="#top">Về mục lục ↑</a></footer>',
     ),
   );
-  if (existsSync(src)) set(join(download, "Track-" + t + "-Wiki.html"), html);
+  if (existsSync(src)) set(join(download, filename), html);
   console.log(
     "Track",
     t,
@@ -118,6 +141,6 @@ for (const t of [1, 2, 4]) {
     "characters",
     count,
     "linked slides",
-    html.match(/href="track/gi)?.length,
+    html.match(/href="(?:track|Slide-TrackData)/gi)?.length,
   );
 }

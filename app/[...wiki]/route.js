@@ -5,7 +5,9 @@ import { session } from "../../access.mjs";
 export async function GET(req, { params }) {
   const path = (await params).wiki.join("/");
   if (
-    !/^(?:Track-[124]-Wiki|(?:t[124]\/)?(?:[1-9]|1\d|2[0-8]))\.html$/.test(path)
+    !/^(?:Level-2-Phase-[12]-Wiki|Track-[124]-Wiki|(?:(?:level2|t[124])\/)?(?:[1-9]|1\d|2[0-8]))\.html$/.test(
+      path,
+    )
   )
     return new Response(null, { status: 404 });
   const headers = {

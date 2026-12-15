@@ -14,6 +14,7 @@ export function phaseCount(percent, serial) {
 export function paper(bank, serial, log = [], percent = 50) {
   const ids = [];
   const written = [];
+  const hasMath = bank.some((q) => q.topic);
   const seen = new Map();
   log
     .filter((r) => r.exam)
@@ -48,8 +49,9 @@ export function paper(bank, serial, log = [], percent = 50) {
       hard = split(23);
     for (const phase of [0, 1]) {
       const pool = bank.filter((q) => Number(q.day > 15) === phase);
-      const mathEssay = !phase && serial % 2 === 1 && hardEssay[phase] > 0;
-      const mathMC = !phase && !mathEssay && medium[phase] > 0;
+      const mathEssay =
+        hasMath && !phase && serial % 2 === 1 && hardEssay[phase] > 0;
+      const mathMC = hasMath && !phase && !mathEssay && medium[phase] > 0;
       if (mathEssay || mathMC)
         (mathEssay ? written : ids).push(
           ...draw(
@@ -94,8 +96,8 @@ export function paper(bank, serial, log = [], percent = 50) {
   for (let phase = 0; phase < 2; phase++) {
     const pool = bank.filter((q) => +(q.day > 15) === phase);
     const singles = pool.filter((q) => !q.days && !q.hint && !q.topic);
-    const mathMC = phase === 0 && serial % 2 === 0;
-    const mathEssay = phase === 0 && !mathMC;
+    const mathMC = hasMath && phase === 0 && serial % 2 === 0;
+    const mathEssay = hasMath && phase === 0 && !mathMC;
     if (mathMC)
       ids.push(
         ...draw(
