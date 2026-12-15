@@ -37,7 +37,7 @@ export function session(token, admin = false) {
     : db()
         .prepare("SELECT expires FROM keys WHERE session=? AND expires>?")
         .get(hash(token), Date.now());
-  return row || null;
+  return row ? { ...row } : null;
 }
 export function logout(token, admin) {
   if (!token) return;
@@ -85,7 +85,8 @@ export function list() {
     .prepare(
       "SELECT id,label,suffix,created,expires FROM keys ORDER BY id DESC",
     )
-    .all();
+    .all()
+    .map((row) => ({ ...row }));
 }
 export function issue(label) {
   const key = "LE-" + randomBytes(18).toString("base64url"),
