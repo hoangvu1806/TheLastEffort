@@ -1,0 +1,250 @@
+[
+  {
+    "day": 18,
+    "title": "Ngưỡng phát hiện trong mô phỏng",
+    "context": "Một đội đánh giá đang chọn ngưỡng phát hiện cho hệ thống đếm vật trong kho ảo. Mỗi hộp chỉ được ghép với một vật chuẩn và ngược lại. Báo cáo đầu tiên xếp hạng theo F1, nhưng trong mô phỏng vận hành, bỏ sót vật gây nhiều thao tác sửa hơn báo dư. Hai ngưỡng được chạy trên cùng một ảnh với cùng quy tắc ghép.\n\nMột ảnh có 50 vật thật. Ở ngưỡng A model trả 60 hộp, 42 khớp hợp lệ. Ở B trả 40 hộp, 36 khớp.",
+    "parts": [
+      {
+        "q": "Precision, recall và F1 ở từng ngưỡng bằng bao nhiêu?",
+        "hint": "Từ số khớp suy ra phần hộp dư và phần vật bị bỏ sót.",
+        "ex": "A có 18 FP, 8 FN, precision 70%, recall 84%, F1≈76,36%. B có 4 FP, 14 FN, precision 90%, recall 72%, F1=80%.",
+        "criteria": [
+          "Ba chỉ số mỗi ngưỡng"
+        ]
+      },
+      {
+        "q": "Nếu một FN tốn bốn điểm và một FP tốn một điểm, tổng chi phí mỗi ngưỡng là bao nhiêu và nên chọn ngưỡng nào?",
+        "hint": "Tính điểm phạt bằng số đếm, không dùng tỷ lệ.",
+        "ex": "Chi phí A=50, B=60 nên chọn A theo trọng số.",
+        "criteria": [
+          "Hai chi phí và lựa chọn"
+        ]
+      },
+      {
+        "q": "Vì sao thứ hạng theo F1 khác thứ hạng theo chi phí và ở mức phạt FN nào hai ngưỡng hòa nhau nếu FP vẫn tốn một điểm?",
+        "hint": "Đặt trọng số FN là biến và cân bằng hai tổng.",
+        "ex": "F1 không áp trực tiếp chi phí nghiệp vụ cho mỗi FN. Đặt 18+8w=4+14w được w=14/6≈2,33. Phạt cao hơn mức này ưu tiên A.",
+        "criteria": [
+          "Lập phương trình hòa chi phí và giải thích khác biệt với F1"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 21,
+    "title": "Vật lệch trên ảnh chiếu",
+    "context": "Khi phát lại dữ liệu cảm biến, kỹ sư nhận thấy điểm chiếu lên ảnh không nằm giữa vật chuyển động. Có hai giả thuyết là đồng hồ camera lệch hoặc phép biến đổi giữa hai hệ tọa độ bị sai. Trong phép tính ban đầu giả sử ngoại tại đúng, không có méo ảnh và trục ngang ảnh tăng cùng chiều X. Mốc tham chiếu là lúc cảm biến kia ghi nhận vật.\n\nTrong mô hình lỗ kim đã hiệu chỉnh, vật có X=2 m, Z=20 m, fx=800 px và cx=600 px. Camera chụp muộn 50 ms khi vật chuyển động ngang theo chiều X dương với tốc độ tương đối 10 m/s, Z gần như cố định.",
+    "parts": [
+      {
+        "q": "Tọa độ u tại mốc tham chiếu và tại lúc chụp thực tế bằng bao nhiêu pixel?",
+        "hint": "Dùng u=fx·X/Z+cx và đổi mili giây sang giây.",
+        "ex": "Ban đầu u=800×2/20+600=680 px. Sau 0,05 giây X=2,5 m nên u=700 px.",
+        "criteria": [
+          "Hai tọa độ và đơn vị"
+        ]
+      },
+      {
+        "q": "Nếu vật đảo chiều với cùng độ lớn vận tốc và cùng vị trí ban đầu, độ lệch thay đổi ra sao?",
+        "hint": "Xét dấu của phần dịch chuyển khi giữ nguyên độ sâu.",
+        "ex": "Dịch chuyển thành −0,5 m, u mới bằng 660 px. Độ lệch đổi từ +20 sang −20 px.",
+        "criteria": [
+          "Giải thích chiều dịch"
+        ]
+      },
+      {
+        "q": "Trên dữ liệu ghi sẵn, bạn chọn nhóm đối chứng nào để phân biệt hai giả thuyết?",
+        "hint": "So phần dư ở các tốc độ, kể cả tốc độ bằng 0.",
+        "ex": "So cảnh cả hai đứng yên với nhóm vật dịch chuyển ở nhiều tốc độ và hai chiều. Kiểm xem phần dư có đổi dấu theo vận tốc, thử căn timestamp rồi đo trên đoạn độc lập. Rà ngoại tại nếu lệch nền vẫn tồn tại.",
+        "criteria": [
+          "Đối chứng tĩnh và động"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 22,
+    "title": "Lưới nhìn từ trên cao",
+    "context": "Bộ mã hóa cần giữ thêm chi tiết của các vật nhỏ ở gần. Nhóm đề xuất tăng độ phân giải đồng đều trên toàn mặt phẳng trong khi ngân sách dành riêng cho tensor đầu ra là 20 MB thập phân. Mỗi ô vuông có cùng số kênh và không lưu thông tin thưa. Các kích thước vùng quan sát chia hết cho cạnh ô ở cả hai cấu hình.\n\nMột BEV rộng 100 m, dài 60 m, cạnh ô 0,25 m, 64 kênh FP16. Bỏ qua batch và chi phí phụ.",
+    "parts": [
+      {
+        "q": "Kích thước theo hai trục và số byte của tensor hiện tại là bao nhiêu?",
+        "hint": "Mỗi phần tử FP16 chiếm hai byte.",
+        "ex": "400×240×64, mỗi phần tử 2 byte, tốn 12,288 MB. Tương ứng 12.288.000 byte.",
+        "criteria": [
+          "Shape và byte"
+        ]
+      },
+      {
+        "q": "Nếu giảm cạnh ô một nửa, bộ nhớ tăng mấy lần và có còn trong giới hạn không?",
+        "hint": "Cả hai trục cùng đổi số ô.",
+        "ex": "Giảm nửa cạnh tạo 800×480×64, cần 49,152 MB, vượt giới hạn. Số ô tăng bốn lần.",
+        "criteria": [
+          "Tăng bốn lần"
+        ]
+      },
+      {
+        "q": "Bạn sẽ ưu tiên độ phân giải ở đâu và đo gì để phát hiện chi tiết bị mất sau khi giảm bộ nhớ?",
+        "hint": "So kết quả theo kích thước vật và khoảng cách.",
+        "ex": "Có thể giữ lưới cũ hoặc dùng phân giải cao cục bộ. Đo recall vật nhỏ, lỗi định vị theo khoảng cách và bộ nhớ đỉnh.",
+        "criteria": [
+          "Đánh đổi có chỉ số"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 23,
+    "title": "Mất dấu sau che khuất",
+    "context": "Hai thuật toán nối vệt được chạy trên cùng video mô phỏng người đi qua các cột chắn. Nhóm đánh giá phát hiện có bản thường bỏ qua vật trong vài khung hình rồi tìm lại đúng ID. Bản kia duy trì nhiều hộp hơn nhưng có lúc đổi ID. Mỗi lượt vật chuẩn tương ứng một vật xuất hiện ở một khung hình. Các loại lỗi được đếm theo cùng giao thức.\n\nHai tracker chạy trên 1.000 lượt vật thật. A có 50 FN, 30 FP, 20 IDSW. B có 70 FN, 20 FP, 2 IDSW.",
+    "parts": [
+      {
+        "q": "MOTA của hai tracker bằng bao nhiêu và bản nào đứng đầu?",
+        "hint": "Trừ tổng ba loại lỗi chia số lượt chuẩn khỏi một.",
+        "ex": "MOTA A=1−(50+30+20)/1.000=90%. MOTA B=1−(70+20+2)/1.000=90,8%. B đứng đầu theo MOTA.",
+        "criteria": [
+          "MOTA hai bản"
+        ]
+      },
+      {
+        "q": "Nếu FN tốn 3 điểm, FP tốn 1 và đổi ID tốn 2, lựa chọn theo tổng phạt khác thế nào?",
+        "hint": "Áp trọng số trước khi cộng số lỗi.",
+        "ex": "A mất 150+30+40=220 điểm. B mất 210+20+4=234. Chọn A dù MOTA thấp hơn.",
+        "criteria": [
+          "Tổng phạt và lựa chọn"
+        ]
+      },
+      {
+        "q": "Bạn sẽ tách lỗi phát hiện và lỗi ghép sau khi vật xuất hiện lại bằng cách nào?",
+        "hint": "Cố định đầu vào cho hai bộ ghép.",
+        "ex": "Dùng cùng kết quả phát hiện cho hai bộ ghép. Đo số khung mất dấu, thời gian bắt lại và IDF1 quanh mốc hết che khuất. Kiểm xem đã có hộp đúng ở khung bị mất chưa.",
+        "criteria": [
+          "Đối chứng che khuất"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 24,
+    "title": "Chỉ được gửi một quỹ đạo",
+    "context": "Hệ dự báo sinh hai quỹ đạo cho cùng một tác nhân. Bốn mốc tương lai cách đều nhau, được tính cùng trọng số và sai số đã là khoảng cách Euclid tới vị trí thật. Nhóm nghiên cứu có thể xem cả hai ứng viên khi chấm, nhưng phần mềm tiêu thụ chỉ nhận một dự báo được chọn tại thời điểm hiện tại, trước khi biết tương lai.\n\nDự báo A có sai số vị trí 0, 1, 2, 5 m ở bốn mốc. B có 3, 3, 3, 0 m.",
+    "parts": [
+      {
+        "q": "ADE và FDE từng ứng viên bằng bao nhiêu?",
+        "hint": "Một đại lượng dùng trung bình bốn mốc, đại lượng kia chỉ dùng mốc cuối.",
+        "ex": "A có ADE 2 và FDE 5, B có ADE 2,25 và FDE 0.",
+        "criteria": [
+          "Tính đúng hai cặp"
+        ]
+      },
+      {
+        "q": "Nếu báo cặp minADE và minFDE, có thể coi đó là kết quả của một dự báo duy nhất không và vì sao?",
+        "hint": "Kiểm tra chỉ số cực tiểu đến từ ứng viên nào.",
+        "ex": "Không. ADE thấp nhất là 2 m ở A, FDE thấp nhất là 0 m ở B. Không có ứng viên đạt đồng thời hai giá trị.",
+        "criteria": [
+          "Phân biệt tối ưu từng tiêu chí"
+        ]
+      },
+      {
+        "q": "Bạn đánh giá thế nào để báo cáo phản ánh đúng hệ chỉ được gửi một quỹ đạo?",
+        "hint": "Xác định thời điểm lựa chọn ứng viên so với lúc có nhãn thật.",
+        "ex": "Khóa bộ chọn và chỉ cho dùng dữ liệu tới thời điểm dự báo. Tính cả ADE và FDE trên cùng quỹ đạo đã chọn, báo riêng kết quả tốt nhất trong tập như mốc tham chiếu.",
+        "criteria": [
+          "Đánh giá bộ chọn thực"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 25,
+    "title": "Rút ngắn thời gian mô phỏng",
+    "context": "Một cánh tay robot ảo di chuyển trên đường cong đã định. Đội mô phỏng muốn tăng số chu kỳ mỗi giờ bằng cách phát lại nhanh hơn toàn bộ chuyển động. Không thay đổi điểm đầu, điểm cuối hay quy luật tiến triển theo tỷ lệ thời gian. Chỉ xét mô hình liên tục, chưa áp giới hạn của động cơ. Mọi so sánh được thực hiện tại cùng phần trăm hành trình.\n\nHai quỹ đạo mô phỏng giữ nguyên hình học và hàm vị trí theo tiến độ chuẩn hóa. Thời lượng giảm từ 6 giây xuống 4 giây.",
+    "parts": [
+      {
+        "q": "Độ lớn tốc độ, gia tốc và jerk thay đổi theo những hệ số nào khi rút ngắn thời lượng?",
+        "hint": "Mỗi lần lấy đạo hàm theo thời gian sinh thêm một hệ số tỷ lệ.",
+        "ex": "Cùng tiến độ, mỗi đạo hàm theo thời gian thêm một thừa số 6/4. Tốc độ nhân 1,5, gia tốc nhân 1,5²=2,25 và jerk nhân 1,5³=3,375.",
+        "criteria": [
+          "Ba hệ số"
+        ]
+      },
+      {
+        "q": "Nếu gia tốc đỉnh ban đầu là 2 m/s² và giới hạn là 4 m/s², phương án mới có đạt không và thời lượng tối thiểu là bao nhiêu?",
+        "hint": "Giải bất phương trình theo thời gian dương.",
+        "ex": "Gia tốc mới 4,5 nên vượt. Từ 2×(6/T)²≤4 suy ra T≥6/√2≈4,243 giây.",
+        "criteria": [
+          "Tính giới hạn thời gian"
+        ]
+      },
+      {
+        "q": "Trước khi chọn thời lượng chỉ vừa đạt trần gia tốc, bạn còn cần kiểm tra điều gì trong mô phỏng?",
+        "hint": "Xét cả đạo hàm bậc cao và môi trường phụ thuộc thời gian.",
+        "ex": "Kiểm thêm jerk, tốc độ, ràng buộc cơ cấu và tương tác vật động trong mô phỏng.",
+        "criteria": [
+          "Ràng buộc bổ sung"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 27,
+    "title": "Chênh lệch giữa hai miền",
+    "context": "Phòng thí nghiệm dùng môi trường ảo để sàng lọc mô hình trước khi đánh giá trên video thật đã ghi. Cả ba bản chạy trên cùng danh sách tình huống ở từng miền. Chỉ tiêu chính là hoàn tất nhiệm vụ trên miền thật. Báo cáo tóm tắt chỉ ghi số ca thành công, chưa cho biết các bản thất bại trên cùng tình huống hay trên các tình huống khác nhau.\n\nBa bản mô hình được đo trên 200 tình huống mô phỏng và 100 tình huống thật độc lập. A đạt 190 và 76, B đạt 180 và 81, C đạt 170 và 80.",
+    "parts": [
+      {
+        "q": "Chênh lệch mô phỏng trừ thực tế của từng bản là bao nhiêu điểm phần trăm?",
+        "hint": "Chuẩn hóa từng miền theo số tình huống tương ứng.",
+        "ex": "A đạt 95% và 76%, gap 19 điểm. B 90% và 81%, gap 9. C 85% và 80%, gap 5.",
+        "criteria": [
+          "Ba chênh lệch"
+        ]
+      },
+      {
+        "q": "Nếu phải chọn một ứng viên để thử tiếp theo mục tiêu chính, bạn chọn bản nào và vì sao khoảng cách nhỏ nhất chưa đủ?",
+        "hint": "So trực tiếp số ca đạt trên miền đích.",
+        "ex": "B đạt 81% thật, cao nhất. C có khoảng cách nhỏ nhất một phần vì điểm mô phỏng thấp, trong khi chỉ đạt 80% thật.",
+        "criteria": [
+          "Chọn theo miền đích"
+        ]
+      },
+      {
+        "q": "Bạn cần thêm bằng chứng gì trước khi kết luận bản đứng đầu tốt hơn bản kế tiếp một cách ổn định?",
+        "hint": "Xem số ca chênh lệch và những ca hai bản bất đồng.",
+        "ex": "B hơn C đúng một ca. Thu kết quả ghép cặp theo từng cảnh, phân tích ca bất đồng và độ bất định trên thêm mẫu độc lập theo điều kiện ánh sáng, mật độ.",
+        "criteria": [
+          "Nêu giới hạn cỡ mẫu"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 28,
+    "title": "Can thiệp khi chạy vòng kín",
+    "context": "Trong mô phỏng điều khiển, người giám sát có thể tiếp quản rồi trả quyền lại cho policy. Nhật ký vẫn ghi hoàn tất nếu nhiệm vụ về đích sau can thiệp. Nhóm huấn luyện chọn mô hình bằng lỗi hành động trên bản ghi chuyên gia, còn nhóm nghiệm thu chỉ tính thành công tự chủ khi không có bất kỳ lượt tiếp quản nào. Mỗi lần thử được tính một lần.\n\nMỗi phiên bản policy thử 120 lần trên cùng bộ kịch bản. A hoàn tất 96 lần gồm 18 lần cần can thiệp, B hoàn tất 90 lần gồm 6 lần cần can thiệp. Action MAE của A thấp hơn.",
+    "parts": [
+      {
+        "q": "Tỷ lệ hoàn tất chung và hoàn tất tự chủ của từng policy là bao nhiêu?",
+        "hint": "Loại các lần cần tiếp quản khỏi tử số tự chủ, giữ nguyên mẫu số.",
+        "ex": "A hoàn tất 80%, tự chủ 78/120=65%. B hoàn tất 75%, tự chủ 84/120=70%.",
+        "criteria": [
+          "Đúng tỷ lệ chung và tự chủ"
+        ]
+      },
+      {
+        "q": "Nếu mục tiêu là tự chủ thì chọn bản nào và vì sao MAE thấp hơn chưa đủ để đảo quyết định?",
+        "hint": "Phân biệt bắt chước một hành động với khả năng tự phục hồi.",
+        "ex": "Chọn B vì tự chủ 70% so với 65%. MAE trên trạng thái chuyên gia không đo khả năng phục hồi sau khi hành động làm thay đổi trạng thái kế tiếp.",
+        "criteria": [
+          "Chọn đúng mục tiêu"
+        ]
+      },
+      {
+        "q": "Bạn sẽ thiết kế phép thử vòng kín nào để truy nguyên thời điểm hai policy bắt đầu khác nhau?",
+        "hint": "Giữ cùng trạng thái khởi đầu và nhiễu trên từng cặp thử.",
+        "ex": "So thời điểm lệch đầu tiên trên cùng seed, phân tích tích lũy sai số và thử phục hồi từ nhiễu giống nhau. MAE vòng hở không đo sự phục hồi.",
+        "criteria": [
+          "Thiết kế đánh giá vòng kín"
+        ]
+      }
+    ]
+  }
+]

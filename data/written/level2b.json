@@ -1,0 +1,250 @@
+[
+  {
+    "day": 16,
+    "title": "Đủ ảnh nhưng thiếu sự kiện",
+    "context": "Đối tác mua dữ liệu theo sự kiện riêng biệt. Nhiều ảnh liên tiếp của cùng một lần xuất hiện chỉ được tính một đơn vị. Nhóm thu thập có hai nguồn đã kiểm sơ bộ và một nguồn dự phòng C hoàn toàn độc lập với tỷ lệ đạt dự kiến 50%. Bên giao phải chứng minh số lượng sau khi loại trùng và quyền sử dụng từng nguồn.\n\nNhóm cần 180 sự kiện độc lập hợp lệ. Nguồn A có 600 ảnh, trung bình 4 ảnh một sự kiện và 80% sự kiện đủ điều kiện. B có 120 sự kiện, 75% đạt. Trong số sự kiện đạt, dự kiến có 40 sự kiện trùng giữa hai nguồn.",
+    "parts": [
+      {
+        "q": "Sau khi quy về sự kiện và trừ giao nhau, hai nguồn đầu dự kiến đóng góp được bao nhiêu sự kiện riêng hợp lệ?",
+        "hint": "Chỉ trừ phần giao sau bước lọc hợp lệ.",
+        "ex": "A có 150 sự kiện, đạt 120. B đạt 90. Hợp còn 120+90−40=170, thiếu 10.",
+        "criteria": [
+          "Đếm hợp đúng"
+        ]
+      },
+      {
+        "q": "Để bù phần thiếu theo kỳ vọng, cần lấy bao nhiêu sự kiện thô từ C và con số đó có bảo đảm đủ hàng không?",
+        "hint": "Tỷ lệ đạt dự kiến không phải tỷ lệ cố định ở từng lô.",
+        "ex": "C cần 20 sự kiện thô theo kỳ vọng. Đây là mức trung bình, số đạt thực tế có thể thấp hơn 10.",
+        "criteria": [
+          "Bù theo kỳ vọng"
+        ]
+      },
+      {
+        "q": "Bạn sẽ giao kèm thông tin nào để bên nhận kiểm tra được nguồn gốc và kết quả khử trùng?",
+        "hint": "Cần liên kết từ ảnh tới sự kiện và quyết định giữ hoặc loại.",
+        "ex": "Bàn giao manifest nguồn, quyền, ID sự kiện, bảng loại trùng và độ phủ thực. Dự phòng thêm vì tỷ lệ chỉ là giả định.",
+        "criteria": [
+          "Truy vết và độ phủ"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 17,
+    "title": "Giá của ảnh mô phỏng dùng được",
+    "context": "Đội tạo dữ liệu lập ngân sách theo số ảnh xuất ra từ bộ dựng cảnh. Bên huấn luyện chỉ nhận ảnh đúng thời điểm và đúng nhãn che khuất. Kiểm tra diễn ra tuần tự, ảnh trượt bước trước không qua bước sau. Mọi ảnh qua hai bước đều được duyệt cuối và giả sử không bị loại thêm. Chi phí sinh đã bao gồm cả ảnh bị loại.\n\nLô mô phỏng tạo 1.000 ảnh, 12% sai đồng bộ. Trong ảnh còn lại 25% bị loại vì nhãn vật khuất sai. Tổng chi phí sinh là 132 USD. Mỗi ảnh còn lại cần 20 giây duyệt cuối với đơn giá 18 USD mỗi giờ.",
+    "parts": [
+      {
+        "q": "Có bao nhiêu ảnh còn lại sau từng bước lọc?",
+        "hint": "Tỷ lệ loại lần hai áp dụng trên số ảnh đã qua lần một.",
+        "ex": "Còn 880 rồi 660 ảnh.",
+        "criteria": [
+          "Số ảnh sau hai tầng"
+        ]
+      },
+      {
+        "q": "Khi cộng cả công duyệt, tổng chi phí và giá thực mỗi ảnh đạt bằng bao nhiêu?",
+        "hint": "Đổi tổng thời gian duyệt sang giờ rồi cộng chi phí dựng.",
+        "ex": "660×20=13.200 giây, tương đương 66 USD. Tổng 132+66=198 USD, chia cho 660 ảnh đạt được 0,30 USD mỗi ảnh.",
+        "criteria": [
+          "Chi phí có lao động"
+        ]
+      },
+      {
+        "q": "Bạn sẽ tự động hóa hai phép kiểm nào trên dữ liệu mô phỏng và làm sao biết chúng không loại nhầm?",
+        "hint": "Dùng trạng thái của cảnh tại thời điểm xuất ảnh và thông tin độ sâu.",
+        "ex": "Đối chiếu tick ảnh với trạng thái đối tượng. Dùng độ sâu, vùng nhìn và mức che để kiểm hộp. Chấm độc lập mẫu từ cả nhóm bị loại và nhóm được giữ.",
+        "criteria": [
+          "Hai kiểm tra đúng nguồn lỗi"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 18,
+    "title": "Khi tỷ lệ cảnh mưa thay đổi",
+    "context": "Nhóm huấn luyện thêm dữ liệu tổng hợp để cải thiện cảnh mưa. Bộ kiểm thử thật được giữ nguyên giữa hai lần đo, nhưng chủ đích chứa nhiều cảnh mưa hơn môi trường sử dụng. Hai nhóm thời tiết loại trừ nhau. Hợp đồng có điều kiện tối thiểu 75% đúng trên cảnh mưa, kể cả khi nhóm này ít xuất hiện trong vận hành.\n\nBaseline học từ ảnh thật đạt 92% trên 800 cảnh khô và 60% trên 200 cảnh mưa. Sau thêm synthetic, hai tỷ lệ là 89% và 78%.",
+    "parts": [
+      {
+        "q": "Độ đúng gộp trên tập kiểm thử của hai mô hình là bao nhiêu?",
+        "hint": "Dùng số cảnh từng loại làm trọng số.",
+        "ex": "Baseline đạt (800×0,92+200×0,60)/1.000=85,6%. Bản thêm synthetic đạt (800×0,89+200×0,78)/1.000=86,8%.",
+        "criteria": [
+          "Hai tỷ lệ trên test"
+        ]
+      },
+      {
+        "q": "Nếu chỉ 5% cảnh triển khai có mưa và chất lượng từng nhóm giữ nguyên, thứ tự hai bản thay đổi ra sao?",
+        "hint": "Tính lại với tỷ trọng 95% khô và 5% mưa.",
+        "ex": "Với 5% mưa, baseline 90,4%, bản mới 88,45% nên đảo thứ tự.",
+        "criteria": [
+          "Hai tỷ lệ triển khai"
+        ]
+      },
+      {
+        "q": "Với ràng buộc hợp đồng, bản nào có thể thử tiếp và bạn sẽ xác nhận thêm điều gì trước khi phát hành?",
+        "hint": "Xét điều kiện bắt buộc riêng trước khi so số gộp.",
+        "ex": "Chỉ bản mới vượt 75% ở mưa. Kiểm thêm ngưỡng cho nhóm khô, cỡ mẫu mưa và khả năng điều chỉnh tỷ lệ trộn trước phát hành.",
+        "criteria": [
+          "Chọn theo điều kiện bắt buộc"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 19,
+    "title": "Chọn ảnh cho vòng gán tiếp theo",
+    "context": "Nhóm active learning chỉ có 125 phút công. Một đoạn video có nhiều frame tương tự nhau, nên ưu tiên toàn bộ frame có độ bất định cao dễ lặp lại cùng một sự kiện. Chiến lược khác gom cụm trước khi chọn nhưng khiến mỗi ảnh cần nhiều thời gian xem hơn. Mục tiêu là thu nhiều sự kiện khác nhau với chất lượng nhãn tương đương.\n\nTrong một vòng gán, chọn 300 frame bất định cao mất 25 giây mỗi frame. Sau khử trùng chỉ có 120 sự kiện. Chiến lược theo cụm chọn 240 frame, mỗi frame 32 giây nhưng cho 192 sự kiện.",
+    "parts": [
+      {
+        "q": "Tổng số giây và chi phí thời gian trên một sự kiện riêng của từng chiến lược là bao nhiêu?",
+        "hint": "Chia tổng công cho số sự kiện sau loại trùng.",
+        "ex": "Cách đầu 7.500 giây, 62,5 giây mỗi sự kiện. Cách hai 7.680 giây, 40 giây mỗi sự kiện.",
+        "criteria": [
+          "Hai chi phí đơn vị"
+        ]
+      },
+      {
+        "q": "Với giới hạn cứng, phương án gom cụm xử lý trọn được mấy frame và kỳ vọng bao nhiêu sự kiện nếu giữ tỷ lệ cũ?",
+        "hint": "Làm tròn xuống số frame trước khi nhân hiệu suất.",
+        "ex": "Ngân sách cho floor(7500/32)=234 frame, kỳ vọng 234×192/240=187,2 sự kiện.",
+        "criteria": [
+          "Tôn trọng giới hạn nguyên"
+        ]
+      },
+      {
+        "q": "Bạn ưu tiên phương án nào và kiểm tra giả định gì để kết luận số sự kiện tăng thực sự hữu ích?",
+        "hint": "Xét sự thay đổi độ phủ và chất lượng khi cắt bớt danh sách.",
+        "ex": "Ưu tiên lấy theo cụm nếu độ phủ và chất lượng thực được xác nhận.",
+        "criteria": [
+          "Nêu giả định khi chọn"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 21,
+    "title": "Một frame làm đổi biên sự kiện",
+    "context": "Dự án ghi trạng thái mắt theo từng frame rồi kết xuất bảng sự kiện. Mỗi hàng sự kiện ghi frame bắt đầu và kết thúc. Bộ kiểm cũ chỉ so số hàng trước và sau khi người gán nhãn sửa video. Nhóm QA nghi ngờ cách này không phát hiện được việc kéo dài một sự kiện về phía trước khi một frame chưa rõ được xác nhận lại.\n\nMột clip CFR 30 fps có nhãn closed từ frame 100–114 và 116–131, frame 115 là unknown, tính cả hai đầu. Quy tắc yêu cầu hơn 0,5 giây liên tục và không nối qua unknown.",
+    "parts": [
+      {
+        "q": "Trước khi sửa, từng đoạn dài bao lâu và có bao nhiêu sự kiện hợp lệ?",
+        "hint": "Tính cả hai đầu rồi so với ngưỡng nghiêm.",
+        "ex": "Đoạn đầu 15 frame=0,5 giây nên trượt. Đoạn sau 16 frame≈0,533 giây, có một sự kiện.",
+        "criteria": [
+          "Tính đủ hai khoảng và xác định đoạn qua ngưỡng"
+        ]
+      },
+      {
+        "q": "Nếu frame 115 được xác nhận là closed, thời lượng, biên và số sự kiện thay đổi thế nào?",
+        "hint": "So cả điểm bắt đầu và kết thúc, không chỉ đếm số hàng.",
+        "ex": "Khi sửa, cả 32 frame thành một đoạn ≈1,067 giây. Biên mới là 100–131, vẫn chỉ một sự kiện.",
+        "criteria": [
+          "Phân biệt số lượng với biên"
+        ]
+      },
+      {
+        "q": "Bạn sẽ xây phép kiểm hai chiều nào giữa bảng frame và bảng event để phát hiện cả sự kiện thiếu lẫn sự kiện sai biên?",
+        "hint": "Thử tái tạo danh sách đoạn liên tục từ nhãn gốc.",
+        "ex": "Từ từng event kiểm mọi frame bên trong đều closed và hai biên đã mở rộng tối đa. Theo chiều ngược, quét các đoạn closed liên tục đủ dài, đối chiếu từng cặp biên với bảng event để tìm đoạn thiếu hoặc trùng.",
+        "criteria": [
+          "Đối chiếu hai chiều"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 22,
+    "title": "Điểm tăng khi độ phủ giảm",
+    "context": "Hai lần kiểm được thực hiện trên đúng 200 đối tượng trong khoang xe. Người gán có thể chuyển trường seat sang unknown khi không đủ bằng chứng. Trường này bị loại khỏi mẫu số accuracy nhưng đối tượng vẫn nằm trong tổng tính độ phủ. Quy tắc kiểm trẻ bị bỏ sót được áp dụng độc lập trên toàn bộ mẫu, kể cả các bản ghi unknown.\n\nPhiếu QC yêu cầu seat đúng ít nhất 98% trên ca chấm được, không bỏ sót trẻ trong mẫu. Trước sửa có 200 đối tượng, 190 ca chấm được, 185 đúng và một trẻ bị bỏ. Sau sửa có 175 ca chấm được, 173 đúng, hết bỏ sót trẻ.",
+    "parts": [
+      {
+        "q": "Độ chính xác seat và độ phủ trước và sau sửa lần lượt là bao nhiêu?",
+        "hint": "Phân biệt tổng đối tượng, số chấm được và số đúng.",
+        "ex": "Trước sửa đúng 185/190≈97,37%, phủ 190/200=95%. Sau sửa đúng 173/175≈98,86%, phủ 175/200=87,5%.",
+        "criteria": [
+          "Bốn tỷ lệ"
+        ]
+      },
+      {
+        "q": "Lần nào đạt các điều kiện công bố và có thể suy ra chất lượng trên từng ca đã tăng hay chưa?",
+        "hint": "Xem số mẫu bị loại khỏi phép tính accuracy.",
+        "ex": "Trước sửa trượt cả hai cổng, sau sửa đạt cả hai. Độ phủ giảm 7,5 điểm phần trăm nên có thể các ca khó bị loại khỏi mẫu số.",
+        "criteria": [
+          "Phân biệt qua cổng và cải thiện"
+        ]
+      },
+      {
+        "q": "Bạn cần so sánh theo ID và kiểm tra nhóm unknown như thế nào để phát hiện cải thiện giả?",
+        "hint": "Tách các ca giữ trạng thái chấm được và các ca đổi trạng thái.",
+        "ex": "Ghép theo ID, so số ca sai chuyển đúng và đúng chuyển sai trong phần chấm được cả hai lần. Kiểm mù các ca mới chuyển unknown và đối chiếu tiêu chí không đủ bằng chứng.",
+        "criteria": [
+          "Đối chiếu cùng mẫu"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 24,
+    "title": "Phân loại lỗi cuboid",
+    "context": "Khi chuyển nhãn giữa hai công cụ, một số hộp trông đúng từ trên cao nhưng hiển thị bất thường ở góc nhìn bên. Hướng nhãn có phân biệt đầu và đuôi vật. Các mã lỗi được gán độc lập và có thể cùng xuất hiện. Mọi phép so ngưỡng dùng giá trị chính xác trước khi làm tròn, khoảng cách góc lấy theo cung ngắn nhất.\n\nLab quy định E2 khi đáy lệch quá 0,3 m và E3 khi chiều dài lệch quá 15% so với chuẩn. Một cuboid có tâm z=1,25 m, cao 1,8 m, đường z=0, dài 4,6 m so chuẩn 4 m. Hướng chuẩn 10°, nhãn 190°, E1 khi lệch quá 90°.",
+    "parts": [
+      {
+        "q": "Độ lệch đáy, sai số chiều dài tương đối và sai số hướng lần lượt bằng bao nhiêu?",
+        "hint": "Từ tâm trừ nửa chiều cao, lấy chuẩn làm mẫu số chiều dài.",
+        "ex": "Đáy lệch 1,25−1,8/2=0,35 m. Chiều dài lệch 0,6/4=15%. Góc lệch 180°.",
+        "criteria": [
+          "Tính ba độ lệch"
+        ]
+      },
+      {
+        "q": "Những mã nào phải gắn và tại sao trường hợp đúng bằng ngưỡng cần được xử lý riêng?",
+        "hint": "Kiểm từng điều kiện vượt quá thay vì lớn hơn hoặc bằng.",
+        "ex": "Gắn E2 vì 0,35>0,3 và E1 vì 180>90. Không gắn E3 do 15% chỉ bằng ngưỡng.",
+        "criteria": [
+          "Mã lỗi và điều kiện biên"
+        ]
+      },
+      {
+        "q": "Vì sao IoU nhìn từ trên không đủ để duyệt hộp và cần mở thêm góc nhìn nào để xác nhận?",
+        "hint": "Xét phép xoay nửa vòng và phép dịch dọc trục z.",
+        "ex": "BEV bỏ qua cao độ và hình chữ nhật giữ nguyên khi đảo hướng 180°. Dùng hình chiếu cạnh để kiểm đáy và camera để xác nhận đầu vật.",
+        "criteria": [
+          "Đề xuất view kiểm chứng"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 28,
+    "title": "Mất một track trong nhiều frame",
+    "context": "Báo cáo đánh giá detector được tính trên từng lượt vật xuất hiện trong frame. Khi xem lại video, nhóm QC nghi một đoạn mất liên tiếp có thể do gián đoạn tín hiệu hoặc nhãn bị lệch thời gian. Hợp đồng yêu cầu recall ít nhất 89% trên toàn bộ lượt chuẩn. Nhóm điều tra sự cố lại muốn biết số đợt mất liên tục để phân công người kiểm.\n\nSo hai detector trên cùng 1.000 lượt vật chuẩn. A có 900 TP và 100 FP. B có 870 TP và 30 FP. Trong 130 FN của B có 60 lượt liên tiếp từ cùng một track.",
+    "parts": [
+      {
+        "q": "Precision, recall và F1 của hai bản bằng bao nhiêu?",
+        "hint": "Tính FN từ số lượt chuẩn, không trừ phần bị mất liên tiếp.",
+        "ex": "A có FN=100, precision và recall đều 900/1.000=90%, F1=90%. B có FN=130, precision=870/900≈96,67%, recall=870/1.000=87%, F1=1.740/(1.740+30+130)≈91,58%.",
+        "criteria": [
+          "Hai bộ chỉ số"
+        ]
+      },
+      {
+        "q": "Nếu chỉ xếp theo F1 sẽ chọn bản nào và lựa chọn đó có thỏa điều kiện nghiệm thu không?",
+        "hint": "So riêng recall trước khi quyết định.",
+        "ex": "B có F1 cao hơn nhưng recall 87% dưới mức 89%. Chỉ A đạt cổng với 90%.",
+        "criteria": [
+          "Quyết định theo cổng"
+        ]
+      },
+      {
+        "q": "Bạn sẽ báo cáo 60 lượt mất ra sao ở hai bảng và kiểm tra gì trước khi quy lỗi cho model?",
+        "hint": "Phân biệt đơn vị đánh giá với đơn vị điều tra sự cố.",
+        "ex": "Giữ đủ 60 FN trong bảng theo lượt và một đợt mất kéo dài trong bảng sự cố. So hai bản trên cùng chuỗi, kiểm timestamp, dữ liệu cảm biến và nhãn trước khi quy lỗi.",
+        "criteria": [
+          "Phân biệt đơn vị và truy nguyên"
+        ]
+      }
+    ]
+  }
+]

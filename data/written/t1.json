@@ -1,0 +1,250 @@
+[
+  {
+    "day": 20,
+    "title": "Tăng trưởng sau chiến dịch",
+    "context": "Ứng dụng học ngoại ngữ tính người hoạt động khi hoàn tất ít nhất một buổi học trong tháng. Mỗi người chỉ được tính một lần dù dùng nhiều thiết bị. Đội quảng cáo muốn tăng ngân sách vì tổng người học tăng, đội sản phẩm lại nhận thấy nhiều người dừng ở bài thứ hai. Báo cáo phân biệt người lần đầu học với người từng học trước kỳ quan sát.\n\nTháng đầu có 1.200 người dùng. Tháng sau 780 người trong nhóm cũ còn hoạt động, thêm 510 người hoàn toàn mới và 90 người quay lại sau khi vắng tháng đầu.",
+    "parts": [
+      {
+        "q": "Retention của nhóm ban đầu và tốc độ tăng tổng người học lần lượt là bao nhiêu?",
+        "hint": "Người quay lại sau gián đoạn thuộc tổng mới nhưng không thuộc cohort đầu.",
+        "ex": "Retention=780/1.200=65%. Tổng mới 1.380, tăng 15%.",
+        "criteria": [
+          "Retention và tăng trưởng"
+        ]
+      },
+      {
+        "q": "Nếu số người cũ và quay lại không đổi, tối thiểu cần bao nhiêu người hoàn toàn mới để quy mô không giảm?",
+        "hint": "Đặt tổng tháng sau bằng tổng tháng đầu.",
+        "ex": "Để đạt 1.200 cần 330 người mới.",
+        "criteria": [
+          "Số mới tối thiểu"
+        ]
+      },
+      {
+        "q": "Bạn sẽ kiểm tra điều gì trước khi đồng ý mua thêm lượt đăng ký và vì sao con số tăng trưởng chưa đủ?",
+        "hint": "Tách phần bù từ quảng cáo khỏi số người rời cohort.",
+        "ex": "Có 420 người rời cohort nên kiểm điểm bỏ dở và tỷ lệ hoàn thành theo nhóm trước khi mở rộng mua người dùng. Tăng tổng vẫn có thể đi kèm giữ chân yếu.",
+        "criteria": [
+          "Đề xuất có chỉ số theo nhóm"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 24,
+    "title": "Đầu tư trợ lý nhập liệu",
+    "context": "Phòng kế toán đang cân nhắc mua công cụ trích xuất hóa đơn. Lượt bị từ chối phải nhập lại như cũ và phát sinh thêm thao tác kiểm tra. Sản lượng ổn định, không tính lãi suất hay giá trị thanh lý. Giám đốc muốn thu hồi vốn trong sáu tháng nhưng chưa biết hóa đơn từ nhà cung cấp mới có dễ đọc như mẫu thử hay không.\n\nMột tính năng xử lý 8.000 lượt mỗi tháng, 70% được chấp nhận. Mỗi lượt được chấp nhận tiết kiệm 12.000 đồng công lao động. Mỗi lần gọi tốn 2.000 đồng kể cả thất bại, lượt bị từ chối còn tốn thêm 3.000 đồng kiểm lại. Chi phí cố định ban đầu 132 triệu.",
+    "parts": [
+      {
+        "q": "Ở tỷ lệ hiện tại, lợi ích ròng mỗi tháng và số tháng trọn để hoàn vốn là bao nhiêu?",
+        "hint": "Tách tiền công tránh được, phí gọi và phí kiểm lại.",
+        "ex": "Ở 70%, tiết kiệm 67,2 triệu trừ 16 triệu và 7,2 triệu, còn 44 triệu mỗi tháng, hoàn vốn 3 tháng.",
+        "criteria": [
+          "Tính đủ ba khoản và thời gian hoàn vốn ở mức 70%"
+        ]
+      },
+      {
+        "q": "Nếu tỷ lệ chấp nhận giảm còn 50%, dự án có đạt hạn sáu tháng không và vì sao?",
+        "hint": "Làm tròn số tháng lên sau khi tính dòng tiền mới.",
+        "ex": "Ở 50%, lợi ích 48−16−12=20 triệu, cần 7 tháng trọn.",
+        "criteria": [
+          "Tính lại dòng tiền và đối chiếu hạn sáu tháng ở mức 50%"
+        ]
+      },
+      {
+        "q": "Bạn sẽ thu bằng chứng gì để kiểm tra việc quy đổi số phút tiết kiệm thành tiền trước khi ký hợp đồng?",
+        "hint": "Phân biệt thời gian rảnh rải rác và chi phí thực sự tránh được.",
+        "ex": "Đo giờ công trên cùng loại hóa đơn trước và sau thử nghiệm, kể cả kiểm lại. Đối chiếu số giờ làm thêm thực giảm hoặc sản lượng tăng với cùng nhân sự rồi tính lại dòng tiền.",
+        "criteria": [
+          "Nêu giả định giá trị thực"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 21,
+    "title": "Chọn trợ lý có trích dẫn",
+    "context": "Ban biên tập chỉ cho phép đăng câu trả lời có nguồn kiểm chứng được. Một bài có thể đúng về nội dung nhưng dẫn sai phiên bản văn bản. Hai hệ thống được chấm trên cùng tập yêu cầu, mỗi yêu cầu được đánh giá riêng về nội dung và nguồn. Đội phát triển đề nghị chọn theo điểm trung bình của hai tỷ lệ đạt.\n\nTrong 500 ca cùng trọng số, model A đúng nội dung 465 ca nhưng vi phạm điều kiện nguồn bắt buộc ở 4 ca. B đúng 450 ca và không có lỗi nguồn. Ngưỡng nội dung ít nhất 90%, lỗi nguồn cho phép bằng 0 trên mẫu.",
+    "parts": [
+      {
+        "q": "Tỷ lệ đúng nội dung từng bản là bao nhiêu và bản nào đủ điều kiện chạy thử?",
+        "hint": "Kiểm từng ngưỡng riêng, kể cả trường hợp vừa bằng ngưỡng.",
+        "ex": "A đúng 93% nhưng vi phạm 4 ca, B đạt 90% và qua cổng nguồn. B đủ điều kiện trên mẫu.",
+        "criteria": [
+          "Tính và chọn theo cổng"
+        ]
+      },
+      {
+        "q": "Nếu cho nội dung và nguồn trọng số bằng nhau, xếp hạng sẽ thay đổi ra sao và vì sao điều đó gây rủi ro?",
+        "hint": "Tính tỷ lệ đạt nguồn trên toàn bộ 500 ca.",
+        "ex": "A đạt trung bình (93%+99,2%)/2=96,1%, B đạt 95%. Cách cộng điểm cho phép lợi thế nội dung bù cho bốn vi phạm bắt buộc.",
+        "criteria": [
+          "Giải thích giới hạn điểm gộp"
+        ]
+      },
+      {
+        "q": "Bạn sẽ bổ sung những nhóm ca nào và dừng mở rộng khi nào?",
+        "hint": "Thử tình huống thiếu nguồn hoặc nhiều phiên bản cùng tồn tại.",
+        "ex": "Tách ca nguồn cũ, nguồn mâu thuẫn và thiếu bằng chứng, chấm độc lập theo từng mệnh đề, dừng mở rộng khi xuất hiện lỗi nguồn.",
+        "criteria": [
+          "Kế hoạch kiểm thử cụ thể"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 19,
+    "title": "Tự phục vụ hay được trợ giúp",
+    "context": "Hai phiên bản đăng ký tài khoản đang được thử tại hai chi nhánh khác nhau. Nhân viên có thể can thiệp khi người dùng mắc kẹt. Một người được tính hoàn thành dù có trợ giúp. Mục tiêu triển khai tiếp theo là dùng trên điện thoại tại nhà, nơi người dùng không có nhân viên đứng cạnh. Mỗi người chỉ thử một phiên bản.\n\nPilot A có 40 người, 30 người hoàn thành, 12 trong số 30 cần hướng dẫn. Pilot B có 40 người, 27 người hoàn thành, 3 trong số đó cần hướng dẫn.",
+    "parts": [
+      {
+        "q": "Tỷ lệ hoàn thành và tỷ lệ tự hoàn thành tính trên tất cả người bắt đầu của mỗi nhóm là bao nhiêu?",
+        "hint": "Trừ người cần trợ giúp khỏi số hoàn thành.",
+        "ex": "A hoàn thành 75%, tự làm 18/40=45%. B hoàn thành 67,5%, tự làm 24/40=60%.",
+        "criteria": [
+          "Đủ bốn tỷ lệ"
+        ]
+      },
+      {
+        "q": "Bạn chọn bản nào cho vòng thử tại nhà và tại sao chọn theo tỷ lệ hoàn thành chung có thể cho kết quả khác?",
+        "hint": "Xem chỉ số nào gần với bối cảnh sử dụng đích.",
+        "ex": "B phù hợp mục tiêu tự phục vụ hơn trên mẫu. A có tỷ lệ hoàn thành cao hơn nhờ nhiều ca được trợ giúp.",
+        "criteria": [
+          "Chọn theo mục tiêu"
+        ]
+      },
+      {
+        "q": "Cần thiết kế lại việc chia nhóm và hỗ trợ thế nào để tách tác động của giao diện khỏi khác biệt chi nhánh?",
+        "hint": "Kiểm soát kinh nghiệm ban đầu và độ khó nhiệm vụ.",
+        "ex": "Thử lại với nhiệm vụ tương đương, cùng chính sách trợ giúp, phân nhóm ngẫu nhiên theo kinh nghiệm và ghi thời gian.",
+        "criteria": [
+          "Ít nhất hai biến kiểm soát"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 23,
+    "title": "Tự động gửi thông báo",
+    "context": "Trợ lý hiện chỉ soạn nháp cho chuyên viên duyệt. Đề xuất mới bỏ bước duyệt đối với cả thư nhắc lịch và thông báo quyết định cuối cùng. Thư nhắc lịch có thể gửi đính chính, còn một số quyết định sau khi gửi sẽ kích hoạt quy trình không thể đảo ngược. Thống kê thử nghiệm gộp hai loại thư và chỉ ghi thời gian lao động.\n\nTự động gửi giúp tiết kiệm 2 phút mỗi lượt. Có 5.000 lượt mỗi tháng, tỷ lệ gửi sai 0,6%, mỗi sai sót cần 180 phút khắc phục.",
+    "parts": [
+      {
+        "q": "Sau khi trừ công khắc phục, mỗi tháng còn tiết kiệm bao nhiêu phút?",
+        "hint": "Ước tính số lượt sai trước khi tính công sửa.",
+        "ex": "Tiết kiệm thô 10.000 phút, 30 lỗi mất 5.400, còn 4.600 phút.",
+        "criteria": [
+          "Tính thời gian ròng"
+        ]
+      },
+      {
+        "q": "Nếu thời gian sửa mỗi lỗi giữ nguyên, tỷ lệ gửi sai nào khiến lợi ích về thời gian bằng không?",
+        "hint": "Cân bằng lợi ích và tổn thất kỳ vọng trên một lượt.",
+        "ex": "Hòa vốn khi 2/180≈1,11%.",
+        "criteria": [
+          "Ngưỡng đúng"
+        ]
+      },
+      {
+        "q": "Bạn mở tự gửi cho loại thư nào trước và đặt quy tắc dừng ra sao khi thời gian chưa phản ánh đủ hậu quả?",
+        "hint": "Tách nhóm có thể đính chính và nhóm không thể hoàn tác.",
+        "ex": "Loại nhóm không thể hoàn tác khỏi tự gửi, giữ người duyệt. Pilot nhóm ít rủi ro, giám sát lỗi nghiêm trọng và đặt điều kiện quay về nháp nếu phát sinh.",
+        "criteria": [
+          "Phân nhóm tự chủ và dừng"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 26,
+    "title": "Công cụ bị quên sau tập huấn",
+    "context": "Sau một tháng, bộ phận chuyển đổi số muốn tổ chức lại toàn bộ khóa đào tạo vì số tài khoản hoạt động thấp. Quản lý trực tiếp cho biết nhiều nhân viên đã làm được trong buổi thực hành nhưng quay lại bảng tính cũ khi nhận việc thật. Báo cáo dưới đây theo dõi cùng một nhóm từ lúc cấp quyền đến tuần thứ tư.\n\n300 nhân viên có quyền dùng công cụ mới. 240 đã được giới thiệu, 180 hoàn thành tập huấn, 135 làm được tác vụ độc lập và 81 còn dùng sau bốn tuần. Các nhóm lồng nhau.",
+    "parts": [
+      {
+        "q": "Tỷ lệ duy trì tuần thứ tư trên người đã làm được và trên toàn bộ người được cấp quyền khác nhau thế nào?",
+        "hint": "Giữ nguyên tử số và thay đổi nhóm tham chiếu.",
+        "ex": "81/135=60%, 81/300=27%.",
+        "criteria": [
+          "Hai mẫu số"
+        ]
+      },
+      {
+        "q": "Bước chuyển nào mất nhiều người nhất theo tỷ lệ và tỷ lệ giảm từng bước là bao nhiêu?",
+        "hint": "Lấy số rời bước chia cho số bước ngay trước.",
+        "ex": "Tỷ lệ giảm lần lượt là 60/300=20%, 60/240=25%, 45/180=25% và 54/135=40%. Bước từ tự làm được đến còn sử dụng ở tuần thứ tư giảm mạnh nhất.",
+        "criteria": [
+          "Xác định rớt tương đối"
+        ]
+      },
+      {
+        "q": "Theo ADKAR, bạn ưu tiên thử can thiệp nào và đánh giá hiệu quả sau bốn tuần ra sao?",
+        "hint": "Xác định trở ngại nằm trước hay sau khi đã hình thành năng lực.",
+        "ex": "Điều tra Reinforcement và ma sát quay lại công việc. Thử nhắc trong quy trình cùng hỗ trợ quản lý ở nhóm ngẫu nhiên, so duy trì tuần 4 và chất lượng đầu ra.",
+        "criteria": [
+          "Can thiệp đo được"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 27,
+    "title": "Chi phí tìm người học dài hạn",
+    "context": "Một nền tảng bán khóa học đang so sánh quảng cáo trả phí với giới thiệu qua cộng đồng. Hai chiến dịch chạy cùng tháng và không có người dùng trùng nhau. Mỗi tài khoản được theo dõi đủ một tháng kể từ đăng ký. Ngân sách quý tới có thể tăng gấp ba, nhưng kênh cộng đồng chỉ có một số nhóm hoạt động tích cực.\n\nKênh A mang về 500 người dùng với chi phí 20 triệu, 100 người còn hoạt động sau tháng đầu. Kênh B mang về 300 người với chi phí 15 triệu, 120 người còn hoạt động.",
+    "parts": [
+      {
+        "q": "Chi phí trên mỗi đăng ký và trên mỗi người duy trì của từng kênh là bao nhiêu?",
+        "hint": "Dùng cùng chi phí cho hai mẫu số của mỗi kênh.",
+        "ex": "A tốn 40.000 đồng cho người mới và 200.000 đồng cho người duy trì. B tương ứng 50.000 và 125.000 đồng.",
+        "criteria": [
+          "Bốn chi phí"
+        ]
+      },
+      {
+        "q": "Nếu ưu tiên người còn hoạt động, nên tăng chi thử cho kênh nào và tiết kiệm bao nhiêu trên mỗi người theo số liệu cũ?",
+        "hint": "So hai đơn giá sau một tháng.",
+        "ex": "B chỉ tốn 125.000 đồng so với 200.000 đồng của A, thấp hơn 75.000 đồng cho một người duy trì dù đăng ký đắt hơn.",
+        "criteria": [
+          "Chọn theo mục tiêu"
+        ]
+      },
+      {
+        "q": "Bạn sẽ kiểm tra giả định nào trước khi chuyển toàn bộ ngân sách sang kênh đó?",
+        "hint": "Chú ý chi phí thu hút thêm người khi tệp ban đầu gần bão hòa.",
+        "ex": "Kiểm khả năng mở rộng vì chi phí biên có thể tăng hoặc cơ cấu nhóm thay đổi, đo tiếp theo cohort cùng tuổi.",
+        "criteria": [
+          "Kiểm giới hạn suy rộng"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 28,
+    "title": "Định giá hợp đồng theo tháng",
+    "context": "Doanh nghiệp cân nhắc mua trợ lý xử lý yêu cầu nội bộ theo gói cố định. Một lượt chỉ tạo ra giá trị nếu chuyên viên nhận kết quả và dùng ngay. Phần duyệt và tích hợp được trả riêng, không giảm khi sản lượng thấp. Người mua yêu cầu một đợt thử nghiệm với tiêu chí định lượng để quyết định có ký cả năm hay không.\n\nSản phẩm đề xuất giá 18 triệu mỗi tháng cho một doanh nghiệp. Khách ước tính dùng 6.000 lượt, mỗi lượt đạt tiết kiệm 5.000 đồng, 80% đạt. Khách còn phải chi 4 triệu duyệt và tích hợp mỗi tháng.",
+    "parts": [
+      {
+        "q": "Ở sản lượng dự kiến, lợi ích ròng hàng tháng của bên mua là bao nhiêu?",
+        "hint": "Trừ cả phí thuê lẫn chi phí nội bộ.",
+        "ex": "Lợi ích 6.000×0,8×5.000=24 triệu, ròng 2 triệu.",
+        "criteria": [
+          "Lợi ích ròng"
+        ]
+      },
+      {
+        "q": "Khách cần bao nhiêu lượt đạt mỗi tháng và tỷ lệ đạt tối thiểu bao nhiêu để hòa vốn?",
+        "hint": "Tìm số lượt bù đủ hai khoản chi cố định.",
+        "ex": "Hòa vốn khi đạt 22/30≈73,33%, tức 4.400 lượt.",
+        "criteria": [
+          "Điểm hòa vốn"
+        ]
+      },
+      {
+        "q": "Bạn sẽ đưa chỉ số và điều kiện quyết định nào vào thử nghiệm để tránh đánh giá quá cao giá trị hợp đồng?",
+        "hint": "Đo trên công việc thực và xét biến động sản lượng.",
+        "ex": "Đo tỷ lệ đạt trên quy trình thật, thời gian kiểm lại và chi phí tích hợp so baseline. Chốt điều kiện mua trước thử và báo độ nhạy theo sản lượng.",
+        "criteria": [
+          "Pilot có căn cứ ra quyết định"
+        ]
+      }
+    ]
+  }
+]

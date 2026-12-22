@@ -4,6 +4,22 @@ const data = (name) =>
   JSON.parse(
     readFileSync(path.join(process.cwd(), "data", name + ".json"), "utf8"),
   );
+// Append complete scenarios so earlier runs can still resolve their numeric IDs.
+function written(group) {
+  return data("written/" + group).flatMap(
+    ({ day, title, context, parts }, index) =>
+      parts.map((part, i) => ({
+        ...part,
+        day,
+        kind: "scenario",
+        caseId: group + "-" + index,
+        title,
+        context,
+        part: i + 1,
+        d: i === 0 ? 2 : 3,
+      })),
+  );
+}
 export function catalog(track) {
   if (track === "level2") {
     const lessons = data("level2"),
@@ -27,7 +43,12 @@ export function catalog(track) {
       tips[Number(day > 15)].push({ day, title, rule, quiz, answer });
       bank.push(...items);
     }
-    bank.push(...data("exam/level2a"), ...data("exam/level2b"));
+    bank.push(
+      ...data("exam/level2a"),
+      ...data("exam/level2b"),
+      ...written("level2a"),
+      ...written("level2b"),
+    );
     return {
       track,
       titles,
@@ -56,7 +77,12 @@ export function catalog(track) {
   }
   // Keep the existing offsets for saved exams on every track.
   pool.push(...data("foundation").map((q) => ({ ...q, foundation: true })));
-  pool.push(...data("exam/common"), ...data("exam/t" + track));
+  pool.push(
+    ...data("exam/common"),
+    ...data("exam/t" + track),
+    ...written("common"),
+    ...written("t" + track),
+  );
   const tips = data("tips");
   return {
     titles,

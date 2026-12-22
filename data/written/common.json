@@ -1,0 +1,250 @@
+[
+  {
+    "day": 5,
+    "title": "Ca trực duyệt hồ sơ",
+    "context": "Cổng tuyển sinh chạy thử bộ lọc trên một ngày đã có kết luận kiểm tra độc lập. Cảnh báo chỉ đưa hồ sơ vào hàng chờ, chưa phải quyết định từ chối. Trưởng ca muốn duyệt hết trước giờ khóa sổ, trong khi nhóm phụ trách khiếu nại lo rằng các hồ sơ bị bỏ qua sẽ không bao giờ được đối chiếu. Mỗi hồ sơ chỉ được tính một lần.\n\nMột bộ phận xử lý 2.000 hồ sơ có 4% lỗi. Bộ lọc phát hiện 85% hồ sơ lỗi và báo nhầm 5% hồ sơ hợp lệ. Một lượt kiểm tay tốn 3 phút, nhóm chỉ có 7 giờ mỗi ngày.",
+    "parts": [
+      {
+        "q": "Bảng đếm bốn nhóm dự đoán gồm bao nhiêu hồ sơ mỗi nhóm và xác suất một cảnh báo thực sự có lỗi là bao nhiêu?",
+        "hint": "Tách số hồ sơ theo nhãn thật trước khi áp hai tỷ lệ.",
+        "ex": "Có 80 hồ sơ lỗi, TP=68, FN=12. Trong 1.920 hồ sơ tốt có 96 FP và 1.824 TN. Precision=68/164≈41,46%.",
+        "criteria": [
+          "Đủ bốn nhóm và precision"
+        ]
+      },
+      {
+        "q": "Nếu duyệt lần lượt từ đầu hàng đến khi hết ca, nhóm thiếu hay dư bao nhiêu phút và còn mấy cảnh báo chưa xử lý?",
+        "hint": "Đổi giờ thành phút rồi chia cho thời gian mỗi lượt.",
+        "ex": "Cần 492 phút, vượt 420 phút tới 72 phút, tương ứng 24 ca.",
+        "criteria": [
+          "Đúng 72 phút thiếu"
+        ]
+      },
+      {
+        "q": "Không được tăng nhân sự hoặc tự động từ chối hồ sơ, bạn sẽ ưu tiên và kiểm tra nguy cơ bỏ sót như thế nào?",
+        "hint": "Cân nhắc cả phần chưa từng sinh cảnh báo.",
+        "ex": "Ưu tiên theo hậu quả và điểm đã hiệu chuẩn, đưa phần còn lại vào hàng chờ có hạn xử lý. Đo recall theo nhóm và kiểm mẫu phần bị hoãn, không tính hoãn là đã xử lý. Lấy thêm mẫu ngẫu nhiên trong nhóm không cảnh báo để ước lượng FN.",
+        "criteria": [
+          "Phương án có kiểm soát bỏ sót"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 8,
+    "title": "Bằng chứng biến mất ở đâu",
+    "context": "Nhóm thư viện kiểm toán trợ lý hỏi đáp bằng các câu đã được chuyên viên đánh dấu đoạn nguồn chuẩn. Log lưu ba mốc gồm tìm kiếm, xếp hạng lại và sinh câu trả lời. Người chấm mới chỉ đọc câu trả lời ở những lượt mà đoạn chuẩn còn trong ngữ cảnh cuối. Hai nhóm kỹ thuật đều cho rằng thay mô hình của nhóm kia sẽ giải quyết được vấn đề.\n\nTrong 300 câu hỏi, 240 câu có bằng chứng ở top 30. Sau rerank, 180 câu trong nhóm đó còn bằng chứng ở top 5. Trong 180 câu này model trả đúng 153.",
+    "parts": [
+      {
+        "q": "Tỷ lệ giữ nguồn sau xếp hạng, tỷ lệ trả lời đúng khi còn nguồn và tỷ lệ qua trọn quy trình lần lượt là bao nhiêu?",
+        "hint": "Mỗi mốc có một mẫu số khác nhau.",
+        "ex": "Giữ được 180/240=75%. Model đúng 153/180=85% khi có nguồn. Đi trọn là 153/300=51%.",
+        "criteria": [
+          "Đúng ba tỷ lệ"
+        ]
+      },
+      {
+        "q": "Có thể công bố tỷ lệ qua cả ba bước là độ chính xác chung của trợ lý không, vì sao?",
+        "hint": "Xem nhóm nào chưa được chấm đầu ra.",
+        "ex": "Không. Có 120 câu chưa được chấm đầu ra. Nếu cả 120 câu này sai thì accuracy bằng 51%, nếu đều đúng thì đạt 273/300=91%. Cần chấm thêm trước khi công bố.",
+        "criteria": [
+          "Phân biệt kết quả toàn tập"
+        ]
+      },
+      {
+        "q": "Bạn sẽ thay đúng một đầu vào nào trong thí nghiệm đối chứng và diễn giải hai kết quả có thể xảy ra ra sao?",
+        "hint": "Giữ câu hỏi, mô hình và thiết lập sinh cố định.",
+        "ex": "Cấp đoạn chuẩn cho cùng model và câu hỏi, so với prompt thực. Nếu cải thiện, rà điểm mất nguồn, nếu vẫn sai, phân tích cách model dùng nguồn.",
+        "criteria": [
+          "Có đối chứng từng thành phần"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 4,
+    "title": "Phiếu hỗ trợ gửi hai lần",
+    "context": "Khi khách gửi yêu cầu đổi lịch, trợ lý phải xác minh mã đặt chỗ trước khi mở phiếu. Mỗi yêu cầu là một phiên độc lập. Dịch vụ tra cứu thu đủ thời gian cho cả lần lỗi. Không có chi phí chờ giữa hai lần thử. Đội vận hành cần số liệu của toàn bộ phiên để dự trù tải, kể cả phiên bị kết thúc sớm.\n\nMột agent phải tra cứu rồi ghi phiếu. Mỗi lần tra cứu thành công độc lập với xác suất 0,8, tốn 2 giây và chỉ được thử lại một lần. Ghi phiếu mất 3 giây, chỉ gọi sau khi tra được và giả sử luôn ghi thành công.",
+    "parts": [
+      {
+        "q": "Bao nhiêu phần trăm phiên mở được phiếu sau tối đa hai lần tra cứu?",
+        "hint": "Xét biến cố cả hai lượt đều thất bại.",
+        "ex": "P tra thành công=1−0,2²=0,96.",
+        "criteria": [
+          "Xác suất 96%"
+        ]
+      },
+      {
+        "q": "Tính cả phiên không mở được phiếu, số lượt tra và thời gian xử lý trung bình mỗi phiên là bao nhiêu?",
+        "hint": "Chi phí ghi chỉ phát sinh ở nhánh tra thành công.",
+        "ex": "Trung bình có 1+0,2=1,2 lượt tra. Thời gian là 2×1,2+3×0,96=5,28 giây.",
+        "criteria": [
+          "Thời gian có trọng số"
+        ]
+      },
+      {
+        "q": "Nếu máy chủ có thể đã ghi xong nhưng phản hồi bị mất, agent nên phục hồi ra sao để khách không nhận hai phiếu?",
+        "hint": "Phân biệt mã yêu cầu nghiệp vụ với mã của từng lần gọi.",
+        "ex": "Lưu mã yêu cầu trước khi gọi. Dịch vụ ghi bảo đảm mỗi mã chỉ tạo một phiếu. Tra biên nhận sau timeout, thử lại cùng mã nếu cần và chuyển người kiểm khi chưa đối soát được.",
+        "criteria": [
+          "Cơ chế đối soát và chống trùng"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 7,
+    "title": "Chuyển kho tìm kiếm sang máy nhỏ",
+    "context": "Thư viện muốn đặt toàn bộ chỉ mục trong RAM của một máy tại chi nhánh. Mỗi đoạn có đúng một vector. Không có bản sao dự phòng trên máy này và phần văn bản lưu ngoài. Nhóm tìm kiếm có sẵn một tập truy vấn với tài liệu liên quan do người đọc đánh dấu. Quản lý lo rằng việc giảm độ chính xác số sẽ làm mất những tài liệu hiếm.\n\nKho có 3 triệu đoạn, mỗi vector 1.024 chiều FP32. Máy có 10 GB thập phân dành cho toàn bộ chỉ mục. Phương án A giữ FP32, B đổi FP16. Chi phí phụ cố định 2 GB cho mỗi phương án.",
+    "parts": [
+      {
+        "q": "Phương án A chiếm bao nhiêu GB và có vượt mức cấp phát không?",
+        "hint": "Mỗi phần tử FP32 dùng bốn byte. Lấy một GB bằng một tỷ byte.",
+        "ex": "3 triệu × 1.024 × 4 byte bằng 12,288 GB. Cộng 2 GB được 14,288 GB, vượt 4,288 GB.",
+        "criteria": [
+          "Tính cả chi phí phụ"
+        ]
+      },
+      {
+        "q": "Chuyển sang B tiết kiệm được bao nhiêu GB và còn bao nhiêu chỗ trống sau khi nạp?",
+        "hint": "Chỉ phần vector thay đổi kích thước.",
+        "ex": "B cần 6,144+2=8,144 GB, giảm 6,144 GB và còn 1,856 GB. B khả thi theo dự toán.",
+        "criteria": [
+          "Chọn theo dung lượng"
+        ]
+      },
+      {
+        "q": "Bạn sẽ dùng hai tập chuẩn nào để đánh giá việc giữ đúng láng giềng và việc tìm đúng tài liệu người đọc cần?",
+        "hint": "Xét trường hợp hai vector rất gần nhau nhưng nội dung không liên quan.",
+        "ex": "So top-k với vét cạn FP32 trên cùng truy vấn để đo recall láng giềng. Đo phần tài liệu liên quan được tìm thấy theo nhãn người đọc để kiểm recall nghiệp vụ. Kiểm RAM đỉnh và p95 trước khi chuyển.",
+        "criteria": [
+          "Hai chuẩn recall khác nhau"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 13,
+    "title": "Ngân sách lỗi cuối kỳ",
+    "context": "Sau khi đổi phiên bản, trang tra cứu vẫn hiển thị tỷ lệ thành công gần 100% do làm tròn đến số nguyên. Một vùng ít người dùng lại ghi nhận nhiều yêu cầu thất bại. Cam kết được tính trên từng yêu cầu của cả kỳ, không lấy trung bình các ngày. Nhóm phát hành muốn biết liệu có thể tiếp tục mở bản mới cho các vùng còn lại.\n\nMột dịch vụ có SLO 99,9% trên 1 triệu yêu cầu trong kỳ. Sau 600.000 lượt đã có 720 lỗi.",
+    "parts": [
+      {
+        "q": "Kỳ này còn được phép có bao nhiêu lỗi và tỷ lệ lỗi tối đa trên lượng truy cập còn lại là bao nhiêu?",
+        "hint": "Đổi SLO thành số lượt được phép thất bại trước khi trừ số đã dùng.",
+        "ex": "Cho phép 1.000 lỗi, còn 280 trên 400.000 lượt, tối đa 0,07%.",
+        "criteria": [
+          "Đúng ngân sách và trần"
+        ]
+      },
+      {
+        "q": "Nếu phần còn lại lỗi 0,09%, dịch vụ có đạt cam kết không và chênh bao nhiêu lượt so với giới hạn?",
+        "hint": "Áp dự báo lên riêng phần chưa phục vụ.",
+        "ex": "Dự báo 360 lỗi nữa, tổng 1.080 nên vượt 80.",
+        "criteria": [
+          "Đúng dự báo"
+        ]
+      },
+      {
+        "q": "Bạn sẽ quyết định thế nào về đợt mở rộng và kiểm tra tác động tới vùng ít người dùng bằng cách nào?",
+        "hint": "Phân tách theo phiên bản và vùng thay vì chỉ đọc số gộp.",
+        "ex": "Hạn chế rollout, so lỗi theo phiên bản và vùng, quay lại bản ổn định nếu lỗi tập trung ở bản mới. Kiểm tỷ lệ lỗi lẫn p95 từng nhóm sau thay đổi.",
+        "criteria": [
+          "Ứng phó và đo theo nhóm"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 10,
+    "title": "Hàng đợi sau bảo trì",
+    "context": "Dịch vụ cập nhật điểm thưởng vừa mở lại sau khi bảo trì. Các giao dịch mới tiếp tục đến đều, mọi worker có tốc độ như nhau và có thể chia tải hoàn toàn. Đồng hồ đếm ngược bắt đầu ngay khi mở dịch vụ. Hệ thống gửi thông điệp có thể giao lại cùng một giao dịch nếu worker dừng sau khi ghi nhưng trước khi xác nhận.\n\nCó 9.000 sự kiện tồn. Nguồn tiếp tục đẩy 70 sự kiện mỗi giây. Mỗi worker xử lý 25 sự kiện mỗi giây.",
+    "parts": [
+      {
+        "q": "Nếu toàn bộ worker sẵn sàng ngay, tối thiểu cần bao nhiêu worker để xóa tồn trong 5 phút?",
+        "hint": "Công suất phải gánh cả nguồn vào mới lẫn phần tồn.",
+        "ex": "Cần 70+9000/300=100 sự kiện mỗi giây tức 4 worker.",
+        "criteria": [
+          "Trường hợp đủ 5 phút"
+        ]
+      },
+      {
+        "q": "Nếu phút đầu chỉ có hai worker, khi bước sang phút thứ hai hàng đợi còn bao nhiêu sự kiện và cần tổng cộng mấy worker để kịp hạn cũ?",
+        "hint": "Thời gian còn lại chỉ là 240 giây.",
+        "ex": "Phút đầu tồn tăng (70−50)×60=1.200. Còn 10.200 trong 240 giây, cần 112,5 mỗi giây, làm tròn lên 5 worker.",
+        "criteria": [
+          "Tính lại sau 60 giây"
+        ]
+      },
+      {
+        "q": "Bạn sẽ sắp xếp thao tác ghi điểm, đánh dấu đã xử lý và xác nhận thông điệp thế nào để tránh cộng điểm hai lần?",
+        "hint": "Thử đặt sự cố giữa hai lần ghi độc lập.",
+        "ex": "Dùng ID sự kiện ổn định, lưu dấu đã xử lý cùng giao dịch với cập nhật nghiệp vụ rồi mới xác nhận.",
+        "criteria": [
+          "Xử lý phát lại an toàn"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 14,
+    "title": "Thay bộ xếp hạng của thư viện",
+    "context": "Trang tra cứu hiển thị tối đa năm kết quả. Người đọc thường mở kết quả đầu tiên, nhưng ở nhóm câu hỏi đối chiếu quy định họ phải đọc đủ nhiều văn bản mới có thể kết luận. Nhóm thử nghiệm chỉ ghi hạng của tài liệu liên quan đầu tiên cho từng câu. Không truy vấn nào bị loại khỏi báo cáo khi danh sách hiển thị không có đáp án.\n\nMột benchmark có 120 truy vấn. Hạng tài liệu đúng đầu tiên lần lượt là 1 ở 48 câu, 2 ở 24 câu, 5 ở 30 câu và 18 câu không có kết quả đúng trong top 5.",
+    "parts": [
+      {
+        "q": "Trước khi thay bộ xếp hạng, Hit@5 và MRR@5 bằng bao nhiêu?",
+        "hint": "Câu không có đáp án trong năm kết quả đóng góp 0 cho cả hai tổng.",
+        "ex": "Hit=102/120=85%. MRR=(48+12+6)/120=0,55.",
+        "criteria": [
+          "Hai giá trị ban đầu"
+        ]
+      },
+      {
+        "q": "Nếu 15 câu từ hạng 5 lên hạng 1 và các câu khác giữ nguyên, từng chỉ số biến động bao nhiêu và vì sao?",
+        "hint": "Một kết quả đổi vị trí có thể vẫn nằm trong cùng tập năm phần tử.",
+        "ex": "Tăng 15×(1−1/5)/120=0,10 nên MRR mới 0,65, Hit giữ nguyên.",
+        "criteria": [
+          "Độ thay đổi đúng"
+        ]
+      },
+      {
+        "q": "Đối với câu buộc phải đọc hai văn bản, cần thu thêm nhãn nào và báo chỉ số gì để tránh đánh giá quá cao?",
+        "hint": "Một lần tìm trúng chưa bảo đảm đã đủ các nguồn bắt buộc.",
+        "ex": "Gắn cho từng truy vấn tập tài liệu bắt buộc. Đo tỷ lệ câu có đủ tập đó trong top 5. Ví dụ tìm được đúng một trong hai tài liệu thì Hit@5 vẫn bằng 1, nhưng độ phủ là 1/2 và tiêu chí đủ nguồn bằng 0.",
+        "criteria": [
+          "Chỉ số phủ nhiều nguồn"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "title": "Ba chính sách trong một cuộc hội thoại",
+    "context": "Nhân viên cần so sánh ba chính sách học bổng. Mỗi chính sách phải có một đoạn quy định chung và một đoạn ngoại lệ riêng. Sáu đoạn không thể dùng chung, chia nhỏ hay cắt bớt. Có thể rút gọn lịch sử nhưng phải giữ năm nhập học và nhóm đối tượng đã được người hỏi xác nhận. Các con số đã tính cả phần định dạng.\n\nMột trợ lý có cửa sổ chung 8.192 token. Chỉ dẫn chiếm 900, lịch sử 2.400, câu hỏi 192 và dự phòng đầu ra 1.500. Mỗi đoạn kèm nguồn dài 550.",
+    "parts": [
+      {
+        "q": "Sau khi giữ đủ chỗ cho đầu ra, còn bao nhiêu token và chứa được mấy đoạn nguyên?",
+        "hint": "Trừ từng khoản cố định trước khi làm tròn xuống.",
+        "ex": "Còn 3.200 token, chứa 5 đoạn.",
+        "criteria": [
+          "Ngân sách và số đoạn"
+        ]
+      },
+      {
+        "q": "Nếu không đổi cửa sổ hoặc độ dài câu trả lời, cần giải phóng tối thiểu bao nhiêu token và có thể lấy từ đâu?",
+        "hint": "Tính nhu cầu cho cả sáu đoạn.",
+        "ex": "Sáu đoạn cần 3.300 nên thiếu 100. Có thể tóm tắt lịch sử tiết kiệm ít nhất 100 token, giữ mốc thời gian và đối tượng.",
+        "criteria": [
+          "Điều chỉnh có định lượng"
+        ]
+      },
+      {
+        "q": "Bạn kiểm tra thế nào để phát hiện câu trả lời làm mất ngoại lệ dù đã nạp đủ sáu đoạn?",
+        "hint": "Đối chiếu cả đầu vào thực gửi đi và mệnh đề trong câu trả lời.",
+        "ex": "Dành 2 chỗ mỗi chính sách, kiểm prompt thực có đủ điều khoản và ngoại lệ rồi đối chiếu câu trả lời theo từng nguồn.",
+        "criteria": [
+          "Kiểm nội dung sau rút gọn"
+        ]
+      }
+    ]
+  }
+]

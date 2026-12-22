@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
   answered,
+  groupParts,
   correct,
   create,
   paper,
@@ -28,12 +29,26 @@ function validObjective(q) {
 }
 function checkKinds(qs) {
   assert.deepEqual(
-    ["multi", "blank", "extended"].map(
+    ["multi", "blank", "scenario"].map(
       (k) => qs.filter((q) => q.kind === k).length,
     ),
-    [7, 7, 6],
+    [7, 7, 18],
   );
-  assert.equal(qs.filter((q) => q.hint).length, 10);
+  assert.equal(qs.filter((q) => q.hint).length, 18);
+  const written = qs.slice(67);
+  assert.equal(new Set(written.map((q) => q.caseId)).size, 6);
+  for (let i = 0; i < 18; i += 3) {
+    const trio = written.slice(i, i + 3);
+    assert.deepEqual(
+      trio.map((q) => q.part),
+      [1, 2, 3],
+    );
+    assert.ok(
+      trio.every(
+        (q) => q.context === trio[0].context && q.caseId === trio[0].caseId,
+      ),
+    );
+  }
 }
 test("Exact sets, blanks and unanswered items", () => {
   const multi = { kind: "multi", a: [0, 2] };
@@ -52,7 +67,7 @@ for (const t of [1, 2, 3, 4]) {
   test("Track " + t + " bank & wiki", () => {
     assert.equal(
       bank.length,
-      t === 3 ? 615 : original.filter((q) => q.day <= 15).length + 180,
+      t === 3 ? 663 : original.filter((q) => q.day <= 15).length + 204,
     );
     assert.equal(titles.length, 28);
     assert.deepEqual(
@@ -60,7 +75,7 @@ for (const t of [1, 2, 3, 4]) {
       original.filter((q) => q.day <= 15).map((q) => q.q),
     );
     assert.equal(bank.filter((q) => q.topic).length, 24);
-    assert.equal(bank.filter((q) => q.day <= 15).length, 400);
+    assert.equal(bank.filter((q) => q.day <= 15).length, 424);
     assert.equal(bank.filter((q) => q.day <= 15 && q.days).length, 46);
     assert.deepEqual(
       tips.map((g) => g.length),
@@ -83,7 +98,10 @@ for (const t of [1, 2, 3, 4]) {
     for (const q of bank) {
       if (q.hint)
         assert.ok(
-          q.criteria.length === (q.kind === "extended" ? 3 : 2) && q.ex && !q.o,
+          q.criteria.length ===
+            (q.caseId ? 1 : q.kind === "extended" ? 3 : 2) &&
+            q.ex &&
+            !q.o,
         );
       else assert.ok(validObjective(q));
       if (q.days) assert.ok(new Set(q.days).size > 1);
@@ -128,17 +146,14 @@ for (const t of [1, 2, 3, 4]) {
       assert.equal(remaining(run, 5400099), 1);
       assert.equal(remaining(run, 5400100), 0);
       for (const q of qs) run.answers[q.id] = q.accept?.[0] ?? q.a;
-      assert.ok(qs.slice(0, 75).every((q) => q.o || q.accept));
-      assert.ok(qs.slice(75).every((q) => q.hint));
+      assert.ok(qs.slice(0, 67).every((q) => q.o || q.accept));
+      assert.ok(qs.slice(67).every((q) => q.hint));
       checkKinds(qs);
-      assert.equal(
-        qs.slice(75).filter((q) => q.d === 2).length,
-        4 - Number(n % 2 === 1),
-      );
+      assert.equal(qs.slice(67).filter((q) => q.d === 2).length, 6);
       assert.equal(qs.filter((q) => q.topic).length, 1);
-      assert.equal(score(JSON.parse(JSON.stringify(run)), bank), 75);
-      for (const q of qs.slice(75)) run.answers[q.id] = "Một đoạn văn bản";
-      assert.equal(score(run, bank), 75);
+      assert.equal(score(JSON.parse(JSON.stringify(run)), bank), 67);
+      for (const q of qs.slice(67)) run.answers[q.id] = "Một đoạn văn bản";
+      assert.equal(score(run, bank), 67);
       const next = paper(bank, n + 1, [run]);
       assert.equal(
         next.filter((id) => !bank[id].days && ids.includes(id)).length,
@@ -161,8 +176,8 @@ for (const track of [1, 2, 3, 4, "level2"])
           qs.filter((q) => q.day <= 15).length,
           ratio === 50 ? 43 - (n % 2) : Math.round((85 * ratio) / 100),
         );
-        assert.ok(qs.slice(0, 75).every((q) => q.o || q.accept));
-        assert.ok(qs.slice(75).every((q) => q.hint));
+        assert.ok(qs.slice(0, 67).every((q) => q.o || q.accept));
+        assert.ok(qs.slice(67).every((q) => q.hint));
         checkKinds(qs);
         assert.deepEqual(
           [1, 2, 3].map((d) => qs.filter((q) => q.d === d).length),
@@ -230,10 +245,10 @@ test("access expiry, role isolation, reset, revocation and rate limit", async (t
 
 test("Level 2 · Track Data · sources, bank, wiki and exam coverage", () => {
   const { bank, titles, tips, sections } = catalog("level2");
-  assert.equal(bank.length, 336);
-  assert.equal(bank.filter((q) => q.hint).length, 64);
+  assert.equal(bank.length, 384);
+  assert.equal(bank.filter((q) => q.hint).length, 112);
   assert.equal(bank.filter((q) => q.days).length, 48);
-  assert.equal(new Set(bank.map((q) => q.q)).size, 336);
+  assert.equal(new Set(bank.map((q) => q.q)).size, 384);
   assert.deepEqual(
     tips.map((t) => t.length),
     [14, 10],
@@ -249,7 +264,8 @@ test("Level 2 · Track Data · sources, bank, wiki and exam coverage", () => {
       assert.ok(validObjective(q));
     } else
       assert.ok(
-        q.hint && q.criteria.length === (q.kind === "extended" ? 3 : 2),
+        q.hint &&
+          q.criteria.length === (q.caseId ? 1 : q.kind === "extended" ? 3 : 2),
       );
   }
   for (let day = 1; day <= 28; day++) {
@@ -275,4 +291,28 @@ test("Level 2 · Track Data · sources, bank, wiki and exam coverage", () => {
     assert.equal(qs.filter((q) => q.days).length, 22);
     assert.equal(remaining(create(ids, true, "level2", 100), 100), 5400);
   }
+});
+
+test("Scenario prompts, marking guides and grouped practice", () => {
+  const cases = new Set();
+  for (const track of [1, 2, 3, 4, "level2"]) {
+    const { bank } = catalog(track);
+    const written = bank.filter((q) => q.caseId);
+    assert.equal(written.length, 48);
+    for (const q of written) {
+      cases.add(q.caseId);
+      assert.ok(
+        q.context.length >= 365 &&
+          !q.context.includes("?") &&
+          q.q.endsWith("?") &&
+          q.ex &&
+          q.hint &&
+          q.criteria[0],
+        q.title,
+      );
+    }
+    const ordered = groupParts(written.map((q) => q.id).reverse(), bank);
+    assert.ok(ordered.every((id, i) => bank[id].part === (i % 3) + 1));
+  }
+  assert.equal(cases.size, 56);
 });

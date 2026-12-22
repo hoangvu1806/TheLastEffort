@@ -21,6 +21,7 @@ import {
 import {
   EXAM_MINUTES,
   phaseCount,
+  groupParts,
   correct as isCorrect,
   answered as hasAnswer,
   create,
@@ -287,7 +288,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
     top();
     save({
       ...saved,
-      active: create(ids, exam, label),
+      active: create(exam ? ids : groupParts(ids, bank), exam, label),
       serial: serial + Number(exam),
     });
   }
@@ -359,6 +360,9 @@ export default function Client({ bank, titles, sections, track, tips }) {
     run?.ids
       .map((_, i) => i)
       .filter((i) => !review || !filter || missed.includes(run.ids[i])) || [];
+  const scenarioIds = q?.caseId
+    ? [...new Set(essays.map((i) => bank[i].caseId).filter(Boolean))]
+    : [];
   const pos = visible.indexOf(run?.index);
   const count = run?.ids.length;
   const flagged = run?.flags.includes(id);
@@ -514,7 +518,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   {tab === 0
                     ? `${titles.filter(Boolean).length} bài học  ·  ${bank.length} câu hỏi  ·  2 giai đoạn`
                     : tab === 1
-                      ? `75 câu chấm tự động  ·  10 tự luận  ·  ${EXAM_MINUTES} phút`
+                      ? `67 câu chấm tự động  ·  18 tự luận  ·  ${EXAM_MINUTES} phút`
                       : log.length + " lượt gần nhất trên thiết bị này"}
                 </p>
                 <div className="row">
@@ -524,7 +528,9 @@ export default function Client({ bank, titles, sections, track, tips }) {
                         className="primary"
                         onClick={() =>
                           begin(
-                            shuffle(bank.map((x) => x.id)).slice(0, 10),
+                            shuffle(
+                              bank.filter((x) => !x.caseId).map((x) => x.id),
+                            ).slice(0, 10),
                             "Luyện ngẫu nhiên",
                           )
                         }
@@ -606,7 +612,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   {[
                     ["multi", "Chọn nhiều"],
                     ["blank", "Điền khuyết"],
-                    ["extended", "Tự luận dài"],
+                    ["scenario", "Tự luận theo bộ"],
                   ].map(([kind, label]) => {
                     const subset = bank.filter(
                       (x) => x.kind === kind && Number(x.day > 15) === phase,
@@ -621,7 +627,10 @@ export default function Client({ bank, titles, sections, track, tips }) {
                           )
                         }
                       >
-                        {label} · P{phase + 1} · {subset.length}
+                        {label} · P{phase + 1} ·{" "}
+                        {kind === "scenario"
+                          ? subset.length / 3 + " bộ"
+                          : subset.length}
                       </button>
                     );
                   })}
@@ -660,12 +669,17 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   <button
                     onClick={() =>
                       begin(
-                        shuffle(bank.filter((q) => q.hint).map((q) => q.id)),
+                        shuffle(
+                          bank
+                            .filter((q) => q.hint && !q.caseId)
+                            .map((q) => q.id),
+                        ),
                         "Tự luận",
                       )
                     }
                   >
-                    Tự luận · {bank.filter((q) => q.hint).length}
+                    Tự luận lẻ ·{" "}
+                    {bank.filter((q) => q.hint && !q.caseId).length}
                   </button>
                   {!dataLevel && (
                     <button
@@ -792,15 +806,16 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   <span>{85 - firstCount} câu</span>
                 </div>
                 <p>
-                  61 câu một đáp án, 7 câu chọn nhiều và 7 câu điền khuyết. Chọn
-                  nhiều cần đúng và đủ tất cả phương án. Cuối đề có 10 câu tự
-                  luận, gồm 6 bài phân tích dài.{" "}
+                  53 câu một đáp án, 7 câu chọn nhiều và 7 câu điền khuyết. Chọn
+                  nhiều cần đúng và đủ tất cả phương án. Cuối đề có 6 tình
+                  huống, mỗi tình huống gồm 3 câu tự luận liên tiếp. Mỗi câu có
+                  ô trả lời và phần tự chấm riêng.{" "}
                   {ratio === 50
                     ? "Hai phase luân phiên nhận câu lẻ. Đề có 22 tình huống liên bài."
                     : "Tỷ lệ áp dụng cho cả 85 câu và được làm tròn đến câu gần nhất."}
                 </p>
                 <p>
-                  Gợi ý phân bổ 40 phút cho 75 câu đầu, 45 phút cho tự luận và 5
+                  Gợi ý phân bổ 35 phút cho 67 câu đầu, 50 phút cho tự luận và 5
                   phút rà soát. Đồng hồ chạy cả khi đóng trang. Hết giờ, bài tự
                   nộp. Phần chọn đáp án và điền khuyết được chấm tự động. Bạn tự
                   đối chiếu phần viết với đáp án và tiêu chí sau khi nộp.
@@ -980,6 +995,35 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   </button>
                 </div>
               </div>
+              {q.caseId && (
+                <section className="scenario" aria-label="Bối cảnh chung">
+                  <small>
+                    Tình huống {scenarioIds.indexOf(q.caseId) + 1}/
+                    {scenarioIds.length}
+                  </small>
+                  <h3>{q.title}</h3>
+                  {q.context.split("\n\n").map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                  <nav aria-label="Các ý trong tình huống">
+                    {visible
+                      .filter((i) => bank[run.ids[i]].caseId === q.caseId)
+                      .map((i) => {
+                        const child = run.ids[i];
+                        return (
+                          <button
+                            key={child}
+                            aria-current={i === run.index ? "step" : undefined}
+                            onClick={() => jump(i)}
+                          >
+                            Ý {bank[child].part}
+                            {has(run, child) && <Check aria-label="Đã viết" />}
+                          </button>
+                        );
+                      })}
+                  </nav>
+                </section>
+              )}
               <h2>{q.q}</h2>
               {q.kind === "multi" && (
                 <p className="answer-note">

@@ -1,0 +1,250 @@
+[
+  {
+    "day": 2,
+    "title": "Hộp trùng trong cảnh đông",
+    "context": "Bên nhận dữ liệu phản ánh có vật được vẽ nhiều hộp gần nhau. Theo quy tắc nghiệm thu, mỗi vật chuẩn chỉ ghép được với một hộp, các hộp dư vẫn tính là báo sai. Nhóm gán nhãn thử một bộ lọc dựa trên độ chồng lấn. Trong lần thử lý tưởng, bộ lọc chỉ xóa đúng các dự đoán trùng đã được người kiểm xác nhận.\n\nĐội kiểm 80 vật chuẩn. Detector trả 92 hộp. Trong đó 68 hộp khớp hợp lệ, 9 hộp là dự đoán trùng trên các vật đã ghép và phần còn lại không khớp.",
+    "parts": [
+      {
+        "q": "Trước lọc, TP, FP, FN và ba chỉ số precision, recall, F1 bằng bao nhiêu?",
+        "hint": "Hộp trùng không được cộng thêm vào TP.",
+        "ex": "Trước lọc TP=68, FP=24, FN=12. Precision≈73,91%, recall=85%, F1≈79,07%.",
+        "criteria": [
+          "Số đếm trước lọc"
+        ]
+      },
+      {
+        "q": "Sau lần lọc lý tưởng, ba chỉ số thay đổi ra sao và vì sao recall giữ nguyên?",
+        "hint": "Kiểm số vật thật còn được phát hiện.",
+        "ex": "Sau lọc còn 83 hộp, precision≈81,93%, recall 85%, F1≈83,44%. Chỉ FP giảm, không mất vật đã ghép.",
+        "criteria": [
+          "Chỉ số sau lọc"
+        ]
+      },
+      {
+        "q": "Bạn sẽ chọn nhóm ảnh nào để kiểm tra nguy cơ bộ lọc xóa nhầm một vật thật và đo điều gì?",
+        "hint": "Độ chồng lấn cao có thể xuất hiện ở hai vật khác nhau.",
+        "ex": "Kiểm riêng cảnh đông có hai GT thật chồng nhau, so FN trước và sau lọc để phát hiện triệt nhầm.",
+        "criteria": [
+          "Đối chứng cảnh đông"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "title": "Theo vết xe rời bãi",
+    "context": "Một đối tác cần theo dõi xe qua cổng bãi đỗ. Xe có thể bị khuất tạm thời khi đi qua cabin. Nhóm QC đếm một lượt vật cho mỗi xe có nhãn chuẩn tại mỗi frame, không dùng số biển số riêng biệt làm mẫu số. Đối tác coi việc mất quan sát xe là nghiêm trọng hơn đổi ID nhưng chưa thống nhất mức phạt cụ thể.\n\nMột video có 60 frame đầu mỗi frame 3 xe, 40 frame sau mỗi frame 2 xe. Tracker A có 10 FN, 12 FP, 4 IDSW. B có 15 FN, 6 FP, 1 IDSW.",
+    "parts": [
+      {
+        "q": "Mẫu số dùng cho MOTA và MOTA của từng bản là bao nhiêu?",
+        "hint": "Cộng số xe qua từng khung trước khi tính lỗi.",
+        "ex": "Có 60×3+40×2=260 lượt. A đạt 1−26/260=90%, B đạt 1−22/260≈91,54%.",
+        "criteria": [
+          "Đúng mẫu số và hai MOTA"
+        ]
+      },
+      {
+        "q": "Có thể chọn ngay bản có MOTA cao hơn theo mục tiêu đối tác không, vì sao?",
+        "hint": "Xem chênh lệch riêng của số lượt bị bỏ sót.",
+        "ex": "B ít tổng lỗi hơn nhưng bỏ sót 15 thay vì 10 lượt. Chưa biết giới hạn FN và chi phí tương đối nên chưa đủ căn cứ chọn B.",
+        "criteria": [
+          "Chỉ ra đánh đổi"
+        ]
+      },
+      {
+        "q": "Bạn sẽ tổ chức bảng phân tích bổ sung như thế nào để đối tác thấy cả thời gian mất dấu lẫn độ ổn định ID?",
+        "hint": "Tách theo mức che khuất và khoảng cách.",
+        "ex": "Mỗi hàng là một nhóm khoảng cách và mức che. Báo số lượt chuẩn, FN, chuỗi mất dấu dài nhất, thời gian bắt lại và IDF1 trên cùng clip. Chốt ngưỡng FN trước khi chọn.",
+        "criteria": [
+          "Đề xuất bảng phân tích"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 5,
+    "title": "Đường biên vật nhỏ",
+    "context": "Trong dự án tách vật thể khỏi nền, phần lớn pixel thuộc nền. Đội sản xuất muốn chọn model bằng tỷ lệ pixel đúng trên toàn ảnh. Người chỉnh nhãn cho biết họ thường phải sửa mép vật dù vùng giữa đã đúng. Mọi chỉ số dưới đây tính trên cùng độ phân giải, dự đoán nhị phân và không có pixel bị bỏ qua khi chấm.\n\nMột mask có 10.000 pixel, GT có 400 pixel vật. Model dự đoán 500 pixel vật, giao với GT là 300.",
+    "parts": [
+      {
+        "q": "Bảng đếm bốn nhóm pixel, accuracy toàn ảnh, IoU và Dice lớp vật lần lượt là bao nhiêu?",
+        "hint": "Phần giao là TP, phần hợp dùng để suy ra TN.",
+        "ex": "TP=300, FP=200, FN=100, TN=9.400. Accuracy 97%, IoU 50%, Dice≈66,67%.",
+        "criteria": [
+          "Bảng đếm và chỉ số"
+        ]
+      },
+      {
+        "q": "Nếu luôn dự đoán nền, ba thước đo trên sẽ ra sao và vì sao accuracy dễ gây hiểu lầm?",
+        "hint": "So tỷ trọng nền với tỷ lệ dự đoán đúng.",
+        "ex": "Đoán toàn nền đạt accuracy 96% nhưng IoU và Dice vật đều 0. Nền chiếm 96% nên accuracy che khuất việc mất toàn bộ vật.",
+        "criteria": [
+          "Đối chiếu toàn nền"
+        ]
+      },
+      {
+        "q": "Nếu cần giữ đường biên vật nhỏ, bạn chọn thước đo nào và bổ sung kiểm tra gì tại mép vật?",
+        "hint": "Hai mask có diện tích giao bằng nhau chưa chắc sai cùng vị trí.",
+        "ex": "Ưu tiên IoU hoặc Dice lớp vật kèm sai số đường biên hay F1 biên với dung sai xác định, xem riêng vật nhỏ.",
+        "criteria": [
+          "Kiểm biên phù hợp"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 6,
+    "title": "Kiểm lô theo tầng",
+    "context": "Trưởng nhóm cố ý lấy nhiều cảnh khó để tìm lỗi nhanh. Bộ phận giao hàng lại muốn dùng tỷ lệ lỗi trong mẫu làm tỷ lệ lỗi của cả lô. Mỗi ảnh được tính lỗi tối đa một lần, hai tầng không trùng nhau và việc lấy mẫu trong từng tầng là ngẫu nhiên. Hợp đồng quy định tỷ lệ lỗi toàn lô tối đa 3%.\n\nTrong lô 10.000 ảnh, 1.000 ảnh là cảnh khó. QC lấy 200 ảnh khó thấy 30 lỗi, lấy 100 ảnh thường thấy 2 lỗi.",
+    "parts": [
+      {
+        "q": "Nếu gộp trực tiếp các ảnh đã kiểm, tỷ lệ lỗi thô là bao nhiêu?",
+        "hint": "Dùng tổng số ảnh đã kiểm làm mẫu số.",
+        "ex": "Mẫu kiểm lỗi 32/300≈10,67%.",
+        "criteria": [
+          "Tỷ lệ thô"
+        ]
+      },
+      {
+        "q": "Khi hiệu chỉnh theo quy mô từng tầng, tỷ lệ lỗi và số ảnh lỗi ước lượng của lô là bao nhiêu?",
+        "hint": "Áp tỷ lệ lỗi riêng lên số ảnh thực của từng tầng.",
+        "ex": "Toàn lô 0,1×15%+0,9×2%=3,3% tức khoảng 330 ảnh.",
+        "criteria": [
+          "Ước lượng có trọng số"
+        ]
+      },
+      {
+        "q": "Bạn quyết định giao hay tạm giữ lô và lấy thêm mẫu thế nào để xử lý bất định gần ngưỡng?",
+        "hint": "Xem tầng nào có trọng số lớn nhưng được kiểm ít.",
+        "ex": "Ước lượng vượt trần nên tạm giữ, xem sai số lấy mẫu, tăng kiểm nhóm thường vì đại diện 90% lô và sửa lỗi nhóm khó. Kiểm lại độc lập theo tầng sau sửa.",
+        "criteria": [
+          "Quyết định kèm bất định"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 8,
+    "title": "Tăng tốc gán nhãn bằng AI",
+    "context": "Một nhóm đang cân nhắc thay gán tay bằng quy trình duyệt nhãn máy. Hai quy trình được đánh giá trên cùng tập ảnh với nhãn chuẩn độc lập. Thời gian sửa phát sinh ngoài lượt rà bắt buộc và chỉ tính công người. Khách cho phép tối đa 3% ảnh có lỗi. Mọi phút tiết kiệm được đều có thể dùng để kiểm lại trước khi giao.\n\nGán tay 600 ảnh mất 40 giây mỗi ảnh. Dùng nhãn AI, mọi ảnh cần 15 giây rà, 35% số ảnh cần thêm 30 giây sửa. Hai quy trình lần lượt còn 12 và 21 ảnh lỗi khi đối chiếu gold.",
+    "parts": [
+      {
+        "q": "Mỗi quy trình tốn bao nhiêu giây công và dùng AI tiết kiệm bao nhiêu phút?",
+        "hint": "Chỉ nhân thời gian sửa với số ảnh cần sửa.",
+        "ex": "Gán tay 24.000 giây. Có AI mất 9.000+210×30=15.300 giây, tiết kiệm 8.700 giây tức 145 phút.",
+        "criteria": [
+          "Đúng thời gian"
+        ]
+      },
+      {
+        "q": "Tỷ lệ lỗi hai bên là bao nhiêu và cần giảm ròng tối thiểu bao nhiêu ảnh lỗi để AI đạt chuẩn?",
+        "hint": "Đổi tỷ lệ tối đa thành số ảnh cho phép.",
+        "ex": "Lỗi 2% và 3,5%, AI vượt trần 18 ảnh ít nhất 3 ca.",
+        "criteria": [
+          "Tỷ lệ và khoảng vượt"
+        ]
+      },
+      {
+        "q": "Bạn phân bổ thời gian còn lại và kiểm chứng kết quả thế nào để tránh chỉ sửa lỗi dễ thấy?",
+        "hint": "Cân nhắc lỗi bỏ sót không có hộp cho người duyệt nhìn.",
+        "ex": "Dùng ngân sách rà mù vùng thiếu box và lớp khó rồi chấm lại mẫu độc lập để kiểm cả lỗi mới.",
+        "criteria": [
+          "Phương án rà và kiểm độc lập"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 10,
+    "title": "Hành vi ở sát ngưỡng",
+    "context": "Hai camera lưu video tốc độ khung hình cố định khác nhau. Giao thức tính thời lượng bằng số khung mang nhãn chia cho fps, không lấy hiệu thời điểm đầu và cuối. Người duyệt phải phân biệt một hành vi đủ dài với các đoạn quan sát ngắn. Một khung bị khuất không xác nhận được trạng thái thật của đối tượng.\n\nHai video CFR cùng ghi một hành vi. Clip A gán frame 41–55 ở 30 fps, B gán 11–20 ở 20 fps, tính cả hai đầu. Quy tắc yêu cầu kéo dài hơn 0,5 giây.",
+    "parts": [
+      {
+        "q": "Mỗi clip có bao nhiêu frame được gán và tương ứng bao nhiêu giây?",
+        "hint": "Cả hai đầu của đoạn đều được tính.",
+        "ex": "A có 15/30=0,5 giây, B có 10/20=0,5 giây.",
+        "criteria": [
+          "Thời lượng A và B"
+        ]
+      },
+      {
+        "q": "Theo quy tắc hiện tại có clip nào đạt không và nếu đổi sang ít nhất 0,5 giây thì sao?",
+        "hint": "So dấu lớn hơn với lớn hơn hoặc bằng.",
+        "ex": "Hiện cả hai bằng 0,5 giây nên đều trượt. Nếu chấp nhận bằng ngưỡng thì cả hai đạt khi toàn bộ frame quan sát được.",
+        "criteria": [
+          "Xét đúng dấu so sánh"
+        ]
+      },
+      {
+        "q": "Nếu hai frame giữa clip B bị khuất, cần ghi dữ liệu và làm rõ điều kiện nào trước khi nối đoạn?",
+        "hint": "Phân biệt không quan sát được với xác nhận hành vi đã dừng.",
+        "ex": "Gắn unknown ở mốc bị khuất, giữ timestamp, kiểm quy định về khoảng trống và yêu cầu liên tục. Không tự diễn giải mốc khuất là quan sát dương.",
+        "criteria": [
+          "Quy tắc cho che khuất"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 12,
+    "title": "Hộp 3D nổi khỏi mặt đường",
+    "context": "Khi rà nhãn trên màn hình nhìn từ trên xuống, hai hình chữ nhật của một vật trùng khít. Trong góc nhìn bên, kỹ thuật viên thấy đáy hộp dự đoán lơ lửng. Trục z hướng lên và cả hai hộp đều thẳng đứng, không có góc nghiêng. Nhóm muốn xác định đây là trường hợp riêng lẻ hay lỗi quy ước dữ liệu trên cả lô.\n\nHai cuboid cùng footprint diện tích 8 m², cao 2 m. Hộp chuẩn có đáy z=0, hộp dự đoán có tâm z=1,5 m.",
+    "parts": [
+      {
+        "q": "Khoảng z của từng hộp là gì và đáy dự đoán lệch bao nhiêu so với chuẩn?",
+        "hint": "Từ tâm trừ và cộng nửa chiều cao.",
+        "ex": "GT trải từ 0 đến 2 m, dự đoán từ 0,5 đến 2,5 m. Đáy cao hơn 0,5 m.",
+        "criteria": [
+          "Phạm vi z và sai lệch"
+        ]
+      },
+      {
+        "q": "Thể tích giao, hợp và IoU 3D bằng bao nhiêu dù BEV-IoU bằng 1?",
+        "hint": "Nhân diện tích đáy với chiều cao chung.",
+        "ex": "Giao 1,5×8=12 m³, hợp 16+16−12=20 m³, IoU 0,6.",
+        "criteria": [
+          "Thể tích và IoU"
+        ]
+      },
+      {
+        "q": "Nếu cả lô đều nổi theo một hướng, bạn kiểm tra gì trước khi yêu cầu chỉnh tay từng hộp?",
+        "hint": "So quy ước tọa độ và cách nhập nhãn giữa hai công cụ.",
+        "ex": "BEV bỏ qua z. Kiểm convention tâm và đáy, gốc cảm biến và mặt đường trước khi chỉnh từng vật.",
+        "criteria": [
+          "Chẩn đoán theo lô"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 14,
+    "title": "Đồng hồ camera và LiDAR",
+    "context": "Điểm LiDAR sau khi chiếu lên ảnh có xu hướng lệch ngang nhiều ở vật gần hơn vật xa. Nhóm thu thập nghi ngờ độ lệch đồng hồ, nhóm hiệu chuẩn lại đề nghị chỉnh ngoại tại cho toàn bộ lô. Để kiểm tra giả thuyết thời gian, trước hết coi ngoại tại đúng, chuyển động thẳng đều và lấy khoảng cách là độ sâu dọc trục camera.\n\nTrong phép kiểm camera–LiDAR, hai vật cách camera 10 m và 30 m cùng chuyển động ngang tương đối 6 m/s. Hai nguồn lệch 50 ms, fx=900 pixel, bỏ qua biến đổi độ sâu.",
+    "parts": [
+      {
+        "q": "Trong thời gian lệch giữa hai nguồn, vật dịch ngang bao nhiêu mét?",
+        "hint": "Đổi mili giây sang giây trước khi nhân vận tốc.",
+        "ex": "Dịch 6×0,05=0,3 m.",
+        "criteria": [
+          "Đổi đơn vị"
+        ]
+      },
+      {
+        "q": "Độ lệch ảnh ở mỗi cự ly bằng bao nhiêu pixel và vì sao không thể dùng cùng một lượng dịch pixel cho mọi vật?",
+        "hint": "Tỷ lệ chiếu phụ thuộc nghịch đảo độ sâu.",
+        "ex": "Độ lệch bằng fx·ΔX/Z, tức 900×0,3/10=27 px và 900×0,3/30=9 px. Độ sâu gấp ba làm lệch pixel chỉ còn một phần ba, nên dịch cố định sẽ sửa sai ít nhất một vật.",
+        "criteria": [
+          "Sai lệch hai cự ly"
+        ]
+      },
+      {
+        "q": "Bạn chọn những đoạn ghi nào và thử điều chỉnh gì để phân biệt lệch đồng hồ với sai tham số cố định?",
+        "hint": "Tìm đoạn đứng yên và đoạn chuyển động ngược chiều.",
+        "ex": "Rà cảnh cả xe và vật đứng yên, so với nhóm chuyển động hai chiều. Lệch thay đổi theo vận tốc gợi ý đồng bộ, lệch nền tĩnh cần kiểm hiệu chuẩn. Thử căn lại và đo trên chuỗi khác.",
+        "criteria": [
+          "Phép thử có nhóm tĩnh"
+        ]
+      }
+    ]
+  }
+]

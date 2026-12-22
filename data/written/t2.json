@@ -1,0 +1,250 @@
+[
+  {
+    "day": 17,
+    "title": "Phiên dài làm nghẽn GPU",
+    "context": "Dịch vụ chat sắp cho phép đính kèm tài liệu. Máy chủ đang giới hạn bằng số phiên, bất kể người dùng gửi một câu hay cả báo cáo. Khi tài liệu dài xuất hiện cùng lúc, vài yêu cầu ngắn phải đợi dù số phiên chưa chạm trần. Giả sử KV tăng tuyến tính với độ dài và các khoản bộ nhớ khác giữ nguyên.\n\nGPU có 24 GB, dành 14 GB cho trọng số và 2 GB cho vùng nhớ cố định. Mỗi phiên hiện dùng 0,5 GB KV cache. Phiên dài có số token gấp đôi phiên ngắn hiện tại.",
+    "parts": [
+      {
+        "q": "Trần số phiên theo bộ nhớ là bao nhiêu khi toàn bộ phiên ngắn và khi tất cả tăng gấp đôi độ dài?",
+        "hint": "Trừ bộ nhớ cố định trước khi chia cho KV từng phiên.",
+        "ex": "Còn 8 GB, đủ 16 phiên cũ hoặc 8 phiên dài. Đây là trần lý thuyết.",
+        "criteria": [
+          "Hai trần đúng"
+        ]
+      },
+      {
+        "q": "Nếu đã có sáu phiên dài, nhận thêm được tối đa mấy phiên ngắn và nên thay cách giới hạn cũ thế nào?",
+        "hint": "Quy cả hai loại về cùng đơn vị bộ nhớ.",
+        "ex": "Sáu phiên dài cần 6 GB, còn 2 GB cho bốn phiên ngắn theo lý thuyết. Giới hạn theo tổng token và chừa dự phòng thay vì nhận mặc định bốn phiên.",
+        "criteria": [
+          "Tính đúng bốn phiên ngắn và giải thích cách giới hạn theo bộ nhớ"
+        ]
+      },
+      {
+        "q": "Bạn sẽ dựng tải và đo những gì để xác nhận phiên ngắn không bị đói tài nguyên?",
+        "hint": "So sánh thời gian chờ riêng của mỗi nhóm dưới cùng lưu lượng.",
+        "ex": "Phát lại tải trộn với nhiều tỷ lệ phiên dài và các đợt đến dồn. So p95 chờ theo nhóm, thông lượng và số lần hết bộ nhớ với bản cũ, kiểm tra cả phiên chờ lâu nhất.",
+        "criteria": [
+          "Đo dưới tải hỗn hợp"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 18,
+    "title": "Khôi phục luồng sự kiện",
+    "context": "Sau một lần nâng cấp, nhóm trực có sáu phút để đưa độ trễ đồng bộ về bình thường. Mỗi worker sẵn sàng đều chạy liên tục và có đủ phân vùng để nhận việc. Dữ liệu đến đều trong cả thời gian khôi phục. Khi cân bằng lại phân vùng, hệ thống có thể giao lại một sự kiện đã ghi thành công nhưng chưa xác nhận.\n\nPipeline tồn 36.000 sự kiện, nguồn thêm 240 sự kiện mỗi giây. Một worker xử lý 80 sự kiện mỗi giây.",
+    "parts": [
+      {
+        "q": "Nếu tất cả sẵn sàng ngay thì cần tối thiểu bao nhiêu worker để xóa tồn đúng hạn?",
+        "hint": "Tách tốc độ xử lý nguồn mới khỏi tốc độ rút tồn.",
+        "ex": "Cần 240+36.000/360=340 mỗi giây nên cần 5 worker.",
+        "criteria": [
+          "Tính công suất và làm tròn lên số worker"
+        ]
+      },
+      {
+        "q": "Nếu thiếu một worker trong hai phút đầu rồi mới đủ số tối thiểu, tồn ở giây 120 và thời điểm hết tồn là bao nhiêu?",
+        "hint": "Tính tốc độ rút ròng của từng giai đoạn.",
+        "ex": "Ban đầu 4 worker dư 80/s, sau 120 giây còn 26.400. Khi đủ 5, dư 160/s, cần 165 giây nữa. Tổng 285 giây, đạt hạn.",
+        "criteria": [
+          "Thời gian hai giai đoạn"
+        ]
+      },
+      {
+        "q": "Khi đổi chủ phân vùng, làm sao để giao lại sự kiện không làm số dư bị cập nhật hai lần?",
+        "hint": "Chú ý thứ tự xác nhận và ghi bền vững.",
+        "ex": "Chia việc theo khóa, ghi ID và cập nhật nguyên tử, xác nhận sau ghi.",
+        "criteria": [
+          "Xử lý trùng"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 21,
+    "title": "Tìm láng giềng trong giới hạn trễ",
+    "context": "Nhóm hạ tầng cần chọn cấu hình HNSW cho dịch vụ tìm kiếm. Thử nghiệm chạy cùng dữ liệu, phần cứng và tải, mỗi kết quả trả đủ mười mã riêng biệt. Đội sản phẩm yêu cầu đạt đồng thời tốc độ và mức khớp với tìm kiếm chính xác. Các nhãn liên quan của chuyên viên được lưu riêng, chưa dùng trong báo cáo.\n\nHai cấu hình ANN được kiểm trên 100 truy vấn, mỗi truy vấn có top 10 chuẩn vét cạn. A khớp tổng 930 vị trí theo giao tập, p95=110 ms. B khớp 890, p95=65 ms. Mục tiêu p95 dưới 90 ms và ANN recall ít nhất 90%.",
+    "parts": [
+      {
+        "q": "ANN recall@10 của hai cấu hình bằng bao nhiêu và mẫu số được lập thế nào?",
+        "hint": "Mỗi truy vấn có mười phần tử chuẩn.",
+        "ex": "Tổng cộng 100×10=1.000 phần tử chuẩn tính theo truy vấn. A khớp 930/1.000=93%, B khớp 890/1.000=89%.",
+        "criteria": [
+          "Đúng hai recall"
+        ]
+      },
+      {
+        "q": "Bản nào đủ điều kiện và mỗi bản còn thiếu bao nhiêu so với yêu cầu chưa đạt?",
+        "hint": "Chú ý dấu nhỏ hơn ở điều kiện thời gian.",
+        "ex": "Chưa có bản đạt cả hai. A phải giảm hơn 20 ms để xuống dưới 90 ms. B thiếu 1 điểm phần trăm recall.",
+        "criteria": [
+          "Loại cả hai cấu hình và chỉ ra khoảng cách đến từng ngưỡng"
+        ]
+      },
+      {
+        "q": "Từ cấu hình nhanh hơn, bạn sẽ điều chỉnh tham số nào và kiểm tra ra sao để không đánh đồng khớp láng giềng với đúng nhu cầu?",
+        "hint": "Giữ chỉ mục cố định và thay đổi độ rộng tìm kiếm.",
+        "ex": "Thử tăng efSearch từ B nếu là HNSW, giữ index và tải, đo p95 và recall tại các mức trung gian. Kiểm thêm mức liên quan nghiệp vụ trên mẫu có nhãn.",
+        "criteria": [
+          "Thử nghiệm có đối chứng"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 22,
+    "title": "Định tuyến phản hồi dạng luồng",
+    "context": "Một sản phẩm dùng chung hai máy chủ cho chat trực tiếp và xuất báo cáo dài. Người dùng chat nhìn thấy văn bản ngay khi token đầu xuất hiện. Báo cáo chỉ được tải xuống khi đã sinh xong. TTFT đã bao gồm thời gian sinh token thứ nhất. Giả sử tốc độ phần còn lại ổn định và bỏ qua thời gian truyền mạng.\n\nDịch vụ A có TTFT 0,4 giây, 25 token/s sau token đầu. B có TTFT 1,4 giây, 50 token/s.",
+    "parts": [
+      {
+        "q": "Mỗi dịch vụ mất bao lâu để hoàn tất đầu ra 21 token và 201 token?",
+        "hint": "Sau TTFT chỉ còn n trừ một token.",
+        "ex": "21 token cho A=1,2 giây, B=1,8. 201 token cho A=8,4 và B=5,4.",
+        "criteria": [
+          "Bốn thời gian"
+        ]
+      },
+      {
+        "q": "Đầu ra bao nhiêu token khiến tổng thời gian hai dịch vụ bằng nhau?",
+        "hint": "Đặt hai hàm thời gian bằng nhau.",
+        "ex": "Giải 0,4+(n−1)/25 = 1,4+(n−1)/50 cho n=51. Cả hai cùng mất 2,4 giây.",
+        "criteria": [
+          "Mốc hòa"
+        ]
+      },
+      {
+        "q": "Khi chưa biết độ dài chính xác, bạn định tuyến hai loại yêu cầu và phát hiện quyết định sai bằng cách nào?",
+        "hint": "Phân biệt chờ token đầu với chờ đủ kết quả.",
+        "ex": "Dùng loại yêu cầu ước lượng độ dài, ưu tiên A cho hội thoại cần TTFT thấp, thử B cho tác vụ dài. Theo dõi sai số dự báo và p95 từng loại.",
+        "criteria": [
+          "Chính sách theo nhu cầu"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 25,
+    "title": "Giới hạn mở bản canary",
+    "context": "Dịch vụ đang giữa kỳ cam kết. Đội phát hành muốn mở rộng thử nghiệm bản mới nhưng sau đợt này vẫn còn nhiều ngày phải phục vụ. Mọi lỗi đều được tính vào cùng ngân sách, kể cả lỗi của bản ổn định. Giả sử tỷ lệ lỗi từng bản giữ nguyên khi thay đổi tỷ trọng và dự báo dưới đây tính theo kỳ vọng.\n\nDịch vụ có SLO 99,95% theo 4 triệu yêu cầu trong tháng. Đã dùng 65% ngân sách lỗi. Đợt canary tới có 100.000 lượt, dự kiến 20% đi bản mới lỗi 2%, phần còn lại lỗi 0,1%.",
+    "parts": [
+      {
+        "q": "Trước và sau đợt dự kiến, còn bao nhiêu lượt lỗi được phép và mỗi bản đóng góp bao nhiêu lỗi?",
+        "hint": "Nhân lưu lượng từng nhánh với tỷ lệ lỗi của nhánh đó.",
+        "ex": "Ngân sách 2.000, còn 700. Đợt tới 400+80=480 lỗi, còn 220.",
+        "criteria": [
+          "Ngân sách trước sau"
+        ]
+      },
+      {
+        "q": "Nếu chấp nhận tiêu hết phần còn lại trong đợt, tỷ trọng tối đa cho bản mới là bao nhiêu?",
+        "hint": "Khi tăng lưu lượng bản mới phải giảm tương ứng ở bản cũ.",
+        "ex": "Với tỷ trọng x, 100+1.900x≤700 nên x≤31,58% xấp xỉ.",
+        "criteria": [
+          "Bất phương trình đúng"
+        ]
+      },
+      {
+        "q": "Bạn sẽ chọn mức mở thử và quy tắc dừng nào khi vẫn còn lưu lượng sau thử nghiệm?",
+        "hint": "Phân biệt trần kỳ vọng với dự phòng cho các ngày sau.",
+        "ex": "Đó là giới hạn kỳ vọng khi hy sinh toàn bộ dự phòng. Giữ tỷ trọng thấp hơn và đặt ngưỡng dừng theo burn rate và lỗi canary. Có thể mở 10% trước, dừng nếu tỷ lệ lỗi bản mới vượt 2% trên cửa sổ đủ mẫu hoặc dự báo tiêu quá dự phòng.",
+        "criteria": [
+          "Giải thích dự phòng"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 27,
+    "title": "Giá rẻ trên từng lần gọi",
+    "context": "Nhà cung cấp mới báo đơn giá suy luận thấp hơn. Tuy vậy, agent phải gọi nhiều lượt hơn để hoàn tất một yêu cầu. Phòng tài chính chỉ ghi nhận giá trị khi nhiệm vụ vượt bộ kiểm tra cuối cùng. Số lần gọi trung bình đã tính cả nhiệm vụ thất bại, chưa tính chi phí cố định vì hai phương án dùng chung hạ tầng.\n\nBản A có 1.000 nhiệm vụ, trung bình 3 lần gọi mỗi nhiệm vụ, 0,02 USD mỗi lần và 800 nhiệm vụ thành công. B có cùng 1.000 nhiệm vụ, 5 lần gọi, 0,014 USD mỗi lần và 875 thành công.",
+    "parts": [
+      {
+        "q": "Chi phí toàn bộ và chi phí cho một nhiệm vụ thành công của từng bản là bao nhiêu?",
+        "hint": "Tính tiền của mọi lần gọi, kể cả khi kết quả bị loại.",
+        "ex": "A tốn 1.000×3×0,02=60 USD, tức 60/800=0,075 USD mỗi thành công. B tốn 1.000×5×0,014=70 USD, tức 70/875=0,08 USD.",
+        "criteria": [
+          "Chi phí hai bên"
+        ]
+      },
+      {
+        "q": "Giữ nguyên tổng chi phí, B cần tối thiểu bao nhiêu nhiệm vụ thành công để rẻ hơn A?",
+        "hint": "Giải bất phương trình nghiêm rồi chọn số nguyên.",
+        "ex": "Muốn B rẻ hơn cần 70/n<0,075 nên tối thiểu 934 thành công.",
+        "criteria": [
+          "Mốc tối thiểu"
+        ]
+      },
+      {
+        "q": "Bạn sẽ thử giảm chi phí ở bước nào và dùng phép đo nào để tránh tiết kiệm bằng cách bỏ kiểm tra chất lượng?",
+        "hint": "Tìm nhánh gọi trùng trong dấu vết từng nhiệm vụ.",
+        "ex": "Phân tích gọi lặp, giảm nhánh dư hoặc cache đúng phạm vi, đo lại chi phí trên kết quả đạt và chất lượng.",
+        "criteria": [
+          "Đề xuất có kiểm chứng"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 19,
+    "title": "Dọn kho sau khi huấn luyện",
+    "context": "Mô hình đang chạy được huấn luyện từ phiên bản bảng đầu tiên. Sau khi sửa dữ liệu, hệ thống tạo snapshot mới bằng cách chỉ ghi lại phần thay đổi. Kế toán tính chi phí theo file vật lý. Đội đánh giá vẫn cần tái tạo đúng tập train và test cũ trong lần kiểm toán tới. Không có snapshot nào khác ngoài hai bản được mô tả.\n\nBảng có 10 phân vùng bằng nhau, mỗi vùng 8 GB. Snapshot S1 chứa toàn bộ. S2 thay 2 phân vùng bằng file mới cùng cỡ và dùng chung 8 vùng cũ. Bỏ qua metadata và nén.",
+    "parts": [
+      {
+        "q": "Giữ cả hai phiên bản tốn bao nhiêu GB và vì sao không thể cộng kích thước logic của hai bảng?",
+        "hint": "Đếm mỗi file được tham chiếu nhiều lần đúng một lần.",
+        "ex": "S1 là 80 GB, thêm 16 GB nên tổng 96 GB.",
+        "criteria": [
+          "Dung lượng dùng chung"
+        ]
+      },
+      {
+        "q": "Nếu bỏ S1, có thể thu hồi bao nhiêu GB trong kho chính và khi nào có thể xóa file?",
+        "hint": "Phân biệt xóa tham chiếu với dọn dữ liệu vật lý.",
+        "ex": "Chỉ 16 GB cũ hết tham chiếu khi bỏ S1, nếu không có snapshot khác. Chỉ xóa sau khi kiểm tra tham chiếu và hết thời gian giữ bắt buộc.",
+        "criteria": [
+          "Thu hồi có điều kiện"
+        ]
+      },
+      {
+        "q": "Cần lưu và thử phục hồi những gì trước khi xóa để vẫn tái lập được lần huấn luyện cũ?",
+        "hint": "Danh sách đường dẫn không thay thế được nội dung file.",
+        "ex": "Muốn tái lập cần giữ hoặc lưu trữ bản có đủ file S1, manifest, phiên bản tiền xử lý và split. Thử khôi phục trước khi dọn.",
+        "criteria": [
+          "Kế hoạch phục hồi"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 28,
+    "title": "Thử lại bước cuối",
+    "context": "Một dịch vụ tiếp nhận yêu cầu, kiểm tra điều kiện rồi tạo lệnh ở hệ thống đối tác. Chỉ khi bước trước thành công thì bước sau mới được gọi. Các lần thất bại ở hai bước đầu kết thúc ngay phiên. Đối tác có thể xử lý lệnh thành công nhưng phản hồi về chậm, nên việc thêm lượt thử cần được đánh giá cả về tỷ lệ hoàn tất lẫn tác động trùng.\n\nLuồng ba bước bắt buộc có tỷ lệ thành công có điều kiện lần lượt 99%, 98%, 95%.",
+    "parts": [
+      {
+        "q": "Nếu không thử lại, xác suất hoàn tất từ đầu đến cuối là bao nhiêu?",
+        "hint": "Các tỷ lệ đều có điều kiện trên việc đã tới bước đó.",
+        "ex": "Ban đầu 0,99×0,98×0,95=92,169%.",
+        "criteria": [
+          "Tỷ lệ gốc"
+        ]
+      },
+      {
+        "q": "Nếu được thử lại bước cuối đúng một lần và cứu được 80% ca lỗi tại bước ấy, tỷ lệ hoàn tất toàn luồng mới là bao nhiêu?",
+        "hint": "Chỉ áp 80% cho phần trượt lần đầu ở bước cuối.",
+        "ex": "Bước cuối mới 0,95+0,05×0,8=0,99. Cả luồng đạt 96,0498%.",
+        "criteria": [
+          "Tỷ lệ sau retry"
+        ]
+      },
+      {
+        "q": "Trước khi bật thử lại cho lệnh có tác động bên ngoài, cần đặt điều kiện và giám sát gì?",
+        "hint": "Xét trường hợp không biết lệnh đầu đã thực hiện hay chưa.",
+        "ex": "Dùng ID ổn định, kiểm biên nhận, giới hạn thời gian, theo dõi tác động trùng và chi phí thêm trên ca cứu được. Chỉ gọi lại khi phía nhận chống xử lý trùng theo ID hoặc đã xác nhận lệnh chưa thực hiện.",
+        "criteria": [
+          "Điều kiện vận hành"
+        ]
+      }
+    ]
+  }
+]

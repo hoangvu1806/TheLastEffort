@@ -1,0 +1,250 @@
+[
+  {
+    "day": 20,
+    "title": "Ba lượt thử của agent",
+    "context": "Đội phát triển cho phép chạy lại từng tác vụ trên cùng trạng thái ban đầu với các lần lấy mẫu khác nhau. Báo cáo chỉ giữ số lần đạt của mỗi tác vụ, không lưu thứ tự thành công. Bản thương mại giới hạn chi phí ở một lượt duy nhất và chưa có bộ chọn kết quả. Nhóm sản phẩm muốn dùng con số tốt nhất từ thử nghiệm cho dự báo triển khai.\n\nCó 100 tác vụ chạy đúng ba lần mỗi tác vụ. 52 tác vụ đạt cả ba, 21 đạt hai lần, 17 đạt một lần, còn lại trượt hết.",
+    "parts": [
+      {
+        "q": "Tỷ lệ tác vụ đạt ít nhất một lần và tỷ lệ đạt cả ba lần là bao nhiêu?",
+        "hint": "Đếm theo nhiệm vụ, không nhân số lượt ở bước này.",
+        "ex": "Ít nhất một lần đạt 90%, mọi lần 52%.",
+        "criteria": [
+          "Tính hai tỷ lệ theo tác vụ"
+        ]
+      },
+      {
+        "q": "Nếu mỗi lượt chạy là một quan sát, tổng lượt đạt và tỷ lệ thành công bằng bao nhiêu?",
+        "hint": "Nhân số tác vụ trong từng nhóm với số lần đạt tương ứng.",
+        "ex": "Tổng lượt đạt 156+42+17=215, tức 71,67%.",
+        "criteria": [
+          "Đếm đúng 215 lượt"
+        ]
+      },
+      {
+        "q": "Tại sao số liệu này chưa cho biết chính xác hiệu quả lượt đầu và bạn sẽ đo thêm gì trước khi phát hành?",
+        "hint": "Xem thông tin nào mất đi khi gộp ba kết quả thành một số đếm.",
+        "ex": "Chưa biết lượt đầu nào đạt, nên đo trực tiếp pass@1 trên cấu hình triển khai, cắt theo nhóm nhiệm vụ và theo dõi độ trễ. Không dùng 90% nếu không có ba lượt và bộ chọn đáng tin.",
+        "criteria": [
+          "Nêu giới hạn và phép đo bổ sung"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 21,
+    "title": "Chọn hạng LoRA",
+    "context": "Nhóm cá nhân hóa muốn lưu riêng adapter cho từng khách hàng, dùng chung một mô hình nền đóng băng. Mỗi phép cập nhật được biểu diễn bằng tích hai ma trận hạng thấp, không chia sẻ tham số giữa các tầng. Ước lượng chỉ tính trọng số adapter lưu trên đĩa. Nhóm huấn luyện báo rằng bản hạng lớn hơn có loss train tốt hơn nhưng điểm validation lại giảm.\n\nMô hình có 24 tầng, mỗi tầng gắn LoRA vào hai ma trận 1.024×1.024. Hạng 8, không bias.",
+    "parts": [
+      {
+        "q": "Tổng số tham số học thêm và kích thước FP16 của một adapter theo MB thập phân là bao nhiêu?",
+        "hint": "Tính hai thừa số của cập nhật ở mỗi vị trí rồi nhân số vị trí.",
+        "ex": "Mỗi vị trí có 8×2.048=16.384 tham số. Tổng 786.432, tương ứng 1,572864 MB.",
+        "criteria": [
+          "Số tham số và dung lượng"
+        ]
+      },
+      {
+        "q": "Số tham số adapter chiếm bao nhiêu phần trăm so với riêng các ma trận nền được gắn LoRA?",
+        "hint": "Mẫu số không bao gồm các lớp khác của mô hình.",
+        "ex": "Nền xét riêng 48×1.024²=50.331.648, tỷ lệ 1,5625%.",
+        "criteria": [
+          "Tỷ lệ đúng mẫu số"
+        ]
+      },
+      {
+        "q": "Nếu tăng hạng lên 16, chi phí lưu thay đổi thế nào và cần đối chứng gì trước khi quyết định chọn bản cuối?",
+        "hint": "Tách ảnh hưởng của hạng khỏi thay đổi dữ liệu và ngân sách huấn luyện.",
+        "ex": "Hạng 16 gấp đôi dung lượng, chưa chắc tốt hơn. So đường train và validation, giữ split, seed và ngân sách, kiểm hồi quy tác vụ nền rồi chọn theo đánh đổi.",
+        "criteria": [
+          "Thử nghiệm chọn hạng"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 16,
+    "title": "Độ trễ của agent tìm kiếm",
+    "context": "Trợ lý đối chiếu nguồn nội bộ với nguồn bên ngoài. Hai nhánh chỉ khởi chạy khi kế hoạch đã có và bước kiểm chứng đợi đủ hai kết quả. Lần thử lại luôn kết thúc thành công, các bước khác không lỗi. Nhóm đặt mục tiêu p95 dưới mười giây và cấm trình bày kết luận đủ bằng chứng nếu chỉ có một nguồn.\n\nSau bước lập kế hoạch 1 giây, agent chạy song song hai nhánh tìm kiếm 2 và 5 giây, sau đó kiểm chứng 2 giây. Nếu nhánh dài lỗi với xác suất 20% thì phải chạy lại chính nhánh ấy một lần mất thêm 5 giây rồi mới kiểm chứng.",
+    "parts": [
+      {
+        "q": "Độ trễ khi không lỗi, khi phải thử lại và trung bình trên tất cả yêu cầu là bao nhiêu?",
+        "hint": "Hai nhánh bắt đầu cùng lúc, bước sau chờ nhánh chậm hơn.",
+        "ex": "Bình thường 1+5+2=8 giây, retry thành 13. Kỳ vọng 0,8×8+0,2×13=9 giây.",
+        "criteria": [
+          "Hai mốc và kỳ vọng"
+        ]
+      },
+      {
+        "q": "p95 bằng bao nhiêu và tại sao nhìn riêng số trung bình có thể dẫn tới quyết định sai?",
+        "hint": "Tìm mốc nhỏ nhất mà ít nhất 95% lượt đã xong.",
+        "ex": "Chỉ 80% xong ở giây 8, còn 20% tới giây 13. p95 là 13 giây, vượt hạn dù trung bình 9 giây.",
+        "criteria": [
+          "P95 đúng"
+        ]
+      },
+      {
+        "q": "Bạn sẽ thay cách xử lý nhánh chậm thế nào và đo thêm gì để không đạt mục tiêu bằng cách trả lời thiếu?",
+        "hint": "Tách thời gian phản hồi đầu tiên khỏi tỷ lệ hoàn tất đủ nguồn.",
+        "ex": "Có thể đặt deadline cho truy hồi, dùng nguồn dự phòng đã kiểm quyền hoặc trả trạng thái chưa đủ bằng chứng trước hạn rồi hoàn tất nền. Đo riêng tỷ lệ hoàn tất đủ nguồn, không coi trả thiếu là thành công.",
+        "criteria": [
+          "Phương án có chỉ số chất lượng"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 17,
+    "title": "Chọn đường truy hồi",
+    "context": "Kho tài liệu sử dụng đồng thời chỉ mục văn bản và đồ thị quan hệ. Mỗi yêu cầu chỉ đủ ngân sách chạy một nhánh. Cả hai hệ được chấm độc lập trên cùng tập câu hỏi, kết quả được chia theo loại do chuyên viên xác nhận. Router dự kiến chỉ nhìn thấy câu hỏi đầu vào, chưa được cung cấp nhãn loại và có thể chọn sai nhánh.\n\nTrợ lý cần trả lời cả câu tra mã hợp đồng và câu tổng hợp quan hệ giữa nhiều đơn vị. Trong 200 truy vấn, 150 câu tra mã và 50 câu quan hệ. RAG thường đúng lần lượt 144 và 25, GraphRAG đúng 135 và 40.",
+    "parts": [
+      {
+        "q": "Nếu luôn dùng một hệ cho mọi câu, độ đúng gộp của mỗi hệ là bao nhiêu?",
+        "hint": "Tổng hợp số đúng theo số câu thật của mỗi nhóm.",
+        "ex": "RAG đạt 169/200=84,5%, GraphRAG 175/200=87,5%.",
+        "criteria": [
+          "So hai baseline"
+        ]
+      },
+      {
+        "q": "Nếu phân loại đúng tuyệt đối và chọn hệ tốt hơn cho từng loại, tỷ lệ đúng đạt bao nhiêu với kết quả hiện tại?",
+        "hint": "Chọn một hệ cho cả nhóm, không chọn theo đáp án từng câu.",
+        "ex": "Định tuyến đúng loại đạt 184/200=92% khi giữ nguyên kết quả từng nhánh.",
+        "criteria": [
+          "Đúng mức 92%"
+        ]
+      },
+      {
+        "q": "Bạn kiểm thử router thực tế ra sao để xác định phần lợi còn lại sau phân loại sai và chi phí truy hồi?",
+        "hint": "Giữ tập kiểm tra độc lập và truy vết bằng chứng qua từng cạnh.",
+        "ex": "Đo nhầm loại theo ma trận, chấm toàn pipeline trên tập khóa, kiểm bằng chứng từng cạnh, độ trễ và chi phí. Router sai có thể mất phần lợi 4,5 điểm.",
+        "criteria": [
+          "Đo router và bằng chứng"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 22,
+    "title": "Phần thưởng sai mục tiêu",
+    "context": "Một agent phải trả JSON hợp lệ rồi cập nhật trạng thái công việc trong môi trường thử nghiệm. Bộ chấm cũ chỉ đọc JSON. Nhóm kiểm toán độc lập đã đối chiếu trạng thái cuối với mục tiêu được giao. Phiên bản tối ưu lâu hơn nhận điểm thưởng cao hơn nhưng người dùng phản ánh nhiều nhiệm vụ báo xong mà kết quả chưa xuất hiện.\n\nHai policy được đánh giá trên cùng 500 nhiệm vụ. A có 450 đầu ra đúng định dạng, trong đó 360 thực sự đạt đích. B có 490 đúng định dạng, trong đó 343 đạt đích. Đầu ra sai định dạng đều thất bại.",
+    "parts": [
+      {
+        "q": "Từng policy có tỷ lệ đạt đích chung và tỷ lệ đạt đích khi đã đúng định dạng là bao nhiêu?",
+        "hint": "Mẫu số thứ hai loại các phản hồi sai định dạng.",
+        "ex": "A đạt 72% chung, 80% trong nhóm đúng định dạng. B đạt 68,6% chung và 70% có điều kiện.",
+        "criteria": [
+          "Bốn tỷ lệ"
+        ]
+      },
+      {
+        "q": "Nếu tiếp tục dùng reward chỉ xét định dạng, bản nào được ưu tiên và mất bao nhiêu nhiệm vụ thành công so với lựa chọn theo mục tiêu thật?",
+        "hint": "Đối chiếu thứ hạng trên hai thước đo.",
+        "ex": "B được ưu tiên vì có 490 đầu ra hợp lệ so với 450, nhưng đạt ít hơn A 17 nhiệm vụ. Reward đang khuyến khích hình thức hơn kết quả.",
+        "criteria": [
+          "Giải thích sai lệch mục tiêu"
+        ]
+      },
+      {
+        "q": "Bạn sẽ xây bộ chấm nào để phân biệt một lời xác nhận đúng mẫu với việc thực sự hoàn tất?",
+        "hint": "Chọn nguồn xác minh nằm ngoài văn bản do agent tự sinh.",
+        "ex": "Dùng kiểm schema làm cổng, kiểm hậu điều kiện bằng trạng thái hoặc test độc lập, giữ tập ẩn và rà thủ công trường hợp bất đồng.",
+        "criteria": [
+          "Thiết kế checker độc lập"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 25,
+    "title": "Điểm bấm trên ảnh có đệm",
+    "context": "Agent thao tác trong một ứng dụng mô phỏng bằng cách dự đoán tọa độ trên ảnh đã chuẩn hóa. Gốc tọa độ ở góc trên trái, trục y tăng xuống dưới. Bộ điều khiển nhận tọa độ pixel của ảnh gốc. Trong lúc mô hình đang suy luận, một thông báo có thể xuất hiện và đẩy hàng nút xuống dưới mà không thay đổi kích thước cửa sổ.\n\nẢnh ứng dụng rộng 1.600 và cao 900 pixel được thu đồng đều để vừa khung 800×800 rồi đệm đối xứng. Vision agent chọn điểm (510,350) trên khung.",
+    "parts": [
+      {
+        "q": "Tỷ lệ thu ảnh, kích thước nội dung thật và phần đệm ở từng cạnh là bao nhiêu?",
+        "hint": "Chọn tỷ lệ lớn nhất để cả ảnh vẫn nằm trong khung.",
+        "ex": "Tỷ lệ min(800/1.600, 800/900)=0,5 cho ảnh 800×450. Đệm trên và dưới mỗi bên (800−450)/2=175 px, trái và phải không đệm.",
+        "criteria": [
+          "Hệ số và padding"
+        ]
+      },
+      {
+        "q": "Điểm đã chọn ứng với tọa độ gốc nào và nếu chỉ chia cho tỷ lệ thu thì sai bao nhiêu pixel?",
+        "hint": "Trừ phần đệm theo từng trục trước khi đảo phép co.",
+        "ex": "x=510/0,5=1.020 và y=(350−175)/0,5=350. Nếu bỏ đệm thì y=700, lệch xuống 350 px.",
+        "criteria": [
+          "Tọa độ cùng mức sai"
+        ]
+      },
+      {
+        "q": "Nếu phép đổi tọa độ đúng nhưng nút vẫn bị bấm nhầm sau khi thông báo xuất hiện, agent cần thêm bước kiểm tra nào?",
+        "hint": "So thời điểm chụp ảnh với thời điểm thực thi.",
+        "ex": "Quan sát lại vùng đích trước thao tác, kiểm phần tử và bố cục hiện tại. Nếu đổi vị trí thì định vị lại, sau thao tác xác minh trạng thái mong đợi.",
+        "criteria": [
+          "Đề xuất quan sát lại"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 26,
+    "title": "Trợ lý nói trước khi nghe xong",
+    "context": "Để giảm khoảng lặng, hệ thống bắt đầu sinh văn bản từ bản nhận dạng tạm. Có lúc từ cuối là một từ phủ định và chỉ xuất hiện trong bản nhận dạng cuối cùng. Lần đo chuẩn bên dưới giả định bản tạm đúng, không cần sinh lại. Mọi mốc dùng chung gốc thời gian là lúc khách ngừng nói, không tính độ trễ mạng.\n\nTrong hội thoại giọng nói, sau lúc người dùng ngừng nói, ASR hoàn tất sau 350 ms. LLM bắt đầu ở mốc 200 ms và cần 500 ms để có cụm chữ đầu. TTS bắt đầu khi cả hai đã sẵn sàng, cần thêm 180 ms.",
+    "parts": [
+      {
+        "q": "Nếu nhận dạng và sinh văn bản chạy chồng lấn như mô tả, người dùng nghe âm đầu sau bao lâu?",
+        "hint": "TTS phải chờ cả hai điều kiện sẵn sàng.",
+        "ex": "ASR xong sau 350 ms. LLM có cụm chữ ở mốc 200+500=700 ms. Âm đầu tại max(350,700)+180=880 ms.",
+        "criteria": [
+          "Tính phần chồng lấn"
+        ]
+      },
+      {
+        "q": "Nếu chỉ bắt đầu sinh khi nhận dạng hoàn tất, tổng độ trễ là bao nhiêu và chạy chồng lấn tiết kiệm được bao lâu?",
+        "hint": "Dùng thời lượng sinh, không cộng mốc khởi động tạm vào lịch nối tiếp.",
+        "ex": "Nối tiếp 1.030 ms, tiết kiệm 150 ms.",
+        "criteria": [
+          "So nối tiếp"
+        ]
+      },
+      {
+        "q": "Nếu bản cuối thêm từ phủ định khi mô hình đang sinh, bạn sẽ xử lý văn bản và âm thanh chờ phát như thế nào?",
+        "hint": "Gắn đầu ra với đúng phiên bản lời nói đã dùng.",
+        "ex": "Đánh phiên bản transcript, hủy phần sinh dựa trên giả thuyết lỗi, tránh phát phần chưa xác nhận và đo cả tỷ lệ sửa lẫn độ trễ.",
+        "criteria": [
+          "Quản lý đầu vào thay đổi"
+        ]
+      }
+    ]
+  },
+  {
+    "day": 28,
+    "title": "Báo cáo đủ dòng vẫn sai",
+    "context": "Một agent được huấn luyện tiếp từ các tệp mà bộ kiểm tự động đánh dấu thành công. Mỗi tệp phải chứa đúng một dòng cho từng tháng của một năm chỉ định. Kiểm toán viên thấy có tệp đủ số dòng nhưng một tháng bị thay bằng tháng khác. Mẫu dưới đây chỉ lấy từ các tệp đã qua bộ kiểm, không có dữ liệu về tệp bị từ chối.\n\nMột agent xuất báo cáo đủ 12 tháng. Checker cũ chỉ kiểm số dòng. Trong 80 file được chấp nhận, có 6 file lặp tháng, 4 file sai năm, 2 file mắc cả hai lỗi. Giả sử ngoài hai loại này không có lỗi.",
+    "parts": [
+      {
+        "q": "Có bao nhiêu file sai khác nhau trong mẫu và tỷ lệ lỗi trong nhóm được duyệt là bao nhiêu?",
+        "hint": "Một file có thể xuất hiện trong cả hai danh sách lỗi.",
+        "ex": "Có 6+4−2=8 file lỗi, bằng 10% số file được duyệt.",
+        "criteria": [
+          "Tính hợp không đếm trùng"
+        ]
+      },
+      {
+        "q": "Bạn sẽ viết điều kiện nghiệm thu nào để phát hiện cả sai năm lẫn lặp tháng khi số dòng vẫn đúng?",
+        "hint": "So tập khóa thực tế với tập khóa kỳ vọng đồng thời kiểm kích thước.",
+        "ex": "Yêu cầu đúng 12 dòng, tập cặp năm–tháng đúng 12 khóa kỳ đích, đủ trường và đối chiếu số liệu với nguồn.",
+        "criteria": [
+          "Điều kiện kiểm được"
+        ]
+      },
+      {
+        "q": "Trước khi dùng bộ kiểm mới để tạo dữ liệu học, cần lấy mẫu và đo hai chiều sai nào?",
+        "hint": "Chỉ kiểm file đã được duyệt sẽ bỏ sót một chiều lỗi.",
+        "ex": "Thử cả file tốt, trùng, thiếu, sai năm và kết hợp, chấm mù trên mẫu ẩn, đo cả chấp nhận sai lẫn loại nhầm.",
+        "criteria": [
+          "Đánh giá cả hai chiều lỗi"
+        ]
+      }
+    ]
+  }
+]

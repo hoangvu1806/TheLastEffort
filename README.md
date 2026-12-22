@@ -51,10 +51,10 @@ Riêng chương trình ban đầu có 1.155 câu khác nhau trên bốn track, g
 
 | Đường dẫn | Nội dung | Chấm tự động | Tự luận |
 |---|---|---:|---:|
-| /track1 | Quản lý sản phẩm AI | 492 | 88 |
-| /track2 | Hạ tầng và vận hành AI | 492 | 88 |
-| / | AI Agent nâng cao | 534 | 81 |
-| /track4 | AI cho robot và hệ tự hành | 492 | 88 |
+| /track1 | Quản lý sản phẩm AI | 492 | 136 |
+| /track2 | Hạ tầng và vận hành AI | 492 | 136 |
+| / | AI Agent nâng cao | 534 | 129 |
+| /track4 | AI cho robot và hệ tự hành | 492 | 136 |
 
 Chuyển bằng menu Track khi không làm bài. Tiến độ, lịch sử và bài đang làm lưu riêng theo track để bảo toàn lịch sử cũ. Track 1, 2 và 4 mở sẵn Phase 2. Các nhóm câu nâng cao bổ sung được gắn theo bài tương ứng.
 
@@ -62,7 +62,7 @@ Tab Mẹo thi dùng data/tips.json, gồm 20 mẹo Phase 1 và 13 mẹo cho mỗ
 
 ## Level 2 · Track Data
 
-Chọn Level 2 trong menu Track hoặc vào /level2. Cả hai phase dùng riêng data/level2.json và không trộn ngân hàng của bốn track cũ. Có 336 câu gồm 272 câu chấm tự động (48 tình huống liên bài) và 64 tự luận có gợi ý, lời giải, tiêu chí. Mỗi bài có một mẹo và ví dụ thử nhanh. Tổng hai chương trình có 1.491 câu.
+Chọn Level 2 trong menu Track hoặc vào /level2. Cả hai phase dùng riêng data/level2.json và không trộn ngân hàng của bốn track cũ. Có 384 câu gồm 272 câu chấm tự động (48 tình huống liên bài) và 112 tự luận có gợi ý, lời giải, tiêu chí. Mỗi bài có một mẹo và ví dụ thử nhanh. Tổng hai chương trình có 1.659 câu.
 
 - Phase 1 dùng Day 01–15, hiện có Day 01–14. Phase 2 từ Day 16 có các bài 16–19, 21–24, 27 và 28. Chưa có PDF Day 15, 20, 25, 26 trong Slide-TrackData. Day 19 ưu tiên bản v2, Day 27 có hai bản cùng nội dung.
 - Chạy npm run wiki để tạo các chương trong data/wiki/level2, hai trang toàn văn và bản ngoại tuyến Level-2-Phase-1-Wiki.html, Level-2-Phase-2-Wiki.html bên cạnh Slide-TrackData nếu có thư mục nguồn. Web yêu cầu xác minh và không phục vụ PDF gốc.
@@ -83,7 +83,8 @@ Nội dung nền và Track 3 dựa trên Phase-1-Wiki.html và Track-3-Wiki.html
 ## Sinh đề và chấm bài
 
 - Tùy chỉnh tỷ lệ Phase 1 từ 0% tới 100% theo bước 5%, Phase 2 nhận phần còn lại. Số câu làm tròn trên 85, tỷ lệ lưu theo track. Khi đổi tỷ lệ, số tình huống phụ thuộc nguồn câu từng track.
-- Mỗi đề 90 phút, 61 câu chọn một, 7 chọn nhiều, 7 điền khuyết và 10 tự luận cuối đề (6 bài dài, 4 bài còn lại). Tỷ lệ được chọn theo phản hồi sau thi, không phải thông số chính thức. Mặc định 50:50, 22 tình huống liên bài và mỗi đề Track 1–4 có một câu Toán & Python. Giữ 21 dễ, 38 vừa và 26 khó.
+- Mỗi đề 90 phút, 53 câu chọn một, 7 chọn nhiều, 7 điền khuyết và 18 tự luận cuối đề (6 tình huống × 3 câu). Tỷ lệ được chọn theo phản hồi sau thi, không phải thông số chính thức. Mặc định 50:50, 22 tình huống liên bài và mỗi đề Track 1–4 có một câu Toán & Python. Giữ 21 dễ, 38 vừa và 26 khó.
+- data/written gồm 56 tình huống, mỗi tình huống có 3 câu với đáp án, gợi ý và tiêu chí riêng. Mỗi phase có 8 bộ. Thi thử lấy trọn bộ, mặc định 3 bộ mỗi phase. Khi chỉnh tỷ lệ, phần chấm tự động bù số lẻ để giữ đúng tổng 85 câu. Bài tự luận lẻ được giữ để luyện riêng và xem lại lịch sử.
 - data/exam chứa 168 câu nâng cao nối sau ngân hàng cũ. Mỗi nhóm có 8 câu multi, 8 blank và 8 extended. Chọn nhiều tính điểm khi khớp cả tập đáp án, thứ tự tùy ý. Điền khuyết so với danh sách accept, bỏ khoảng trắng thừa, không phân biệt hoa thường, nhận dấu phẩy hoặc chấm thập phân. Tự luận dài có gợi ý, lời giải mẫu và ba tiêu chí tự chấm.
 - Ưu tiên câu chưa gặp hoặc lâu chưa gặp trong lịch sử thi khi rút theo từng nhóm. Đề không trùng câu trong cùng lượt. Các đề khác nhau vẫn có thể trùng một số câu, đặc biệt là nhóm tình huống chuyên ngành.
 - Ôn tập cho phép xem gợi ý và đáp án khi viết. Thi thử chỉ hiện sau nộp. Bài viết lưu tối đa 3.000 ký tự mỗi câu. Sửa bài khi luyện sẽ bỏ đánh giá cũ của câu đó. Tự chấm riêng bằng Đạt đủ ý hoặc Cần ôn lại. Điểm tự động tách riêng khỏi tự luận.
