@@ -1,15 +1,58 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { create, paper, score, remaining } from "./engine.mjs";
+import {
+  answered,
+  correct,
+  create,
+  paper,
+  score,
+  remaining,
+} from "./engine.mjs";
 import { catalog } from "./catalog.mjs";
+function validObjective(q) {
+  if (q.kind === "blank")
+    return (
+      q.accept.length > 0 && q.accept.every((v) => v.trim() && correct(q, v))
+    );
+  if (q.kind === "multi")
+    return (
+      new Set(q.o).size === 4 &&
+      q.a.length >= 2 &&
+      q.a.length < 4 &&
+      q.a.every((i) => q.o[i]) &&
+      new Set(q.a).size === q.a.length &&
+      q.ex
+    );
+  return q.o.length === 4 && new Set(q.o).size === 4 && q.o[q.a] && q.ex;
+}
+function checkKinds(qs) {
+  assert.deepEqual(
+    ["multi", "blank", "extended"].map(
+      (k) => qs.filter((q) => q.kind === k).length,
+    ),
+    [7, 7, 6],
+  );
+  assert.equal(qs.filter((q) => q.hint).length, 10);
+}
+test("Exact sets, blanks and unanswered items", () => {
+  const multi = { kind: "multi", a: [0, 2] };
+  assert.ok(correct(multi, [2, 0]));
+  for (const x of [undefined, [], [0], [0, 2, 3], [2, 2]])
+    assert.ok(!correct(multi, x));
+  assert.ok(!answered(multi, []));
+  assert.ok(correct({ kind: "blank", accept: ["0.5"] }, " 0,50 "));
+  assert.ok(correct({ kind: "blank", accept: ["Thought"] }, " thought "));
+  assert.ok(!correct({ kind: "blank", accept: ["0"] }, " "));
+  assert.ok(!correct({ kind: "blank", accept: ["Action"] }, "Thought"));
+});
 const original = catalog(3).bank;
 for (const t of [1, 2, 3, 4]) {
   const { bank, titles, sections, tips } = catalog(t);
   test("Track " + t + " bank & wiki", () => {
     assert.equal(
       bank.length,
-      t === 3 ? 567 : original.filter((q) => q.day <= 15).length + 156,
+      t === 3 ? 615 : original.filter((q) => q.day <= 15).length + 180,
     );
     assert.equal(titles.length, 28);
     assert.deepEqual(
@@ -17,7 +60,7 @@ for (const t of [1, 2, 3, 4]) {
       original.filter((q) => q.day <= 15).map((q) => q.q),
     );
     assert.equal(bank.filter((q) => q.topic).length, 24);
-    assert.equal(bank.filter((q) => q.day <= 15).length, 376);
+    assert.equal(bank.filter((q) => q.day <= 15).length, 400);
     assert.equal(bank.filter((q) => q.day <= 15 && q.days).length, 46);
     assert.deepEqual(
       tips.map((g) => g.length),
@@ -38,11 +81,11 @@ for (const t of [1, 2, 3, 4]) {
     }
     assert.equal(new Set(bank.map((q) => q.q)).size, bank.length);
     for (const q of bank) {
-      if (q.hint) assert.ok(q.criteria.length === 2 && q.ex && !q.o);
-      else
+      if (q.hint)
         assert.ok(
-          q.o.length === 4 && new Set(q.o).size === 4 && q.o[q.a] && q.ex,
+          q.criteria.length === (q.kind === "extended" ? 3 : 2) && q.ex && !q.o,
         );
+      else assert.ok(validObjective(q));
       if (q.days) assert.ok(new Set(q.days).size > 1);
     }
     for (let d = 1; d <= 28; d++) {
@@ -51,7 +94,7 @@ for (const t of [1, 2, 3, 4]) {
       assert.equal(html.match(/<h3>/g).length, sections[d - 1].length);
       assert.ok(html.length > 1800);
       if (prefix) {
-        assert.equal(bank.filter((q) => q.day === d).length, 12);
+        assert.equal(bank.filter((q) => !q.kind && q.day === d).length, 12);
         assert.ok(html.includes("Track " + t + " · Bài " + d));
         assert.equal(html.match(/<details>/g).length, 4);
       }
@@ -84,14 +127,18 @@ for (const t of [1, 2, 3, 4]) {
       assert.equal(remaining(run, 3600100), 1800);
       assert.equal(remaining(run, 5400099), 1);
       assert.equal(remaining(run, 5400100), 0);
-      for (const q of qs) run.answers[q.id] = q.a;
-      assert.ok(qs.slice(0, 80).every((q) => q.o));
-      assert.ok(qs.slice(80).every((q) => q.hint));
-      assert.equal(qs.slice(80).filter((q) => q.d === 2).length, 2);
+      for (const q of qs) run.answers[q.id] = q.accept?.[0] ?? q.a;
+      assert.ok(qs.slice(0, 75).every((q) => q.o || q.accept));
+      assert.ok(qs.slice(75).every((q) => q.hint));
+      checkKinds(qs);
+      assert.equal(
+        qs.slice(75).filter((q) => q.d === 2).length,
+        4 - Number(n % 2 === 1),
+      );
       assert.equal(qs.filter((q) => q.topic).length, 1);
-      assert.equal(score(JSON.parse(JSON.stringify(run)), bank), 80);
-      for (const q of qs.slice(80)) run.answers[q.id] = "Một đoạn văn bản";
-      assert.equal(score(run, bank), 80);
+      assert.equal(score(JSON.parse(JSON.stringify(run)), bank), 75);
+      for (const q of qs.slice(75)) run.answers[q.id] = "Một đoạn văn bản";
+      assert.equal(score(run, bank), 75);
       const next = paper(bank, n + 1, [run]);
       assert.equal(
         next.filter((id) => !bank[id].days && ids.includes(id)).length,
@@ -114,8 +161,9 @@ for (const track of [1, 2, 3, 4, "level2"])
           qs.filter((q) => q.day <= 15).length,
           ratio === 50 ? 43 - (n % 2) : Math.round((85 * ratio) / 100),
         );
-        assert.ok(qs.slice(0, 80).every((q) => q.o));
-        assert.ok(qs.slice(80).every((q) => q.hint));
+        assert.ok(qs.slice(0, 75).every((q) => q.o || q.accept));
+        assert.ok(qs.slice(75).every((q) => q.hint));
+        checkKinds(qs);
         assert.deepEqual(
           [1, 2, 3].map((d) => qs.filter((q) => q.d === d).length),
           [21, 38, 26],
@@ -138,7 +186,13 @@ test("access expiry, role isolation, reset, revocation and rate limit", async (t
   assert.ok(a.session(admin.token, true));
   assert.equal(a.session(admin.token), null);
   assert.equal(a.login("invalid", true), null);
-  const key = a.issue("test"),
+  const forever = a.issue("forever"),
+    fid = a.list()[0].id;
+  const life = a.login(forever, false);
+  assert.equal(life.expires, 0);
+  assert.throws(() => a.issue("bad", 48));
+  assert.throws(() => a.change(fid, true, -1));
+  const key = a.issue("test", 12),
     id = a.list()[0].id;
   const first = a.login(key, false),
     second = a.login(key, false);
@@ -153,21 +207,33 @@ test("access expiry, role isolation, reset, revocation and rate limit", async (t
   assert.equal(a.session(second.token), null);
   assert.equal(a.login(key, false), null);
   assert.ok(a.allowLogin("test", true));
-  assert.ok(a.change(id, true));
+  assert.ok(a.change(id, true, 12));
   assert.equal(a.session(second.token), null);
   const next = a.login(key, false);
   assert.equal(next.expires, now + 43200000);
   assert.ok(a.change(id, false));
   assert.equal(a.session(next.token), null);
   assert.equal(a.login(key, false), null);
+  now += 365 * 86400000;
+  assert.ok(a.session(life.token));
+  assert.ok(a.change(fid, true, 24));
+  assert.equal(a.session(life.token).expires, now + 86400000);
+  now += 86400000;
+  assert.equal(a.session(life.token), null);
+  assert.ok(a.change(fid, true, 0));
+  assert.equal(a.session(life.token), null);
+  const restored = a.login(forever, false);
+  assert.equal(restored.expires, 0);
+  a.change(fid, false);
+  assert.equal(a.session(restored.token), null);
 });
 
 test("Level 2 · Track Data · sources, bank, wiki and exam coverage", () => {
   const { bank, titles, tips, sections } = catalog("level2");
-  assert.equal(bank.length, 288);
-  assert.equal(bank.filter((q) => q.hint).length, 48);
+  assert.equal(bank.length, 336);
+  assert.equal(bank.filter((q) => q.hint).length, 64);
   assert.equal(bank.filter((q) => q.days).length, 48);
-  assert.equal(new Set(bank.map((q) => q.q)).size, 288);
+  assert.equal(new Set(bank.map((q) => q.q)).size, 336);
   assert.deepEqual(
     tips.map((t) => t.length),
     [14, 10],
@@ -179,9 +245,12 @@ test("Level 2 · Track Data · sources, bank, wiki and exam coverage", () => {
         q.days[0] !== q.days[1] &&
           q.days.every((d) => titles[d - 1] && d > 15 === q.day > 15),
       );
-    if (q.o) {
-      assert.ok(q.o.length === 4 && new Set(q.o).size === 4 && q.o[q.a]);
-    } else assert.ok(q.hint && q.criteria.length === 2);
+    if (!q.hint) {
+      assert.ok(validObjective(q));
+    } else
+      assert.ok(
+        q.hint && q.criteria.length === (q.kind === "extended" ? 3 : 2),
+      );
   }
   for (let day = 1; day <= 28; day++) {
     const missing = [15, 20, 25, 26].includes(day);
@@ -189,7 +258,7 @@ test("Level 2 · Track Data · sources, bank, wiki and exam coverage", () => {
     if (missing) continue;
     const html = fs.readFileSync("data/wiki/level2/" + day + ".html", "utf8");
     assert.equal(html.match(/<h3>/g).length, sections[day - 1].length);
-    assert.equal(bank.filter((q) => q.day === day).length, 12);
+    assert.equal(bank.filter((q) => !q.kind && q.day === day).length, 12);
   }
   for (const phase of [1, 2]) {
     const html = fs.readFileSync(

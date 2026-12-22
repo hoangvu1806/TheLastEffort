@@ -6,6 +6,7 @@ import {
   login,
   allowLogin,
   configured,
+  durations,
   issue,
   list,
   change,
@@ -82,14 +83,17 @@ export async function POST(req) {
     return r;
   }
   if (!admin || !session(token, true)) return denied();
+  const hours = body.hours === undefined ? 0 : body.hours;
+  if (!durations.includes(hours))
+    return fail("Chọn vĩnh viễn, 12 giờ hoặc 24 giờ.");
   if (action === "create" && typeof label === "string" && label.length <= 60)
-    return reply({ key: issue(label.trim()), keys: list() });
+    return reply({ key: issue(label.trim(), hours), keys: list() });
   if (
     (action === "reset" || action === "delete") &&
     Number.isSafeInteger(id) &&
     id > 0
   ) {
-    if (!change(id, action === "reset"))
+    if (!change(id, action === "reset", hours))
       return fail("Key không còn tồn tại.", 404);
     return reply({ keys: list() });
   }

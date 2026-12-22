@@ -27,7 +27,7 @@ proxy_cache off;
 ```
 
 - Đặt ACCESS_DIR thành đường dẫn tuyệt đối tới thư mục bền vững ngoài thư mục release, chỉ tài khoản chạy app được đọc và ghi. Nếu không đặt, SQLite lưu ở .access/ trong thư mục chạy. Giữ thư mục này khi cập nhật. Không đưa .env.local, .access hoặc bản sao DB vào Git.
-- Vào /admin, đăng nhập và tạo key, sao chép ngay để gửi riêng cho người học. Key chỉ hiện đầy đủ khi vừa tạo. Phiên admin dài một giờ. Thời hạn key tính 12 giờ từ lúc tạo hoặc đặt lại. Xóa key thu hồi quyền ngay trên máy chủ. Trang đang mở kiểm tra lại mỗi 30 giây khi có mạng. Đăng nhập ở trình duyệt khác thay thế phiên trước.
+- Vào /admin, đăng nhập và tạo key, sao chép ngay để gửi riêng cho người học. Key chỉ hiện đầy đủ khi vừa tạo. Phiên admin dài một giờ. Khi tạo hoặc đặt lại, chọn Vĩnh viễn (mặc định), 12 giờ hoặc 24 giờ. Thời hạn tính từ lúc thao tác. Key cũ giữ nguyên hạn cho tới khi quản trị viên đặt lại. Giá trị expires bằng 0 biểu thị không hết hạn. Cookie học viên vẫn có thời hạn 30 ngày và có thể đăng nhập lại bằng key còn hiệu lực. Xóa key thu hồi quyền ngay trên máy chủ. Trang đang mở kiểm tra lại mỗi 30 giây khi có mạng. Đăng nhập ở trình duyệt khác thay thế phiên trước.
 - /verify dành cho học viên. Đăng xuất trong menu Track. Dữ liệu luyện tập trên trình duyệt không bị xóa khi đăng xuất. Dùng hồ sơ trình duyệt riêng trên máy dùng chung.
 - Đây là ứng dụng tự ôn. Ngân hàng và đáp án được tải về trình duyệt sau khi xác minh, điểm và đồng hồ lưu cục bộ. Không dùng kết quả làm chứng nhận thi có giám sát. Repo công khai cho phép đọc đề và đáp án.
 
@@ -47,22 +47,22 @@ Mở http://127.0.0.1:3143. Khi phát triển dùng `npm.cmd run dev`. Dữ li�
 
 ## Nội dung
 
-Riêng chương trình ban đầu có 1.035 câu khác nhau trên bốn track, gồm 376 câu Phase 1 dùng chung, 156 câu riêng Track 1, 156 câu riêng Track 2, 191 câu riêng Track 3 và 156 câu riêng Track 4.
+Riêng chương trình ban đầu có 1.155 câu khác nhau trên bốn track, gồm 400 câu Phase 1 dùng chung, 180 câu riêng mỗi Track 1, 2, 4 và 215 câu riêng Track 3.
 
-| Đường dẫn | Nội dung | Trắc nghiệm | Tự luận |
+| Đường dẫn | Nội dung | Chấm tự động | Tự luận |
 |---|---|---:|---:|
-| /track1 | Quản lý sản phẩm AI | 460 | 72 |
-| /track2 | Hạ tầng và vận hành AI | 460 | 72 |
-| / | AI Agent nâng cao | 502 | 65 |
-| /track4 | AI cho robot và hệ tự hành | 460 | 72 |
+| /track1 | Quản lý sản phẩm AI | 492 | 88 |
+| /track2 | Hạ tầng và vận hành AI | 492 | 88 |
+| / | AI Agent nâng cao | 534 | 81 |
+| /track4 | AI cho robot và hệ tự hành | 492 | 88 |
 
-Chuyển bằng menu Track khi không làm bài. Tiến độ, lịch sử và bài đang làm lưu riêng theo track để bảo toàn lịch sử cũ. Track 1, 2 và 4 mở sẵn Phase 2. Mỗi bài chuyên ngành có 8 câu trắc nghiệm đơn, 2 tình huống liên bài và 2 tự luận.
+Chuyển bằng menu Track khi không làm bài. Tiến độ, lịch sử và bài đang làm lưu riêng theo track để bảo toàn lịch sử cũ. Track 1, 2 và 4 mở sẵn Phase 2. Các nhóm câu nâng cao bổ sung được gắn theo bài tương ứng.
 
 Tab Mẹo thi dùng data/tips.json, gồm 20 mẹo Phase 1 và 13 mẹo cho mỗi track. Chọn phase rồi tìm theo từ khóa, mở lời giải hoặc luyện câu cùng bài.
 
 ## Level 2 · Track Data
 
-Chọn Level 2 trong menu Track hoặc vào /level2. Cả hai phase dùng riêng data/level2.json và không trộn ngân hàng của bốn track cũ. Có 288 câu gồm 240 trắc nghiệm (48 tình huống liên bài) và 48 tự luận có gợi ý, lời giải, tiêu chí. Mỗi bài có một mẹo và ví dụ thử nhanh. Tổng hai chương trình có 1.323 câu.
+Chọn Level 2 trong menu Track hoặc vào /level2. Cả hai phase dùng riêng data/level2.json và không trộn ngân hàng của bốn track cũ. Có 336 câu gồm 272 câu chấm tự động (48 tình huống liên bài) và 64 tự luận có gợi ý, lời giải, tiêu chí. Mỗi bài có một mẹo và ví dụ thử nhanh. Tổng hai chương trình có 1.491 câu.
 
 - Phase 1 dùng Day 01–15, hiện có Day 01–14. Phase 2 từ Day 16 có các bài 16–19, 21–24, 27 và 28. Chưa có PDF Day 15, 20, 25, 26 trong Slide-TrackData. Day 19 ưu tiên bản v2, Day 27 có hai bản cùng nội dung.
 - Chạy npm run wiki để tạo các chương trong data/wiki/level2, hai trang toàn văn và bản ngoại tuyến Level-2-Phase-1-Wiki.html, Level-2-Phase-2-Wiki.html bên cạnh Slide-TrackData nếu có thư mục nguồn. Web yêu cầu xác minh và không phục vụ PDF gốc.
@@ -83,9 +83,10 @@ Nội dung nền và Track 3 dựa trên Phase-1-Wiki.html và Track-3-Wiki.html
 ## Sinh đề và chấm bài
 
 - Tùy chỉnh tỷ lệ Phase 1 từ 0% tới 100% theo bước 5%, Phase 2 nhận phần còn lại. Số câu làm tròn trên 85, tỷ lệ lưu theo track. Khi đổi tỷ lệ, số tình huống phụ thuộc nguồn câu từng track.
-- Mặc định 50:50 trong 90 phút, 80 trắc nghiệm chia đều hai phase và 5 tự luận cuối đề chia 3/2 hoặc 2/3 luân phiên. Tổng 21 dễ, 38 vừa, 26 khó. Có 22 tình huống liên bài và đúng một câu Toán & Python mỗi đề, luân phiên trắc nghiệm và tự luận. Mỗi đề có hai tự luận mức vừa và ba tự luận vận dụng.
+- Mỗi đề 90 phút, 61 câu chọn một, 7 chọn nhiều, 7 điền khuyết và 10 tự luận cuối đề (6 bài dài, 4 bài còn lại). Tỷ lệ được chọn theo phản hồi sau thi, không phải thông số chính thức. Mặc định 50:50, 22 tình huống liên bài và mỗi đề Track 1–4 có một câu Toán & Python. Giữ 21 dễ, 38 vừa và 26 khó.
+- data/exam chứa 168 câu nâng cao nối sau ngân hàng cũ. Mỗi nhóm có 8 câu multi, 8 blank và 8 extended. Chọn nhiều tính điểm khi khớp cả tập đáp án, thứ tự tùy ý. Điền khuyết so với danh sách accept, bỏ khoảng trắng thừa, không phân biệt hoa thường, nhận dấu phẩy hoặc chấm thập phân. Tự luận dài có gợi ý, lời giải mẫu và ba tiêu chí tự chấm.
 - Ưu tiên câu chưa gặp hoặc lâu chưa gặp trong lịch sử thi khi rút theo từng nhóm. Đề không trùng câu trong cùng lượt. Các đề khác nhau vẫn có thể trùng một số câu, đặc biệt là nhóm tình huống chuyên ngành.
-- Ôn tập cho phép xem gợi ý và đáp án khi viết. Thi thử chỉ hiện sau nộp. Bài viết lưu tối đa 3.000 ký tự mỗi câu. Sửa bài khi luyện sẽ bỏ đánh giá cũ của câu đó. Tự chấm riêng bằng Đạt đủ ý hoặc Cần ôn lại. Chỉ trắc nghiệm được tính điểm tự động.
+- Ôn tập cho phép xem gợi ý và đáp án khi viết. Thi thử chỉ hiện sau nộp. Bài viết lưu tối đa 3.000 ký tự mỗi câu. Sửa bài khi luyện sẽ bỏ đánh giá cũ của câu đó. Tự chấm riêng bằng Đạt đủ ý hoặc Cần ôn lại. Điểm tự động tách riêng khỏi tự luận.
 - Hết giờ tự nộp, hoặc nộp khi mở lại nếu quá hạn. Đồng hồ theo giờ máy. Lưu tối đa 50 lượt gần nhất trên trình duyệt. Đề đã bắt đầu trước nâng cấp giữ nguyên cấu trúc.
 - Wiki nền và Track 3 ở data/wiki/1.html đến data/wiki/28.html. Để đồng bộ lại từ hai tệp trong ../download_slides/downloads, cài beautifulsoup4 rồi chạy python wiki.py và build lại.
 - npm test kiểm tra cấu trúc ngân hàng và 500 lượt sinh đề cho từng track.

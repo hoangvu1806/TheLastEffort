@@ -3,14 +3,21 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-export const lifetime = 12 * 3600000;
+// The existing NOT NULL timestamp column uses 0 for keys without a deadline.
+export const durations = [0, 12, 24];
+function expiry(hours, now) {
+  if (!durations.includes(hours)) throw new RangeError("Thời hạn không hợp lệ");
+  return hours === 0 ? 0 : now + hours * 3600000;
+}
 const digest = (s) => createHash("sha256").update(s).digest();
 const hash = (s) => digest(s).toString("hex");
 const secret = () => randomBytes(32).toString("base64url");
 let connection;
 function db() {
   if (connection) return connection;
-  const dir = resolve(/* turbopackIgnore: true */ process.env.ACCESS_DIR || ".access");
+  const dir = resolve(
+    /* turbopackIgnore: true */ process.env.ACCESS_DIR || ".access",
+  );
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   const store = new DatabaseSync(join(dir, "access.sqlite"));
   store.exec(`PRAGMA busy_timeout=5000;
@@ -35,7 +42,9 @@ export function session(token, admin = false) {
         .prepare("SELECT expires FROM admins WHERE session=? AND expires>?")
         .get(adminDigest(token), Date.now())
     : db()
-        .prepare("SELECT expires FROM keys WHERE session=? AND expires>?")
+        .prepare(
+          "SELECT expires FROM keys WHERE session=? AND (expires=0 OR expires>?)",
+        )
         .get(hash(token), Date.now());
   return row ? { ...row } : null;
 }
@@ -75,7 +84,7 @@ export function login(value, admin) {
   // A new login replaces this key's previous browser session.
   const row = db()
     .prepare(
-      "UPDATE keys SET session=? WHERE digest=? AND expires>? RETURNING expires",
+      "UPDATE keys SET session=? WHERE digest=? AND (expires=0 OR expires>?) RETURNING expires",
     )
     .get(hash(token), hash(value.trim()), now);
   return row ? { token, expires: row.expires } : null;
@@ -88,24 +97,25 @@ export function list() {
     .all()
     .map((row) => ({ ...row }));
 }
-export function issue(label) {
+export function issue(label, hours = 0) {
   const key = "LE-" + randomBytes(18).toString("base64url"),
     now = Date.now();
   db()
     .prepare(
       "INSERT INTO keys(label,suffix,digest,created,expires) VALUES(?,?,?,?,?)",
     )
-    .run(label, key.slice(-5), hash(key), now, now + lifetime);
+    .run(label, key.slice(-5), hash(key), now, expiry(hours, now));
   return key;
 }
-export function change(id, reset) {
+export function change(id, reset, hours = 0) {
+  const now = Date.now();
   return !!(
     reset
       ? db()
           .prepare(
-            "UPDATE keys SET expires=?, session=CASE WHEN expires>? THEN session ELSE NULL END WHERE id=?",
+            "UPDATE keys SET expires=?, session=CASE WHEN expires=0 OR expires>? THEN session ELSE NULL END WHERE id=?",
           )
-          .run(Date.now() + lifetime, Date.now(), id)
+          .run(expiry(hours, now), now, id)
       : db().prepare("DELETE FROM keys WHERE id=?").run(id)
   ).changes;
 }

@@ -1,0 +1,330 @@
+[
+  {
+    "day": 2,
+    "d": 2,
+    "q": "Hai hộp có diện tích 90 và 60 pixel vuông, phần giao 50. Điền IoU dưới dạng số thập phân.",
+    "kind": "blank",
+    "accept": [
+      "0.5"
+    ],
+    "ex": "Hợp bằng 90+60−50=100 nên giao trên hợp bằng 0,5."
+  },
+  {
+    "day": 3,
+    "d": 2,
+    "q": "Tracker ghi 8 FN, 5 FP và 2 lần đổi ID trên 150 lượt vật thật. Điền MOTA theo %, chỉ ghi số.",
+    "kind": "blank",
+    "accept": [
+      "90"
+    ],
+    "ex": "1−15/150=0,9."
+  },
+  {
+    "day": 4,
+    "d": 2,
+    "q": "Một skeleton COCO có 17 mốc. Trong đó 3 mốc v=0, 5 mốc v=1, còn lại v=2. Điền số num_keypoints được ghi cho instance này.",
+    "kind": "blank",
+    "accept": [
+      "14"
+    ],
+    "ex": "Đếm mọi mốc đã gán v>0, kể cả mốc khuất."
+  },
+  {
+    "day": 5,
+    "d": 2,
+    "q": "Hệ phân đoạn cần vừa phân lớp vùng nền như đường và trời vừa giữ ID từng người, mỗi pixel hợp lệ chỉ có một chủ sở hữu. Điền từ tiếng Anh trước từ segmentation trong tên bài toán.",
+    "kind": "blank",
+    "accept": [
+      "panoptic",
+      "panoptic segmentation"
+    ],
+    "ex": "Panoptic kết hợp vùng stuff và các instance của thing."
+  },
+  {
+    "day": 7,
+    "d": 2,
+    "q": "Khi chuyển đổi nhãn, nhóm xuất tệp → nhập lại → so tọa độ và thuộc tính với bản gốc. Điền thuật ngữ tiếng Anh chỉ phép kiểm vòng chuyển đổi này.",
+    "kind": "blank",
+    "accept": [
+      "round-trip",
+      "roundtrip",
+      "round trip",
+      "round-trip test"
+    ],
+    "ex": "Round-trip so ý nghĩa dữ liệu sau khi đổi qua lại."
+  },
+  {
+    "day": 8,
+    "d": 2,
+    "q": "Trước duyệt có 46 lỗi, người gán sửa đúng 37 nhưng tạo thêm 5 lỗi mới. Điền tổng số lỗi còn lại sau duyệt.",
+    "kind": "blank",
+    "accept": [
+      "14"
+    ],
+    "ex": "Còn 9 lỗi đầu và 5 lỗi phát sinh."
+  },
+  {
+    "day": 12,
+    "d": 2,
+    "q": "Cuboid có đáy z=−1,2 m và nóc z=0,8 m. Điền tọa độ z của tâm theo mét.",
+    "kind": "blank",
+    "accept": [
+      "-0.2"
+    ],
+    "ex": "Tâm là trung điểm hai mặt, (−1,2+0,8)/2."
+  },
+  {
+    "day": 14,
+    "d": 2,
+    "q": "Trong mô hình lỗ kim, điểm có X=1,5 m, Z=10 m, fx=600 px, cx=320 px. Điền tọa độ u tính theo pixel.",
+    "kind": "blank",
+    "accept": [
+      "410"
+    ],
+    "ex": "u=600×1,5/10+320."
+  },
+  {
+    "day": 1,
+    "d": 2,
+    "q": "Khi kiểm đầu ra YOLO11 trên ảnh phố, thao tác nào giúp phát hiện lỗi bị che bởi tổng số hộp?",
+    "kind": "multi",
+    "a": [
+      0,
+      1,
+      2
+    ],
+    "o": [
+      "Lập danh sách vật trước khi bật gợi ý",
+      "Ghép từng dự đoán với tối đa một vật",
+      "Rà riêng vùng không có hộp",
+      "Coi số hộp bằng số vật là đủ"
+    ],
+    "ex": "Bỏ sót và nhận dư có thể triệt tiêu nhau về số lượng."
+  },
+  {
+    "day": 2,
+    "d": 2,
+    "q": "Ảnh 1.000×500, hộp xyxy liên tục (100,50,400,250). Chọn kết quả YOLO chuẩn hóa đúng.",
+    "kind": "multi",
+    "a": [
+      0,
+      2,
+      3
+    ],
+    "o": [
+      "Tâm x bằng 0,25",
+      "Tâm y bằng 0,5",
+      "Rộng bằng 0,3",
+      "Cao bằng 0,4"
+    ],
+    "ex": "Tâm là (250,150), kích thước 300×200. Tâm y là 0,3."
+  },
+  {
+    "day": 3,
+    "d": 2,
+    "q": "Trong clip hai người đi ngang nhau, mỗi frame vẫn có đúng hai hộp. Những bằng chứng nào hỗ trợ kiểm tra đổi danh tính?",
+    "kind": "multi",
+    "a": [
+      1,
+      3
+    ],
+    "o": [
+      "Tổng số detection theo clip",
+      "Quỹ đạo ID trước và sau giao cắt",
+      "Diện tích trung bình mọi hộp gộp chung",
+      "Đặc trưng ngoại hình và hướng chuyển động"
+    ],
+    "ex": "Đếm hộp hoặc lấy diện tích gộp làm mất quan hệ thời gian."
+  },
+  {
+    "day": 4,
+    "d": 2,
+    "q": "Lật ngang ảnh có pose, quy ước ảnh đầu ra đổi nhãn trái phải cho các cặp đối xứng và x đánh từ 0. Chọn thao tác đúng.",
+    "kind": "multi",
+    "a": [
+      0,
+      1,
+      2
+    ],
+    "o": [
+      "Đổi x thành W−1−x cho mốc có tọa độ",
+      "Hoán đổi cặp chỉ số đối xứng",
+      "Chuyển visibility cùng mốc",
+      "Giữ nguyên tên hai phía trong mọi trường hợp"
+    ],
+    "ex": "Phải đổi cả hình học lẫn ngữ nghĩa theo quy ước đã nêu."
+  },
+  {
+    "day": 6,
+    "d": 2,
+    "q": "Đồng thuận giữa hai người gán tăng mạnh sau đào tạo. Cần làm gì để kiểm chứng độ đúng thực sự?",
+    "kind": "multi",
+    "a": [
+      0,
+      2
+    ],
+    "o": [
+      "Dùng gold độc lập chưa dùng khi hướng dẫn",
+      "Chỉ báo tỷ lệ họ chọn cùng một lớp",
+      "Kiểm các trường hợp cả hai cùng sai",
+      "Loại ca tranh cãi ra khỏi mẫu báo cáo"
+    ],
+    "ex": "Hai người có thể học cùng một quy tắc sai. Kiểm độc lập và giữ ca khó giúp phát hiện."
+  },
+  {
+    "day": 9,
+    "d": 2,
+    "q": "Hai đèn ở hai hướng khác nhau hiện cùng lúc. Hộp đúng vị trí cho cả hai. Khi kiểm nhãn giao lộ còn cần kiểm gì?",
+    "kind": "multi",
+    "a": [
+      0,
+      1,
+      3
+    ],
+    "o": [
+      "Trạng thái sáng từng thời điểm",
+      "Quan hệ với hướng đang xét",
+      "Cứ đèn gần tâm ảnh nhất là đèn áp dụng",
+      "Tính liên tục của ID nếu gán theo cụm"
+    ],
+    "ex": "Định vị, trạng thái và hướng là ba nội dung riêng. Đổi màu không tự tạo ID mới."
+  },
+  {
+    "day": 11,
+    "d": 2,
+    "q": "Vật bị nhân đôi ở đường nối trên ảnh surround view, từng ảnh thô vẫn đúng. Chọn cách điều tra có căn cứ.",
+    "kind": "multi",
+    "a": [
+      1,
+      2
+    ],
+    "o": [
+      "Xóa một nhãn khỏi mọi ảnh thô",
+      "Đối chiếu phép nắn và ghép ảnh",
+      "Kiểm cặp frame có cùng thời điểm",
+      "Dùng chính tọa độ ảnh ghép trên ảnh fisheye gốc"
+    ],
+    "ex": "Trước khi sửa nhãn cần kiểm cả thời gian và phép đổi hệ ảnh."
+  },
+  {
+    "day": 13,
+    "d": 2,
+    "q": "Hai hộp có footprint trùng, cao bằng nhau nhưng lệch tâm theo z. Điều gì có thể xảy ra?",
+    "kind": "multi",
+    "a": [
+      0,
+      3
+    ],
+    "o": [
+      "BEV-IoU vẫn bằng 1",
+      "IoU 3D bắt buộc bằng 1",
+      "Chiếu top đủ phát hiện mọi sai số z",
+      "IoU 3D có thể bằng 0"
+    ],
+    "ex": "Chiếu top bỏ trục đứng. Khi hai khoảng cao tách rời, thể tích giao bằng 0."
+  },
+  {
+    "day": 2,
+    "d": 3,
+    "q": "Đội kiểm 80 vật chuẩn. Detector trả 92 hộp. Trong đó 68 hộp khớp hợp lệ, 9 hộp là dự đoán trùng trên các vật đã ghép và phần còn lại không khớp. Tính precision, recall và F1 trước và sau khi loại đúng 9 hộp trùng. Đề xuất cách kiểm tra bộ lọc này trong cảnh hai vật đứng sát nhau.",
+    "kind": "extended",
+    "hint": "Hộp trùng là FP. Giữ nguyên TP khi chỉ loại đúng phần dư.",
+    "ex": "Trước lọc TP=68, FP=24, FN=12. Precision≈73,91%, recall=85%, F1≈79,07%. Sau lọc còn 83 hộp, precision≈81,93%, recall 85%, F1≈83,44%. Kiểm riêng cảnh đông có hai GT thật chồng nhau, so FN trước và sau lọc để phát hiện triệt nhầm.",
+    "criteria": [
+      "Số đếm trước lọc",
+      "Chỉ số sau lọc",
+      "Đối chứng cảnh đông"
+    ]
+  },
+  {
+    "day": 3,
+    "d": 3,
+    "q": "Một video có 60 frame đầu mỗi frame 3 xe, 40 frame sau mỗi frame 2 xe. Tracker A có 10 FN, 12 FP, 4 IDSW. B có 15 FN, 6 FP, 1 IDSW. Tính MOTA từng tracker. Nếu dự án ưu tiên không bỏ vật hơn duy trì ID, có đủ căn cứ chọn B chỉ theo MOTA không? Đề xuất một bảng phân tích bổ sung.",
+    "kind": "extended",
+    "hint": "Đếm vật theo frame và xem loại lỗi nào đã tăng.",
+    "ex": "Có 260 lượt. A đạt 90%, B đạt 1−22/260≈91,54%. B bỏ thêm 5 lượt vật nên chưa thể chọn theo MOTA. So FN theo khoảng cách, thời gian mất track sau che, IDF1 và chi phí có trọng số trên cùng clip. Cần chốt giới hạn bỏ sót trước lựa chọn.",
+    "criteria": [
+      "Đúng mẫu số và hai MOTA",
+      "Chỉ ra đánh đổi",
+      "Đề xuất bảng phân tích"
+    ]
+  },
+  {
+    "day": 5,
+    "d": 3,
+    "q": "Một mask có 10.000 pixel, GT có 400 pixel vật. Model dự đoán 500 pixel vật, giao với GT là 300. Tính pixel accuracy, IoU và Dice cho lớp vật. So với model luôn đoán nền và giải thích chỉ số nào phù hợp hơn nếu mục tiêu là giữ biên của vật nhỏ. Đề xuất thêm một phép kiểm tại biên.",
+    "kind": "extended",
+    "hint": "Tính FP và FN từ hai diện tích. Xét riêng xem bao nhiêu nền đúng.",
+    "ex": "TP=300, FP=200, FN=100, TN=9.400. Accuracy 97%, IoU 50%, Dice≈66,67%. Đoán toàn nền đạt accuracy 96% nhưng IoU và Dice vật đều 0. Ưu tiên IoU hoặc Dice lớp vật kèm sai số đường biên hay F1 biên với dung sai xác định, xem riêng vật nhỏ.",
+    "criteria": [
+      "Bảng đếm và chỉ số",
+      "Đối chiếu toàn nền",
+      "Kiểm biên phù hợp"
+    ]
+  },
+  {
+    "day": 6,
+    "d": 3,
+    "q": "Trong lô 10.000 ảnh, 1.000 ảnh là cảnh khó. QC lấy 200 ảnh khó thấy 30 lỗi, lấy 100 ảnh thường thấy 2 lỗi. Tính tỷ lệ lỗi thô trên mẫu kiểm, tỷ lệ ước lượng trên toàn lô và số ảnh lỗi kỳ vọng nếu mỗi tầng được lấy ngẫu nhiên. Nếu trần lỗi là 3%, đề xuất quyết định và cách kiểm lại.",
+    "kind": "extended",
+    "hint": "Trọng số của từng tầng trong lô khác tỷ trọng lấy mẫu.",
+    "ex": "Mẫu kiểm lỗi 32/300≈10,67%. Toàn lô 0,1×15%+0,9×2%=3,3% tức khoảng 330 ảnh. Ước lượng vượt trần nên tạm giữ, xem sai số lấy mẫu, tăng kiểm nhóm thường vì đại diện 90% lô và sửa lỗi nhóm khó. Kiểm lại độc lập theo tầng sau sửa.",
+    "criteria": [
+      "Tỷ lệ thô",
+      "Ước lượng có trọng số",
+      "Quyết định kèm bất định"
+    ]
+  },
+  {
+    "day": 8,
+    "d": 3,
+    "q": "Gán tay 600 ảnh mất 40 giây mỗi ảnh. Dùng nhãn AI, mọi ảnh cần 15 giây rà, 35% số ảnh cần thêm 30 giây sửa. Hai quy trình lần lượt còn 12 và 21 ảnh lỗi khi đối chiếu gold. Tính thời gian người tiết kiệm và tỷ lệ lỗi hai bên. Nếu trần lỗi là 3%, đề xuất cách dùng phần thời gian tiết kiệm để đạt mục tiêu và kiểm chứng.",
+    "kind": "extended",
+    "hint": "Tách thời gian rà bắt buộc khỏi thời gian sửa phát sinh.",
+    "ex": "Gán tay 24.000 giây. Có AI mất 9.000+210×30=15.300 giây, tiết kiệm 8.700 giây tức 145 phút. Lỗi 2% và 3,5%, AI vượt trần 18 ảnh ít nhất 3 ca. Dùng ngân sách rà mù vùng thiếu box và lớp khó rồi chấm lại mẫu độc lập để kiểm cả lỗi mới.",
+    "criteria": [
+      "Đúng thời gian",
+      "Tỷ lệ và khoảng vượt",
+      "Phương án rà và kiểm độc lập"
+    ]
+  },
+  {
+    "day": 10,
+    "d": 3,
+    "q": "Hai video CFR cùng ghi một hành vi. Clip A gán frame 41–55 ở 30 fps, B gán 11–20 ở 20 fps, tính cả hai đầu. Quy tắc yêu cầu kéo dài hơn 0,5 giây. Tính thời lượng và kết luận cho mỗi clip. Nếu B có hai frame giữa bị khuất, nêu cách ghi dữ liệu và quy tắc cần làm rõ trước khi nối thành một sự kiện.",
+    "kind": "extended",
+    "hint": "Đếm cả hai đầu. Phân biệt dấu lớn hơn với lớn hơn hoặc bằng.",
+    "ex": "A có 15/30=0,5 giây, B có 10/20=0,5 giây. Cả hai không vượt ngưỡng. Gắn unknown ở mốc bị khuất, giữ timestamp, kiểm quy định về khoảng trống và yêu cầu liên tục. Không tự diễn giải mốc khuất là quan sát dương.",
+    "criteria": [
+      "Thời lượng A và B",
+      "Xét đúng dấu so sánh",
+      "Quy tắc cho che khuất"
+    ]
+  },
+  {
+    "day": 12,
+    "d": 3,
+    "q": "Hai cuboid cùng footprint diện tích 8 m², cao 2 m. Hộp chuẩn có đáy z=0, hộp dự đoán có tâm z=1,5 m. Tính độ lệch đáy, thể tích giao và IoU 3D. Một báo cáo chỉ ghi BEV-IoU=1 có bỏ qua lỗi nào? Đề xuất quy trình kiểm tra nếu cả lô đều có sai lệch tương tự.",
+    "kind": "extended",
+    "hint": "Đưa cả hai về đoạn z rồi tính chiều cao giao.",
+    "ex": "GT trải từ 0 đến 2 m, dự đoán từ 0,5 đến 2,5 m. Đáy cao hơn 0,5 m. Giao 1,5×8=12 m³, hợp 16+16−12=20 m³, IoU 0,6. BEV bỏ qua z. Kiểm convention tâm và đáy, gốc cảm biến và mặt đường trước khi chỉnh từng vật.",
+    "criteria": [
+      "Phạm vi z và sai lệch",
+      "Thể tích và IoU",
+      "Chẩn đoán theo lô"
+    ]
+  },
+  {
+    "day": 14,
+    "d": 3,
+    "q": "Trong phép kiểm camera–LiDAR, hai vật cách camera 10 m và 30 m cùng chuyển động ngang tương đối 6 m/s. Hai nguồn lệch 50 ms, fx=900 pixel, bỏ qua biến đổi độ sâu. Tính sai lệch ngang trên ảnh của từng vật. Đề xuất cách phân biệt lệch đồng hồ với sai tham số cố định khi quan sát thêm các vật đứng yên.",
+    "kind": "extended",
+    "hint": "Dịch chuyển theo mét giống nhau, chiếu theo độ sâu riêng.",
+    "ex": "Dịch 6×0,05=0,3 m. Sai lệch 900×0,3/10=27 px và 9 px ở 30 m. Rà cảnh cả xe và vật đứng yên, so với nhóm chuyển động hai chiều. Lệch thay đổi theo vận tốc gợi ý đồng bộ, lệch nền tĩnh cần kiểm hiệu chuẩn. Thử căn lại và đo trên chuỗi khác.",
+    "criteria": [
+      "Đổi đơn vị",
+      "Sai lệch hai cự ly",
+      "Phép thử có nhóm tĩnh"
+    ]
+  }
+]

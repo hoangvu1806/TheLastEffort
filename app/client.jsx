@@ -21,6 +21,8 @@ import {
 import {
   EXAM_MINUTES,
   phaseCount,
+  correct as isCorrect,
+  answered as hasAnswer,
   create,
   paper,
   remaining,
@@ -222,8 +224,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
   const run = review || active,
     id = run?.ids[run.index],
     q = bank[id];
-  const has = (r, i) =>
-    bank[i].hint ? !!r.answers[i]?.trim() : r.answers[i] != null;
+  const has = (r, i) => hasAnswer(bank[i], r.answers[i]);
   const answered = run && run.ids.filter((i) => has(run, i)).length;
   const essays = run?.ids.filter((i) => bank[i].hint) || [];
   const mc = run?.ids.filter((i) => !bank[i].hint) || [];
@@ -252,7 +253,19 @@ export default function Client({ bank, titles, sections, track, tips }) {
     delete marks[id];
     update({ answers: { ...run.answers, [id]: value }, marks });
   }
-  const locked = review || (!run?.exam && run?.answers[id] != null);
+  const manual = q?.kind === "multi" || q?.kind === "blank";
+  const checked = (r, i) => r.checked?.[i] === true;
+  const locked =
+    !!review ||
+    (!run?.exam && (manual ? checked(run, id) : run?.answers[id] != null));
+  function checkAnswer() {
+    if (run.exam || review || !has(run, id)) return;
+    save({
+      ...saved,
+      active: { ...run, checked: { ...run.checked, [id]: true } },
+      known: { ...known, [id]: isCorrect(q, run.answers[id]) },
+    });
+  }
   const wrong = bank.filter((x) => known[x.id] === false).map((x) => x.id);
   const total = Object.keys(known).length;
   const close = () => read(0);
@@ -296,7 +309,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
       if (has(active, i))
         knowledge[i] = bank[i].hint
           ? (active.marks?.[i] ?? "pending")
-          : active.answers[i] === bank[i].a;
+          : isCorrect(bank[i], active.answers[i]);
     save({
       ...saved,
       active: null,
@@ -320,20 +333,26 @@ export default function Client({ bank, titles, sections, track, tips }) {
   }
   function choose(value) {
     if (locked) return;
+    if (q.kind === "multi") {
+      const prev = run.answers[id] || [];
+      value = prev.includes(value)
+        ? prev.filter((v) => v !== value)
+        : [...prev, value];
+    }
     const answers = { ...run.answers, [id]: value };
-    if (run.exam) update({ answers });
+    if (run.exam || manual) update({ answers });
     else
       save({
         ...saved,
         active: { ...run, answers },
-        known: { ...known, [id]: value === q.a },
+        known: { ...known, [id]: isCorrect(q, value) },
       });
   }
   const missed = review
     ? run.ids.filter((i) =>
         bank[i].hint
           ? !has(run, i) || run.marks?.[i] === false
-          : run.answers[i] !== bank[i].a,
+          : !isCorrect(bank[i], run.answers[i]),
       )
     : [];
   const visible =
@@ -495,7 +514,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   {tab === 0
                     ? `${titles.filter(Boolean).length} bài học  ·  ${bank.length} câu hỏi  ·  2 giai đoạn`
                     : tab === 1
-                      ? `80 trắc nghiệm  ·  5 tự luận  ·  ${EXAM_MINUTES} phút`
+                      ? `75 câu chấm tự động  ·  10 tự luận  ·  ${EXAM_MINUTES} phút`
                       : log.length + " lượt gần nhất trên thiết bị này"}
                 </p>
                 <div className="row">
@@ -584,6 +603,28 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   </label>
                 </section>
                 <div className="row special">
+                  {[
+                    ["multi", "Chọn nhiều"],
+                    ["blank", "Điền khuyết"],
+                    ["extended", "Tự luận dài"],
+                  ].map(([kind, label]) => {
+                    const subset = bank.filter(
+                      (x) => x.kind === kind && Number(x.day > 15) === phase,
+                    );
+                    return (
+                      <button
+                        key={kind}
+                        onClick={() =>
+                          begin(
+                            shuffle(subset.map((x) => x.id)),
+                            label + " · Phase " + (phase + 1),
+                          )
+                        }
+                      >
+                        {label} · P{phase + 1} · {subset.length}
+                      </button>
+                    );
+                  })}
                   {!dataLevel && phase === 0 && !term.trim() && (
                     <button
                       onClick={() => {
@@ -751,16 +792,18 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   <span>{85 - firstCount} câu</span>
                 </div>
                 <p>
-                  80 câu trắc nghiệm một đáp án và 5 câu tự luận ngắn ở cuối đề.
+                  61 câu một đáp án, 7 câu chọn nhiều và 7 câu điền khuyết. Chọn
+                  nhiều cần đúng và đủ tất cả phương án. Cuối đề có 10 câu tự
+                  luận, gồm 6 bài phân tích dài.{" "}
                   {ratio === 50
                     ? "Hai phase luân phiên nhận câu lẻ. Đề có 22 tình huống liên bài."
                     : "Tỷ lệ áp dụng cho cả 85 câu và được làm tròn đến câu gần nhất."}
                 </p>
                 <p>
-                  Gợi ý phân bổ 60 phút cho trắc nghiệm, 25 phút cho tự luận và
-                  5 phút rà soát. Đồng hồ chạy cả khi đóng trang. Hết giờ, bài
-                  tự nộp. Trắc nghiệm chấm tự động. Bạn tự đối chiếu phần viết
-                  với đáp án và tiêu chí sau khi nộp.
+                  Gợi ý phân bổ 40 phút cho 75 câu đầu, 45 phút cho tự luận và 5
+                  phút rà soát. Đồng hồ chạy cả khi đóng trang. Hết giờ, bài tự
+                  nộp. Phần chọn đáp án và điền khuyết được chấm tự động. Bạn tự
+                  đối chiếu phần viết với đáp án và tiêu chí sau khi nộp.
                 </p>
               </section>
             ) : (
@@ -793,7 +836,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                               ? score(r, bank) +
                                 "/" +
                                 r.ids.filter((i) => !bank[i].hint).length +
-                                " TN"
+                                " câu tự động"
                               : "",
                             r.ids.filter((i) => bank[i].hint && has(r, i))
                               .length + " bài viết",
@@ -815,7 +858,10 @@ export default function Client({ bank, titles, sections, track, tips }) {
             </p>
             <h1>
               {mc.length
-                ? score(run, bank) + " / " + mc.length + " câu trắc nghiệm đúng"
+                ? score(run, bank) +
+                  " / " +
+                  mc.length +
+                  " câu chấm tự động đúng"
                 : "Tự luận"}
             </h1>
             {mc.length > 0 && (
@@ -827,8 +873,8 @@ export default function Client({ bank, titles, sections, track, tips }) {
             )}
             {[0, 1].map((p) => {
               const list = mc.filter((i) => +(bank[i].day > 15) === p);
-              const correct = list.filter(
-                (i) => run.answers[i] === bank[i].a,
+              const correct = list.filter((i) =>
+                isCorrect(bank[i], run.answers[i]),
               ).length;
               return list.length ? (
                 <div className="between" key={p}>
@@ -886,7 +932,15 @@ export default function Client({ bank, titles, sections, track, tips }) {
                 <small>
                   {" "}
                   Câu {run.index + 1} / {count}
-                  {q.hint && " · Tự luận"}
+                  {q.kind === "extended"
+                    ? " · Tự luận dài"
+                    : q.hint
+                      ? " · Tự luận"
+                      : q.kind === "multi"
+                        ? " · Chọn nhiều"
+                        : q.kind === "blank"
+                          ? " · Điền khuyết"
+                          : ""}
                   {!run.exam &&
                     !q.hint &&
                     (q.days
@@ -927,7 +981,33 @@ export default function Client({ bank, titles, sections, track, tips }) {
                 </div>
               </div>
               <h2>{q.q}</h2>
-              {q.hint ? (
+              {q.kind === "multi" && (
+                <p className="answer-note">
+                  Chọn tất cả phương án đúng. Chọn thiếu hoặc thừa đều không
+                  được điểm.
+                </p>
+              )}
+              {q.kind === "blank" ? (
+                <div className="blank-box">
+                  <input
+                    key={id}
+                    type="text"
+                    aria-label="Câu trả lời điền khuyết"
+                    spellCheck={false}
+                    autoComplete="off"
+                    maxLength={120}
+                    placeholder="Nhập đáp án…"
+                    value={run.answers[id] ?? ""}
+                    readOnly={locked}
+                    onChange={(e) => choose(e.target.value)}
+                  />
+                  {locked && (
+                    <p>
+                      Đáp án mẫu <b>{q.accept[0]}</b>
+                    </p>
+                  )}
+                </div>
+              ) : q.hint ? (
                 <Essay
                   key={id}
                   q={q}
@@ -938,7 +1018,12 @@ export default function Client({ bank, titles, sections, track, tips }) {
                 />
               ) : (
                 run.orders[run.index].map((v, i) => {
-                  const selected = run.answers[id] === v;
+                  const selected =
+                    q.kind === "multi"
+                      ? (run.answers[id]?.includes(v) ?? false)
+                      : run.answers[id] === v;
+                  const right =
+                    q.kind === "multi" ? q.a.includes(v) : q.a === v;
                   return (
                     <button
                       key={id + "-" + v}
@@ -946,7 +1031,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                       aria-pressed={selected}
                       className={
                         "option " +
-                        (locked && q.a === v
+                        (locked && right
                           ? "correct"
                           : selected
                             ? locked
@@ -958,7 +1043,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                     >
                       <b>{"ABCD"[i]}</b>
                       <span>{q.o[v]}</span>
-                      {locked && q.a === v ? (
+                      {locked && right ? (
                         <Check />
                       ) : selected && locked ? (
                         <X />
@@ -967,12 +1052,21 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   );
                 })
               )}
+              {manual && !run.exam && !locked && (
+                <button
+                  className="primary verify-answer"
+                  disabled={!has(run, id)}
+                  onClick={checkAnswer}
+                >
+                  Kiểm tra đáp án
+                </button>
+              )}
               {!q.hint && locked && (
                 <div className="explain">
                   <b>
-                    {run.answers[id] == null
+                    {!has(run, id)
                       ? "Bỏ trống"
-                      : run.answers[id] === q.a
+                      : isCorrect(q, run.answers[id])
                         ? "Chính xác"
                         : "Chưa đúng"}
                   </b>
@@ -1056,9 +1150,11 @@ export default function Client({ bank, titles, sections, track, tips }) {
                     a = run.answers[x];
                   return (
                     <Fragment key={x}>
-                      {run.exam && i === 80 && bank[x].hint && (
-                        <div className="essayline">Tự luận</div>
-                      )}
+                      {run.exam &&
+                        bank[x].hint &&
+                        i === run.ids.findIndex((j) => bank[j].hint) && (
+                          <div className="essayline">Tự luận</div>
+                        )}
                       <button
                         className={
                           (!has(run, x)
@@ -1069,8 +1165,10 @@ export default function Client({ bank, titles, sections, track, tips }) {
                                 : run.marks[x]
                                   ? "correct"
                                   : "incorrect"
-                              : review || !run.exam
-                                ? a === bank[x].a
+                              : review ||
+                                  (!run.exam &&
+                                    (!bank[x].kind || checked(run, x)))
+                                ? isCorrect(bank[x], a)
                                   ? "correct"
                                   : "incorrect"
                                 : "answered") +

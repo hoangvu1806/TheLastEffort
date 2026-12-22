@@ -42,9 +42,9 @@ export function Watch({ track, expires }) {
           return;
         }
         const data = await r.json();
-        if (data.expires) expires = data.expires;
+        if (typeof data.expires === "number") expires = data.expires;
       } catch {
-        if (active && Date.now() >= expires) {
+        if (active && expires && Date.now() >= expires) {
           location.replace("/verify?track=" + track);
           return;
         }
@@ -52,7 +52,10 @@ export function Watch({ track, expires }) {
       if (active)
         timer = setTimeout(
           check,
-          Math.min(30000, Math.max(1000, expires - Date.now())),
+          Math.min(
+            30000,
+            Math.max(1000, expires ? expires - Date.now() : 30000),
+          ),
         );
     };
     const refresh = () => {
@@ -60,7 +63,7 @@ export function Watch({ track, expires }) {
     };
     timer = setTimeout(
       check,
-      Math.min(30000, Math.max(0, expires - Date.now())),
+      Math.min(30000, Math.max(0, expires ? expires - Date.now() : 30000)),
     );
     window.addEventListener("pageshow", refresh);
     document.addEventListener("visibilitychange", refresh);
@@ -162,7 +165,7 @@ export function Gate({ admin = false, dest }) {
             <>
               <small>
                 <Clock3 />
-                Key có hiệu lực 12 giờ từ lúc cấp hoặc đặt lại.
+                Mỗi key dùng cho một phiên trình duyệt.
               </small>
               <a
                 href="https://www.facebook.com/hoangvu.nt1806/"
@@ -188,7 +191,26 @@ const date = (t) =>
     month: "2-digit",
     year: "numeric",
   });
+const durationText = (hours) => (hours ? hours + " giờ" : "Vĩnh viễn");
+function Duration({ id, value, onChange }) {
+  return (
+    <select
+      className="duration"
+      aria-label={id ? "Thời hạn key " + id : "Thời hạn key mới"}
+      value={value}
+      onChange={(e) => onChange(Number(e.target.value))}
+    >
+      {[0, 12, 24].map((h) => (
+        <option key={h} value={h}>
+          {durationText(h)}
+        </option>
+      ))}
+    </select>
+  );
+}
 export function Admin({ initial }) {
+  const [hours, setHours] = useState(0),
+    [choices, setChoices] = useState({});
   const [keys, setKeys] = useState(initial),
     [fresh, setFresh] = useState(""),
     [search, find] = useState(""),
@@ -210,11 +232,12 @@ export function Admin({ initial }) {
   }, []);
   async function act(action, k) {
     if (busy) return;
+    const duration = k ? (choices[k.id] ?? 0) : hours;
     if (
       k &&
       !confirm(
         (action === "reset"
-          ? "Đặt lại thời hạn 12 giờ cho "
+          ? `Đặt thời hạn ${durationText(duration)} cho `
           : "Xóa key và ngắt truy cập của ") +
           (k.label || "#" + k.id) +
           " (…" +
@@ -226,7 +249,13 @@ export function Admin({ initial }) {
     setBusy(true);
     tell("");
     try {
-      const data = await post({ admin: true, action, id: k?.id, label });
+      const data = await post({
+        admin: true,
+        action,
+        id: k?.id,
+        label,
+        hours: duration,
+      });
       setKeys(data.keys);
       tick(Date.now());
       if (data.key) {
@@ -237,7 +266,9 @@ export function Admin({ initial }) {
         if (action === "delete" && fresh.endsWith(k.suffix)) setFresh("");
         tell(
           action === "reset"
-            ? "Đã đặt lại 12 giờ kể từ bây giờ."
+            ? duration
+              ? `Đã đặt lại ${duration} giờ kể từ bây giờ.`
+              : "Key đã chuyển sang vĩnh viễn."
             : "Đã xóa key.",
         );
       }
@@ -260,8 +291,8 @@ export function Admin({ initial }) {
       </div>
       <h1>Quản lý key</h1>
       <p>
-        Mỗi key dùng cho một phiên trình duyệt. Đặt lại sẽ tính 12 giờ từ thời
-        điểm thao tác.
+        Mỗi key dùng cho một phiên trình duyệt. Key mới mặc định vĩnh viễn. Hạn
+        12 hoặc 24 giờ tính từ lúc tạo hoặc đặt lại.
       </p>
       <form
         onSubmit={(e) => {
@@ -279,9 +310,10 @@ export function Admin({ initial }) {
             onChange={(e) => name(e.target.value)}
           />
         </label>
+        <Duration value={hours} onChange={setHours} />
         <button className="primary" disabled={busy}>
           <Plus />
-          Tạo key 12 giờ
+          Tạo key
         </button>
       </form>
       {fresh && (
@@ -330,19 +362,34 @@ export function Admin({ initial }) {
               #{k.id} {k.label || "Chưa đặt tên"}
             </b>{" "}
             <code>…{k.suffix}</code>
-            <p className={now && now >= k.expires ? "gateerror" : ""}>
-              {now && now >= k.expires ? "Đã hết hạn" : "Hết hạn lúc"}{" "}
-              {date(k.expires)} · GMT+7
+            <p
+              className={
+                k.expires !== 0 && now && now >= k.expires ? "gateerror" : ""
+              }
+            >
+              {k.expires === 0 ? (
+                "Vĩnh viễn"
+              ) : (
+                <>
+                  {now && now >= k.expires ? "Đã hết hạn" : "Hết hạn lúc"}{" "}
+                  {date(k.expires)} · GMT+7
+                </>
+              )}
             </p>
           </div>
           <div className="row">
+            <Duration
+              id={k.id}
+              value={choices[k.id] ?? 0}
+              onChange={(v) => setChoices({ ...choices, [k.id]: v })}
+            />
             <button
               className="soft"
               disabled={busy}
               onClick={() => act("reset", k)}
             >
               <RotateCcw />
-              Đặt lại 12 giờ
+              Đặt lại
             </button>
             <button
               className="white gateerror"

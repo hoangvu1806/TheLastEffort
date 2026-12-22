@@ -192,3 +192,32 @@
     gap: 10px;
   }
 }
+
+.duration {
+  background: #f6f6fa;
+  color: var(--ink);
+  border: 0;
+  border-radius: 12px;
+  padding: 0 12px;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+.keyrow .row {
+  flex-wrap: wrap;
+}
+.keyadmin form .duration {
+  height: 54px;
+}
+@media (max-width: 740px) {
+  .keyadmin form .duration {
+    width: 100%;
+  }
+  .keyrow .row {
+    gap: 6px;
+  }
+  .keyrow .duration {
+    font-size: 13px;
+    padding: 0 6px;
+  }
+}

@@ -1,0 +1,327 @@
+[
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Trong Kubernetes, pod vẫn sống và đang tải trọng số. Điền tên tiếng Anh của probe quyết định pod đã sẵn sàng nhận lưu lượng từ Service chưa.",
+    "kind": "blank",
+    "accept": [
+      "readiness",
+      "readiness probe",
+      "readinessProbe"
+    ],
+    "ex": "Readiness quyết định khả năng nhận tải. Liveness dùng để phát hiện trạng thái cần khởi động lại."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Một mô hình 8 tỷ tham số dùng FP16. Chỉ tính trọng số, điền số GB thập phân cần lưu.",
+    "kind": "blank",
+    "accept": [
+      "16"
+    ],
+    "ex": "Mỗi tham số hai byte, tổng 16 tỷ byte."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Pipeline đọc thay đổi insert, update và delete từ nguồn để chuyển tiếp thay vì quét toàn bảng. Điền chữ viết tắt tiếng Anh của Change Data Capture.",
+    "kind": "blank",
+    "accept": [
+      "CDC"
+    ],
+    "ex": "CDC thu nhận thay đổi và cần quản lý vị trí đã xử lý."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Muốn tái tạo tập huấn luyện sau khi bảng đã thay đổi, nhóm lưu mã [1] của trạng thái bảng tại thời điểm đọc. Điền thuật ngữ tiếng Anh bắt đầu bằng S chỉ ảnh chụp phiên bản đó.",
+    "kind": "blank",
+    "accept": [
+      "snapshot"
+    ],
+    "ex": "Snapshot cố định trạng thái cần đọc nếu dữ liệu nền vẫn còn."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Tìm gần đúng trả 20 vector, có 17 phần tử nằm trong top 20 vét cạn trên cùng truy vấn. Điền ANN recall@20 theo %, chỉ ghi số.",
+    "kind": "blank",
+    "accept": [
+      "85"
+    ],
+    "ex": "17/20. Đây là mức khớp láng giềng so với vét cạn."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Một dịch vụ mất 0,7 giây để trả token đầu, sau đó sinh 40 token mỗi giây. Với tổng cộng 81 token, điền thời gian hoàn tất theo giây.",
+    "kind": "blank",
+    "accept": [
+      "2.7"
+    ],
+    "ex": "Còn 80 token sau token đầu. Tổng 0,7+80/40."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "SLO cho phép lỗi 0,2% theo lượt. Cửa sổ vừa đo có tỷ lệ lỗi 1,4%. Điền hệ số burn rate, chỉ ghi số lần.",
+    "kind": "blank",
+    "accept": [
+      "7"
+    ],
+    "ex": "1,4/0,2=7. Đó là tốc độ tiêu ngân sách tương đối."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Trong một ngày dịch vụ tốn 480 USD, tạo 1.600 lượt chạy nhưng chỉ có 1.200 nhiệm vụ đạt đích. Điền chi phí USD trên mỗi nhiệm vụ đạt, dạng số thập phân.",
+    "kind": "blank",
+    "accept": [
+      "0.4"
+    ],
+    "ex": "Chia toàn bộ chi phí cho 1.200 kết quả đạt."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Có ba node còn tài nguyên khả dụng theo requests lần lượt 6, 6, 2 GB. Một pod yêu cầu 8 GB, không có node khác và không preempt. Kết luận nào đúng?",
+    "kind": "multi",
+    "a": [
+      0,
+      2
+    ],
+    "o": [
+      "Tổng khả dụng là 14 GB",
+      "Scheduler tự tách pod thành hai nửa",
+      "Pod chưa có node đủ chỗ",
+      "Làm mới readiness sẽ giải quyết thiếu tài nguyên"
+    ],
+    "ex": "Yêu cầu của pod phải được đáp ứng trên cùng một node. Readiness không giải quyết xếp lịch."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Trọng số đã vừa GPU nhưng tăng số phiên dài đồng thời làm suy luận hết bộ nhớ. Những yếu tố nào nên kiểm tra?",
+    "kind": "multi",
+    "a": [
+      0,
+      1,
+      3
+    ],
+    "o": [
+      "KV cache theo chiều dài chuỗi",
+      "Số phiên thực sự đang hoạt động",
+      "Chỉ dung lượng checkpoint trên đĩa",
+      "Vùng nhớ tạm và đỉnh sử dụng"
+    ],
+    "ex": "Bộ nhớ chạy còn chứa cache và các vùng trung gian, dung lượng tệp chưa phản ánh đỉnh."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Worker nhận lại sự kiện sau khi mất xác nhận. Chọn điều kiện giúp giữ đúng kết quả khi phát lại.",
+    "kind": "multi",
+    "a": [
+      1,
+      2
+    ],
+    "o": [
+      "Gán ID mới mỗi lần nhận",
+      "Dùng ID sự kiện ổn định",
+      "Lưu dấu xử lý và cập nhật nghiệp vụ nguyên tử",
+      "Xác nhận trước rồi mới ghi dữ liệu"
+    ],
+    "ex": "ID ổn định kết hợp ghi nguyên tử tránh ghi lặp. Xác nhận sớm có thể mất việc."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Dữ liệu mới đủ số dòng nhưng sai đơn vị và chứa mã trùng. Những kiểm tra nào trực tiếp ngăn công bố lô sai?",
+    "kind": "multi",
+    "a": [
+      0,
+      2,
+      3
+    ],
+    "o": [
+      "Xác minh đơn vị theo hợp đồng",
+      "Chỉ kiểm cột có tồn tại",
+      "Kiểm tính duy nhất trên khóa nghiệp vụ",
+      "Cách ly lô vi phạm trước khi thay bản tốt"
+    ],
+    "ex": "Ràng buộc cấu trúc chưa đủ cho ngữ nghĩa và tính duy nhất."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Đội tăng nprobe của IVF trong cùng index và đo trên cùng truy vấn. Những nhận định nào hợp lý?",
+    "kind": "multi",
+    "a": [
+      0,
+      1
+    ],
+    "o": [
+      "Thường phải duyệt thêm ứng viên",
+      "Có thể tăng recall láng giềng",
+      "Bảo đảm p95 thấp hơn",
+      "Đảm bảo tài liệu gần nhất luôn đúng nghiệp vụ"
+    ],
+    "ex": "Nhiều cụm hơn thường tăng công tìm. Độ gần vector vẫn khác nhãn nghiệp vụ."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Runtime phục hồi đúng lúc tác vụ con đã gửi yêu cầu nhưng checkpoint chưa lưu kết quả. Chọn phương án phù hợp.",
+    "kind": "multi",
+    "a": [
+      0,
+      3
+    ],
+    "o": [
+      "Tra biên nhận theo mã tác vụ",
+      "Xem checkpoint cũ là bằng chứng chưa chạy",
+      "Gửi lại bằng ID hoàn toàn mới",
+      "Thử lại cùng mã khi dịch vụ hỗ trợ lũy đẳng"
+    ],
+    "ex": "Checkpoint có thể chậm hơn hiệu lực bên ngoài, cần đối soát."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Nhiều tác vụ chạy mã trong môi trường cô lập. Những kiểm soát nào giới hạn mức tiêu thụ tài nguyên và ảnh hưởng chéo?",
+    "kind": "multi",
+    "a": [
+      0,
+      1,
+      2
+    ],
+    "o": [
+      "Giới hạn CPU và RAM theo tác vụ",
+      "Đặt thời gian chạy tối đa",
+      "Tách vùng làm việc theo phiên",
+      "Chỉ giới hạn số ký tự trong tên tác vụ"
+    ],
+    "ex": "Cần giới hạn tài nguyên, thời gian và phạm vi lưu trữ thực."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Canary chỉ nhận 5% lưu lượng và có tỷ lệ lỗi cao hơn. Chọn cách điều tra phù hợp.",
+    "kind": "multi",
+    "a": [
+      1,
+      3
+    ],
+    "o": [
+      "Chỉ dùng tỷ lệ gộp để quyết định tăng tải",
+      "Tách chỉ số theo release và nhóm truy vấn",
+      "Thay cùng lúc prompt, model và index rồi quy lỗi cho prompt",
+      "Phát lại cùng mẫu trên hai cấu hình có phiên bản"
+    ],
+    "ex": "Cần quan sát từng release và đối chứng đủ tương đồng để quy nguyên nhân."
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "q": "GPU có 24 GB, dành 14 GB cho trọng số và 2 GB cho vùng nhớ cố định. Mỗi phiên hiện dùng 0,5 GB KV cache. Tính số phiên đồng thời tối đa theo bộ nhớ. Nếu độ dài context tăng gấp đôi làm KV mỗi phiên gấp đôi, còn bao nhiêu? Đề xuất cơ chế giữ ổn định khi tải trộn cả phiên dài lẫn ngắn và nêu phép đo xác nhận.",
+    "kind": "extended",
+    "hint": "Tách phần cố định và phần thay đổi theo phiên, bỏ qua phân mảnh trong phép tính.",
+    "ex": "Còn 8 GB, đủ 16 phiên cũ hoặc 8 phiên dài. Đây là trần lý thuyết. Đặt ngân sách token đang xử lý, xếp hàng riêng theo độ dài và để dự phòng vùng nhớ đỉnh. Kiểm p95 chờ, thông lượng và tỷ lệ hết bộ nhớ với hỗn hợp tải thật.",
+    "criteria": [
+      "Hai trần đúng",
+      "Điều phối theo tài nguyên",
+      "Đo dưới tải hỗn hợp"
+    ]
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "q": "Pipeline tồn 36.000 sự kiện, nguồn thêm 240 sự kiện mỗi giây. Một worker xử lý 80 sự kiện mỗi giây. Tính số worker tối thiểu để hết tồn trong 6 phút. Nếu một worker chỉ sẵn sàng từ phút thứ ba, tính lượng tồn sau hai phút khi khởi đầu với số tối thiểu trừ một và xác minh còn đạt hạn không. Nêu cách tránh ghi trùng khi tăng worker.",
+    "kind": "extended",
+    "hint": "So công suất ròng với tồn trên thời gian còn lại.",
+    "ex": "Cần 240+36.000/360=340 mỗi giây nên cần 5 worker. Ban đầu 4 worker dư 80/s, sau 120 giây còn 26.400. Khi đủ 5, dư 160/s, cần 165 giây nữa. Tổng 285 giây, đạt hạn. Chia việc theo khóa, ghi ID và cập nhật nguyên tử, xác nhận sau ghi.",
+    "criteria": [
+      "Số worker và tồn",
+      "Thời gian hai giai đoạn",
+      "Xử lý trùng"
+    ]
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "q": "Hai cấu hình ANN được kiểm trên 100 truy vấn, mỗi truy vấn có top 10 chuẩn vét cạn. A khớp tổng 930 vị trí theo giao tập, p95=110 ms. B khớp 890, p95=65 ms. Mục tiêu p95 dưới 90 ms và ANN recall ít nhất 90%. Tính chỉ số, chọn phương án hiện đủ cả hai nếu có và mô tả một lần tuning tiếp theo có kiểm chứng.",
+    "kind": "extended",
+    "hint": "Mẫu số là tổng 1.000 phần tử tham chiếu. Kiểm từng cổng riêng.",
+    "ex": "A đạt 93% nhưng quá chậm, B 89% nhưng nhanh. Chưa có cấu hình đạt cả hai. Thử tăng efSearch từ B nếu là HNSW, giữ index và tải, đo p95 và recall tại các mức trung gian. Kiểm thêm mức liên quan nghiệp vụ trên mẫu có nhãn.",
+    "criteria": [
+      "Đúng hai recall",
+      "Kết luận theo hai cổng",
+      "Thử nghiệm có đối chứng"
+    ]
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "q": "Dịch vụ A có TTFT 0,4 giây, 25 token/s sau token đầu. B có TTFT 1,4 giây, 50 token/s. Tính độ trễ cho 21 và 201 token đầu ra. Tìm số token hai dịch vụ hòa nhau. Đề xuất định tuyến nếu chưa biết chính xác độ dài và người dùng ưu tiên nhận phản hồi sớm.",
+    "kind": "extended",
+    "hint": "Viết phương trình theo n−1. Đo cả thời gian đầu và cuối.",
+    "ex": "21 token cho A=1,2 giây, B=1,8. 201 token cho A=8,4 và B=5,4. Hòa khi (n−1)/50=1 nên n=51. Dùng loại yêu cầu ước lượng độ dài, ưu tiên A cho hội thoại cần TTFT thấp, thử B cho tác vụ dài. Theo dõi sai số dự báo và p95 từng loại.",
+    "criteria": [
+      "Bốn thời gian",
+      "Mốc hòa",
+      "Chính sách theo nhu cầu"
+    ]
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "q": "Dịch vụ có SLO 99,95% theo 4 triệu yêu cầu trong tháng. Đã dùng 65% ngân sách lỗi. Đợt canary tới có 100.000 lượt, dự kiến 20% đi bản mới lỗi 2%, phần còn lại lỗi 0,1%. Tính lỗi dự kiến, ngân sách còn sau đợt và tỷ lệ tối đa bản mới có thể nhận trong đợt nếu dùng hết phần còn lại. Có nên dùng mức trần ấy không?",
+    "kind": "extended",
+    "hint": "Viết số lỗi bằng tổng có trọng số, tính cả bản cũ.",
+    "ex": "Ngân sách 2.000, còn 700. Đợt tới 400+80=480 lỗi, còn 220. Với tỷ trọng x, 100+1.900x≤700 nên x≤31,58% xấp xỉ. Đó là giới hạn kỳ vọng khi hy sinh toàn bộ dự phòng. Giữ tỷ trọng thấp hơn và đặt ngưỡng dừng theo burn rate và lỗi canary.",
+    "criteria": [
+      "Ngân sách trước sau",
+      "Bất phương trình đúng",
+      "Giải thích dự phòng"
+    ]
+  },
+  {
+    "day": 27,
+    "d": 3,
+    "q": "Bản A có 1.000 nhiệm vụ, trung bình 3 lần gọi mỗi nhiệm vụ, 0,02 USD mỗi lần và 800 nhiệm vụ thành công. B có cùng 1.000 nhiệm vụ, 5 lần gọi, 0,014 USD mỗi lần và 875 thành công. Tính chi phí mỗi thành công, mức thành công tối thiểu của B để rẻ hơn A nếu chi phí giữ nguyên và đề xuất điểm tối ưu.",
+    "kind": "extended",
+    "hint": "Chi phí của lần thất bại vẫn nằm trong tử số. Cần số nguyên vượt điểm hòa.",
+    "ex": "A tốn 60/800=0,075 USD. B tốn 70/875=0,08 USD. Muốn B rẻ hơn cần 70/n<0,075 nên tối thiểu 934 thành công. Phân tích gọi lặp, giảm nhánh dư hoặc cache đúng phạm vi, đo lại chi phí trên kết quả đạt và chất lượng.",
+    "criteria": [
+      "Chi phí hai bên",
+      "Mốc tối thiểu",
+      "Đề xuất có kiểm chứng"
+    ]
+  },
+  {
+    "day": 19,
+    "d": 3,
+    "q": "Bảng có 10 phân vùng bằng nhau, mỗi vùng 8 GB. Snapshot S1 chứa toàn bộ. S2 thay 2 phân vùng bằng file mới cùng cỡ và dùng chung 8 vùng cũ. Bỏ qua metadata và nén. Tính tổng lưu nếu giữ cả hai và dung lượng có thể thu hồi khi chỉ còn S2. Giải thích cách bảo toàn khả năng tái lập mô hình từng học trên S1 trước khi dọn dữ liệu.",
+    "kind": "extended",
+    "hint": "Đếm tập file vật lý duy nhất rồi xem file nào còn được tham chiếu.",
+    "ex": "S1 là 80 GB, thêm 16 GB nên tổng 96 GB. Chỉ 16 GB cũ hết tham chiếu khi bỏ S1, nếu không có snapshot khác. Muốn tái lập cần giữ hoặc lưu trữ bản có đủ file S1, manifest, phiên bản tiền xử lý và split. Thử khôi phục trước khi dọn.",
+    "criteria": [
+      "Dung lượng dùng chung",
+      "Thu hồi có điều kiện",
+      "Kế hoạch phục hồi"
+    ]
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "q": "Luồng ba bước bắt buộc có tỷ lệ thành công có điều kiện lần lượt 99%, 98%, 95%. Tính xác suất cả luồng hoàn tất. Nếu bước cuối được thử lại đúng một lần khi lỗi, xác suất thành công lần thử lại là 80% trong nhóm lỗi, kết quả mới ra sao? Chỉ ra ràng buộc trước khi áp dụng retry cho bước có tác động bên ngoài.",
+    "kind": "extended",
+    "hint": "Cộng khả năng cứu được vào tỷ lệ bước cuối, không thử lại cả chuỗi.",
+    "ex": "Ban đầu 0,99×0,98×0,95=92,169%. Bước cuối mới 0,95+0,05×0,8=0,99. Cả luồng đạt 96,0498%. Dùng ID ổn định, kiểm biên nhận, giới hạn thời gian, theo dõi tác động trùng và chi phí thêm trên ca cứu được.",
+    "criteria": [
+      "Tỷ lệ gốc",
+      "Tỷ lệ sau retry",
+      "Điều kiện vận hành"
+    ]
+  }
+]

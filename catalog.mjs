@@ -27,6 +27,7 @@ export function catalog(track) {
       tips[Number(day > 15)].push({ day, title, rule, quiz, answer });
       bank.push(...items);
     }
+    bank.push(...data("exam/level2a"), ...data("exam/level2b"));
     return {
       track,
       titles,
@@ -55,6 +56,7 @@ export function catalog(track) {
   }
   // Keep the existing offsets for saved exams on every track.
   pool.push(...data("foundation").map((q) => ({ ...q, foundation: true })));
+  pool.push(...data("exam/common"), ...data("exam/t" + track));
   const tips = data("tips");
   return {
     titles,

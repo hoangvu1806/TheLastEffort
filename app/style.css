@@ -905,3 +905,32 @@ aside .soft {
   max-height: calc(100dvh - 110px);
   overflow: auto;
 }
+
+.blank-box input {
+  padding: 16px 18px;
+  background: #f6f6fa;
+  border-radius: 15px;
+  font-size: 16px;
+}
+.blank-box input:focus-visible {
+  outline: 2px solid var(--purple);
+}
+.blank-box p,
+.answer-note {
+  font-size: 14px;
+  color: #60617a;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.verify-answer {
+  margin: 15px 0;
+}
+.verify-answer:disabled {
+  opacity: 0.55;
+}
+.question h2 {
+  overflow-wrap: anywhere;
+}
+.question .between small {
+  flex-wrap: wrap;
+}

@@ -31,128 +31,110 @@ export function paper(bank, serial, log = [], percent = 50) {
       .slice(0, n)
       .map((q) => q.id);
   }
-  if (percent !== 50) {
-    const target = phaseCount(percent, serial);
-    // Round cumulative quotas, so rounding each stratum cannot change the total.
-    let allocated = 0;
-    function split(size) {
-      const first =
-        Math.round(((allocated + size) * target) / 85) -
-        Math.round((allocated * target) / 85);
-      allocated += size;
-      return [first, size - first];
-    }
-    const mediumEssay = split(2),
-      hardEssay = split(3),
-      easy = split(21),
-      medium = split(36),
-      hard = split(23);
-    for (const phase of [0, 1]) {
-      const pool = bank.filter((q) => Number(q.day > 15) === phase);
-      const mathEssay =
-        hasMath && !phase && serial % 2 === 1 && hardEssay[phase] > 0;
-      const mathMC = hasMath && !phase && !mathEssay && medium[phase] > 0;
-      if (mathEssay || mathMC)
-        (mathEssay ? written : ids).push(
-          ...draw(
-            pool.filter((q) => q.topic && !!q.hint === mathEssay),
-            1,
-          ),
-        );
-      for (const [level, n] of [
-        [2, mediumEssay[phase]],
-        [3, hardEssay[phase] - Number(mathEssay)],
-      ]) {
-        written.push(
-          ...draw(
-            pool.filter((q) => q.hint && !q.topic && q.d === level),
-            n,
-          ),
-        );
-      }
-      for (const [level, count, desired] of [
-        [1, easy[phase], 0],
-        [2, medium[phase] - Number(mathMC), 12],
-        [3, hard[phase], 10],
-      ]) {
-        const group = pool.filter((q) => !q.hint && !q.topic && q.d === level);
-        const cases = group.filter((q) => q.days);
-        const n = Math.min(
-          cases.length,
-          count,
-          Math.round((desired * (phase ? 85 - target : target)) / 85),
-        );
-        ids.push(
-          ...draw(cases, n),
-          ...draw(
-            group.filter((q) => !q.days),
-            count - n,
-          ),
-        );
-      }
-    }
-    return [...shuffle(ids), ...shuffle(written)];
+  // Round cumulative quotas once across the entire paper, including written questions.
+  const target = phaseCount(percent, serial);
+  let slots = 0;
+  function split(size) {
+    const first =
+      Math.round(((slots + size) * target) / 85) -
+      Math.round((slots * target) / 85);
+    slots += size;
+    return [first, size - first];
   }
-  for (let phase = 0; phase < 2; phase++) {
-    const pool = bank.filter((q) => +(q.day > 15) === phase);
-    const singles = pool.filter((q) => !q.days && !q.hint && !q.topic);
-    const mathMC = hasMath && phase === 0 && serial % 2 === 0;
-    const mathEssay = hasMath && phase === 0 && !mathMC;
-    if (mathMC)
-      ids.push(
-        ...draw(
-          pool.filter((q) => q.topic && !q.hint),
-          1,
-        ),
-      );
-    if (mathEssay)
-      written.push(
-        ...draw(
-          pool.filter((q) => q.topic && q.hint),
-          1,
-        ),
-      );
-    written.push(
-      ...draw(
-        pool.filter((q) => q.hint && q.d === 2),
-        1,
-      ),
-    );
-    written.push(
-      ...draw(
-        pool.filter((q) => q.hint && !q.topic && q.d === 3),
-        (serial % 2 === phase ? 2 : 1) - Number(mathEssay),
-      ),
-    );
-    const days = shuffle([...new Set(singles.map((q) => q.day))]);
-    let cursor = 0;
-    for (const [level, count] of [
-      [1, 10 + phase],
-      [2, 13 - 2 * phase - Number(mathMC)],
-      [3, 6 + phase],
+  const multi = split(7),
+    blank = split(7),
+    extended = split(6),
+    short = split(4);
+  const easy = split(21),
+    medium = split(20),
+    hard = split(20);
+  for (const phase of [0, 1]) {
+    const pool = bank.filter((q) => Number(q.day > 15) === phase);
+    for (const [kind, n] of [
+      ["multi", multi[phase]],
+      ["blank", blank[phase]],
+      ["extended", extended[phase]],
     ]) {
-      for (let i = 0; i < count; i++) {
-        const day = days[cursor++ % days.length];
-        const candidates = singles.filter(
-          (q) => q.day === day && q.d === level && !ids.includes(q.id),
-        );
-        ids.push(...draw(candidates, 1));
-      }
+      (kind === "extended" ? written : ids).push(
+        ...draw(
+          pool.filter((q) => q.kind === kind),
+          n,
+        ),
+      );
     }
-    // Draw by difficulty across topics, preserving the phase quota.
-    for (const [level, count] of [
-      [2, 6],
-      [3, 5],
-    ]) {
-      ids.push(
+    const mathEssay =
+      hasMath &&
+      !phase &&
+      serial % 2 === 1 &&
+      short[phase] > 0 &&
+      hard[phase] > 0;
+    const mathMC = hasMath && !phase && !mathEssay && medium[phase] > 0;
+    if (mathEssay || mathMC)
+      (mathEssay ? written : ids).push(
         ...draw(
-          pool.filter((q) => q.days && q.d === level),
-          count,
+          pool.filter((q) => q.topic && !!q.hint === mathEssay),
+          1,
         ),
       );
+    written.push(
+      ...draw(
+        pool.filter((q) => q.hint && !q.kind && !q.topic && q.d === 2),
+        short[phase] - Number(mathEssay),
+      ),
+    );
+    const single = pool.filter((q) => !q.kind && !q.hint && !q.topic);
+    const days = shuffle([...new Set(single.map((q) => q.day))]);
+    let cursor = 0;
+    for (const [level, total, caseQuota] of [
+      [1, easy[phase], 0],
+      [2, medium[phase] + Number(mathEssay) - Number(mathMC), 12],
+      [3, hard[phase] - Number(mathEssay), 10],
+    ]) {
+      const group = single.filter((q) => q.d === level);
+      const cases = group.filter((q) => q.days);
+      const n = Math.min(
+        cases.length,
+        total,
+        Math.round((caseQuota * (phase ? 85 - target : target)) / 85),
+      );
+      ids.push(...draw(cases, n));
+      // Cycle through lessons for broad coverage, with a fallback for small pools.
+      let remainingPool = group.filter((q) => !q.days);
+      for (let i = n; i < total; i++) {
+        const day = days[cursor++ % days.length];
+        const candidates = remainingPool.filter((q) => q.day === day);
+        const [id] = draw(candidates.length ? candidates : remainingPool, 1);
+        ids.push(id);
+        remainingPool = remainingPool.filter((q) => q.id !== id);
+      }
     }
   }
   return [...shuffle(ids), ...shuffle(written)];
+}
+export function answered(q, value) {
+  if (q.kind === "multi") return Array.isArray(value) && value.length > 0;
+  if (q.hint || q.kind === "blank")
+    return typeof value === "string" && !!value.trim();
+  return Number.isInteger(value);
+}
+function normalizeBlank(s) {
+  const text = s
+    .trim()
+    .toLowerCase()
+    .normalize("NFKC")
+    .replaceAll("−", "-")
+    .replace(/\s+/g, " ");
+  if (/^[+-]?\d+(?:[.,]\d+)?$/.test(text))
+    return String(Number(text.replace(",", ".")));
+  return text;
+}
+export function correct(q, value) {
+  if (q.hint || !answered(q, value)) return false;
+  if (q.kind === "multi")
+    return value.length === q.a.length && q.a.every((v) => value.includes(v));
+  if (q.kind === "blank")
+    return q.accept.some((s) => normalizeBlank(s) === normalizeBlank(value));
+  return q.a === value;
 }
 export const EXAM_MINUTES = 90;
 
@@ -171,9 +153,7 @@ export function create(ids, exam, label, now = Date.now()) {
   };
 }
 export function score(run, bank) {
-  return run.ids.filter(
-    (id) => !bank[id].hint && run.answers[id] === bank[id].a,
-  ).length;
+  return run.ids.filter((id) => correct(bank[id], run.answers[id])).length;
 }
 export function remaining(run, now = Date.now()) {
   return Math.max(0, Math.ceil((run.end - now) / 1000));

@@ -53,8 +53,8 @@ export default function Tips({
     <section className="tips">
       <h1>Mẹo làm bài</h1>
       <p className="pace">
-        Gợi ý chia {EXAM_MINUTES} phút <b>60′ trắc nghiệm</b>
-        <b>25′ tự luận</b>
+        Gợi ý chia {EXAM_MINUTES} phút <b>40′ chọn và điền</b>
+        <b>45′ tự luận</b>
         <b>5′ rà soát</b>
       </p>
       <div className="tools">

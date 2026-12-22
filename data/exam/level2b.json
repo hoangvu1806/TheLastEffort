@@ -1,0 +1,329 @@
+[
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Đội dự kiến tỷ lệ ảnh qua cả kiểm chất lượng và quyền sử dụng là 75%. Điền số ảnh cần thu để kỳ vọng có 450 ảnh hợp lệ.",
+    "kind": "blank",
+    "accept": [
+      "600"
+    ],
+    "ex": "450/0,75=600. Mức kỳ vọng không bảo đảm chắc chắn đủ."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Để ghép nhãn và ảnh từ cùng bước mô phỏng, bộ điều khiển đợi các cảm biến trước khi chuyển sang tick mới. Điền từ tiếng Anh trước mode trong tên chế độ đồng bộ.",
+    "kind": "blank",
+    "accept": [
+      "synchronous",
+      "synchronous mode",
+      "sync",
+      "sync mode"
+    ],
+    "ex": "Synchronous mode cho phép phối hợp tick. Vẫn cần kiểm ID frame."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Ảnh gốc 800×600 lật ngang. Tọa độ pixel x đánh từ 0. Điền giá trị x mới của mốc x=125.",
+    "kind": "blank",
+    "accept": [
+      "674"
+    ],
+    "ex": "800−1−125=674."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Hai xác suất lớn nhất của một box là 0,48 và 0,43. Điền margin dưới dạng số thập phân.",
+    "kind": "blank",
+    "accept": [
+      "0.05"
+    ],
+    "ex": "Hiệu 0,48−0,43=0,05. Margin nhỏ thể hiện hai lựa chọn sát nhau."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Với video có tốc độ khung hình thay đổi, bảng đối chiếu lưu dấu thời gian trình chiếu từng frame. Điền chữ viết tắt tiếng Anh của Presentation Timestamp.",
+    "kind": "blank",
+    "accept": [
+      "PTS"
+    ],
+    "ex": "Đo thời gian VFR theo mốc trình chiếu thay vì chia cho fps danh nghĩa."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Hai sự kiện gán trên đoạn đóng [12,26] và [20,34]. Điền số frame giao nhau.",
+    "kind": "blank",
+    "accept": [
+      "7"
+    ],
+    "ex": "Từ 20 tới 26 tính cả hai đầu nên có 7 frame."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Trong bộ mã E1–E8 của lab, hộp ôm đúng vật và đúng lớp nhưng đáy cao hơn mặt đường 0,45 m, vượt ngưỡng 0,3 m. Điền mã lỗi.",
+    "kind": "blank",
+    "accept": [
+      "E2"
+    ],
+    "ex": "E2 là sai đáy. Cần đối chiếu mặt đường tại vị trí vật."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Theo bộ mã LBL, MDL, SNS và PRC, một script xuất nhãn đã ghép nhầm chỉ số khiến mọi track dịch một frame sau điểm cắt. Điền mã nguyên nhân gốc thuộc quy trình.",
+    "kind": "blank",
+    "accept": [
+      "PRC"
+    ],
+    "ex": "Sai ánh xạ trong quá trình xử lý, dù biểu hiện cuối cùng là nhãn lệch."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Lô thu thập được báo đủ 3.000 ảnh, nhưng hầu hết từ một chuyến. Những phép kiểm nào đánh giá độ phủ thực?",
+    "kind": "multi",
+    "a": [
+      0,
+      1,
+      3
+    ],
+    "o": [
+      "Đếm sự kiện độc lập sau khử trùng",
+      "Lập bảng chéo điều kiện và tuyến",
+      "Dùng tổng dung lượng nén thay cho số cảnh",
+      "Đối chiếu nguồn gốc và quota từng nhóm"
+    ],
+    "ex": "Nhiều frame không đồng nghĩa nhiều tình huống. Dung lượng phụ thuộc cả nén và độ phân giải."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Simulator có danh sách actor và hộp 3D của mọi vật. Trước khi dùng làm nhãn 2D theo phần nhìn thấy, cần kiểm gì?",
+    "kind": "multi",
+    "a": [
+      0,
+      1,
+      2
+    ],
+    "o": [
+      "Đồng bộ tick và camera",
+      "Vật sau camera hoặc ngoài FOV",
+      "Che khuất và phần cắt ở biên",
+      "Gán hộp cho mọi actor dù biến mất hoàn toàn"
+    ],
+    "ex": "Tồn tại trong thế giới chưa bảo đảm xuất hiện trong ảnh."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Nhóm thử bổ sung ảnh synthetic. Phương án nào giúp tách hiệu quả nguồn mới khỏi tác động tăng ngân sách học?",
+    "kind": "multi",
+    "a": [
+      0,
+      2
+    ],
+    "o": [
+      "Giữ số bước tối ưu ngang nhau",
+      "Cho nhánh synthetic thêm gấp đôi epoch rồi quy hết cho nguồn",
+      "Dùng cùng test thật tách độc lập",
+      "Chỉ chấm trên ảnh sinh cùng cấu hình"
+    ],
+    "ex": "Kiểm soát ngân sách và đánh giá đúng miền đích."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Với A=(0,6,0,4,0) và B=(0,6,0,2,0,2), chọn các nhận định đúng.",
+    "kind": "multi",
+    "a": [
+      0,
+      2,
+      3
+    ],
+    "o": [
+      "Least confidence bằng nhau",
+      "Margin B nhỏ hơn A",
+      "Entropy B lớn hơn A",
+      "Nếu ưu tiên margin nhỏ thì A đứng trước"
+    ],
+    "ex": "Hai max bằng 0,6. Margin A=0,2 và B=0,4. B có phần xác suất còn lại trải rộng hơn."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Trong video CFR 30 fps, sự kiện phải dài hơn 0,5 giây, tính cả hai đầu và yêu cầu mọi frame liên tục hợp lệ. Đoạn nào đạt?",
+    "kind": "multi",
+    "a": [
+      1,
+      3
+    ],
+    "o": [
+      "[10,24] mọi frame hợp lệ",
+      "[10,25] mọi frame hợp lệ",
+      "[10,25] với một frame unknown ở giữa",
+      "[30,46] mọi frame hợp lệ"
+    ],
+    "ex": "Cần ít nhất 16 frame liên tục. Đoạn bị ngắt không đủ điều kiện đã cho."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Khi kiểm OMS chỉ thấy dây qua vai, khóa bị che, còn ghế bên cạnh khuất hoàn toàn. Điều gì có căn cứ?",
+    "kind": "multi",
+    "a": [
+      0,
+      1
+    ],
+    "o": [
+      "Ghi trạng thái dây quan sát được",
+      "Đánh dấu khóa chưa xác minh khi schema cho phép",
+      "Xác nhận ghế bên cạnh trống",
+      "Suy ra khóa chắc chắn đã cài"
+    ],
+    "ex": "Chỉ nên ghi điều đủ bằng chứng, không suy thêm trạng thái khóa hoặc ghế."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Reviewer thấy box đúng tâm nhưng yaw đảo 180°, đồng thời cờ occluded sai. Theo lab, chọn các kết luận đúng.",
+    "kind": "multi",
+    "a": [
+      0,
+      2,
+      3
+    ],
+    "o": [
+      "Có cơ sở ghi E1",
+      "Đúng footprint chứng minh hướng đúng",
+      "Có cơ sở ghi E8",
+      "Cần đối chiếu đầu đuôi qua ảnh hoặc chuỗi"
+    ],
+    "ex": "E1 và E8 là hai lỗi độc lập. Footprint đối xứng khi đảo hướng."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Một luật bắt lỗi có recall 95% trên dev nhưng 50% trên chuỗi hold-out. Các bước nào phù hợp?",
+    "kind": "multi",
+    "a": [
+      1,
+      2
+    ],
+    "o": [
+      "Đổi ngưỡng đến khi hold-out đạt rồi báo là kiểm độc lập",
+      "So phân bố vận tốc và mật độ điểm",
+      "Dành tập độc lập mới nếu đã dùng hold-out để chỉnh",
+      "Kết luận nguyên nhân chắc chắn là model"
+    ],
+    "ex": "Dữ liệu, luật và điều kiện thu đều cần kiểm. Tập đã dùng chọn ngưỡng không còn độc lập."
+  },
+  {
+    "day": 16,
+    "d": 3,
+    "q": "Nhóm cần 180 sự kiện độc lập hợp lệ. Nguồn A có 600 ảnh, trung bình 4 ảnh một sự kiện và 80% sự kiện đủ điều kiện. B có 120 sự kiện, 75% đạt. Trong số sự kiện đạt, dự kiến có 40 sự kiện trùng giữa hai nguồn. Tính số sự kiện riêng kỳ vọng, phần thiếu và số sự kiện thô cần bổ sung nếu nguồn C độc lập có tỷ lệ đạt 50%. Đề xuất bằng chứng cần kèm khi giao lô.",
+    "kind": "extended",
+    "hint": "Đổi A về sự kiện, tính hợp của hai tập đã lọc rồi so chỉ tiêu.",
+    "ex": "A có 150 sự kiện, đạt 120. B đạt 90. Hợp còn 120+90−40=170, thiếu 10. C cần 20 sự kiện thô theo kỳ vọng. Bàn giao manifest nguồn, quyền, ID sự kiện, bảng loại trùng và độ phủ thực. Dự phòng thêm vì tỷ lệ chỉ là giả định.",
+    "criteria": [
+      "Đếm hợp đúng",
+      "Bù theo kỳ vọng",
+      "Truy vết và độ phủ"
+    ]
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "q": "Lô mô phỏng tạo 1.000 ảnh, 12% sai đồng bộ. Trong ảnh còn lại 25% bị loại vì nhãn vật khuất sai. Tổng chi phí sinh là 132 USD. Mỗi ảnh còn lại cần 20 giây duyệt cuối với đơn giá 18 USD mỗi giờ. Tính số ảnh đạt, chi phí tổng trên mỗi ảnh đạt và nêu hai bước nên tự động kiểm trước lần tạo tiếp.",
+    "kind": "extended",
+    "hint": "Loại theo hai tầng nối tiếp, sau đó đổi giây ra giờ.",
+    "ex": "Còn 880 rồi 660 ảnh. Duyệt 13.200 giây tức 66 USD. Tổng 198 USD, mỗi ảnh 0,30 USD. Kiểm tick giữa ảnh và trạng thái actor, kiểm độ sâu, vùng nhìn và che khuất trước khi chấp nhận hộp. Rà mẫu độc lập để đo cờ sai.",
+    "criteria": [
+      "Số ảnh sau hai tầng",
+      "Chi phí có lao động",
+      "Hai kiểm tra đúng nguồn lỗi"
+    ]
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "q": "Baseline học từ ảnh thật đạt 92% trên 800 cảnh khô và 60% trên 200 cảnh mưa. Sau thêm synthetic, hai tỷ lệ là 89% và 78%. Tính độ đúng gộp trên mẫu kiểm. Khi triển khai chỉ 5% cảnh mưa và giả sử hiệu năng theo nhóm giữ nguyên, thứ hạng có đổi không? Đề xuất cách quyết định nếu nhóm mưa có ngưỡng tối thiểu 75%.",
+    "kind": "extended",
+    "hint": "Tính trung bình có trọng số hai lần. Kiểm cổng mưa riêng.",
+    "ex": "Mẫu kiểm cho 85,6% và 86,8%. Với 5% mưa, baseline 90,4%, bản mới 88,45% nên đảo thứ tự. Chỉ bản mới vượt 75% ở mưa. Kiểm thêm ngưỡng cho nhóm khô, cỡ mẫu mưa và khả năng điều chỉnh tỷ lệ trộn trước phát hành.",
+    "criteria": [
+      "Hai tỷ lệ trên test",
+      "Hai tỷ lệ triển khai",
+      "Chọn theo điều kiện bắt buộc"
+    ]
+  },
+  {
+    "day": 19,
+    "d": 3,
+    "q": "Trong một vòng gán, chọn 300 frame bất định cao mất 25 giây mỗi frame. Sau khử trùng chỉ có 120 sự kiện. Chiến lược theo cụm chọn 240 frame, mỗi frame 32 giây nhưng cho 192 sự kiện. Tính tổng thời gian và số giây mỗi sự kiện. Với ngân sách cứng 125 phút, kế hoạch thứ hai xử lý được tối đa bao nhiêu frame và kỳ vọng bao nhiêu sự kiện nếu tỷ lệ giữ nguyên?",
+    "kind": "extended",
+    "hint": "Đổi phút sang giây và làm tròn xuống số frame trước khi ước lượng.",
+    "ex": "Cách đầu 7.500 giây, 62,5 giây mỗi sự kiện. Cách hai 7.680 giây, 40 giây mỗi sự kiện. Ngân sách cho floor(7500/32)=234 frame, kỳ vọng 234×192/240=187,2 sự kiện. Ưu tiên lấy theo cụm nếu độ phủ và chất lượng thực được xác nhận.",
+    "criteria": [
+      "Hai chi phí đơn vị",
+      "Tôn trọng giới hạn nguyên",
+      "Nêu giả định khi chọn"
+    ]
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "q": "Một clip CFR 30 fps có nhãn closed từ frame 100–114 và 116–131, frame 115 là unknown, tính cả hai đầu. Quy tắc yêu cầu hơn 0,5 giây liên tục và không nối qua unknown. Tính thời lượng từng đoạn và số sự kiện. Nếu người kiểm xác nhận frame 115 cũng closed, cập nhật kết quả và mô tả kiểm tra hai chiều để tránh lỗi bảng event.",
+    "kind": "extended",
+    "hint": "Tách đoạn trước khi xét ngưỡng, sau sửa phải gộp lại.",
+    "ex": "Đoạn đầu 15 frame=0,5 giây nên trượt. Đoạn sau 16 frame≈0,533 giây, có một sự kiện. Khi sửa, cả 32 frame thành một đoạn ≈1,067 giây. Vẫn một sự kiện nhưng đổi biên. Duyệt event tìm frame mâu thuẫn và quét lại chuỗi để tìm đoạn đủ dài chưa được ghi.",
+    "criteria": [
+      "Đếm trước và sau",
+      "Phân biệt số lượng với biên",
+      "Đối chiếu hai chiều"
+    ]
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "q": "Phiếu QC yêu cầu seat đúng ít nhất 98% trên ca chấm được, không bỏ sót trẻ trong mẫu. Trước sửa có 200 đối tượng, 190 ca chấm được, 185 đúng và một trẻ bị bỏ. Sau sửa có 175 ca chấm được, 173 đúng, hết bỏ sót trẻ. Tính accuracy và độ phủ hai lần. Có thể kết luận chất lượng từng ca đã tăng không? Đề xuất kiểm tra bổ sung.",
+    "kind": "extended",
+    "hint": "So thay đổi tử số với mẫu số. Kiểm cả các ca chuyển sang unknown.",
+    "ex": "Trước đạt 185/190≈97,37%, phủ 95% và vi phạm cổng trẻ. Sau đạt 173/175≈98,86%, phủ 87,5%, qua hai điều kiện nêu trên. Độ phủ giảm nên chưa kết luận cải thiện từng ca. So cùng ID chấm được ở hai lần và duyệt độc lập nhóm chuyển unknown.",
+    "criteria": [
+      "Bốn tỷ lệ",
+      "Phân biệt qua cổng và cải thiện",
+      "Đối chiếu cùng mẫu"
+    ]
+  },
+  {
+    "day": 24,
+    "d": 3,
+    "q": "Lab quy định E2 khi đáy lệch quá 0,3 m và E3 khi chiều dài lệch quá 15% so với chuẩn. Một cuboid có tâm z=1,25 m, cao 1,8 m, đường z=0, dài 4,6 m so chuẩn 4 m. Hướng chuẩn 10°, nhãn 190°, E1 khi lệch quá 90°. Tính từng độ lệch, phân loại lỗi và giải thích vì sao không nên quyết định chỉ từ IoU nhìn trên.",
+    "kind": "extended",
+    "hint": "Đáy bằng tâm trừ nửa chiều cao. Chú ý dấu lớn hơn nghiêm ngặt.",
+    "ex": "Đáy cao 0,35 m nên E2. Chiều dài lệch 0,6/4=15% đúng bằng ngưỡng nên chưa gắn E3 theo tiêu chí đề. Yaw lệch 180° nên E1. BEV không thể hiện cao độ và hình chữ nhật đối xứng khi đảo đầu. Kiểm view cạnh và camera rồi duyệt lại.",
+    "criteria": [
+      "Tính ba độ lệch",
+      "Mã lỗi và điều kiện biên",
+      "Đề xuất view kiểm chứng"
+    ]
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "q": "So hai detector trên cùng 1.000 lượt vật chuẩn. A có 900 TP và 100 FP. B có 870 TP và 30 FP. Trong 130 FN của B có 60 lượt liên tiếp từ cùng một track. Tính precision, recall và F1 hai bản. Nếu cổng yêu cầu recall ít nhất 89%, hãy ra quyết định, giải thích cách báo 60 lượt mất và đề xuất cách phân biệt lỗi model với lỗi dữ liệu.",
+    "kind": "extended",
+    "hint": "Tính số dự đoán từ TP và FP. Tách đơn vị frame với đợt lỗi.",
+    "ex": "A đạt 90% cho cả ba chỉ số. B đạt precision 96,67%, recall 87%, F1≈91,58%. B chưa qua cổng recall dù F1 cao hơn. Giữ 60 FN trong báo cáo theo lượt và ghi một đợt mất kéo dài khi điều tra. So hai bản với ảnh, điểm và nhãn cùng chuỗi, kiểm timestamp và tình trạng cảm biến trước quy lỗi.",
+    "criteria": [
+      "Hai bộ chỉ số",
+      "Quyết định theo cổng",
+      "Phân biệt đơn vị và truy nguyên"
+    ]
+  }
+]

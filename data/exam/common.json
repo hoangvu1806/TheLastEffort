@@ -1,0 +1,333 @@
+[
+  {
+    "day": 4,
+    "d": 2,
+    "q": "Agent ReAct tra tình trạng vé theo vòng [1] → [2] → [3]. Tại [1] nó xác định cần kiểm mã vé, tại [2] nó phát lệnh gọi API, tại [3] nó nhận trạng thái từ hệ thống. Điền tên tiếng Anh của [1].",
+    "kind": "blank",
+    "accept": [
+      "Thought",
+      "Think",
+      "Reasoning"
+    ],
+    "ex": "Thought là bước suy xét hướng xử lý trước Action. Observation đến sau khi môi trường phản hồi."
+  },
+  {
+    "day": 4,
+    "d": 2,
+    "q": "Một vòng ReAct ghi [1] xác định còn thiếu giá mới → [2] gửi lệnh get_price(id) → [3] nhận giá 120. Theo bộ ba thuật ngữ tiếng Anh của ReAct, điền [2].",
+    "kind": "blank",
+    "accept": [
+      "Action",
+      "Act"
+    ],
+    "ex": "Action là hành động được chọn. Giá 120 là Observation, chỉ xuất hiện sau khi công cụ phản hồi."
+  },
+  {
+    "day": 8,
+    "d": 2,
+    "q": "Hệ thống tìm 60 đoạn bằng embedding, sau đó [1] dùng cross-encoder chấm từng cặp câu hỏi–đoạn văn, cuối cùng chỉ chuyển 5 đoạn vào prompt. Điền tên bước [1] bằng tiếng Anh.",
+    "kind": "blank",
+    "accept": [
+      "reranking",
+      "rerank",
+      "re-ranking",
+      "re-rank"
+    ],
+    "ex": "Reranking sắp lại tập ứng viên có sẵn. Nó không đọc lại toàn kho."
+  },
+  {
+    "day": 14,
+    "d": 2,
+    "q": "Tài liệu đúng đầu tiên của bốn truy vấn xuất hiện ở hạng 1, hạng 2, không tìm thấy và hạng 4. Điền MRR dạng số thập phân, giữ đủ bốn chữ số sau dấu phẩy.",
+    "kind": "blank",
+    "accept": [
+      "0.4375"
+    ],
+    "ex": "Cộng 1 + 1/2 + 0 + 1/4 rồi chia cả 4 truy vấn, kể cả lần trượt."
+  },
+  {
+    "day": 6,
+    "d": 2,
+    "q": "Tài liệu 1.200 token được chia cửa sổ 320 token, chồng 80 token. Dừng khi phủ hết, cho phép đoạn cuối ngắn. Điền số đoạn tạo ra.",
+    "kind": "blank",
+    "accept": [
+      "5"
+    ],
+    "ex": "Bước trượt 240, các điểm đầu là 0, 240, 480, 720, 960."
+  },
+  {
+    "day": 7,
+    "d": 2,
+    "q": "Một hệ truy hồi dùng hai vector đơn vị có tích vô hướng 0,82. Điền khoảng cách Euclid giữa chúng dưới dạng số thập phân.",
+    "kind": "blank",
+    "accept": [
+      "0.6"
+    ],
+    "ex": "Bình phương khoảng cách là 2 − 2 × 0,82 = 0,36. Lấy căn được 0,6."
+  },
+  {
+    "day": 13,
+    "d": 2,
+    "q": "Dashboard ghi mục tiêu nội bộ 99,9% lượt thành công và chỉ báo thực đo 99,6%. Điền chữ viết tắt tiếng Anh của mục tiêu nội bộ, chưa có cam kết bồi thường.",
+    "kind": "blank",
+    "accept": [
+      "SLO"
+    ],
+    "ex": "SLI là chỉ báo, SLO là mục tiêu và SLA là thỏa thuận dịch vụ."
+  },
+  {
+    "day": 12,
+    "d": 2,
+    "q": "Dịch vụ đã ghi đơn hàng nhưng phản hồi bị mất. Ứng dụng gửi lại cùng mã thao tác để hiệu lực cuối giống thực hiện một lần. Điền thuật ngữ tiếng Anh chỉ tính chất này.",
+    "kind": "blank",
+    "accept": [
+      "idempotency",
+      "idempotence"
+    ],
+    "ex": "Tính lũy đẳng giúp yêu cầu lặp không tạo thêm tác động nghiệp vụ."
+  },
+  {
+    "day": 1,
+    "d": 2,
+    "q": "Tăng độ dài từ 256 lên 512 token, giữ nguyên batch, số đầu và chiều ẩn trong attention đầy đủ. Những kết luận nào đúng về kích thước tensor lý thuyết?",
+    "kind": "multi",
+    "a": [
+      0,
+      2
+    ],
+    "o": [
+      "Số hàng Q tăng gấp đôi",
+      "Số chiều mỗi vector khóa tăng đôi",
+      "Số phần tử ma trận điểm tăng bốn lần",
+      "Độ trễ toàn mạng bắt buộc gấp bốn"
+    ],
+    "ex": "Q tăng tuyến tính theo độ dài, điểm theo bình phương. Thời gian thực còn phụ thuộc triển khai và các tầng khác."
+  },
+  {
+    "day": 3,
+    "d": 2,
+    "q": "Một tool call hợp lệ về JSON yêu cầu hủy đơn. Những kiểm tra nào còn cần trước khi công nhận tác vụ hoàn tất?",
+    "kind": "multi",
+    "a": [
+      0,
+      1,
+      3
+    ],
+    "o": [
+      "Đối chiếu quyền với đơn cụ thể",
+      "Kiểm trạng thái cho phép hủy",
+      "Dùng JSON hợp lệ làm biên nhận",
+      "Đọc kết quả thực thi của dịch vụ"
+    ],
+    "ex": "Đúng schema chỉ xác nhận cấu trúc. Cần quyền, điều kiện nghiệp vụ và trạng thái đích."
+  },
+  {
+    "day": 5,
+    "d": 2,
+    "q": "Trên 200 hồ sơ có 40 ca dương. Bộ lọc báo 50 ca, trong đó 30 ca thật sự dương. Chọn các phát biểu đúng.",
+    "kind": "multi",
+    "a": [
+      0,
+      2,
+      3
+    ],
+    "o": [
+      "Recall đạt 75%",
+      "Precision đạt 75%",
+      "Có 20 ca dương tính giả",
+      "Có 140 ca âm tính thật"
+    ],
+    "ex": "TP=30, FN=10, FP=20, TN=140. Precision là 30/50."
+  },
+  {
+    "day": 7,
+    "d": 2,
+    "q": "Kho chuyển sang encoder 768 chiều mới, khác họ model cũ cũng 768 chiều. Cần làm gì để đánh giá chuyển đổi có kiểm soát?",
+    "kind": "multi",
+    "a": [
+      1,
+      2
+    ],
+    "o": [
+      "Giữ index cũ chỉ vì cùng số chiều",
+      "Tạo index mới bằng encoder tương thích",
+      "So trên bộ truy vấn có nhãn cố định",
+      "Chọn theo cosine trung bình cao hơn dù chưa có nhãn"
+    ],
+    "ex": "Cùng chiều không đảm bảo cùng không gian. So kết quả theo nhãn trên cùng truy vấn."
+  },
+  {
+    "day": 8,
+    "d": 2,
+    "q": "Kiểm trace thấy ngoại lệ nằm trong top 20 nhưng bị mất khi cắt xuống top 3. Những thử nghiệm nào trực tiếp kiểm tra hoặc sửa điểm mất này?",
+    "kind": "multi",
+    "a": [
+      0,
+      1
+    ],
+    "o": [
+      "Đo tỷ lệ giữ ngoại lệ trước và sau rerank",
+      "Thử cấp hạn mức cho từng vế truy vấn",
+      "Tăng temperature ở bước sinh",
+      "Chỉ đo thời gian OCR ban đầu"
+    ],
+    "ex": "Cần xem xếp hạng và phân bổ vị trí. Bằng chứng đã qua OCR và chưa đến bước sinh."
+  },
+  {
+    "day": 9,
+    "d": 2,
+    "q": "Một tác vụ tách thành hai nhánh độc lập chạy đồng thời trong 3 và 7 giây. Phải chờ cả hai rồi tổng hợp 2 giây, bỏ qua overhead. Kết luận đúng là gì?",
+    "kind": "multi",
+    "a": [
+      1,
+      3
+    ],
+    "o": [
+      "Độ trễ bằng 12 giây",
+      "Đường găng dài 9 giây",
+      "Rút nhánh 3 giây còn 1 giúp hoàn tất sớm 2 giây",
+      "Tổng thời gian công việc là 12 giây"
+    ],
+    "ex": "Nhánh 7 giây chi phối thời điểm ghép. Tổng công bằng 3+7+2."
+  },
+  {
+    "day": 11,
+    "d": 2,
+    "q": "Một trợ lý nội bộ dùng RAG cho nhiều phòng ban. Những biện pháp nào giúp ngăn lộ tài liệu giữa người dùng?",
+    "kind": "multi",
+    "a": [
+      0,
+      1,
+      2
+    ],
+    "o": [
+      "Áp bộ lọc quyền tại truy hồi",
+      "Tách cache theo phạm vi quyền",
+      "Kiểm lại quyền khi mở nguồn",
+      "Cho model tự đoán quyền từ chức danh trong câu hỏi"
+    ],
+    "ex": "Quyền phải được áp dụng cả ở đường truy xuất trực tiếp lẫn đường trả kết quả đã lưu."
+  },
+  {
+    "day": 14,
+    "d": 2,
+    "q": "Đánh giá hai model trên một bộ câu hỏi mà mỗi người dùng đóng góp nhiều câu gần giống. Những lựa chọn nào giữ so sánh đáng tin cậy hơn?",
+    "kind": "multi",
+    "a": [
+      0,
+      2,
+      3
+    ],
+    "o": [
+      "Giữ cặp đầu ra A và B cùng câu",
+      "Chọn model trên test rồi báo nguyên điểm ấy như đánh giá độc lập",
+      "Lấy mẫu lại theo cụm người dùng",
+      "Ẩn tên model và đảo thứ tự khi chấm"
+    ],
+    "ex": "Giữ cặp và cụm bảo toàn phụ thuộc, đảo vị trí kiểm thiên lệch. Tập dùng chọn model đã ảnh hưởng quyết định."
+  },
+  {
+    "day": 5,
+    "d": 3,
+    "q": "Một bộ phận xử lý 2.000 hồ sơ có 4% lỗi. Bộ lọc phát hiện 85% hồ sơ lỗi và báo nhầm 5% hồ sơ hợp lệ. Một lượt kiểm tay tốn 3 phút, nhóm chỉ có 7 giờ mỗi ngày. Tính precision, số phút thiếu hoặc dư nếu kiểm mọi cảnh báo. Đề xuất một cách vận hành khi chưa thể tăng người và nêu chỉ số phải theo dõi để tránh bỏ sót.",
+    "kind": "extended",
+    "hint": "Lập bảng đếm trước khi tính phần trăm. Quy đổi giờ sang phút.",
+    "ex": "Có 80 hồ sơ lỗi, TP=68, FN=12. Trong 1.920 hồ sơ tốt có 96 FP và 1.824 TN. Precision=68/164≈41,46%. Cần 492 phút, vượt 420 phút tới 72 phút, tương ứng 24 ca. Ưu tiên theo hậu quả và điểm đã hiệu chuẩn, đưa phần còn lại vào hàng chờ có hạn xử lý. Đo recall theo nhóm và kiểm mẫu phần bị hoãn, không tính hoãn là đã xử lý.",
+    "criteria": [
+      "Đủ bốn nhóm và precision",
+      "Đúng 72 phút thiếu",
+      "Phương án có kiểm soát bỏ sót"
+    ]
+  },
+  {
+    "day": 8,
+    "d": 3,
+    "q": "Trong 300 câu hỏi, 240 câu có bằng chứng ở top 30. Sau rerank, 180 câu trong nhóm đó còn bằng chứng ở top 5. Trong 180 câu này model trả đúng 153. Tính tỷ lệ giữ bằng chứng có điều kiện, tỷ lệ trả lời đúng khi có bằng chứng và tỷ lệ đi trọn ba bước trên toàn tập. Hãy chọn một thí nghiệm phân biệt lỗi truy hồi với lỗi sinh. Có thể kết luận accuracy chung bằng tỷ lệ đi trọn ba bước không?",
+    "kind": "extended",
+    "hint": "Viết mẫu số riêng cho từng cổng. Xét cả những câu ngoài nhóm 180.",
+    "ex": "Giữ được 180/240=75%. Model đúng 153/180=85% khi có nguồn. Đi trọn là 153/300=51%. Có thể vẫn có câu đúng ngoài nhóm đủ bằng chứng, nên chưa suy ra accuracy chung. Cấp đoạn chuẩn cho cùng model và câu hỏi, so với prompt thực. Nếu cải thiện, rà điểm mất nguồn, nếu vẫn sai, phân tích cách model dùng nguồn.",
+    "criteria": [
+      "Đúng ba tỷ lệ",
+      "Phân biệt kết quả toàn tập",
+      "Có đối chứng từng thành phần"
+    ]
+  },
+  {
+    "day": 4,
+    "d": 3,
+    "q": "Một agent phải tra cứu rồi ghi phiếu. Mỗi lần tra cứu thành công độc lập với xác suất 0,8, tốn 2 giây và chỉ được thử lại một lần. Ghi phiếu mất 3 giây, chỉ gọi sau khi tra được và giả sử luôn ghi thành công. Tính xác suất hoàn thành và thời gian kỳ vọng tính cả lượt thất bại. Nếu đổi giả định thành có thể mất phản hồi sau khi ghi, đề xuất cách phục hồi tránh phiếu trùng.",
+    "kind": "extended",
+    "hint": "Chỉ 20% cần tra lần hai. Chi phí ghi phụ thuộc khả năng đi tới bước đó.",
+    "ex": "P tra thành công=1−0,2²=0,96. Số lượt tra kỳ vọng 1,2. Thời gian trung bình 2×1,2+3×0,96=5,28 giây. Ghi mã tác vụ trước khi gửi, dùng khóa lũy đẳng ở dịch vụ ghi, đối soát biên nhận khi timeout và chỉ thử lại cùng khóa. Nếu chưa xác minh được thì chuyển kiểm tra.",
+    "criteria": [
+      "Xác suất 96%",
+      "Thời gian có trọng số",
+      "Cơ chế đối soát và chống trùng"
+    ]
+  },
+  {
+    "day": 7,
+    "d": 3,
+    "q": "Kho có 3 triệu đoạn, mỗi vector 1.024 chiều FP32. Máy có 10 GB thập phân dành cho toàn bộ chỉ mục. Phương án A giữ FP32, B đổi FP16. Chi phí phụ cố định 2 GB cho mỗi phương án. Tính dung lượng, chọn phương án khả thi và thiết kế thử nghiệm xác nhận chất lượng sau thay đổi, phân biệt recall láng giềng với recall nghiệp vụ.",
+    "kind": "extended",
+    "hint": "Mỗi phần tử 4 hoặc 2 byte. Cần hai loại tập tham chiếu.",
+    "ex": "A cần 12,288+2=14,288 GB. B cần 6,144+2=8,144 GB, còn 1,856 GB. Chọn B để thử. Cùng truy vấn, so top-k với tìm vét cạn FP32 để đo sai khác láng giềng. So tài liệu tìm được với nhãn liên quan để đo recall nghiệp vụ. Đo thêm RAM đỉnh và p95 trước khi chuyển.",
+    "criteria": [
+      "Tính cả chi phí phụ",
+      "Chọn theo dung lượng",
+      "Hai chuẩn recall khác nhau"
+    ]
+  },
+  {
+    "day": 13,
+    "d": 3,
+    "q": "Một dịch vụ có SLO 99,9% trên 1 triệu yêu cầu trong kỳ. Sau 600.000 lượt đã có 720 lỗi. Nếu phần còn lại lỗi 0,09% thì có đạt không? Tính tỷ lệ lỗi tối đa phần còn lại, đề xuất phản ứng vận hành và cách xác minh việc khắc phục không làm nhóm người dùng nhỏ bị ảnh hưởng.",
+    "kind": "extended",
+    "hint": "Ngân sách là số lỗi của toàn kỳ. Đừng nhân SLO với phần còn lại hai lần.",
+    "ex": "Cho phép 1.000 lỗi, còn 280 trên 400.000 lượt, tối đa 0,07%. Dự báo 360 lỗi nữa, tổng 1.080 nên vượt 80. Hạn chế rollout, so lỗi theo phiên bản và vùng, quay lại bản ổn định nếu lỗi tập trung ở bản mới. Kiểm tỷ lệ lỗi lẫn p95 từng nhóm sau thay đổi.",
+    "criteria": [
+      "Đúng ngân sách và trần",
+      "Đúng dự báo",
+      "Ứng phó và đo theo nhóm"
+    ]
+  },
+  {
+    "day": 10,
+    "d": 3,
+    "q": "Có 9.000 sự kiện tồn. Nguồn tiếp tục đẩy 70 sự kiện mỗi giây. Mỗi worker xử lý 25 sự kiện mỗi giây. Muốn xóa tồn trong 5 phút, cần tối thiểu bao nhiêu worker nếu không mất thời gian khởi động? Nếu 60 giây đầu chỉ có hai worker thì cần tổng cộng bao nhiêu từ giây 61? Giải thích cách ghi dữ liệu khi có thông điệp phát lại.",
+    "kind": "extended",
+    "hint": "Tính tốc độ ròng rồi cập nhật lượng tồn ở phút đầu.",
+    "ex": "Cần 70+9000/300=100 sự kiện mỗi giây tức 4 worker. Phút đầu tồn tăng (70−50)×60=1.200. Còn 10.200 trong 240 giây, cần 112,5 mỗi giây, làm tròn lên 5 worker. Dùng ID sự kiện ổn định, lưu dấu đã xử lý cùng giao dịch với cập nhật nghiệp vụ rồi mới xác nhận.",
+    "criteria": [
+      "Trường hợp đủ 5 phút",
+      "Tính lại sau 60 giây",
+      "Xử lý phát lại an toàn"
+    ]
+  },
+  {
+    "day": 14,
+    "d": 3,
+    "q": "Một benchmark có 120 truy vấn. Hạng tài liệu đúng đầu tiên lần lượt là 1 ở 48 câu, 2 ở 24 câu, 5 ở 30 câu và 18 câu không có kết quả đúng trong top 5. Tính Hit@5 và MRR@5. Nếu reranker đưa 15 kết quả từ hạng 5 lên hạng 1, các câu khác giữ nguyên, hai chỉ số thay đổi thế nào? Đề xuất thêm một chỉ số khi câu trả lời cần nhiều nguồn.",
+    "kind": "extended",
+    "hint": "Câu trượt góp 0 nhưng vẫn ở mẫu số.",
+    "ex": "Hit=102/120=85%. MRR=(48+12+6)/120=0,55. Tăng 15×(1−1/5)/120=0,10 nên MRR mới 0,65, Hit giữ nguyên. Dùng Recall@5 theo bộ tài liệu liên quan hoặc tỷ lệ truy vấn đủ toàn bộ bằng chứng cần thiết.",
+    "criteria": [
+      "Hai giá trị ban đầu",
+      "Độ thay đổi đúng",
+      "Chỉ số phủ nhiều nguồn"
+    ]
+  },
+  {
+    "day": 3,
+    "d": 3,
+    "q": "Một trợ lý có cửa sổ chung 8.192 token. Chỉ dẫn chiếm 900, lịch sử 2.400, câu hỏi 192 và dự phòng đầu ra 1.500. Mỗi đoạn kèm nguồn dài 550. Tính số đoạn nguyên tối đa. Một câu hỏi so sánh ba chính sách, mỗi chính sách phải có hai đoạn riêng. Hãy thiết kế cách đủ chỗ và cách kiểm xem rút gọn có làm mất điều kiện ngoại lệ hay không.",
+    "kind": "extended",
+    "hint": "So ngân sách còn lại với sáu đoạn. Coi số token đã bao gồm phần định dạng.",
+    "ex": "Còn 3.200 token, chứa 5 đoạn. Sáu đoạn cần 3.300 nên thiếu 100. Có thể tóm tắt lịch sử tiết kiệm ít nhất 100 token, giữ mốc thời gian và đối tượng. Dành 2 chỗ mỗi chính sách, kiểm prompt thực có đủ điều khoản và ngoại lệ rồi đối chiếu câu trả lời theo từng nguồn.",
+    "criteria": [
+      "Ngân sách và số đoạn",
+      "Điều chỉnh có định lượng",
+      "Kiểm nội dung sau rút gọn"
+    ]
+  }
+]

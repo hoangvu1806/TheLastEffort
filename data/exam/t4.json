@@ -1,0 +1,328 @@
+[
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Với loss (wx−y)²/2, x=3, y=7 và w=2, thực hiện một bước gradient descent với learning rate 0,1. Điền w mới.",
+    "kind": "blank",
+    "accept": [
+      "2.3"
+    ],
+    "ex": "Gradient (6−7)×3=−3, trừ gradient đã nhân 0,1 nên w tăng lên 2,3."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Đầu vào một chiều dài 31, kernel 5, padding 2 mỗi bên, stride 2, dilation 1. Điền độ dài đầu ra convolution.",
+    "kind": "blank",
+    "accept": [
+      "16"
+    ],
+    "ex": "floor((31+4−5)/2)+1=16."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Hai mask có tổng số pixel dương riêng lần lượt 100 và 80, giao 54. Điền Dice dưới dạng số thập phân.",
+    "kind": "blank",
+    "accept": [
+      "0.6"
+    ],
+    "ex": "2×54/(100+80)=0,6."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Trong quá trình huấn luyện, [1] dùng để cập nhật trọng số, [2] dùng để chọn checkpoint, [3] được giữ để báo cáo cuối. Điền tên tiếng Anh của tập [2].",
+    "kind": "blank",
+    "accept": [
+      "validation",
+      "validation set",
+      "val",
+      "validation data"
+    ],
+    "ex": "Validation hướng dẫn lựa chọn cấu hình. Test cần tách riêng khỏi quyết định này."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Một vật có tốc độ ngang tương đối 15 m/s. Hai cảm biến lệch nhau 40 ms. Điền độ dịch chuyển tương đối tính bằng mét trong khoảng lệch đó.",
+    "kind": "blank",
+    "accept": [
+      "0.6"
+    ],
+    "ex": "40 ms bằng 0,04 giây. Nhân 15 được 0,6 m."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Bộ theo dõi dự đoán vị trí → ghép quan sát với track → cập nhật trạng thái. Điền thuật ngữ tiếng Anh hai từ cho bước ghép quan sát với track.",
+    "kind": "blank",
+    "accept": [
+      "data association"
+    ],
+    "ex": "Data association quyết định quan sát thuộc về định danh nào."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Dự báo có sai số vị trí theo bốn mốc lần lượt 1, 3, 4 và 0 m. Điền ADE tính bằng mét.",
+    "kind": "blank",
+    "accept": [
+      "2"
+    ],
+    "ex": "Trung bình bốn sai số bằng 2, còn FDE bằng 0."
+  },
+  {
+    "day": 25,
+    "d": 2,
+    "q": "Kế hoạch A* dùng f=g+h. Tại một nút chi phí đã đi là 7 và ước lượng tới đích là 4. Điền giá trị dùng để xếp ưu tiên.",
+    "kind": "blank",
+    "accept": [
+      "11"
+    ],
+    "ex": "Tổng chi phí đã đi và heuristic là 11."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Chuỗi ba lớp affine không có phi tuyến hay nhánh khác. Chọn các nhận định đúng.",
+    "kind": "multi",
+    "a": [
+      0,
+      2
+    ],
+    "o": [
+      "Có thể gộp thành một phép affine",
+      "Cứ thêm lớp sẽ biểu diễn được mọi hàm phi tuyến",
+      "Bias có thể gộp vào hằng số tổng hợp",
+      "Tích ma trận luôn giao hoán"
+    ],
+    "ex": "Hợp thành affine vẫn affine. Thứ tự phép nhân quan trọng."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Đánh giá theo lớp với ghép một-một. Hai hộp cùng lớp đều đạt IoU trên ngưỡng với đúng một vật thật, không còn vật nào khác. Sau lọc cả hai hộp vẫn tồn tại. Kết luận đúng?",
+    "kind": "multi",
+    "a": [
+      0,
+      1,
+      3
+    ],
+    "o": [
+      "Có một TP",
+      "Có một FP",
+      "Recall bằng 50%",
+      "Precision bằng 50%"
+    ],
+    "ex": "Chỉ có một vật thật, hai dự đoán, một cặp đúng. Recall bằng 100%."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Dữ liệu gồm nhiều đoạn video liên tiếp trên cùng tuyến. Muốn đánh giá tổng quát hóa sang tuyến mới, thao tác nào phù hợp?",
+    "kind": "multi",
+    "a": [
+      1,
+      2
+    ],
+    "o": [
+      "Chia ngẫu nhiên từng khung sau tăng cường",
+      "Tách tuyến trước khi sinh biến thể",
+      "Rà các đoạn giao nhau giữa những split",
+      "Giữ bản lật của test trong train"
+    ],
+    "ex": "Khung và biến thể gần trùng có thể làm tăng điểm giả."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Đối chiếu camera với LiDAR, cảnh hoàn toàn tĩnh khớp nhưng vật di chuyển lệch tăng theo vận tốc ngang. Nên kiểm gì?",
+    "kind": "multi",
+    "a": [
+      0,
+      3
+    ],
+    "o": [
+      "Mốc thời gian từng cảm biến",
+      "Sửa mỗi box thủ công trước khi rà nguồn",
+      "Kết luận chắc chắn chỉ do sai tiêu cự",
+      "Sai số chiếu theo vận tốc và độ sâu"
+    ],
+    "ex": "Độ lệch theo chuyển động gợi ý sai thời điểm. Cần đo để phân biệt với hiệu chuẩn."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Lưới BEV cố định 80×40 m. Giảm cạnh ô từ 0,4 xuống 0,2 m, giữ nguyên số kênh và kiểu dữ liệu. Chọn điều đúng.",
+    "kind": "multi",
+    "a": [
+      0,
+      1,
+      3
+    ],
+    "o": [
+      "Số ô mỗi chiều tăng gấp đôi",
+      "Tổng số ô tăng bốn lần",
+      "Thông tin đo thực tế từ cảm biến cũng tăng bốn lần",
+      "Bộ nhớ tensor dày tăng bốn lần"
+    ],
+    "ex": "Độ phân giải biểu diễn thay đổi, số đo cảm biến không tự tăng."
+  },
+  {
+    "day": 23,
+    "d": 2,
+    "q": "Hai người giao nhau, detector vẫn đủ box nhưng ID đổi chéo. Các phép kiểm nào nhạy trực tiếp với vấn đề này?",
+    "kind": "multi",
+    "a": [
+      0,
+      2
+    ],
+    "o": [
+      "Đếm ID switch",
+      "Đếm số box mỗi frame",
+      "So IDF1 theo chuỗi",
+      "Chỉ nhìn độ phủ phát hiện trong một ảnh"
+    ],
+    "ex": "Sai danh tính có thể xuất hiện khi các hộp vẫn đủ và đúng vị trí."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Một VLA mô tả đúng vật đích nhưng robot thường chọn sai hành động. Cần đánh giá thêm gì?",
+    "kind": "multi",
+    "a": [
+      1,
+      2,
+      3
+    ],
+    "o": [
+      "Chỉ số từ trung bình trong mô tả",
+      "Ánh xạ token hành động về lệnh điều khiển",
+      "Thành công nhiệm vụ khi thực thi trong mô phỏng",
+      "Khả năng phục hồi sau lệch trạng thái"
+    ],
+    "ex": "Ngôn ngữ đúng chưa xác nhận giải mã hay thực thi hành động."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Đánh giá trên chuỗi ghi sẵn cho Action MAE thấp hơn, nhưng thử vòng kín giảm tỷ lệ hoàn tất. Giải thích nào có thể hợp lý?",
+    "kind": "multi",
+    "a": [
+      0,
+      1
+    ],
+    "o": [
+      "Lỗi nhỏ tích lũy dẫn đến trạng thái ngoài dữ liệu",
+      "MAE trung bình che lỗi tại thời điểm quyết định",
+      "MAE thấp bắt buộc tăng thành công ở mọi trạng thái",
+      "Vòng hở tự đo được mọi khả năng phục hồi"
+    ],
+    "ex": "Vòng kín để hành động thay đổi quan sát sau, nên cần đo cả kết quả nhiệm vụ."
+  },
+  {
+    "day": 18,
+    "d": 3,
+    "q": "Một ảnh có 50 vật thật. Ở ngưỡng A model trả 60 hộp, 42 khớp hợp lệ. Ở B trả 40 hộp, 36 khớp. Tính precision, recall và F1 từng ngưỡng. Nếu chi phí mô phỏng của một FN bằng 4 lần FP, chọn ngưỡng nào? Giải thích vì sao chọn theo F1 có thể khác.",
+    "kind": "extended",
+    "hint": "Tính F1 bằng hai lần TP chia tổng số dự đoán và số vật thật.",
+    "ex": "A có 18 FP, 8 FN, precision 70%, recall 84%, F1≈76,36%. B có 4 FP, 14 FN, precision 90%, recall 72%, F1=80%. Chi phí A=50, B=60 nên chọn A theo trọng số. F1 không mô tả trực tiếp chênh lệch tổn thất này.",
+    "criteria": [
+      "Ba chỉ số mỗi ngưỡng",
+      "Hai chi phí và lựa chọn",
+      "Giải thích sự khác biệt"
+    ]
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "q": "Trong mô hình lỗ kim đã hiệu chỉnh, vật có X=2 m, Z=20 m, fx=800 px và cx=600 px. Camera chụp muộn 50 ms khi vật chuyển động ngang theo chiều X dương với tốc độ tương đối 10 m/s, Z gần như cố định. Tính u ban đầu, u mới và đề xuất phép thử để tách lỗi thời gian khỏi lỗi ngoại tại trên dữ liệu ghi sẵn.",
+    "kind": "extended",
+    "hint": "Dùng u=fx·X/Z+cx rồi dịch X theo thời gian.",
+    "ex": "u gốc=680. Vật đi thêm 0,5 m nên u mới=700, lệch 20 px. So cảnh cả hai đứng yên với nhóm vật dịch chuyển ở nhiều tốc độ và hai chiều. Kiểm xem phần dư có đổi dấu theo vận tốc, thử căn timestamp rồi đo trên đoạn độc lập. Rà ngoại tại nếu lệch nền vẫn tồn tại.",
+    "criteria": [
+      "Hai tọa độ và đơn vị",
+      "Giải thích chiều dịch",
+      "Đối chứng tĩnh và động"
+    ]
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "q": "Một BEV rộng 100 m, dài 60 m, cạnh ô 0,25 m, 64 kênh FP16. Tính kích thước và bộ nhớ của một tensor dày, bỏ batch và overhead. Nếu cạnh ô giảm một nửa, giới hạn 20 MB thập phân còn đủ không? Đề xuất cách giảm bộ nhớ và phép kiểm chi tiết có thể mất.",
+    "kind": "extended",
+    "hint": "Chia kích thước theo từng trục rồi nhân kênh và byte.",
+    "ex": "400×240×64, mỗi phần tử 2 byte, tốn 12,288 MB. Giảm nửa cạnh tạo 800×480×64, cần 49,152 MB, vượt giới hạn. Có thể giữ lưới cũ hoặc dùng phân giải cao cục bộ. Đo recall vật nhỏ, lỗi định vị theo khoảng cách và bộ nhớ đỉnh.",
+    "criteria": [
+      "Shape và byte",
+      "Tăng bốn lần",
+      "Đánh đổi có chỉ số"
+    ]
+  },
+  {
+    "day": 23,
+    "d": 3,
+    "q": "Hai tracker chạy trên 1.000 lượt vật thật. A có 50 FN, 30 FP, 20 IDSW. B có 70 FN, 20 FP, 2 IDSW. Tính MOTA từng bản. Nếu mỗi lần bỏ sót tốn 3 điểm, FP tốn 1 và IDSW tốn 2, hãy chọn theo tổng phạt rồi đề xuất phân tích bổ sung tại đoạn che khuất.",
+    "kind": "extended",
+    "hint": "So tổng lỗi không trọng số với tổng phạt theo đề.",
+    "ex": "MOTA A=90%, B=90,8%. Phạt A=150+30+40=220, B=210+20+4=234. A tốt hơn theo chi phí dù MOTA thấp hơn. Kiểm số khung mất dấu và IDF1 trước sau che khuất, đối chiếu cùng nguồn detection để tách lỗi ghép.",
+    "criteria": [
+      "MOTA hai bản",
+      "Tổng phạt và lựa chọn",
+      "Đối chứng che khuất"
+    ]
+  },
+  {
+    "day": 24,
+    "d": 3,
+    "q": "Dự báo A có sai số vị trí 0, 1, 2, 5 m ở bốn mốc. B có 3, 3, 3, 0 m. Tính ADE và FDE, chọn theo hai mục tiêu riêng. Có được báo minADE và minFDE như thể một quỹ đạo duy nhất đạt cả hai không? Nêu cách đánh giá khi hệ chỉ được gửi một quỹ đạo.",
+    "kind": "extended",
+    "hint": "Tách trung bình, mốc cuối và câu hỏi ai được chọn phương án.",
+    "ex": "A có ADE 2 và FDE 5, B có ADE 2,25 và FDE 0. Chọn A theo ADE, B theo FDE. Hai cực tiểu thuộc hai ứng viên. Đo quỹ đạo do bộ chọn thực tế chọn trước khi thấy tương lai, báo cặp chỉ số và phân tích cả sai số giữa đường.",
+    "criteria": [
+      "Tính đúng hai cặp",
+      "Phân biệt tối ưu từng tiêu chí",
+      "Đánh giá bộ chọn thực"
+    ]
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "q": "Hai quỹ đạo mô phỏng giữ nguyên hình học và hàm vị trí theo tiến độ chuẩn hóa. Thời lượng giảm từ 6 giây xuống 4 giây. Tính hệ số thay đổi tốc độ, gia tốc và jerk tại cùng tiến độ. Nếu gia tốc đỉnh ban đầu là 2 m/s² và giới hạn mô phỏng là 4 m/s², thời lượng tối thiểu theo riêng điều kiện gia tốc là bao nhiêu? Nêu điều kiện còn phải kiểm.",
+    "kind": "extended",
+    "hint": "Đạo hàm theo thời gian bậc n nhân với lũy thừa n của tỷ số thời lượng cũ trên mới.",
+    "ex": "Hệ số lần lượt 1,5, 2,25 và 3,375. Gia tốc mới 4,5 nên vượt. Từ 2×(6/T)²≤4 suy ra T≥6/√2≈4,243 giây. Kiểm thêm jerk, tốc độ, ràng buộc cơ cấu và tương tác vật động trong mô phỏng.",
+    "criteria": [
+      "Ba hệ số",
+      "Tính giới hạn thời gian",
+      "Ràng buộc bổ sung"
+    ]
+  },
+  {
+    "day": 27,
+    "d": 3,
+    "q": "Ba bản mô hình được đo trên 200 tình huống mô phỏng và 100 tình huống thật độc lập. A đạt 190 và 76, B đạt 180 và 81, C đạt 170 và 80. Tính khoảng cách điểm phần trăm giữa mô phỏng và thật. Nếu mục tiêu chính là hoàn tất nhiệm vụ thật, chọn ứng viên nào để thử tiếp? Vì sao tối thiểu hóa khoảng cách đơn thuần dễ gây sai lệch?",
+    "kind": "extended",
+    "hint": "Chuẩn hóa theo đúng số tình huống mỗi miền rồi so cả mức tuyệt đối.",
+    "ex": "A đạt 95% và 76%, gap 19 điểm. B 90% và 81%, gap 9. C 85% và 80%, gap 5. B cao nhất trên mẫu thật nhưng chỉ hơn C một ca, cần thêm mẫu ghép cặp và kiểm từng điều kiện. Gap nhỏ cũng có thể do mô phỏng kém hơn.",
+    "criteria": [
+      "Ba chênh lệch",
+      "Chọn theo miền đích",
+      "Nêu giới hạn cỡ mẫu"
+    ]
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "q": "Mỗi phiên bản policy thử 120 lần trên cùng bộ kịch bản. A hoàn tất 96 lần gồm 18 lần cần can thiệp, B hoàn tất 90 lần gồm 6 lần cần can thiệp. Action MAE của A thấp hơn. Tính tỷ lệ hoàn tất chung và tự chủ, chọn theo mục tiêu tự chủ rồi thiết kế cách kiểm tra nguyên nhân chênh lệch vòng kín.",
+    "kind": "extended",
+    "hint": "Loại lần cần can thiệp khỏi tử số tự chủ nhưng giữ tổng số lần thử.",
+    "ex": "A hoàn tất 80%, tự chủ 78/120=65%. B hoàn tất 75%, tự chủ 84/120=70%. Chọn B theo tự chủ trên mẫu. So thời điểm lệch đầu tiên trên cùng seed, phân tích tích lũy sai số và thử phục hồi từ nhiễu giống nhau. MAE vòng hở không đo sự phục hồi.",
+    "criteria": [
+      "Đúng tỷ lệ chung và tự chủ",
+      "Chọn đúng mục tiêu",
+      "Thiết kế đánh giá vòng kín"
+    ]
+  }
+]

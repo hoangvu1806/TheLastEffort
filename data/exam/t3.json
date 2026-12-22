@@ -1,0 +1,330 @@
+[
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Trong một phiên ReAct, agent ghi cần kiểm kho → gọi hàm tồn kho → [3] nhận về 0 sản phẩm → quyết định hỏi ngày đặt tiếp. Điền thuật ngữ tiếng Anh của [3] theo bộ ba Thought, Action và bước nhận phản hồi.",
+    "kind": "blank",
+    "accept": [
+      "Observation",
+      "Observe"
+    ],
+    "ex": "Observation là kết quả môi trường mà vòng sau sử dụng."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Trước khi tìm trong kho, hệ thống sinh một đoạn trả lời giả định, nhúng đoạn đó rồi tìm tài liệu thật gần nhất. Điền tên viết tắt tiếng Anh của kỹ thuật này.",
+    "kind": "blank",
+    "accept": [
+      "HyDE"
+    ],
+    "ex": "Hypothetical Document Embeddings dùng văn bản giả định làm cầu nối truy hồi."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Agent đã hoàn tất ba trong năm bước. Sau khởi động lại, runtime đọc [1] đã lưu gồm bước hiện tại, kết quả và mã việc để tiếp tục. Điền thuật ngữ tiếng Anh chỉ bản lưu tiến độ tại một mốc.",
+    "kind": "blank",
+    "accept": [
+      "checkpoint",
+      "check point"
+    ],
+    "ex": "Checkpoint lưu trạng thái khôi phục, cần đối soát các tác động ngoài hệ thống."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "Một adapter LoRA hạng 4 gắn vào đúng một ma trận 512×256. Bỏ bias và chỉ đếm hai ma trận của adapter. Điền số tham số được huấn luyện.",
+    "kind": "blank",
+    "accept": [
+      "3072"
+    ],
+    "ex": "4×(512+256)=3072, không cộng trọng số nền."
+  },
+  {
+    "day": 22,
+    "d": 2,
+    "q": "Một bài toán có đáp án kiểm bằng bộ thực thi độc lập. Mỗi lần lấy mẫu thành công 0,5 và độc lập. Điền xác suất có ít nhất một lời giải đạt trong ba lần dưới dạng số thập phân.",
+    "kind": "blank",
+    "accept": [
+      "0.875"
+    ],
+    "ex": "Trượt cả ba là 1/8 nên đạt ít nhất một lần là 7/8."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Agent điều phối cần ủy quyền một tác vụ dài cho một agent do đội khác vận hành và theo dõi vòng đời tác vụ. Điền tên viết tắt của giao thức Agent-to-Agent.",
+    "kind": "blank",
+    "accept": [
+      "A2A"
+    ],
+    "ex": "A2A tập trung cộng tác theo tác vụ giữa các agent."
+  },
+  {
+    "day": 26,
+    "d": 2,
+    "q": "Hệ thống đang phát tiếng trả lời. Người dùng nói chen vào khiến hệ thống dừng phát và chuyển lại sang nghe. Điền thuật ngữ tiếng Anh của cơ chế cho phép ngắt lời này.",
+    "kind": "blank",
+    "accept": [
+      "barge-in",
+      "barge in",
+      "bargein"
+    ],
+    "ex": "Barge-in cần ngắt âm thanh đang phát và xử lý lượt thoại mới."
+  },
+  {
+    "day": 28,
+    "d": 2,
+    "q": "Trong kiến trúc Actor–[2], thành phần đầu thực hiện nhiệm vụ, thành phần sau đọc hiện vật thật và so với tiêu chí đạt. Điền tên tiếng Anh của [2] bắt đầu bằng chữ C.",
+    "kind": "blank",
+    "accept": [
+      "Checker"
+    ],
+    "ex": "Checker kiểm đầu ra theo bằng chứng độc lập."
+  },
+  {
+    "day": 16,
+    "d": 2,
+    "q": "Planner tách ba nhánh độc lập kéo dài 2, 4 và 6 giây, tổng hợp mất 1 giây. Đủ tài nguyên, bỏ qua overhead. Chọn các kết luận đúng.",
+    "kind": "multi",
+    "a": [
+      0,
+      2,
+      3
+    ],
+    "o": [
+      "Độ trễ song song là 7 giây",
+      "Tổng công việc chỉ còn 7 giây",
+      "Chạy tuần tự mất 13 giây",
+      "Nếu nhánh 2 giây giảm còn 1, đường găng vẫn giữ nguyên"
+    ],
+    "ex": "Điểm ghép chờ 6 giây. Tổng công việc là 13 giây."
+  },
+  {
+    "day": 17,
+    "d": 2,
+    "q": "Một đồ thị ghi An thuộc nhóm B và B tham gia dự án C. Người hỏi liệu An có ký hợp đồng C. Những bước nào hợp lý?",
+    "kind": "multi",
+    "a": [
+      1,
+      2
+    ],
+    "o": [
+      "Khẳng định ký vì tồn tại đường đi",
+      "Tìm cạnh hoặc hồ sơ thể hiện người ký",
+      "Nêu giới hạn của hai quan hệ đã biết",
+      "Đổi chiều cạnh thành C tuyển An"
+    ],
+    "ex": "Quan hệ thành viên và tham gia chưa chứng minh quyền hay hành động ký."
+  },
+  {
+    "day": 18,
+    "d": 2,
+    "q": "Agent nhiều phiên cần phục hồi việc đang làm mà vẫn tôn trọng phạm vi thông tin. Chọn thiết kế phù hợp.",
+    "kind": "multi",
+    "a": [
+      0,
+      1,
+      3
+    ],
+    "o": [
+      "Ghi ID thao tác cần đối soát",
+      "Phân tách bộ nhớ theo người dùng",
+      "Coi bản tóm tắt ý định là bằng chứng hoàn tất",
+      "Hết hạn sở thích chỉ áp dụng trong phiên"
+    ],
+    "ex": "Trạng thái tác vụ, bằng chứng và sở thích có vòng đời riêng."
+  },
+  {
+    "day": 19,
+    "d": 2,
+    "q": "Bộ dữ liệu gồm 500 nhiệm vụ gốc, mỗi nhiệm vụ sinh 10 biến thể. Chọn cách giảm đánh giá quá lạc quan.",
+    "kind": "multi",
+    "a": [
+      0,
+      2
+    ],
+    "o": [
+      "Chia tập theo nhiệm vụ gốc",
+      "Rút test ngẫu nhiên từ 5.000 dòng đã trộn",
+      "Kiểm chéo quỹ đạo bằng trạng thái đích",
+      "Đếm mọi biến thể là một nhiệm vụ độc lập"
+    ],
+    "ex": "Tách theo gốc tránh rò rỉ. Kiểm đích loại quỹ đạo kể đúng nhưng thực thi sai."
+  },
+  {
+    "day": 20,
+    "d": 2,
+    "q": "Agent chạy 4 lần trên mỗi tác vụ. Nhóm báo tỷ lệ có ít nhất một lần đạt rất cao. Những kết luận nào vẫn cần kiểm chứng thêm?",
+    "kind": "multi",
+    "a": [
+      0,
+      1,
+      2
+    ],
+    "o": [
+      "Khả năng đạt ở lượt đầu tiên",
+      "Khả năng chọn đúng lời giải trong bốn mẫu",
+      "Độ ổn định khi chạy cả bốn lượt",
+      "Việc đã có ít nhất một lượt đạt ở mỗi tác vụ được tính là hit"
+    ],
+    "ex": "Chỉ số đã xác nhận tồn tại lời giải trong nhóm hit. Các thuộc tính khác cần đo riêng."
+  },
+  {
+    "day": 21,
+    "d": 2,
+    "q": "SFT dùng LoRA trên mô hình nền đóng băng. Những nhận xét nào đúng?",
+    "kind": "multi",
+    "a": [
+      1,
+      3
+    ],
+    "o": [
+      "Hạng r là số lớp của mô hình nền",
+      "Adapter có thể được lưu riêng",
+      "Đóng băng nền làm dữ liệu huấn luyện hết quan trọng",
+      "Tăng hạng làm tăng số tham số adapter với cùng lớp đích"
+    ],
+    "ex": "LoRA học cập nhật hạng thấp, số tham số tuyến tính theo hạng."
+  },
+  {
+    "day": 24,
+    "d": 2,
+    "q": "Ứng dụng có giao diện streaming, agent con và công cụ tra cứu. Chọn cặp phù hợp với chức năng chính.",
+    "kind": "multi",
+    "a": [
+      0,
+      1,
+      2
+    ],
+    "o": [
+      "AG-UI cho sự kiện tới giao diện",
+      "MCP để kết nối công cụ",
+      "A2A để giao nhiệm vụ giữa agent",
+      "AI Gateway để xác nhận nghiệp vụ đã ghi dữ liệu đúng"
+    ],
+    "ex": "Gateway điều phối truy cập dịch vụ, trạng thái đích cần checker hoặc hệ thống nghiệp vụ."
+  },
+  {
+    "day": 27,
+    "d": 2,
+    "q": "Browser agent đã nhấn Gửi nhưng giao diện còn tải. Những hành động nào giảm nguy cơ tạo hai bản ghi?",
+    "kind": "multi",
+    "a": [
+      0,
+      3
+    ],
+    "o": [
+      "Tìm biên nhận gắn với mã việc",
+      "Bấm lại ngay khi nút chưa biến mất",
+      "Dùng ảnh trước thao tác để kết luận thành công",
+      "Đọc lại trạng thái sau khi trang cập nhật"
+    ],
+    "ex": "Click chỉ chứng minh đã phát thao tác, cần đối chiếu kết quả trước retry."
+  },
+  {
+    "day": 20,
+    "d": 3,
+    "q": "Có 100 tác vụ chạy đúng ba lần mỗi tác vụ. 52 tác vụ đạt cả ba, 21 đạt hai lần, 17 đạt một lần, còn lại trượt hết. Tính tỷ lệ đạt ít nhất một lần, tỷ lệ đạt mọi lần và tỷ lệ thành công trên 300 lượt. Nếu dịch vụ thực tế chỉ chạy một lần, cần thêm số liệu gì để quyết định triển khai?",
+    "kind": "extended",
+    "hint": "Tách phân bố theo tác vụ và đếm tổng lượt đúng. Xem thứ tự có được ghi hay không.",
+    "ex": "Ít nhất một lần đạt 90%, mọi lần 52%. Tổng lượt đạt 156+42+17=215, tức 71,67%. Chưa biết lượt đầu nào đạt, nên đo trực tiếp pass@1 trên cấu hình triển khai, cắt theo nhóm nhiệm vụ và theo dõi độ trễ. Không dùng 90% nếu không có ba lượt và bộ chọn đáng tin.",
+    "criteria": [
+      "Tính hai tỷ lệ theo tác vụ",
+      "Đếm đúng 215 lượt",
+      "Nêu giới hạn và phép đo bổ sung"
+    ]
+  },
+  {
+    "day": 21,
+    "d": 3,
+    "q": "Mô hình có 24 tầng, mỗi tầng gắn LoRA vào hai ma trận 1.024×1.024. Hạng 8, không bias. Tính số tham số adapter, dung lượng FP16 theo MB thập phân và tỷ lệ so với 48 ma trận gốc. Nếu tăng hạng gấp đôi nhưng điểm validation giảm, nên kiểm gì trước khi chọn bản cuối?",
+    "kind": "extended",
+    "hint": "Tính từng ma trận rồi nhân số vị trí gắn. Đừng cộng optimizer vào trọng số lưu.",
+    "ex": "Mỗi vị trí có 8×2.048=16.384 tham số. Tổng 786.432, tương ứng 1,572864 MB. Nền xét riêng 48×1.024²=50.331.648, tỷ lệ 1,5625%. Hạng 16 gấp đôi dung lượng, chưa chắc tốt hơn. So đường train và validation, giữ split, seed và ngân sách, kiểm hồi quy tác vụ nền rồi chọn theo đánh đổi.",
+    "criteria": [
+      "Số tham số và dung lượng",
+      "Tỷ lệ đúng mẫu số",
+      "Thử nghiệm chọn hạng"
+    ]
+  },
+  {
+    "day": 16,
+    "d": 3,
+    "q": "Sau bước lập kế hoạch 1 giây, agent chạy song song hai nhánh tìm kiếm 2 và 5 giây, sau đó kiểm chứng 2 giây. Nếu nhánh dài lỗi với xác suất 20% thì phải chạy lại chính nhánh ấy một lần mất thêm 5 giây rồi mới kiểm chứng. Tính độ trễ bình thường, kỳ vọng và p95 lý thuyết. Đề xuất cách đáp ứng mục tiêu p95 dưới 10 giây mà vẫn báo rõ thiếu dữ kiện.",
+    "kind": "extended",
+    "hint": "Chỉ có hai mốc thời gian trong phân phối. Phân vị 95 nằm ở mốc nào?",
+    "ex": "Bình thường 1+5+2=8 giây, retry thành 13. Kỳ vọng 0,8×8+0,2×13=9 giây. p95 là 13 giây. Có thể đặt deadline cho truy hồi, dùng nguồn dự phòng đã kiểm quyền hoặc trả trạng thái chưa đủ bằng chứng trước hạn rồi hoàn tất nền. Đo riêng tỷ lệ hoàn tất đủ nguồn, không coi trả thiếu là thành công.",
+    "criteria": [
+      "Hai mốc và kỳ vọng",
+      "P95 đúng",
+      "Phương án có chỉ số chất lượng"
+    ]
+  },
+  {
+    "day": 17,
+    "d": 3,
+    "q": "Trợ lý cần trả lời cả câu tra mã hợp đồng và câu tổng hợp quan hệ giữa nhiều đơn vị. Trong 200 truy vấn, 150 câu tra mã và 50 câu quan hệ. RAG thường đúng lần lượt 144 và 25, GraphRAG đúng 135 và 40. Tính tỷ lệ đúng của hai hệ, mức kỳ vọng nếu định tuyến hoàn hảo và điều kiện để đánh giá router thực tế.",
+    "kind": "extended",
+    "hint": "Chọn hệ tốt hơn cho từng nhóm rồi tách lỗi phân loại ý định.",
+    "ex": "RAG đạt 169/200=84,5%, GraphRAG 175/200=87,5%. Định tuyến đúng loại đạt 184/200=92% khi giữ nguyên kết quả từng nhánh. Đo nhầm loại theo ma trận, chấm toàn pipeline trên tập khóa, kiểm bằng chứng từng cạnh, độ trễ và chi phí. Router sai có thể mất phần lợi 4,5 điểm.",
+    "criteria": [
+      "So hai baseline",
+      "Đúng mức 92%",
+      "Đo router và bằng chứng"
+    ]
+  },
+  {
+    "day": 22,
+    "d": 3,
+    "q": "Hai policy được đánh giá trên cùng 500 nhiệm vụ. A có 450 đầu ra đúng định dạng, trong đó 360 thực sự đạt đích. B có 490 đúng định dạng, trong đó 343 đạt đích. Đầu ra sai định dạng đều thất bại. Tính tỷ lệ đạt đích chung và có điều kiện. Giải thích vì sao tối ưu reward định dạng có thể chọn nhầm và thiết kế bộ chấm thay thế.",
+    "kind": "extended",
+    "hint": "Dùng hai mẫu số khác nhau. Xác định tín hiệu nào có thể được cải thiện mà tác vụ không tốt hơn.",
+    "ex": "A đạt 72% chung, 80% trong nhóm đúng định dạng. B đạt 68,6% chung và 70% có điều kiện. Reward chỉ xét format ưu tiên B dù số việc thành công thấp hơn. Dùng kiểm schema làm cổng, kiểm hậu điều kiện bằng trạng thái hoặc test độc lập, giữ tập ẩn và rà thủ công trường hợp bất đồng.",
+    "criteria": [
+      "Bốn tỷ lệ",
+      "Giải thích sai lệch mục tiêu",
+      "Thiết kế checker độc lập"
+    ]
+  },
+  {
+    "day": 25,
+    "d": 3,
+    "q": "Ảnh ứng dụng rộng 1.600 và cao 900 pixel được thu đồng đều để vừa khung 800×800 rồi đệm đối xứng. Vision agent chọn điểm (510,350) trên khung. Tính điểm gốc, giải thích điều gì xảy ra nếu bỏ qua padding. Đề xuất cách tránh click sai khi giao diện thay đổi trong lúc model suy luận.",
+    "kind": "extended",
+    "hint": "Tìm kích thước ảnh sau co, trừ đệm trước khi chia hệ số.",
+    "ex": "Hệ số 0,5, ảnh 800×450, đệm trên 175. Điểm gốc (1020,350). Bỏ qua đệm cho y=700, sai 350 pixel. Chụp hoặc đọc lại trạng thái, kiểm kích thước viewport và phần tử đích, tính lại khi layout đổi và xác minh hậu điều kiện sau thao tác.",
+    "criteria": [
+      "Hệ số và padding",
+      "Tọa độ cùng mức sai",
+      "Đề xuất quan sát lại"
+    ]
+  },
+  {
+    "day": 26,
+    "d": 3,
+    "q": "Trong hội thoại giọng nói, sau lúc người dùng ngừng nói, ASR hoàn tất sau 350 ms. LLM bắt đầu ở mốc 200 ms và cần 500 ms để có cụm chữ đầu. TTS bắt đầu khi cả hai đã sẵn sàng, cần thêm 180 ms. Tính thời gian tới âm thanh đầu tiên và phần tiết kiệm so với nối tiếp. Xử lý thế nào nếu ASR sửa từ cuối đúng lúc đang sinh?",
+    "kind": "extended",
+    "hint": "Vẽ các khoảng trên một trục rồi tìm mốc hội tụ.",
+    "ex": "ASR kết thúc 350, cụm chữ tới ở 700. Âm đầu tại max(350,700)+180=880 ms. Nối tiếp 1.030 ms, tiết kiệm 150 ms. Đánh phiên bản transcript, hủy phần sinh dựa trên giả thuyết lỗi, tránh phát phần chưa xác nhận và đo cả tỷ lệ sửa lẫn độ trễ.",
+    "criteria": [
+      "Tính phần chồng lấn",
+      "So nối tiếp",
+      "Quản lý đầu vào thay đổi"
+    ]
+  },
+  {
+    "day": 28,
+    "d": 3,
+    "q": "Một agent xuất báo cáo đủ 12 tháng. Checker cũ chỉ kiểm số dòng. Trong 80 file được chấp nhận, có 6 file lặp tháng, 4 file sai năm, 2 file mắc cả hai lỗi. Giả sử ngoài hai loại này không có lỗi. Tính tỷ lệ chấp nhận nhầm trong số file đã cho qua. Viết điều kiện nghiệm thu mới và cách kiểm chứng checker trước khi dùng để tự cải thiện agent.",
+    "kind": "extended",
+    "hint": "Trừ phần giao khi đếm file lỗi. Kiểm tập khóa thời gian thay vì riêng số hàng.",
+    "ex": "Có 6+4−2=8 file lỗi, bằng 10% số file được duyệt. Yêu cầu đúng 12 dòng, tập cặp năm–tháng đúng 12 khóa kỳ đích, đủ trường và đối chiếu số liệu với nguồn. Thử cả file tốt, trùng, thiếu, sai năm và kết hợp, chấm mù trên mẫu ẩn, đo cả chấp nhận sai lẫn loại nhầm.",
+    "criteria": [
+      "Tính hợp không đếm trùng",
+      "Điều kiện kiểm được",
+      "Đánh giá cả hai chiều lỗi"
+    ]
+  }
+]
