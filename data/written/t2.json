@@ -44,7 +44,7 @@
         ]
       },
       {
-        "q": "Nếu thiếu một worker trong hai phút đầu rồi mới đủ số tối thiểu, tồn ở giây 120 và thời điểm hết tồn là bao nhiêu?",
+        "q": "Nếu dùng 4 worker trong hai phút đầu rồi tăng lên 5 worker, tồn ở giây 120 và thời điểm hết tồn là bao nhiêu?",
         "hint": "Tính tốc độ rút ròng của từng giai đoạn.",
         "ex": "Ban đầu 4 worker dư 80/s, sau 120 giây còn 26.400. Khi đủ 5, dư 160/s, cần 165 giây nữa. Tổng 285 giây, đạt hạn.",
         "criteria": [

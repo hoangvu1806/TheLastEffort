@@ -84,12 +84,6 @@
   color: var(--purple);
   background: #f5f4fe;
 }
-.grid .essayline {
-  grid-column: 1/-1;
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 4px;
-}
 .grid {
   overflow-y: auto;
   max-height: calc(100dvh - 238px);
@@ -130,10 +124,6 @@
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
-.scenario small {
-  color: var(--purple);
-  font-weight: 600;
-}
 .scenario h3 {
   font-size: 1.15rem;
   margin: 3px 0 10px;
@@ -142,26 +132,6 @@
   margin: 10px 0;
   font-size: 0.96rem;
   color: #414564;
-}
-.scenario nav {
-  display: flex;
-  gap: 8px;
-  margin-top: 18px;
-}
-.scenario button {
-  background: var(--soft);
-  color: var(--purple);
-  padding: 8px 12px;
-  min-width: 60px;
-  font-size: 14px;
-}
-.scenario button[aria-current] {
-  background: var(--purple);
-  color: white;
-}
-.scenario button svg {
-  width: 15px;
-  height: 15px;
 }
 .scenario + h2 {
   margin-top: 16px;

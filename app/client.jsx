@@ -21,7 +21,6 @@ import {
 import {
   EXAM_MINUTES,
   phaseCount,
-  groupParts,
   correct as isCorrect,
   answered as hasAnswer,
   create,
@@ -36,7 +35,6 @@ import "./tips.css";
 import Landscape from "./landscape";
 import Essay from "./essay";
 import "./essay.css";
-import { Fragment } from "react";
 
 const subjects = [
   "",
@@ -288,7 +286,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
     top();
     save({
       ...saved,
-      active: create(exam ? ids : groupParts(ids, bank), exam, label),
+      active: create(ids, exam, label, bank),
       serial: serial + Number(exam),
     });
   }
@@ -360,9 +358,6 @@ export default function Client({ bank, titles, sections, track, tips }) {
     run?.ids
       .map((_, i) => i)
       .filter((i) => !review || !filter || missed.includes(run.ids[i])) || [];
-  const scenarioIds = q?.caseId
-    ? [...new Set(essays.map((i) => bank[i].caseId).filter(Boolean))]
-    : [];
   const pos = visible.indexOf(run?.index);
   const count = run?.ids.length;
   const flagged = run?.flags.includes(id);
@@ -528,9 +523,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                         className="primary"
                         onClick={() =>
                           begin(
-                            shuffle(
-                              bank.filter((x) => !x.caseId).map((x) => x.id),
-                            ).slice(0, 10),
+                            shuffle(bank.map((x) => x.id)).slice(0, 10),
                             "Luyện ngẫu nhiên",
                           )
                         }
@@ -612,7 +605,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   {[
                     ["multi", "Chọn nhiều"],
                     ["blank", "Điền khuyết"],
-                    ["scenario", "Tự luận theo bộ"],
+                    ["scenario", "Tự luận tình huống"],
                   ].map(([kind, label]) => {
                     const subset = bank.filter(
                       (x) => x.kind === kind && Number(x.day > 15) === phase,
@@ -627,10 +620,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                           )
                         }
                       >
-                        {label} · P{phase + 1} ·{" "}
-                        {kind === "scenario"
-                          ? subset.length / 3 + " bộ"
-                          : subset.length}
+                        {label} · P{phase + 1} · {subset.length}
                       </button>
                     );
                   })}
@@ -806,19 +796,19 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   <span>{85 - firstCount} câu</span>
                 </div>
                 <p>
-                  53 câu một đáp án, 7 câu chọn nhiều và 7 câu điền khuyết. Chọn
-                  nhiều cần đúng và đủ tất cả phương án. Cuối đề có 6 tình
-                  huống, mỗi tình huống gồm 3 câu tự luận liên tiếp. Mỗi câu có
-                  ô trả lời và phần tự chấm riêng.{" "}
+                  85 câu được trộn ngẫu nhiên, gồm 53 câu chọn một, 7 câu chọn
+                  nhiều (4–6 phương án), 7 câu điền khuyết và 18 câu tự luận.
+                  Mỗi câu tự luận có đủ bối cảnh để trả lời riêng.{" "}
                   {ratio === 50
                     ? "Hai phase luân phiên nhận câu lẻ. Đề có 22 tình huống liên bài."
                     : "Tỷ lệ áp dụng cho cả 85 câu và được làm tròn đến câu gần nhất."}
                 </p>
                 <p>
-                  Gợi ý phân bổ 35 phút cho 67 câu đầu, 50 phút cho tự luận và 5
-                  phút rà soát. Đồng hồ chạy cả khi đóng trang. Hết giờ, bài tự
-                  nộp. Phần chọn đáp án và điền khuyết được chấm tự động. Bạn tự
-                  đối chiếu phần viết với đáp án và tiêu chí sau khi nộp.
+                  Gợi ý phân bổ 35 phút cho phần chọn và điền, 50 phút cho tự
+                  luận và 5 phút rà soát. Đồng hồ chạy cả khi đóng trang. Hết
+                  giờ, bài tự nộp. Phần chọn đáp án và điền khuyết được chấm tự
+                  động. Bạn tự đối chiếu phần viết với đáp án và tiêu chí sau
+                  khi nộp.
                 </p>
               </section>
             ) : (
@@ -997,38 +987,17 @@ export default function Client({ bank, titles, sections, track, tips }) {
               </div>
               {q.caseId && (
                 <section className="scenario" aria-label="Bối cảnh chung">
-                  <small>
-                    Tình huống {scenarioIds.indexOf(q.caseId) + 1}/
-                    {scenarioIds.length}
-                  </small>
                   <h3>{q.title}</h3>
                   {q.context.split("\n\n").map((p) => (
                     <p key={p}>{p}</p>
                   ))}
-                  <nav aria-label="Các ý trong tình huống">
-                    {visible
-                      .filter((i) => bank[run.ids[i]].caseId === q.caseId)
-                      .map((i) => {
-                        const child = run.ids[i];
-                        return (
-                          <button
-                            key={child}
-                            aria-current={i === run.index ? "step" : undefined}
-                            onClick={() => jump(i)}
-                          >
-                            Ý {bank[child].part}
-                            {has(run, child) && <Check aria-label="Đã viết" />}
-                          </button>
-                        );
-                      })}
-                  </nav>
                 </section>
               )}
               <h2>{q.q}</h2>
               {q.kind === "multi" && (
                 <p className="answer-note">
-                  Chọn tất cả phương án đúng. Chọn thiếu hoặc thừa đều không
-                  được điểm.
+                  Chọn tất cả phương án đúng trong {q.o.length} lựa chọn. Chọn
+                  thiếu hoặc thừa đều không được điểm.
                 </p>
               )}
               {q.kind === "blank" ? (
@@ -1085,7 +1054,7 @@ export default function Client({ bank, titles, sections, track, tips }) {
                       }
                       onClick={() => choose(v)}
                     >
-                      <b>{"ABCD"[i]}</b>
+                      <b>{"ABCDEF"[i]}</b>
                       <span>{q.o[v]}</span>
                       {locked && right ? (
                         <Check />
@@ -1193,37 +1162,31 @@ export default function Client({ bank, titles, sections, track, tips }) {
                   const x = run.ids[i],
                     a = run.answers[x];
                   return (
-                    <Fragment key={x}>
-                      {run.exam &&
-                        bank[x].hint &&
-                        i === run.ids.findIndex((j) => bank[j].hint) && (
-                          <div className="essayline">Tự luận</div>
-                        )}
-                      <button
-                        className={
-                          (!has(run, x)
-                            ? ""
-                            : bank[x].hint
-                              ? run.marks?.[x] == null
-                                ? "answered"
-                                : run.marks[x]
-                                  ? "correct"
-                                  : "incorrect"
-                              : review ||
-                                  (!run.exam &&
-                                    (!bank[x].kind || checked(run, x)))
-                                ? isCorrect(bank[x], a)
-                                  ? "correct"
-                                  : "incorrect"
-                                : "answered") +
-                          (run.flags.includes(x) ? " flag" : "")
-                        }
-                        aria-current={i === run.index ? "step" : undefined}
-                        onClick={() => jump(i)}
-                      >
-                        {i + 1}
-                      </button>
-                    </Fragment>
+                    <button
+                      key={x}
+                      className={
+                        (!has(run, x)
+                          ? ""
+                          : bank[x].hint
+                            ? run.marks?.[x] == null
+                              ? "answered"
+                              : run.marks[x]
+                                ? "correct"
+                                : "incorrect"
+                            : review ||
+                                (!run.exam &&
+                                  (!bank[x].kind || checked(run, x)))
+                              ? isCorrect(bank[x], a)
+                                ? "correct"
+                                : "incorrect"
+                              : "answered") +
+                        (run.flags.includes(x) ? " flag" : "")
+                      }
+                      aria-current={i === run.index ? "step" : undefined}
+                      onClick={() => jump(i)}
+                    >
+                      {i + 1}
+                    </button>
                   );
                 })}
               </div>

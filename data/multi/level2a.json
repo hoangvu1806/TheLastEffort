@@ -1,0 +1,80 @@
+[
+  {
+    "day": 5,
+    "kind": "multi",
+    "d": 2,
+    "q": "Mask chuẩn có 120 pixel vật, mask dự đoán có 80 pixel vật và giao nhau 60 pixel. Phát biểu nào đúng?",
+    "o": [
+      "Hợp có 140 pixel",
+      "IoU là 60%",
+      "Dice là 60%",
+      "Có 40 pixel dương tính giả",
+      "Recall lớp vật bằng 50%"
+    ],
+    "a": [
+      0,
+      2,
+      4
+    ],
+    "ex": "Hợp là 120+80−60=140. IoU=60/140, Dice=120/200, FP=20, recall=60/120."
+  },
+  {
+    "day": 3,
+    "kind": "multi",
+    "d": 2,
+    "q": "Trong 100 frame có đúng 3 vật chuẩn mỗi frame. Tracker ghi nhận 12 FN, 9 FP và 3 lần đổi ID. Kết luận nào đúng?",
+    "o": [
+      "Mẫu số MOTA là 100",
+      "MOTA bằng 92%",
+      "MOTA bằng 93%",
+      "Nếu chỉ loại hết đổi ID thì MOTA tăng 1 điểm phần trăm",
+      "Có thể suy ra chính xác IDF1 từ ba số lỗi này"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "ex": "Có 300 lượt vật, tổng lỗi 24. MOTA=1−24/300. Loại 3 lần đổi ID tăng 3/300. IDF1 cần thông tin ghép định danh."
+  },
+  {
+    "day": 2,
+    "kind": "multi",
+    "d": 2,
+    "q": "Ảnh rộng 800 và cao 400 pixel, hộp có hai góc (80,40) và (400,240) theo tọa độ liên tục. Chuẩn hóa tâm và kích thước theo từng trục, kết quả nào đúng?",
+    "o": [
+      "Tâm x là 0,3",
+      "Tâm y là 0,35",
+      "Chiều rộng là 0,5",
+      "Chiều cao là 0,5",
+      "Tâm y là 0,175",
+      "Chiều rộng là 0,8"
+    ],
+    "a": [
+      0,
+      1,
+      3
+    ],
+    "ex": "Tâm (240,140), kích thước (320,200). Chia trục x cho 800 và trục y cho 400 được (0,3, 0,35, 0,4, 0,5)."
+  },
+  {
+    "day": 8,
+    "kind": "multi",
+    "d": 2,
+    "q": "Khi đánh giá nhãn gợi ý từ AI trên video có nhiều frame gần trùng, cách nào giúp phát hiện sai lệch do người duyệt quá tin dự đoán?",
+    "o": [
+      "Chỉ xem hộp AI có độ tin cậy cao",
+      "Chấm mù một mẫu không hiện nhãn gợi ý",
+      "So tỷ lệ bỏ sót với nhãn chuẩn độc lập",
+      "Coi mọi hộp không được sửa là đúng",
+      "Lấy mẫu cả frame mà AI không dự đoán vật nào",
+      "So lỗi giữa nhóm gán tay và nhóm có hỗ trợ trên cảnh tương đương"
+    ],
+    "a": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "ex": "Cần đối chứng độc lập và xem cả vùng hoặc frame không có gợi ý. Không sửa hộp chưa đủ để chứng minh nhãn đúng."
+  }
+]

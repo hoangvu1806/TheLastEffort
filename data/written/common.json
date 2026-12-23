@@ -145,7 +145,7 @@
         ]
       },
       {
-        "q": "Bạn sẽ quyết định thế nào về đợt mở rộng và kiểm tra tác động tới vùng ít người dùng bằng cách nào?",
+        "q": "Nếu dự báo tỷ lệ lỗi ở các lượt còn lại là 0,09%, bạn sẽ quyết định thế nào về đợt mở rộng và kiểm tra tác động tới vùng ít người dùng bằng cách nào?",
         "hint": "Phân tách theo phiên bản và vùng thay vì chỉ đọc số gộp.",
         "ex": "Hạn chế rollout, so lỗi theo phiên bản và vùng, quay lại bản ổn định nếu lỗi tập trung ở bản mới. Kiểm tỷ lệ lỗi lẫn p95 từng nhóm sau thay đổi.",
         "criteria": [
@@ -168,7 +168,7 @@
         ]
       },
       {
-        "q": "Nếu phút đầu chỉ có hai worker, khi bước sang phút thứ hai hàng đợi còn bao nhiêu sự kiện và cần tổng cộng mấy worker để kịp hạn cũ?",
+        "q": "Nếu phút đầu chỉ có hai worker, khi bước sang phút thứ hai hàng đợi còn bao nhiêu sự kiện và cần tổng cộng mấy worker để xóa tồn trong 5 phút kể từ lúc mở dịch vụ?",
         "hint": "Thời gian còn lại chỉ là 240 giây.",
         "ex": "Phút đầu tồn tăng (70−50)×60=1.200. Còn 10.200 trong 240 giây, cần 112,5 mỗi giây, làm tròn lên 5 worker.",
         "criteria": [
@@ -199,7 +199,7 @@
         ]
       },
       {
-        "q": "Nếu 15 câu từ hạng 5 lên hạng 1 và các câu khác giữ nguyên, từng chỉ số biến động bao nhiêu và vì sao?",
+        "q": "Nếu 15 câu từ hạng 5 lên hạng 1 và các câu khác giữ nguyên, Hit@5 và MRR@5 biến động bao nhiêu và vì sao?",
         "hint": "Một kết quả đổi vị trí có thể vẫn nằm trong cùng tập năm phần tử.",
         "ex": "Tăng 15×(1−1/5)/120=0,10 nên MRR mới 0,65, Hit giữ nguyên.",
         "criteria": [

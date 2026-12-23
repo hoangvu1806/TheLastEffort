@@ -1,0 +1,80 @@
+[
+  {
+    "day": 18,
+    "kind": "multi",
+    "d": 2,
+    "q": "Trên 80 vật chuẩn, detector sinh 100 hộp và có 60 hộp ghép đúng một-một. Kết luận nào đúng?",
+    "o": [
+      "Precision 60%",
+      "Recall 75%",
+      "Có 40 FN",
+      "F1 bằng 67,5%",
+      "Có 40 FP"
+    ],
+    "a": [
+      0,
+      1,
+      4
+    ],
+    "ex": "TP=60, FP=40, FN=20. F1=120/180≈66,67%, khác trung bình cộng precision và recall."
+  },
+  {
+    "day": 21,
+    "kind": "multi",
+    "d": 2,
+    "q": "Vật dịch ngang đều với tốc độ tương đối 4 m/s. Hai lần chụp lệch 50 ms, tiêu cự 600 px và độ sâu không đổi 12 m. Điều nào đúng theo mô hình lỗ kim?",
+    "o": [
+      "Dịch ngang 2 m",
+      "Lệch ảnh 20 px",
+      "Lệch ảnh 10 px",
+      "Đảo chiều chuyển động làm đổi dấu độ lệch",
+      "Tăng gấp đôi độ sâu làm độ lệch tăng gấp đôi"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "ex": "Dịch 4×0,05=0,2 m. Độ lệch 600×0,2/12=10 px, tỷ lệ thuận với vận tốc có dấu và nghịch với độ sâu."
+  },
+  {
+    "day": 24,
+    "kind": "multi",
+    "d": 2,
+    "q": "Hai dự báo cho cùng một vật có sai số tại ba mốc cách đều. A có 0, 0, 6 m và B có 3, 3, 0 m. Những phát biểu nào đúng?",
+    "o": [
+      "ADE hai bản bằng nhau",
+      "FDE của A bằng 2 m",
+      "B có ADE thấp hơn A",
+      "B có FDE bằng 0",
+      "A đạt minFDE",
+      "Một mình B đạt cả minADE lẫn minFDE trong tập này"
+    ],
+    "a": [
+      0,
+      3,
+      5
+    ],
+    "ex": "Cả hai có ADE=2 m. FDE của A là 6 m và của B là 0. B đồng hạng tốt nhất theo ADE và tốt nhất theo FDE."
+  },
+  {
+    "day": 28,
+    "kind": "multi",
+    "d": 2,
+    "q": "Policy có MAE thấp trên bản ghi nhưng hay lệch hướng khi chạy mô phỏng vòng kín. Phép kiểm nào hữu ích để tìm nguyên nhân?",
+    "o": [
+      "Chỉ tính lại MAE trên tập train",
+      "Đo thời điểm quỹ đạo bắt đầu lệch",
+      "Thử phục hồi từ cùng nhiễu ban đầu",
+      "Loại các phiên thất bại trước khi tổng hợp",
+      "So tỷ lệ hoàn tất không cần can thiệp",
+      "Kiểm tra trạng thái sau mỗi hành động so với vùng dữ liệu huấn luyện"
+    ],
+    "a": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "ex": "Vòng kín đưa hệ tới các trạng thái mới. Theo dõi sai lệch, phục hồi và kết quả toàn phiên giúp kiểm tra tích lũy lỗi ngoài tập ghi sẵn."
+  }
+]

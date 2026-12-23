@@ -48,6 +48,8 @@ export function catalog(track) {
       ...data("exam/level2b"),
       ...written("level2a"),
       ...written("level2b"),
+      ...data("multi/level2a"),
+      ...data("multi/level2b"),
     );
     return {
       track,
@@ -82,6 +84,8 @@ export function catalog(track) {
     ...data("exam/t" + track),
     ...written("common"),
     ...written("t" + track),
+    ...data("multi/common"),
+    ...data("multi/t" + track),
   );
   const tips = data("tips");
   return {

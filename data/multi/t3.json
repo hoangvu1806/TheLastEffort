@@ -1,0 +1,80 @@
+[
+  {
+    "day": 20,
+    "kind": "multi",
+    "d": 2,
+    "q": "Có 50 nhiệm vụ, mỗi nhiệm vụ chạy hai lần. 30 nhiệm vụ đạt cả hai lần, 12 đạt đúng một lần, còn lại trượt cả hai. Suy ra được điều gì?",
+    "o": [
+      "Lần chạy đầu chắc chắn đạt 72%",
+      "84% nhiệm vụ đạt ít nhất một lần",
+      "Có 72 lượt thành công",
+      "Có 12 nhiệm vụ trượt cả hai",
+      "60% nhiệm vụ đạt mọi lần"
+    ],
+    "a": [
+      1,
+      2,
+      4
+    ],
+    "ex": "Có 42 nhiệm vụ đạt ít nhất một lần, 30 đạt cả hai và 8 trượt cả hai. Tổng 72 lượt đạt không xác định được thứ tự thành công."
+  },
+  {
+    "day": 17,
+    "kind": "multi",
+    "d": 2,
+    "q": "Router chọn giữa tra cứu trực tiếp và GraphRAG. Cách nào giúp đo riêng tổn thất do định tuyến trên tập có nhãn loại truy vấn?",
+    "o": [
+      "So cùng câu qua router và qua nhánh do nhãn chuẩn chỉ định, cố định phiên bản từng nhánh",
+      "Chỉ so độ dài câu trả lời giữa hai hệ",
+      "Đổi cả đồ thị lẫn router rồi quy mức tăng cho router",
+      "Phân tích các ca chọn sai nhánh và đối chiếu kết quả nếu đi nhánh chuẩn",
+      "Đo riêng số cạnh trong đồ thị"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "ex": "Muốn cô lập router phải giữ các nhánh cố định và so kết quả trên cùng truy vấn. Sai nhãn tuyến chưa chắc gây sai đáp án."
+  },
+  {
+    "day": 21,
+    "kind": "multi",
+    "d": 2,
+    "q": "Gắn LoRA hạng 4 vào một ma trận 512×256. Không bias, đóng băng nền, chỉ học hai thừa số. Nhận định nào đúng?",
+    "o": [
+      "Có 3.072 tham số học thêm",
+      "Có 131.072 tham số học thêm",
+      "Tăng hạng lên 8 làm số tham số adapter gấp đôi",
+      "Hạng của cập nhật luôn đúng bằng 4",
+      "Hai thừa số có thể có kích thước 512×4 và 4×256",
+      "Trọng số nền cũng được cập nhật trực tiếp"
+    ],
+    "a": [
+      0,
+      2,
+      4
+    ],
+    "ex": "Hai ma trận có 4×(512+256) phần tử. Tích có hạng tối đa 4 và có thể thấp hơn. Nền giữ nguyên."
+  },
+  {
+    "day": 23,
+    "kind": "multi",
+    "d": 2,
+    "q": "Agent tự sửa chương trình và được thưởng nếu vượt kiểm thử. Sau vài vòng, điểm nội bộ tăng nhưng lỗi người dùng tăng. Biện pháp nào giúp nhận diện việc tối ưu lệch mục tiêu?",
+    "o": [
+      "Chỉ chấm lại các ca agent vừa xem",
+      "Dùng bộ kiểm ẩn độc lập",
+      "Cho agent tự xóa ca thất bại",
+      "Kiểm hậu điều kiện thực tế ngoài chuỗi trả về",
+      "So phiên bản cũ và mới trên cùng ca hồi quy",
+      "Rà mẫu điểm cao nhưng kết quả nghiệp vụ sai"
+    ],
+    "a": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "ex": "Bộ kiểm độc lập, phép so ghép cặp và kiểm trạng thái đích giúp nhận ra trường hợp điểm thưởng cao nhưng nhiệm vụ chưa đạt."
+  }
+]

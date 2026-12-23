@@ -1,0 +1,80 @@
+[
+  {
+    "day": 21,
+    "kind": "multi",
+    "d": 2,
+    "q": "Video 25 fps có closed ở frame 10–21 và 23–35, frame 22 là unknown. Tính cả hai đầu, không nối qua unknown và chỉ ghi sự kiện dài hơn 0,5 giây. Nhận định nào đúng?",
+    "o": [
+      "Đoạn đầu dài 0,48 giây",
+      "Đoạn sau dài 0,48 giây",
+      "Chỉ đoạn sau đạt",
+      "Có hai sự kiện hợp lệ",
+      "Nếu frame 22 được xác nhận closed thì đoạn nối dài 1,04 giây"
+    ],
+    "a": [
+      0,
+      2,
+      4
+    ],
+    "ex": "Hai đoạn có 12 và 13 frame tương ứng 0,48 và 0,52 giây. Nối thành 26 frame cho 1,04 giây."
+  },
+  {
+    "day": 16,
+    "kind": "multi",
+    "d": 2,
+    "q": "Nguồn A có 120 sự kiện hợp lệ và B có 90. Có 30 sự kiện hợp lệ trùng giữa hai nguồn, mỗi nguồn đã loại trùng nội bộ. Những nhận định nào đúng?",
+    "o": [
+      "Tổng riêng là 210",
+      "Chỉ A có 90 sự kiện không có ở B",
+      "Chỉ B có 90 sự kiện không có ở A",
+      "Cần thêm 20 sự kiện mới hợp lệ để đạt 200",
+      "Tổng riêng là 150"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "ex": "Hợp có 120+90−30=180 sự kiện. Chỉ A có 90 và chỉ B có 60. Để đạt 200 cần thêm 20 sự kiện không trùng."
+  },
+  {
+    "day": 22,
+    "kind": "multi",
+    "d": 2,
+    "q": "Trong cùng 100 đối tượng, bản đầu chấm được 90 và đúng 81. Bản sau chấm được 80 và đúng 76. Các kết luận nào có căn cứ?",
+    "o": [
+      "Accuracy trên ca chấm được tăng 5 điểm phần trăm",
+      "Độ phủ tăng 10 điểm phần trăm",
+      "Số ca đúng giảm 5",
+      "Mọi đối tượng cùng được chấm ở hai bản đều tốt hơn",
+      "Có thể bỏ qua ca unknown khi đánh giá độ phủ",
+      "Cần ghép ID để kiểm tra thay đổi trên cùng đối tượng"
+    ],
+    "a": [
+      0,
+      2,
+      5
+    ],
+    "ex": "Accuracy tăng từ 90% lên 95% nhưng độ phủ giảm từ 90% xuống 80%. Mẫu số đổi nên cần so theo ID và kiểm nhóm chuyển unknown."
+  },
+  {
+    "day": 27,
+    "kind": "multi",
+    "d": 2,
+    "q": "Trong chuỗi kiểm camera–LiDAR, vật chuyển động lệch nhiều hơn vật tĩnh. Các thao tác nào giúp kiểm tra giả thuyết lệch thời gian?",
+    "o": [
+      "So timestamp của từng cặp dữ liệu",
+      "So phần dư khi vật chuyển động ngược chiều ở cùng độ sâu",
+      "Dịch mọi hộp sang phải cùng số pixel rồi kết luận",
+      "Kiểm nhóm cảnh mà cả cảm biến và vật đứng yên",
+      "Thử căn lại thời gian rồi đo trên chuỗi độc lập",
+      "Xóa toàn bộ frame lệch lớn trước khi đo"
+    ],
+    "a": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "ex": "Lỗi thời gian thường phụ thuộc vận tốc tương đối. Đối chứng tĩnh, chuyển động hai chiều và đánh giá sau căn chỉnh giúp phân biệt với lỗi hiệu chuẩn cố định."
+  }
+]

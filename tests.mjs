@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
   answered,
-  groupParts,
   correct,
   create,
   paper,
@@ -18,9 +17,10 @@ function validObjective(q) {
     );
   if (q.kind === "multi")
     return (
-      new Set(q.o).size === 4 &&
+      [4, 5, 6].includes(q.o.length) &&
+      new Set(q.o).size === q.o.length &&
       q.a.length >= 2 &&
-      q.a.length < 4 &&
+      q.a.length < q.o.length &&
       q.a.every((i) => q.o[i]) &&
       new Set(q.a).size === q.a.length &&
       q.ex
@@ -35,20 +35,15 @@ function checkKinds(qs) {
     [7, 7, 18],
   );
   assert.equal(qs.filter((q) => q.hint).length, 18);
-  const written = qs.slice(67);
-  assert.equal(new Set(written.map((q) => q.caseId)).size, 6);
-  for (let i = 0; i < 18; i += 3) {
-    const trio = written.slice(i, i + 3);
-    assert.deepEqual(
-      trio.map((q) => q.part),
-      [1, 2, 3],
-    );
-    assert.ok(
-      trio.every(
-        (q) => q.context === trio[0].context && q.caseId === trio[0].caseId,
-      ),
-    );
-  }
+  assert.deepEqual(
+    qs
+      .filter((q) => q.kind === "multi")
+      .map((q) => q.o.length)
+      .sort(),
+    [4, 4, 4, 5, 5, 6, 6],
+  );
+  assert.equal(qs.filter((q) => q.caseId && q.d === 2).length, 6);
+  assert.ok(qs.filter((q) => !q.hint).every((q) => q.o || q.accept));
 }
 test("Exact sets, blanks and unanswered items", () => {
   const multi = { kind: "multi", a: [0, 2] };
@@ -67,7 +62,7 @@ for (const t of [1, 2, 3, 4]) {
   test("Track " + t + " bank & wiki", () => {
     assert.equal(
       bank.length,
-      t === 3 ? 663 : original.filter((q) => q.day <= 15).length + 204,
+      t === 3 ? 671 : original.filter((q) => q.day <= 15).length + 208,
     );
     assert.equal(titles.length, 28);
     assert.deepEqual(
@@ -75,7 +70,7 @@ for (const t of [1, 2, 3, 4]) {
       original.filter((q) => q.day <= 15).map((q) => q.q),
     );
     assert.equal(bank.filter((q) => q.topic).length, 24);
-    assert.equal(bank.filter((q) => q.day <= 15).length, 424);
+    assert.equal(bank.filter((q) => q.day <= 15).length, 428);
     assert.equal(bank.filter((q) => q.day <= 15 && q.days).length, 46);
     assert.deepEqual(
       tips.map((g) => g.length),
@@ -140,19 +135,32 @@ for (const t of [1, 2, 3, 4]) {
           ),
         );
       }
-      const run = create(ids, true, "test", 100);
+      const run = create(ids, true, "test", bank, 100);
+      const counts = Object.values(
+        Object.groupBy(
+          qs.filter((q) => q.caseId),
+          (q) => q.caseId,
+        ),
+      ).map((group) => group.length);
+      assert.ok(counts.includes(1) && counts.includes(2));
+      for (const [i, q] of qs.entries()) {
+        assert.deepEqual([...run.orders[i]].sort(), [...(q.o ?? []).keys()]);
+        if (q.kind === "multi") {
+          assert.ok(correct(q, [...q.a].reverse()));
+          assert.ok(!correct(q, q.a.slice(1)));
+          assert.ok(!correct(q, run.orders[i]));
+        }
+      }
       assert.equal(remaining(run, 100), 5400);
       assert.equal(remaining(run, 3600100), 1800);
       assert.equal(remaining(run, 5400099), 1);
       assert.equal(remaining(run, 5400100), 0);
       for (const q of qs) run.answers[q.id] = q.accept?.[0] ?? q.a;
-      assert.ok(qs.slice(0, 67).every((q) => q.o || q.accept));
-      assert.ok(qs.slice(67).every((q) => q.hint));
       checkKinds(qs);
-      assert.equal(qs.slice(67).filter((q) => q.d === 2).length, 6);
       assert.equal(qs.filter((q) => q.topic).length, 1);
       assert.equal(score(JSON.parse(JSON.stringify(run)), bank), 67);
-      for (const q of qs.slice(67)) run.answers[q.id] = "Một đoạn văn bản";
+      for (const q of qs.filter((q) => q.hint))
+        run.answers[q.id] = "Một đoạn văn bản";
       assert.equal(score(run, bank), 67);
       const next = paper(bank, n + 1, [run]);
       assert.equal(
@@ -176,8 +184,6 @@ for (const track of [1, 2, 3, 4, "level2"])
           qs.filter((q) => q.day <= 15).length,
           ratio === 50 ? 43 - (n % 2) : Math.round((85 * ratio) / 100),
         );
-        assert.ok(qs.slice(0, 67).every((q) => q.o || q.accept));
-        assert.ok(qs.slice(67).every((q) => q.hint));
         checkKinds(qs);
         assert.deepEqual(
           [1, 2, 3].map((d) => qs.filter((q) => q.d === d).length),
@@ -245,10 +251,10 @@ test("access expiry, role isolation, reset, revocation and rate limit", async (t
 
 test("Level 2 · Track Data · sources, bank, wiki and exam coverage", () => {
   const { bank, titles, tips, sections } = catalog("level2");
-  assert.equal(bank.length, 384);
+  assert.equal(bank.length, 392);
   assert.equal(bank.filter((q) => q.hint).length, 112);
   assert.equal(bank.filter((q) => q.days).length, 48);
-  assert.equal(new Set(bank.map((q) => q.q)).size, 384);
+  assert.equal(new Set(bank.map((q) => q.q)).size, 392);
   assert.deepEqual(
     tips.map((t) => t.length),
     [14, 10],
@@ -289,11 +295,11 @@ test("Level 2 · Track Data · sources, bank, wiki and exam coverage", () => {
       qs = ids.map((id) => bank[id]);
     assert.equal(new Set(qs.map((q) => q.day)).size, 24);
     assert.equal(qs.filter((q) => q.days).length, 22);
-    assert.equal(remaining(create(ids, true, "level2", 100), 100), 5400);
+    assert.equal(remaining(create(ids, true, "level2", bank, 100), 100), 5400);
   }
 });
 
-test("Scenario prompts, marking guides and grouped practice", () => {
+test("Scenario prompts, marking guides and mixed exam positions", () => {
   const cases = new Set();
   for (const track of [1, 2, 3, 4, "level2"]) {
     const { bank } = catalog(track);
@@ -311,8 +317,12 @@ test("Scenario prompts, marking guides and grouped practice", () => {
         q.title,
       );
     }
-    const ordered = groupParts(written.map((q) => q.id).reverse(), bank);
-    assert.ok(ordered.every((id, i) => bank[id].part === (i % 3) + 1));
+    const positions = new Set();
+    for (let n = 0; n < 100; n++)
+      paper(bank, n).forEach((id, i) => {
+        if (bank[id].caseId) positions.add(i);
+      });
+    assert.ok(positions.size > 80);
   }
   assert.equal(cases.size, 56);
 });

@@ -1,0 +1,80 @@
+[
+  {
+    "day": 22,
+    "kind": "multi",
+    "d": 2,
+    "q": "Máy chủ có TTFT 0,5 giây và sau đó sinh 20 token/giây đều đặn. Bỏ qua truyền mạng. Điều nào đúng?",
+    "o": [
+      "Token thứ 21 đến ở giây 1,5",
+      "Token thứ 41 đến ở giây 2,55",
+      "Từ token đầu đến token thứ 61 mất 3 giây",
+      "Tăng gấp đôi tốc độ sau token đầu sẽ giảm một nửa TTFT",
+      "Token thứ 11 đến ở giây 1"
+    ],
+    "a": [
+      0,
+      2,
+      4
+    ],
+    "ex": "Token thứ n đến ở 0,5+(n−1)/20. Token đầu đã tính trong TTFT, tốc độ sau đó không quyết định thời gian chờ đầu tiên."
+  },
+  {
+    "day": 18,
+    "kind": "multi",
+    "d": 2,
+    "q": "Sau khi khởi động lại, consumer nhận lại sự kiện cộng điểm đã ghi thành công. Biện pháp nào trực tiếp ngăn cộng hai lần?",
+    "o": [
+      "Tăng số partition",
+      "Ghi ID duy nhất của sự kiện cùng giao dịch cập nhật điểm và bỏ qua ID đã ghi",
+      "Tăng thời gian lưu log",
+      "Dùng sổ cái có ràng buộc duy nhất trên mã giao dịch và chỉ tính các bản ghi đã chèn thành công",
+      "Sinh ID mới mỗi lần đọc"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "ex": "Dùng mã nghiệp vụ ổn định và ràng buộc ở nơi ghi. Đổi partition hoặc thời gian lưu không bảo đảm loại trùng."
+  },
+  {
+    "day": 25,
+    "kind": "multi",
+    "d": 2,
+    "q": "SLO thành công 99,9% cho đúng 2 triệu lượt. Sau 1,5 triệu lượt đã có 1.700 lỗi. Nhận định nào đúng?",
+    "o": [
+      "Ngân sách cả kỳ là 2.000 lỗi",
+      "Còn 500 lỗi được phép",
+      "Tỷ lệ lỗi tối đa ở phần còn lại là 0,06%",
+      "Nếu phần còn lại lỗi 0,1% thì vẫn đạt",
+      "Đã dùng 75% ngân sách lỗi",
+      "Nếu phần còn lại lỗi 0,04% thì còn dư 100 lỗi cuối kỳ"
+    ],
+    "a": [
+      0,
+      2,
+      5
+    ],
+    "ex": "Còn 300 lỗi cho 500.000 lượt. Dự báo 0,04% thêm 200 lỗi, còn dư 100. Đã dùng 85% ngân sách."
+  },
+  {
+    "day": 19,
+    "kind": "multi",
+    "d": 2,
+    "q": "Một nhóm cần tái lập dữ liệu huấn luyện sau khi bảng nguồn thay đổi. Thành phần nào trực tiếp phục vụ mục tiêu này?",
+    "o": [
+      "Chỉ định luôn đọc bản mới nhất",
+      "ID snapshot cùng các file còn được giữ",
+      "Phiên bản mã tiền xử lý",
+      "Danh sách ID đã chia train và test",
+      "Cấu hình và seed của bước lấy mẫu ngẫu nhiên",
+      "Ảnh chụp màn hình loss cuối"
+    ],
+    "a": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "ex": "Phải khôi phục đúng nội dung đầu vào, phép biến đổi và cách chia mẫu. Biểu đồ loss không thể tái tạo dữ liệu."
+  }
+]

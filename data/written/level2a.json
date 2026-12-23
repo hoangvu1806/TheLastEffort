@@ -13,7 +13,7 @@
         ]
       },
       {
-        "q": "Sau lần lọc lý tưởng, ba chỉ số thay đổi ra sao và vì sao recall giữ nguyên?",
+        "q": "Sau lần lọc lý tưởng, precision, recall và F1 thay đổi ra sao và vì sao recall giữ nguyên?",
         "hint": "Kiểm số vật thật còn được phát hiện.",
         "ex": "Sau lọc còn 83 hộp, precision≈81,93%, recall 85%, F1≈83,44%. Chỉ FP giảm, không mất vật đã ghép.",
         "criteria": [
@@ -75,7 +75,7 @@
         ]
       },
       {
-        "q": "Nếu luôn dự đoán nền, ba thước đo trên sẽ ra sao và vì sao accuracy dễ gây hiểu lầm?",
+        "q": "Nếu luôn dự đoán nền, accuracy toàn ảnh, IoU và Dice của lớp vật sẽ ra sao và vì sao accuracy dễ gây hiểu lầm?",
         "hint": "So tỷ trọng nền với tỷ lệ dự đoán đúng.",
         "ex": "Đoán toàn nền đạt accuracy 96% nhưng IoU và Dice vật đều 0. Nền chiếm 96% nên accuracy che khuất việc mất toàn bộ vật.",
         "criteria": [

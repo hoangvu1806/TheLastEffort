@@ -1,0 +1,80 @@
+[
+  {
+    "day": 14,
+    "kind": "multi",
+    "d": 2,
+    "q": "Trong 200 dự đoán có 40 mẫu dương thật, mô hình dự đoán dương 50 lần và đúng 30 lần trong số đó. Những nhận định nào đúng?",
+    "o": [
+      "Precision là 60%",
+      "Có 20 âm tính giả",
+      "Recall là 75%",
+      "Accuracy là 80%",
+      "Có 140 âm tính thật"
+    ],
+    "a": [
+      0,
+      2,
+      4
+    ],
+    "ex": "TP=30, FP=20, FN=10 và TN=140. Precision=30/50, recall=30/40 và accuracy=170/200=85%."
+  },
+  {
+    "day": 7,
+    "kind": "multi",
+    "d": 2,
+    "q": "Một kho dùng cosine để tìm kiếm. Vector truy vấn là (1,0), A=(2,0), B=(1,1), C=(0,4). Những nhận định nào đúng?",
+    "o": [
+      "B gần truy vấn hơn A theo cosine",
+      "Cosine của C với truy vấn bằng 0",
+      "Nhân B với 3 làm tăng cosine",
+      "Chuẩn hóa L2 cả hai phía rồi lấy tích vô hướng cho cùng thứ hạng cosine",
+      "Cosine của A bằng 2"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "ex": "Cosine lần lượt là 1, 1/√2 và 0. Độ dài thay đổi theo hệ số dương không làm đổi hướng. Với vector đơn vị, tích vô hướng bằng cosine."
+  },
+  {
+    "day": 8,
+    "kind": "multi",
+    "d": 2,
+    "q": "Các câu trả lời RAG trích đúng tên tài liệu nhưng dùng điều khoản đã hết hiệu lực. Những phép kiểm nào trực tiếp giúp truy nguyên sai sót?",
+    "o": [
+      "Đối chiếu ngày áp dụng của đoạn được truy hồi với ngày trong câu hỏi",
+      "Xem bản mới có bị loại khi rerank không",
+      "Chỉ đếm số trích dẫn đầu ra",
+      "Đổi nhiệt độ rồi lấy câu dài nhất",
+      "Đo tốc độ sinh token trên máy chủ",
+      "Kiểm đoạn thật trong prompt sau bước cắt ngữ cảnh"
+    ],
+    "a": [
+      0,
+      1,
+      5
+    ],
+    "ex": "Cần lần theo phiên bản, thứ hạng và đoạn thực tế tới mô hình. Chỉ có tên nguồn không chứng minh đoạn dùng để trả lời còn hiệu lực."
+  },
+  {
+    "day": 4,
+    "kind": "multi",
+    "d": 2,
+    "q": "Agent tạo lịch họp. Lệnh ghi bị timeout, chưa rõ lịch đã tạo chưa. Những biện pháp nào phù hợp để tránh tạo trùng và báo trạng thái sai?",
+    "o": [
+      "Tra lại giao dịch theo mã yêu cầu",
+      "Cấp mã mới mỗi lần thử lại",
+      "Dùng lại khóa nghiệp vụ nếu dịch vụ hỗ trợ xử lý lặp an toàn",
+      "Giới hạn lần thử và chuyển kiểm tra nếu còn bất định",
+      "Xem timeout là bằng chứng lịch chưa được tạo",
+      "Chỉ báo thành công sau khi xác minh trạng thái"
+    ],
+    "a": [
+      0,
+      2,
+      3,
+      5
+    ],
+    "ex": "Mất phản hồi không xác định được kết quả ghi. Mã ổn định giúp đối soát và chống lặp, còn giới hạn thử lại và kiểm chứng giúp tránh thông báo sai."
+  }
+]

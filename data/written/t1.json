@@ -207,7 +207,7 @@
         ]
       },
       {
-        "q": "Bạn sẽ kiểm tra giả định nào trước khi chuyển toàn bộ ngân sách sang kênh đó?",
+        "q": "Bạn sẽ kiểm tra giả định nào trước khi chuyển toàn bộ ngân sách sang kênh có chi phí thấp hơn trên mỗi người duy trì?",
         "hint": "Chú ý chi phí thu hút thêm người khi tệp ban đầu gần bão hòa.",
         "ex": "Kiểm khả năng mở rộng vì chi phí biên có thể tăng hoặc cơ cấu nhóm thay đổi, đo tiếp theo cohort cùng tuổi.",
         "criteria": [

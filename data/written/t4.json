@@ -21,7 +21,7 @@
         ]
       },
       {
-        "q": "Vì sao thứ hạng theo F1 khác thứ hạng theo chi phí và ở mức phạt FN nào hai ngưỡng hòa nhau nếu FP vẫn tốn một điểm?",
+        "q": "Khi FN tốn 4 điểm và FP tốn 1 điểm, vì sao thứ hạng theo F1 khác thứ hạng theo chi phí và ở mức phạt FN nào hai ngưỡng hòa nhau nếu FP vẫn tốn một điểm?",
         "hint": "Đặt trọng số FN là biến và cân bằng hai tổng.",
         "ex": "F1 không áp trực tiếp chi phí nghiệp vụ cho mỗi FN. Đặt 18+8w=4+14w được w=14/6≈2,33. Phạt cao hơn mức này ưu tiên A.",
         "criteria": [
@@ -106,7 +106,7 @@
         ]
       },
       {
-        "q": "Nếu FN tốn 3 điểm, FP tốn 1 và đổi ID tốn 2, lựa chọn theo tổng phạt khác thế nào?",
+        "q": "Nếu FN tốn 3 điểm, FP tốn 1 và đổi ID tốn 2, lựa chọn theo tổng phạt khác lựa chọn theo MOTA thế nào?",
         "hint": "Áp trọng số trước khi cộng số lỗi.",
         "ex": "A mất 150+30+40=220 điểm. B mất 210+20+4=234. Chọn A dù MOTA thấp hơn.",
         "criteria": [
